@@ -1283,14 +1283,26 @@ def _state_path():
 
 def _bars_from_frame(df):
     """App frame (DataFrame with a time column and OHLC)
-    -> (ts, o, h, l, c) numpy arrays sorted by time."""
+    -> (ts, o, h, l, c) numpy arrays sorted by time.
+    2026-11-29 fix: normalized frames carry the time only
+    as the DatetimeIndex (no Datetime column); fall back to
+    the index when no time column exists, so H1 bars are
+    readable and the H1 ATR tercile is no longer -1 for
+    every symbol (that left cond_key -1, which no filed
+    cell contains, so cycle67w delivered 0 picks)."""
     if df is None or not len(df):
         return None
     try:
-        tcol = next(c for c in df.columns
-                    if c.lower() in ("datetime", "time",
-                                     "timestamp"))
-        ts = (pd.to_datetime(df[tcol], utc=True)
+        tcol = next((c for c in df.columns
+                     if c.lower() in ("datetime", "time",
+                                      "timestamp")), None)
+        if tcol is not None:
+            tvals = df[tcol]
+        elif isinstance(df.index, pd.DatetimeIndex):
+            tvals = df.index
+        else:
+            return None
+        ts = (pd.to_datetime(tvals, utc=True)
               .astype("int64") // 10 ** 9).to_numpy(np.int64)
         o = df["Open"].to_numpy(np.float64)
         h = df["High"].to_numpy(np.float64)

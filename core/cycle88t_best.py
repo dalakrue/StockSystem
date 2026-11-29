@@ -861,6 +861,46 @@ def _filed_take29(pa, pb):
     return pb, "gapd", "gp"
 
 
+# ---- PASS-3 V3 (2026-11-29): learned cell win table + re-deal gate ----
+# WEEK88T_WIN: shrunk win rate per (week of month, side), fitted on the
+# cycle's OWN train delivered picks (2020-2023, check+precheck pooled,
+# n=379, prior 0.3799, k=13) — Oct cycle92l CELL_WIN pattern, (week,side)
+# key. Only used to RANK re-deal alternatives; it never drops a pick.
+# (The (sym|hour|side) cell table was tested LOYO and rejected: it is the
+# worst live ranking on the instrumented train walk.)
+WEEK88T_PRIOR = 0.3799
+WEEK88T_WIN = {(1, 1): 0.359, (1, -1): 0.32, (2, 1): 0.306, (2, -1): 0.506, (3, 1): 0.383, (3, -1): 0.471, (4, 1): 0.28, (4, -1): 0.311, (5, 1): 0.408, (5, -1): 0.413}
+
+def _week_of_month88t(day):
+    if day <= 7:
+        return 1
+    if day <= 14:
+        return 2
+    if day <= 21:
+        return 3
+    if day <= 28:
+        return 4
+    return 5
+
+def _main88t_gated(pick, T):
+    """V1's 5 train-justified predicates on the arbitrated main pick:
+    GBPCHF (any); 16:30 BUY; 18:30 week 3; week-2 BUY; 18:30 week 4."""
+    if pick["sym"] == "GBPCHF":
+        return True
+    hour = (int(T) % 86400) // 3600
+    day = _dt.datetime.utcfromtimestamp(int(T)).day
+    wk = _week_of_month88t(day)
+    if hour == 16 and int(pick["side"]) > 0:
+        return True
+    if hour == 18 and wk == 3:
+        return True
+    if wk == 2 and int(pick["side"]) > 0:
+        return True
+    if hour == 18 and wk == 4:
+        return True
+    return False
+
+
 class MayStackState:
     """The RR12 R029 MSTACK-N book: the CTRL12N composed
     book (both 88q parents on their own FillStates at
@@ -929,7 +969,9 @@ class MayStackState:
                        "bmr_no_alt": 0, "dens_drop": 0,
                        "pair_drop": 0, "brd_replace": 0,
                        "brd_no_alt": 0, "brw_replace": 0,
-                       "adds": 0}
+                       "adds": 0,
+                       "gate88t_redeal": 0,
+                       "gate88t_nore": 0}
         self.surg = []
 
     # -- persistence (candidate _Form + drive) --
@@ -1090,6 +1132,65 @@ class MayStackState:
                 return True
         return False
 
+    def _redeal88t(self, rows, rows_other, b, b_other, T, main_pick):
+        """Pass-3 V3 re-deal: swap a gated main pick for the best admitted
+        alternative row at the same slot. Same-parent rows first, then the
+        other parent's rows. Eligible: in-band, unblocked in the composed
+        book, different symbol, not itself refused by its OWN sym/side
+        predicates (GBPCHF; 16:30 BUY; week-2 BUY). The slot-wide hour/
+        week predicates (18:30 wk3/wk4) gate only the main pick, never an
+        alternative (V1 bug: they emptied the pool at those slots).
+        Ranking (live features only): cut-proxy winner first (row net>0
+        as the walk sees it), then WEEK88T_WIN desc, then expectancy
+        desc, dist asc, symbol index, side (BUY first). NO net
+        requirement beyond the ranking preference. Returns
+        (alt_pick_dict, from_other_parent) or (None, False)."""
+        hour = (int(T) % 86400) // 3600
+        day = _dt.datetime.utcfromtimestamp(int(T)).day
+        wk = _week_of_month88t(day)
+
+        def _ok(r):
+            if not r["in_band"]:
+                return False
+            if r["sym"] == main_pick["sym"]:
+                return False
+            if not self._unblocked(r["sym"], T):
+                return False
+            if r["sym"] == "GBPCHF":
+                return False
+            if hour == 16 and int(r["side"]) > 0:
+                return False
+            if wk == 2 and int(r["side"]) > 0:
+                return False
+            return True
+
+        def _key(r):
+            cw = WEEK88T_WIN.get(
+                (wk, int(r["side"])), WEEK88T_PRIOR)
+            return (0 if (r["net"] is not None
+                          and float(r["net"]) > 0) else 1,
+                    -float(cw), -float(r["exp"]),
+                    float(r["dist"]), SYM_IDX[r["sym"]],
+                    0 if int(r["side"]) > 0 else 1)
+
+        for src_rows, from_other, bb in (
+                (rows, False, b), (rows_other, True, b_other)):
+            cand = [r for r in src_rows if _ok(r)]
+            if not cand:
+                continue
+            best = min(cand, key=_key)
+            alt = {"sym": best["sym"], "entry_s": int(T),
+                   "side": int(best["side"]),
+                   "dist": float(best["dist"]),
+                   "entry_px": float(best["entry_px"]),
+                   "score": float(best["score"]),
+                   "tier": 1 if bb == "pw" else 2,
+                   "layer": "persym",
+                   "exit": best["exit"], "net": best["net"],
+                   "_counted": best["net"] is not None}
+            return alt, from_other
+        return None, False
+
     def process_slot(self, T, era, m15_bars):
         rows_pw = _slot_rows(T, m15_bars, EQUATIONS_PW)
         rows_gp = _slot_rows(T, m15_bars, EQUATIONS_GAPD)
@@ -1114,6 +1215,22 @@ class MayStackState:
         rows = rows_gp if b == "gp" else rows_pw
         rows_other = rows_pw if b == "gp" else rows_gp
         b_other = "pw" if b == "gp" else "gp"
+        if _main88t_gated(main_pick, T):
+            alt, alt_other = self._redeal88t(
+                rows, rows_other, b, b_other, T, main_pick)
+            if alt is not None:
+                if alt_other:
+                    rows, rows_other = rows_other, rows
+                    b, b_other = b_other, b
+                main_pick = alt
+                asrc = "redeal88t"
+                self.census["gate88t_redeal"] += 1
+                self.surg.append({
+                    "kind": "redeal88t",
+                    "entry_s": int(T),
+                    "orig": host})
+            else:
+                self.census["gate88t_nore"] += 1
         made = []
         dropped = False
         rec = None

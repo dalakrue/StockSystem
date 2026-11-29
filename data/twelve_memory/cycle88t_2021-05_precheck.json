@@ -23,17 +23,17 @@
   },
   {
    "check": "2021-05-04T00:30:00",
-   "symbol": "GBPCHF",
+   "symbol": "AUDCHF",
    "direction": "BUY",
    "entry_candle": "2021-05-04T00:00:00",
    "entry_time": "2021-05-04T00:00:00",
-   "entry_px": 1.2674,
+   "entry_px": 0.70725,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-05-06T00:00:00",
    "dist": 30.0,
    "layer": "persym",
-   "source": "pwint",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
@@ -83,17 +83,17 @@
   },
   {
    "check": "2021-05-06T16:30:00",
-   "symbol": "EURJPY",
-   "direction": "BUY",
+   "symbol": "USDCHF",
+   "direction": "SELL",
    "entry_candle": "2021-05-06T16:00:00",
    "entry_time": "2021-05-06T16:00:00",
-   "entry_px": 131.55,
+   "entry_px": 0.90965003,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-05-08T16:00:00",
-   "dist": 25.0,
+   "dist": 30.0,
    "layer": "persym",
-   "source": "pwint",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
@@ -187,21 +187,6 @@
    "system": "cycle88t"
   },
   {
-   "check": "2021-05-11T16:30:00",
-   "symbol": "CADJPY",
-   "direction": "BUY",
-   "entry_candle": "2021-05-11T16:00:00",
-   "entry_time": "2021-05-11T16:00:00",
-   "entry_px": 89.765,
-   "tp_pips": 30.0,
-   "sl_pips": 10.0,
-   "exit_time": "2021-05-13T16:00:00",
-   "dist": 30.0,
-   "layer": "persym",
-   "source": "gapd",
-   "system": "cycle88t"
-  },
-  {
    "check": "2021-05-11T18:30:00",
    "symbol": "GBPNZD",
    "direction": "SELL",
@@ -218,32 +203,17 @@
   },
   {
    "check": "2021-05-12T00:30:00",
-   "symbol": "GBPCHF",
-   "direction": "BUY",
+   "symbol": "NZDCAD",
+   "direction": "SELL",
    "entry_candle": "2021-05-12T00:00:00",
    "entry_time": "2021-05-12T00:00:00",
-   "entry_px": 1.278,
+   "entry_px": 0.87835002,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-05-14T00:00:00",
    "dist": 30.0,
    "layer": "persym",
-   "source": "pwint",
-   "system": "cycle88t"
-  },
-  {
-   "check": "2021-05-12T16:30:00",
-   "symbol": "GBPCHF",
-   "direction": "SELL",
-   "entry_candle": "2021-05-12T16:00:00",
-   "entry_time": "2021-05-12T16:00:00",
-   "entry_px": 1.27965,
-   "tp_pips": 30.0,
-   "sl_pips": 10.0,
-   "exit_time": "2021-05-14T16:00:00",
-   "dist": 30.0,
-   "layer": "persym",
-   "source": "pwint",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
@@ -263,17 +233,17 @@
   },
   {
    "check": "2021-05-13T00:30:00",
-   "symbol": "GBPCHF",
-   "direction": "BUY",
+   "symbol": "NZDCAD",
+   "direction": "SELL",
    "entry_candle": "2021-05-13T00:00:00",
    "entry_time": "2021-05-13T00:00:00",
-   "entry_px": 1.27815,
+   "entry_px": 0.8682,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-05-15T00:00:00",
    "dist": 30.0,
    "layer": "persym",
-   "source": "pwint",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
@@ -308,17 +278,17 @@
   },
   {
    "check": "2021-05-14T00:30:00",
-   "symbol": "NZDCAD",
-   "direction": "BUY",
+   "symbol": "AUDJPY",
+   "direction": "SELL",
    "entry_candle": "2021-05-14T00:00:00",
    "entry_time": "2021-05-14T00:00:00",
-   "entry_px": 0.87400001,
+   "entry_px": 84.595,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-05-16T00:00:00",
-   "dist": 30.0,
+   "dist": 25.0,
    "layer": "persym",
-   "source": "pwint",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
@@ -353,32 +323,32 @@
   },
   {
    "check": "2021-05-17T16:30:00",
-   "symbol": "USDCHF",
-   "direction": "BUY",
+   "symbol": "GBPNZD",
+   "direction": "SELL",
    "entry_candle": "2021-05-17T16:00:00",
    "entry_time": "2021-05-17T16:00:00",
-   "entry_px": 0.90170002,
+   "entry_px": 1.9587,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-05-19T16:00:00",
    "dist": 30.0,
    "layer": "persym",
-   "source": "gapd",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
    "check": "2021-05-17T18:30:00",
-   "symbol": "GBPNZD",
+   "symbol": "GBPCAD",
    "direction": "SELL",
    "entry_candle": "2021-05-17T18:00:00",
    "entry_time": "2021-05-17T18:00:00",
-   "entry_px": 1.9597,
+   "entry_px": 1.7056,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-05-19T18:00:00",
    "dist": 30.0,
    "layer": "persym",
-   "source": "gapd",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
@@ -398,77 +368,77 @@
   },
   {
    "check": "2021-05-18T18:30:00",
-   "symbol": "AUDNZD",
+   "symbol": "GBPAUD",
    "direction": "SELL",
    "entry_candle": "2021-05-18T18:00:00",
    "entry_time": "2021-05-18T18:00:00",
-   "entry_px": 1.07595,
+   "entry_px": 1.81955,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-05-20T18:00:00",
-   "dist": 15.0,
+   "dist": 20.0,
    "layer": "persym",
-   "source": "gapd",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
    "check": "2021-05-19T00:30:00",
-   "symbol": "GBPCHF",
-   "direction": "BUY",
+   "symbol": "NZDCAD",
+   "direction": "SELL",
    "entry_candle": "2021-05-19T00:00:00",
    "entry_time": "2021-05-19T00:00:00",
-   "entry_px": 1.2734,
+   "entry_px": 0.87370002,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-05-21T00:00:00",
    "dist": 30.0,
    "layer": "persym",
-   "source": "pwint",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
    "check": "2021-05-19T18:30:00",
-   "symbol": "AUDNZD",
+   "symbol": "GBPUSD",
    "direction": "SELL",
    "entry_candle": "2021-05-19T18:00:00",
    "entry_time": "2021-05-19T18:00:00",
-   "entry_px": 1.07875,
+   "entry_px": 1.4152,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-05-21T18:00:00",
-   "dist": 15.0,
+   "dist": 25.0,
    "layer": "persym",
-   "source": "gapd",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
    "check": "2021-05-20T00:30:00",
-   "symbol": "GBPCHF",
-   "direction": "BUY",
+   "symbol": "GBPCAD",
+   "direction": "SELL",
    "entry_candle": "2021-05-20T00:00:00",
    "entry_time": "2021-05-20T00:00:00",
-   "entry_px": 1.27545,
+   "entry_px": 1.7115,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-05-22T00:00:00",
    "dist": 30.0,
    "layer": "persym",
-   "source": "pwint",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
    "check": "2021-05-20T18:30:00",
-   "symbol": "GBPNZD",
+   "symbol": "AUDNZD",
    "direction": "SELL",
    "entry_candle": "2021-05-20T18:00:00",
    "entry_time": "2021-05-20T18:00:00",
-   "entry_px": 1.97065,
+   "entry_px": 1.0796,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-05-22T18:00:00",
-   "dist": 30.0,
+   "dist": 15.0,
    "layer": "persym",
-   "source": "gapd",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
@@ -503,17 +473,17 @@
   },
   {
    "check": "2021-05-21T18:30:00",
-   "symbol": "GBPNZD",
+   "symbol": "GBPCAD",
    "direction": "SELL",
    "entry_candle": "2021-05-21T18:00:00",
    "entry_time": "2021-05-21T18:00:00",
-   "entry_px": 1.97525,
+   "entry_px": 1.70925,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-05-23T18:00:00",
    "dist": 30.0,
    "layer": "persym",
-   "source": "gapd",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
@@ -533,17 +503,17 @@
   },
   {
    "check": "2021-05-24T18:30:00",
-   "symbol": "NZDCAD",
+   "symbol": "GBPAUD",
    "direction": "SELL",
    "entry_candle": "2021-05-24T18:00:00",
    "entry_time": "2021-05-24T18:00:00",
-   "entry_px": 0.86989999,
+   "entry_px": 1.8265,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-05-26T18:00:00",
-   "dist": 30.0,
+   "dist": 20.0,
    "layer": "persym",
-   "source": "pwint",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
@@ -578,17 +548,17 @@
   },
   {
    "check": "2021-05-25T18:30:00",
-   "symbol": "GBPCAD",
+   "symbol": "EURAUD",
    "direction": "SELL",
    "entry_candle": "2021-05-25T18:00:00",
    "entry_time": "2021-05-25T18:00:00",
-   "entry_px": 1.70545,
+   "entry_px": 1.57915,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-05-27T18:00:00",
-   "dist": 30.0,
+   "dist": 25.0,
    "layer": "persym",
-   "source": "pwint",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
@@ -608,17 +578,17 @@
   },
   {
    "check": "2021-05-26T18:30:00",
-   "symbol": "GBPNZD",
+   "symbol": "EURAUD",
    "direction": "SELL",
    "entry_candle": "2021-05-26T18:00:00",
    "entry_time": "2021-05-26T18:00:00",
-   "entry_px": 1.93865,
+   "entry_px": 1.5747,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-05-28T18:00:00",
-   "dist": 30.0,
+   "dist": 25.0,
    "layer": "persym",
-   "source": "gapd",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
@@ -653,17 +623,17 @@
   },
   {
    "check": "2021-05-27T18:30:00",
-   "symbol": "GBPCAD",
+   "symbol": "GBPNZD",
    "direction": "SELL",
    "entry_candle": "2021-05-27T18:00:00",
    "entry_time": "2021-05-27T18:00:00",
-   "entry_px": 1.7135,
+   "entry_px": 1.946,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-05-29T18:00:00",
    "dist": 30.0,
    "layer": "persym",
-   "source": "pwint",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
@@ -683,32 +653,32 @@
   },
   {
    "check": "2021-05-28T18:30:00",
-   "symbol": "GBPCAD",
+   "symbol": "GBPAUD",
    "direction": "SELL",
    "entry_candle": "2021-05-28T18:00:00",
    "entry_time": "2021-05-28T18:00:00",
-   "entry_px": 1.7141,
+   "entry_px": 1.8408,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-05-30T18:00:00",
-   "dist": 30.0,
+   "dist": 20.0,
    "layer": "persym",
-   "source": "pwint",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
    "check": "2021-05-31T16:30:00",
-   "symbol": "GBPCHF",
+   "symbol": "GBPCAD",
    "direction": "SELL",
    "entry_candle": "2021-05-31T16:00:00",
    "entry_time": "2021-05-31T16:00:00",
-   "entry_px": 1.2769,
+   "entry_px": 1.71535,
    "tp_pips": 30.0,
    "sl_pips": 10.0,
    "exit_time": "2021-06-02T16:00:00",
    "dist": 30.0,
    "layer": "persym",
-   "source": "pwint",
+   "source": "redeal88t",
    "system": "cycle88t"
   },
   {
@@ -786,8 +756,8 @@
  "twelve_build": {
   "slots_total": 63,
   "slots_walked": 53,
-  "picks": 48,
-  "check_picks": 41,
+  "picks": 46,
+  "check_picks": 40,
   "data_error_slots": 10,
   "skipped": [
    "2021-05-03 00:30:00",
@@ -817,11 +787,11 @@
   "compared_against": "cycle88t_2021.json",
   "compare": {
    "shared_slots": 53,
-   "match": 3,
-   "differ": 37,
+   "match": 4,
+   "differ": 34,
    "only_built": 8,
-   "only_past": 2,
-   "similarity_pct": 5.660377358490566
+   "only_past": 4,
+   "similarity_pct": 7.547169811320755
   },
   "compare_rows": [
    [
@@ -841,9 +811,9 @@
    [
     "2021-05-04 00:30:00",
     [
-     "GBPCHF",
+     "AUDCHF",
      "BUY",
-     1.2674
+     0.70725
     ],
     [
      "USDJPY",
@@ -897,9 +867,9 @@
    [
     "2021-05-06 16:30:00",
     [
-     "EURJPY",
-     "BUY",
-     131.55
+     "USDCHF",
+     "SELL",
+     0.90965003
     ],
     [
      "EURJPY",
@@ -1004,17 +974,13 @@
    ],
    [
     "2021-05-11 16:30:00",
-    [
-     "CADJPY",
-     "BUY",
-     89.765
-    ],
+    null,
     [
      "GBPAUD",
      "BUY",
      1.80383
     ],
-    "DIFFERENT"
+    "ONLY IN STORED PAST"
    ],
    [
     "2021-05-11 18:30:00",
@@ -1033,9 +999,9 @@
    [
     "2021-05-12 00:30:00",
     [
-     "GBPCHF",
-     "BUY",
-     1.278
+     "NZDCAD",
+     "SELL",
+     0.87835002
     ],
     [
      "GBPCHF",
@@ -1046,17 +1012,13 @@
    ],
    [
     "2021-05-12 16:30:00",
-    [
-     "GBPCHF",
-     "SELL",
-     1.27965
-    ],
+    null,
     [
      "EURCHF",
      "SELL",
      1.09731
     ],
-    "DIFFERENT"
+    "ONLY IN STORED PAST"
    ],
    [
     "2021-05-12 18:30:00",
@@ -1071,9 +1033,9 @@
    [
     "2021-05-13 00:30:00",
     [
-     "GBPCHF",
-     "BUY",
-     1.27815
+     "NZDCAD",
+     "SELL",
+     0.8682
     ],
     [
      "NZDCAD",
@@ -1113,9 +1075,9 @@
    [
     "2021-05-14 00:30:00",
     [
-     "NZDCAD",
-     "BUY",
-     0.87400001
+     "AUDJPY",
+     "SELL",
+     84.595
     ],
     null,
     "ONLY IN TWELVE BUILD"
@@ -1147,23 +1109,23 @@
    [
     "2021-05-17 16:30:00",
     [
-     "USDCHF",
-     "BUY",
-     0.90170002
+     "GBPNZD",
+     "SELL",
+     1.9587
     ],
     [
      "GBPNZD",
      "SELL",
      1.95869
     ],
-    "DIFFERENT"
+    "MATCH"
    ],
    [
     "2021-05-17 18:30:00",
     [
-     "GBPNZD",
+     "GBPCAD",
      "SELL",
-     1.9597
+     1.7056
     ],
     [
      "GBPNZD",
@@ -1189,9 +1151,9 @@
    [
     "2021-05-18 18:30:00",
     [
-     "AUDNZD",
+     "GBPAUD",
      "SELL",
-     1.07595
+     1.81955
     ],
     [
      "GBPCAD",
@@ -1203,9 +1165,9 @@
    [
     "2021-05-19 00:30:00",
     [
-     "GBPCHF",
-     "BUY",
-     1.2734
+     "NZDCAD",
+     "SELL",
+     0.87370002
     ],
     [
      "NZDCAD",
@@ -1227,9 +1189,9 @@
    [
     "2021-05-19 18:30:00",
     [
-     "AUDNZD",
+     "GBPUSD",
      "SELL",
-     1.07875
+     1.4152
     ],
     [
      "AUDNZD",
@@ -1241,9 +1203,9 @@
    [
     "2021-05-20 00:30:00",
     [
-     "GBPCHF",
-     "BUY",
-     1.27545
+     "GBPCAD",
+     "SELL",
+     1.7115
     ],
     [
      "GBPAUD",
@@ -1255,9 +1217,9 @@
    [
     "2021-05-20 18:30:00",
     [
-     "GBPNZD",
+     "AUDNZD",
      "SELL",
-     1.97065
+     1.0796
     ],
     null,
     "ONLY IN TWELVE BUILD"
@@ -1289,9 +1251,9 @@
    [
     "2021-05-21 18:30:00",
     [
-     "GBPNZD",
+     "GBPCAD",
      "SELL",
-     1.97525
+     1.70925
     ],
     [
      "GBPNZD",
@@ -1317,9 +1279,9 @@
    [
     "2021-05-24 18:30:00",
     [
-     "NZDCAD",
+     "GBPAUD",
      "SELL",
-     0.86989999
+     1.8265
     ],
     [
      "NZDCAD",
@@ -1359,9 +1321,9 @@
    [
     "2021-05-25 18:30:00",
     [
-     "GBPCAD",
+     "EURAUD",
      "SELL",
-     1.70545
+     1.57915
     ],
     [
      "AUDCAD",
@@ -1387,9 +1349,9 @@
    [
     "2021-05-26 18:30:00",
     [
-     "GBPNZD",
+     "EURAUD",
      "SELL",
-     1.93865
+     1.5747
     ],
     [
      "GBPNZD",
@@ -1421,9 +1383,9 @@
    [
     "2021-05-27 18:30:00",
     [
-     "GBPCAD",
+     "GBPNZD",
      "SELL",
-     1.7135
+     1.946
     ],
     null,
     "ONLY IN TWELVE BUILD"
@@ -1445,9 +1407,9 @@
    [
     "2021-05-28 18:30:00",
     [
-     "GBPCAD",
+     "GBPAUD",
      "SELL",
-     1.7141
+     1.8408
     ],
     [
      "GBPCAD",
@@ -1459,9 +1421,9 @@
    [
     "2021-05-31 16:30:00",
     [
-     "GBPCHF",
+     "GBPCAD",
      "SELL",
-     1.2769
+     1.71535
     ],
     [
      "GBPCAD",

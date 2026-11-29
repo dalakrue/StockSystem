@@ -701,6 +701,12 @@ BASE_CELLS = frozenset(CELL_WIN)
 FIX_DISTS = (10, 15, 20, 25, 30)
 FIX_KEY0 = 24192
 
+# PASS-2 v6 slot gate (Twelve Data train 2020-2023 only, August's own past):
+# week-of-month x hour cells with train (2020-2023) NET > +100 pips: (week 2, 17:30) +107.5, (week 3, 17:30) +244.0 (November H3 hour-gate pattern).
+# (week-of-month, hour-UTC) pairs; a slot outside the set abstains
+# (rows=[] before process_slot, so no same-slot refill pick is dealt).
+TD_SLOT_CELLS = frozenset([(2, 17), (3, 17)])
+
 
 def _pip_of(sym):
     return 0.01 if "JPY" in sym else 0.0001
@@ -1400,6 +1406,9 @@ class _Form:
         era = "disc" if _dt.datetime.utcfromtimestamp(
             T).year <= 2023 else "audit"
         rows = _slot_rows(T, m15_bars, h1_bars)
+        _slot_dt = _dt.datetime.utcfromtimestamp(T)
+        if ((_slot_dt.day - 1) // 7 + 1, _slot_dt.hour) not in TD_SLOT_CELLS:
+            rows = []
         picks = self.fill.process_slot(T, era, rows)
         entry_candle = pd.Timestamp(
             _dt.datetime.utcfromtimestamp(T))

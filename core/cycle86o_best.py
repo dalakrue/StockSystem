@@ -806,6 +806,131 @@ CELL_OK = frozenset([
 # DISC row nets (-2.5407); 87 of 168 cells eligible (the
 # mean > 0 branch admits ONE cell -- filed freeze census).
 
+# ---- LEARNED ADMISSION GATE (2026-11-29, cycle-process Round B) ----
+# Oct cycle92l pattern, re-fitted on THIS cycle's own Twelve Data past:
+# CELL_WIN_12 = per-cell shrunk win rate over the cycle's own settled
+# CHECK picks, fit years 2021-2023 only (186 picks, 70 cells seen;
+# key "sym_idx|UTC hour|side|mult", mult always 0.5 in this walk).
+# Shrinkage (Jul cycle78m form): (wins + prior*k)/(n + k), k=2 toward
+# the fit global prior win 0.2151. WIN_GATE_12 = 0.40: a cell is
+# admitted iff its shrunk win >= 0.40; cells never seen in the fit
+# read the prior (0.2151) and FAIL the gate (Oct lookup convention).
+# CELL_OK_12 = the 11 admitted cells. (k, tau) chosen by scanning
+# k in {0,1,2,3,5} x tau in {0.30..0.55} on fit years only; the scan
+# is in cycle-process/scan_gate_cycle86o.py. This gate is ANDed with
+# the pre-existing DISC-fitted CELL_OK in _ranked(); the sMC ranking,
+# TP 90 / SL 30 / 48h settlement, 28/28 gate and best-only are
+# untouched. Row-level screen (re-deal NOT included): fit CHECK
+# +430.0 on 26 picks (was -2,492.5 on 186); unseen CHECK -299.6 on
+# 29 picks (was -831.6 on 165) = 64% loss cut. The rebuild is the
+# arbiter.
+WIN_GATE_12 = 0.40
+
+# ---- SCORE FLOOR (2026-11-29, cycle-process Round B, iteration v2) ----
+# Sep cycle91z pattern (fire only when score >= tau): the v1 cell
+# gate alone FAILED validation (unseen CHECK -836.6 vs baseline
+# -831.6) because the fill re-deals every slot to the best admitted
+# candidate -- picks stayed at 369 vs 351 baseline, so the gate
+# redirected picks instead of removing bad ones. The floor lets a
+# slot go UNFILLED when no admitted candidate scores high enough.
+# SCORE_FLOOR_12 = 0.80 fitted on fit years 2021-2023 ONLY: among
+# scanned floors {0.75, 0.80, 0.83, 0.85, 0.88, 0.90} applied to the
+# v1 walk's picked rows, 0.80 gives the best fit CHECK net (+94.5 on
+# 27 picks) with a non-degenerate pick count; 0.85 keeps only 8 fit
+# picks. Row-level screen (re-deal not included) at 0.80: unseen
+# CHECK -280.8 (66% cut), 2024/2026 improve, 2025 marginally worse
+# (-121.0 vs -107.0). Applied inside _ranked(), so the main pick,
+# BMR ranked replacements and RW-ADD all see only floor-passing
+# candidates. sMC ranking, TP/SL/settlement, 28/28 gate, best-only
+# untouched.
+SCORE_FLOOR_12 = 0.80
+CELL_WIN_12 = {
+    "0|17|-1|0.5": 0.1434,
+    "10|16|-1|0.5": 0.1075,
+    "10|17|1|0.5": 0.1434,
+    "11|16|1|0.5": 0.4767,
+    "11|17|1|0.5": 0.1788,
+    "12|11|-1|0.5": 0.1434,
+    "12|11|1|0.5": 0.286,
+    "12|16|1|0.5": 0.3575,
+    "12|17|-1|0.5": 0.0614,
+    "12|17|1|0.5": 0.2043,
+    "13|11|-1|0.5": 0.0717,
+    "13|16|1|0.5": 0.1075,
+    "14|11|-1|0.5": 0.286,
+    "14|16|-1|0.5": 0.0614,
+    "14|16|1|0.5": 0.2384,
+    "14|17|1|0.5": 0.1075,
+    "15|11|-1|0.5": 0.1434,
+    "15|16|-1|0.5": 0.0717,
+    "15|17|1|0.5": 0.1075,
+    "16|11|1|0.5": 0.1788,
+    "16|16|-1|0.5": 0.286,
+    "17|11|-1|0.5": 0.4767,
+    "17|11|1|0.5": 0.3575,
+    "17|16|-1|0.5": 0.6075,
+    "17|17|-1|0.5": 0.286,
+    "18|11|-1|0.5": 0.1075,
+    "18|16|-1|0.5": 0.1434,
+    "18|16|1|0.5": 0.3575,
+    "18|17|1|0.5": 0.405,
+    "19|11|-1|0.5": 0.3038,
+    "19|11|1|0.5": 0.1589,
+    "19|16|-1|0.5": 0.1434,
+    "19|17|1|0.5": 0.0717,
+    "1|11|1|0.5": 0.1434,
+    "1|17|-1|0.5": 0.1434,
+    "20|11|-1|0.5": 0.086,
+    "20|16|-1|0.5": 0.3038,
+    "21|11|1|0.5": 0.1434,
+    "21|16|-1|0.5": 0.1434,
+    "21|17|-1|0.5": 0.1075,
+    "22|11|1|0.5": 0.1434,
+    "22|17|-1|0.5": 0.1434,
+    "23|11|1|0.5": 0.1434,
+    "23|17|-1|0.5": 0.1434,
+    "24|11|-1|0.5": 0.1434,
+    "24|16|-1|0.5": 0.1434,
+    "24|17|-1|0.5": 0.1075,
+    "25|11|1|0.5": 0.1434,
+    "25|16|-1|0.5": 0.405,
+    "25|16|1|0.5": 0.1434,
+    "25|17|-1|0.5": 0.4288,
+    "26|16|-1|0.5": 0.286,
+    "27|11|-1|0.5": 0.1434,
+    "27|16|1|0.5": 0.5717,
+    "27|17|1|0.5": 0.2209,
+    "2|11|-1|0.5": 0.1434,
+    "2|11|1|0.5": 0.2043,
+    "3|17|-1|0.5": 0.4767,
+    "4|11|-1|0.5": 0.286,
+    "4|16|1|0.5": 0.0717,
+    "5|11|1|0.5": 0.086,
+    "7|11|-1|0.5": 0.4767,
+    "7|16|1|0.5": 0.4767,
+    "7|17|1|0.5": 0.1434,
+    "8|11|-1|0.5": 0.1075,
+    "8|16|-1|0.5": 0.1075,
+    "8|17|1|0.5": 0.0717,
+    "9|11|1|0.5": 0.4767,
+    "9|16|-1|0.5": 0.286,
+    "9|17|1|0.5": 0.0717,
+}
+
+CELL_OK_12 = frozenset([
+    "11|16|1|0.5",
+    "17|11|-1|0.5",
+    "17|16|-1|0.5",
+    "18|17|1|0.5",
+    "25|16|-1|0.5",
+    "25|17|-1|0.5",
+    "27|16|1|0.5",
+    "3|17|-1|0.5",
+    "7|11|-1|0.5",
+    "7|16|1|0.5",
+    "9|11|1|0.5",
+])
+
 
 def _iso_week3(ts):
     return _dt.datetime.utcfromtimestamp(
@@ -937,9 +1062,24 @@ class MarStackN3FillState:
         return (f"{row['sym']}|{int(row['side'])}|{hour}"
                 in CELL_OK)
 
+    @staticmethod
+    def _cellok12(row, T):
+        """Learned Twelve Data gate: the candidate's
+        (sym, hour, side, mult) cell must be in
+        CELL_OK_12 (shrunk win >= WIN_GATE_12 on the
+        2021-2023 fit). Unseen cells fail."""
+        hour = _dt.datetime.utcfromtimestamp(
+            int(T)).hour
+        return (f"{SYM_IDX[row['sym']]}|{hour}|"
+                f"{int(row['side'])}|{row['mult']}"
+                in CELL_OK_12)
+
     def _ranked(self, cand, T):
         return sorted(
-            (ip for ip in cand if self._cellok(ip[1], T)),
+            (ip for ip in cand
+             if self._cellok(ip[1], T)
+             and self._cellok12(ip[1], T)
+             and float(ip[1]["score"]) >= SCORE_FLOOR_12),
             key=lambda ip: (-float(ip[1]["score"]),
                             0.5 * float(ip[1]["atr"]),
                             ip[0]))

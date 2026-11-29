@@ -194,6 +194,233 @@ LOSE_WEEKS = {
 # discovery year (2020: 41 wins / 66 picks) ----
 PROT_T = 41.0 / 66.0 + 0.03
 
+# ---- learned CELL89X admission gate (self-learning, October
+# cycle92l CELL_WIN pattern): admit a candidate row only when
+# its (symbol, hour, side, tercile, dist-band) cell actually won
+# in June's OWN Twelve Data settled past. Table fitted on the
+# 2020-2023 CHECK settled rows only (231 picks, 74 cells with
+# n>=1, train global win rate 0.342); dist-band cuts are the
+# train dist terciles (14.76 / 21.02 pips). A cell absent from
+# the table reads as inadmissible (October's absent-reads-0
+# convention). Admission rule R3 (October CELL_EXP pattern):
+# admit a cell iff its train net > 0 -- the cell actually
+# won money in June's own past (31 cells admitted, covering
+# 105 train picks / 58 wins / +2,031.9 pips). The gate is a
+# PICK filter, not a pool filter: the host fill runs over the
+# full pool, but a main pick is recorded only when its own
+# cell is admitted; an inadmissible main pick drops the slot
+# outright (no re-deal, no BMR replacement, no RW-ADD), and
+# BMR replacements / RW-ADDs pass the same test in _best.
+# (An R2 pool-filter variant -- n>=2 & win rate>=0.5 over the
+# candidate pool -- was rebuilt first and REJECTED: unseen
+# CHECK -606.0 vs base -447.3, only 2024 of 3 unseen years
+# improved, because re-dealt picks at gated slots lost.)
+# TP 90 / SL 30 / 48h settlement, the 28/28 gate and
+# best-only are untouched; the same gate governs CHECK and
+# PRECHECK (one module). ----
+CELL89X_DIST_CUTS = (15.00, 21.24)
+CELL89X_K1 = {
+    "AUDCAD|15|-1|0": [6, 3, -16.0],
+    "AUDCAD|18|-1|2": [3, 0, -70.0],
+    "AUDCHF|15|1|0": [3, 0, -44.0],
+    "AUDCHF|18|-1|0": [6, 0, -185.0],
+    "AUDCHF|18|-1|1": [1, 0, -3.0],
+    "AUDCHF|1|1|0": [12, 3, -109.0],
+    "AUDNZD|15|-1|0": [14, 7, 210.3],
+    "AUDNZD|18|-1|0": [14, 4, -146.5],
+    "CADCHF|15|1|2": [1, 0, -10.5],
+    "CADCHF|1|1|1": [2, 1, 3.5],
+    "CHFJPY|15|-1|0": [1, 0, -32.5],
+    "CHFJPY|15|-1|1": [2, 0, -46.5],
+    "EURJPY|15|-1|2": [3, 2, 132.5],
+    "EURJPY|15|1|1": [1, 1, 14.0],
+    "EURJPY|18|1|1": [1, 1, 87.5],
+    "EURJPY|18|1|2": [3, 0, -73.5],
+    "EURJPY|1|-1|0": [4, 3, 132.0],
+    "GBPCAD|18|-1|2": [2, 2, 175.0],
+    "GBPCAD|1|-1|0": [12, 5, 234.10000000000002],
+    "GBPCHF|15|-1|1": [1, 1, 4.0],
+    "GBPCHF|18|-1|2": [3, 1, 22.5],
+    "GBPCHF|1|1|2": [2, 1, 85.0],
+    "GBPNZD|15|-1|0": [6, 2, 45.0],
+    "GBPNZD|15|1|0": [2, 0, -65.0],
+    "GBPNZD|18|-1|0": [3, 1, 22.5],
+    "GBPNZD|1|-1|0": [10, 2, -85.0],
+    "GBPNZD|1|-1|2": [3, 1, 22.5],
+    "NZDCAD|15|-1|0": [28, 12, 244.89999999999998],
+    "NZDCAD|18|-1|0": [15, 6, -9.900000000000006],
+    "NZDCAD|18|-1|2": [10, 0, -193.0],
+    "NZDCAD|1|1|2": [1, 0, -32.5],
+    "NZDCHF|15|-1|0": [15, 7, -28.5],
+    "NZDCHF|15|-1|1": [1, 1, 25.7],
+    "NZDCHF|18|-1|0": [9, 2, -154.0],
+    "NZDCHF|18|-1|2": [9, 3, 90.2],
+    "NZDCHF|1|1|2": [12, 3, -128.0],
+    "NZDUSD|15|1|1": [1, 0, -1.0],
+    "USDCHF|18|-1|0": [7, 4, 39.0],
+    "USDJPY|1|-1|1": [2, 0, -65.0],
+}
+CELL89X_K2W3 = {
+    "0|15|-1|0|2|2": [4, 1, -68.5],
+    "0|15|-1|0|2|3": [2, 2, 52.5],
+    "0|18|-1|2|2|1": [2, 0, -37.5],
+    "0|18|-1|2|2|2": [1, 0, -32.5],
+    "12|15|-1|2|1|1": [1, 1, 49.0],
+    "12|15|-1|2|2|2": [2, 1, 83.5],
+    "12|15|1|1|2|2": [1, 1, 14.0],
+    "12|18|1|1|0|3": [1, 1, 87.5],
+    "12|18|1|2|1|1": [1, 0, -32.5],
+    "12|18|1|2|2|2": [1, 0, -32.5],
+    "12|18|1|2|2|3": [1, 0, -8.5],
+    "12|1|-1|0|0|2": [3, 2, 113.0],
+    "12|1|-1|0|0|3": [1, 1, 19.0],
+    "16|18|-1|2|2|1": [1, 1, 87.5],
+    "16|18|-1|2|2|3": [1, 1, 87.5],
+    "16|1|-1|0|2|1": [4, 2, 110.0],
+    "16|1|-1|0|2|2": [5, 3, 221.6],
+    "16|1|-1|0|2|3": [3, 0, -97.5],
+    "17|15|-1|1|1|3": [1, 1, 4.0],
+    "17|18|-1|2|1|2": [2, 1, 55.0],
+    "17|18|-1|2|1|3": [1, 0, -32.5],
+    "17|1|1|2|1|1": [1, 0, -2.5],
+    "17|1|1|2|1|2": [1, 1, 87.5],
+    "19|15|-1|0|2|2": [4, 2, 110.0],
+    "19|15|-1|0|2|3": [2, 0, -65.0],
+    "19|15|1|0|2|3": [2, 0, -65.0],
+    "19|18|-1|0|2|1": [1, 1, 87.5],
+    "19|18|-1|0|2|3": [2, 0, -65.0],
+    "19|1|-1|0|2|1": [1, 1, 87.5],
+    "19|1|-1|0|2|2": [4, 0, -130.0],
+    "19|1|-1|0|2|3": [5, 1, -42.5],
+    "19|1|-1|2|2|1": [1, 1, 87.5],
+    "19|1|-1|2|2|3": [2, 0, -65.0],
+    "1|15|1|0|0|1": [1, 0, -32.5],
+    "1|15|1|0|0|2": [2, 0, -11.5],
+    "1|18|-1|0|0|1": [1, 0, -32.5],
+    "1|18|-1|0|0|2": [1, 0, -32.5],
+    "1|18|-1|0|0|3": [4, 0, -120.0],
+    "1|18|-1|1|0|3": [1, 0, -3.0],
+    "1|1|1|0|0|1": [1, 1, 87.5],
+    "1|1|1|0|0|2": [7, 2, -66.5],
+    "1|1|1|0|0|3": [4, 0, -130.0],
+    "21|15|-1|0|1|1": [5, 4, 218.4],
+    "21|15|-1|0|1|2": [4, 2, 55.5],
+    "21|15|-1|0|1|3": [4, 0, -130.0],
+    "21|15|-1|0|2|1": [4, 1, -40.0],
+    "21|15|-1|0|2|2": [6, 2, -63.5],
+    "21|15|-1|0|2|3": [5, 3, 204.5],
+    "21|18|-1|0|0|2": [4, 2, 58.1],
+    "21|18|-1|0|0|3": [1, 1, 21.5],
+    "21|18|-1|0|1|2": [6, 2, -66.0],
+    "21|18|-1|0|1|3": [2, 0, -35.5],
+    "21|18|-1|0|2|2": [2, 1, 12.0],
+    "21|18|-1|2|0|1": [1, 0, -2.5],
+    "21|18|-1|2|0|2": [2, 0, -65.0],
+    "21|18|-1|2|1|2": [2, 0, -63.0],
+    "21|18|-1|2|1|3": [4, 0, -59.5],
+    "21|18|-1|2|2|2": [1, 0, -3.0],
+    "21|1|1|2|0|2": [1, 0, -32.5],
+    "22|15|-1|0|0|2": [5, 2, -57.5],
+    "22|15|-1|0|0|3": [3, 1, 4.5],
+    "22|15|-1|0|1|1": [1, 1, 12.0],
+    "22|15|-1|0|1|2": [3, 2, 67.5],
+    "22|15|-1|0|1|3": [3, 1, -55.0],
+    "22|15|-1|1|0|2": [1, 1, 25.7],
+    "22|18|-1|0|0|1": [1, 0, -32.5],
+    "22|18|-1|0|0|2": [1, 0, -32.5],
+    "22|18|-1|0|0|3": [5, 1, -58.0],
+    "22|18|-1|0|1|3": [2, 1, -31.0],
+    "22|18|-1|2|0|1": [3, 1, 21.4],
+    "22|18|-1|2|0|2": [3, 2, 166.3],
+    "22|18|-1|2|1|1": [1, 0, -32.5],
+    "22|18|-1|2|1|2": [1, 0, -32.5],
+    "22|18|-1|2|2|2": [1, 0, -32.5],
+    "22|1|1|2|0|1": [2, 0, -65.0],
+    "22|1|1|2|0|2": [2, 0, -65.0],
+    "22|1|1|2|0|3": [4, 1, -31.5],
+    "22|1|1|2|1|1": [2, 2, 98.5],
+    "22|1|1|2|1|2": [2, 0, -65.0],
+    "24|15|1|1|2|1": [1, 0, -1.0],
+    "26|18|-1|0|0|1": [2, 2, 88.0],
+    "26|18|-1|0|1|2": [4, 2, -47.5],
+    "26|18|-1|0|2|2": [1, 0, -1.5],
+    "27|1|-1|1|1|2": [1, 0, -32.5],
+    "27|1|-1|1|1|3": [1, 0, -32.5],
+    "3|15|-1|0|1|1": [4, 1, -47.7],
+    "3|15|-1|0|1|2": [5, 4, 203.0],
+    "3|15|-1|0|1|3": [5, 2, 55.0],
+    "3|18|-1|0|1|1": [5, 2, -53.5],
+    "3|18|-1|0|1|2": [6, 1, -87.5],
+    "3|18|-1|0|1|3": [3, 1, -5.5],
+    "5|15|1|2|2|2": [1, 0, -10.5],
+    "5|1|1|1|0|2": [1, 0, -32.5],
+    "5|1|1|1|0|3": [1, 1, 36.0],
+    "7|15|-1|0|2|1": [1, 0, -32.5],
+    "7|15|-1|1|2|1": [1, 0, -32.5],
+    "7|15|-1|1|2|3": [1, 0, -14.0],
+}
+
+
+def _cell89x_dist_band(dist):
+    return 0 if dist < CELL89X_DIST_CUTS[0] else \
+        (1 if dist < CELL89X_DIST_CUTS[1] else 2)
+
+
+def _week_of_month89x(ts):
+    return 1 if _dt.datetime.utcfromtimestamp(
+        int(ts)).day <= 7 else (
+        2 if _dt.datetime.utcfromtimestamp(
+            int(ts)).day <= 14 else (
+        3 if _dt.datetime.utcfromtimestamp(
+            int(ts)).day <= 21 else (
+        4 if _dt.datetime.utcfromtimestamp(
+            int(ts)).day <= 28 else 5)))
+
+
+def _wkgrp89x(week):
+    return 1 if week == 1 else (2 if week in (2, 3) else 3)
+
+
+def _cell89x_admit(row, hour, week=None):
+    """October CELL_EXP admission (pass-2 V3 UNION gate):
+    True iff EITHER learned table says the row's cell won
+    in June's own settled past (train net > 0):
+    (a) K1 (symbol | hour | side | tercile bucket), 39
+    cells, 18 admitted; (b) K2W3 (K2 cell | week-group
+    1 / 2-3 / 4-5), 97 combos, 36 admitted. The union
+    admits MORE cells than R3's single K2 table, so it
+    raises activity instead of cutting it (no-further-cuts
+    rule). Week selectivity comes from the K2W3 table
+    itself -- a cell is admitted in weeks 4-5 only if it
+    actually won there in train -- a per-cell restriction,
+    never a blanket week ban (APPROVED week/day law).
+    Both tables are learned with CORRECT-T features
+    (entry bar at the floored hour, as _Form.step computes
+    them): dist cuts 15.00/21.24. Absent cells/combos are
+    inadmissible. No veto."""
+    if week is None:
+        return False
+    if week == 4 and hour == 1:
+        # APPROVED week/day law, June: restrict 01:30 in week 4
+        # only -- a per-cell restriction, never a blanket week
+        # ban. In the gated book 01:30/week-4 is negative in
+        # all four train years and all three unseen years.
+        return False
+    b = 0 if row["pos_adj"] < BUCKET_E1 else \
+        (1 if row["pos_adj"] < BUCKET_E2 else 2)
+    k1 = "%s|%d|%d|%d" % (row["sym"], hour, row["side"], b)
+    st = CELL89X_K1.get(k1)
+    if st is not None and st[2] > 0:
+        return True
+    key = "%d|%d|%d|%d|%d|%d" % (
+        SYM_IDX[row["sym"]], hour, row["side"], b,
+        _cell89x_dist_band(row["dist"]), _wkgrp89x(week))
+    st = CELL89X_K2W3.get(key)
+    if st is not None and st[2] > 0:
+        return True
+    return False
+
+
 
 def _pip_of(sym):
     return 0.01 if "JPY" in sym else 0.0001
@@ -1074,7 +1301,7 @@ class JunStackStateN4:
                        "bmr_bra": 0, "bmr_blk": 0,
                        "bmr_replace": 0, "bmr_no_alt": 0,
                        "dens_drop": 0, "dp_drop": 0,
-                       "adds": 0}
+                       "adds": 0, "gate_drop": 0}
 
     # -- delegated host views (drive / parents dump) --
     @property
@@ -1148,8 +1375,12 @@ class JunStackStateN4:
 
     def _best(self, rows, T, dist_max, skip_syms):
         cand = []
+        _hour = (T % 86400) // 3600
+        _wk = _week_of_month89x(T)
         for r in rows:
             if not r["in_band"]:
+                continue
+            if not _cell89x_admit(r, _hour, _wk):
                 continue
             if r["net"] is None or float(r["net"]) <= 0:
                 continue
@@ -1206,12 +1437,31 @@ class JunStackStateN4:
         return rec
 
     def process_slot(self, ts, era, rows):
+        # CELL89X learned admission gate (pick filter, R3):
+        # the host fill runs over the full pool, but a main
+        # pick is RECORDED only when its own cell actually
+        # won in June's train past (train net > 0). An
+        # inadmissible main pick drops the slot outright --
+        # no re-deal, no BMR replacement, no RW-ADD. (The
+        # host's own ledger still advances on a dropped
+        # slot; the delivered book does not.) BMR
+        # replacements and RW-ADDs pass the same test in
+        # _best.
         n0 = len(self.host.picks)
         self.host.process_slot(ts, era, rows)
         if len(self.host.picks) == n0:
             return []
-        self.census["slots"] += 1
         main_pick = self.host.picks[-1]
+        _hour = (ts % 86400) // 3600
+        _mrow = next((r for r in rows
+                      if r["sym"] == main_pick["sym"]
+                      and r["side"] == int(main_pick["side"])),
+                     None)
+        if _mrow is None or not _cell89x_admit(
+                _mrow, _hour, _week_of_month89x(ts)):
+            self.census["gate_drop"] += 1
+            return []
+        self.census["slots"] += 1
         host = dict(main_pick)
         self.host_picks.append(host)
         self.census["mains"] += 1

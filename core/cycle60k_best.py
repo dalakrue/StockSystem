@@ -2115,6 +2115,81 @@ def _cell(si, hour, side, tercile, mult):
     return v
 
 
+# ---- LEARNED admission tables (2026-11-29, self-learning
+# mode, October cycle92l pattern). Fitted ONLY on this
+# cycle's own unblocked Twelve Data walk: the settled
+# CHECK picks of Jan 2021-2023 after the DatetimeIndex
+# fallback fix (185 picks, 75 wins, net +822.5; Twelve
+# Data OHLC only, no Dukascopy, no API). Key:
+# "symidx|hour|side|tercile|mult". LEARNED_WIN = the
+# cell's settled win rate; LEARNED_EXP = its settled
+# mean net (pips, 2.5 cost). The 9 cells with
+# LEARNED_EXP > 0 are all BUY cells; every SELL cell
+# lost in 2021-2023. A cell absent from these tables
+# was never picked in 2021-2023 and is NOT admitted
+# (the October lookup convention: an absent win cell
+# fails the gate). NOTE on shrinkage: October shrinks
+# its tables k=100 toward a NEGATIVE global prior
+# (-2.5662), which is conservative there; January's
+# own global mean net is POSITIVE (+4.45), so
+# shrinkage toward it would admit losing cells --
+# these tables are filed RAW (unshrunk) instead.
+LEARNED_WIN = {
+    "4|17|1|1|3.0": 0.4666666666666667,
+    "17|11|1|1|3.0": 0.5294117647058824,
+    "14|17|1|1|2.0": 0.6,
+    "20|13|1|2|3.0": 0.6,
+    "20|13|1|1|3.0": 1.0,
+    "16|11|1|2|3.0": 0.375,
+    "16|13|1|1|3.0": 0.3888888888888889,
+    "18|11|1|2|3.0": 0.375,
+    "12|17|1|2|3.0": 0.3333333333333333,
+    "13|13|-1|2|2.0": 0.25,
+    "11|13|-1|0|3.0": 0.5333333333333333,
+    "25|13|-1|1|3.0": 0.25,
+    "20|17|1|1|2.0": 0.2,
+    "17|13|1|2|2.0": 0.0,
+    "20|17|1|2|2.0": 0.0,
+    "18|13|1|2|2.0": 0.0,
+    "5|17|-1|1|2.0": 0.125,
+    "13|11|-1|2|3.0": 0.1,
+}
+LEARNED_EXP = {
+    "4|17|1|1|3.0": 13.433333333333334,
+    "17|11|1|1|3.0": 11.485294117647058,
+    "14|17|1|1|2.0": 19.033333333333335,
+    "20|13|1|2|3.0": 32.4,
+    "20|13|1|1|3.0": 58.5,
+    "16|11|1|2|3.0": 12.5,
+    "16|13|1|1|3.0": 2.9166666666666665,
+    "18|11|1|2|3.0": 6.0,
+    "12|17|1|2|3.0": 7.5,
+    "13|13|-1|2|2.0": -2.5,
+    "11|13|-1|0|3.0": -0.9333333333333333,
+    "25|13|-1|1|3.0": -2.5,
+    "20|17|1|1|2.0": -8.5,
+    "17|13|1|2|2.0": -32.5,
+    "20|17|1|2|2.0": -32.5,
+    "18|13|1|2|2.0": -32.5,
+    "5|17|-1|1|2.0": -24.625,
+    "13|11|-1|2|3.0": -20.5,
+}
+
+
+def _learned_admit(sym, hour, side, tercile, mult):
+    """The learned admission gate (October pattern):
+    v1 admitted a cell only when it actually WON in
+    the cycle's own 2021-2023 past (LEARNED_EXP > 0).
+    v2 (2026-11-29 retune, the October WIN_GATE shape)
+    admits only cells that won at least half their
+    2021-2023 picks (LEARNED_WIN >= 0.5); every learned
+    cell has n >= 2, so no separate n floor is needed.
+    Absent cells read 0.0 and fail."""
+    return LEARNED_WIN.get(
+        f"{SYM_IDX[sym]}|{hour}|{side}|{tercile}|{mult}",
+        0.0) >= 0.5
+
+
 def _maxdd(seq):
     """Observed max drawdown of a net sequence
     (running peak including the 0 baseline, minus
@@ -2309,6 +2384,12 @@ def _slot_rows(T, m15_bars, h1_bars, m5_bars=None):
             for m in MULTS:
                 n1, n2, cn, cexp, cwin = _cell(
                     si, hour, side, tercile, m)
+                # 2026-11-29 learned gate: the DISC-fitted
+                # eligibility counts only on cells the
+                # cycle itself won in 2021-2023.
+                if not _learned_admit(
+                        sym, hour, side, tercile, m):
+                    n1 = n2 = 0
                 dist = m * atr * pip
                 xp, net = _trade_outcome(
                     bars, sym, T, side,
@@ -2643,14 +2724,28 @@ def _state_path():
 
 def _bars_from_frame(df):
     """App frame (DataFrame with a time column and OHLC)
-    -> (ts, o, h, l, c) numpy arrays sorted by time."""
+    -> (ts, o, h, l, c) numpy arrays sorted by time.
+    2026-11-29 fix (mirrors the proven cycle67w fix,
+    commit 0d4ffe93): normalized frames carry the time
+    only as the DatetimeIndex (no Datetime column);
+    fall back to the index when no time column exists,
+    so H1 bars are readable and the H1 ATR tercile is
+    no longer -1 for every symbol (that left cond_key
+    -1, which no filed cell contains, so the inner
+    fill never fired and every pick was ECE-fallback)."""
     if df is None or not len(df):
         return None
     try:
-        tcol = next(c for c in df.columns
-                    if c.lower() in ("datetime", "time",
-                                     "timestamp"))
-        ts = (pd.to_datetime(df[tcol], utc=True)
+        tcol = next((c for c in df.columns
+                     if c.lower() in ("datetime", "time",
+                                      "timestamp")), None)
+        if tcol is not None:
+            tvals = df[tcol]
+        elif isinstance(df.index, pd.DatetimeIndex):
+            tvals = df.index
+        else:
+            return None
+        ts = (pd.to_datetime(tvals, utc=True)
               .astype("int64") // 10 ** 9).to_numpy(np.int64)
         o = df["Open"].to_numpy(np.float64)
         h = df["High"].to_numpy(np.float64)
@@ -2925,6 +3020,37 @@ class JanStackNFillState:
 
     def resolve_pending(self, m15_bars):
         self.arb.resolve_pending(m15_bars)
+        # 2026-11-29: the composed layer's picks are
+        # snapshots of the inner fill's picks, so the
+        # inner resolution does not reach them. Resolve
+        # them the same way the inner fill resolves its
+        # own (FillState.resolve_pending): an unresolved
+        # pick blocks its symbol with rec_exit inf until
+        # it resolves; without this a symbol that took
+        # an unresolved inner pick would stay blocked
+        # for the rest of the walk. Run-net is NOT
+        # updated on resolution -- the inner convention
+        # counts a net only when it is known at commit.
+        for pick in self.picks:
+            if pick["exit"] is not None:
+                continue
+            bars = m15_bars.get(pick["sym"])
+            if bars is None:
+                continue
+            dist = FIXED_SL * _pip_of(pick["sym"])
+            xp, net = _trade_outcome(
+                bars, pick["sym"], pick["entry_s"],
+                pick["side"], dist,
+                FIXED_SL / pick["atr"], pick["atr"])
+            if xp is None:
+                continue
+            pick["exit"] = int(xp)
+            pick["net"] = float(net)
+            ex = [p["exit"] if p["exit"] is not None
+                  else float("inf")
+                  for p in self.picks
+                  if p["sym"] == pick["sym"]]
+            self.rec_exit[pick["sym"]] = max(ex)
 
     def to_dict(self):
         return {"arb": self.arb.to_dict(),
@@ -2958,6 +3084,14 @@ class JanStackNFillState:
         best = None
         for r in rows:
         # R374 BMRNB: elig gate removed
+            # 2026-11-29 learned gate: replacements may
+            # only come from cells the cycle won in
+            # 2021-2023.
+            if not _learned_admit(r["sym"],
+                                  int((T // 3600) % 24),
+                                  r["side"], r["tercile"],
+                                  r["mult"]):
+                continue
             if r["net"] is None or float(r["net"]) <= 0:
                 continue
             if r["sym"] == replaced["sym"] or r["sym"] in skip:
@@ -2996,6 +3130,16 @@ class JanStackNFillState:
         that is free is found. Returns the row or None."""
         best = None
         for i, r in enumerate(rows):
+            # 2026-11-29 learned gate: the ECE fallback
+            # (which produced every original loss) may
+            # only fire on cells the cycle won in
+            # 2021-2023; otherwise the slot takes no pick
+            # (the October no-fallback convention).
+            if not _learned_admit(r["sym"],
+                                  int((T // 3600) % 24),
+                                  r["side"], r["tercile"],
+                                  r["mult"]):
+                continue
             if r["sym"] in skip:
                 continue
             if r["exit"] is None or r["net"] is None:
@@ -3018,6 +3162,12 @@ class JanStackNFillState:
         for i, r in enumerate(rows):
             if r["cell_key"] not in WIDE_CELLS:
                 continue
+            # 2026-11-29 learned gate (see _best).
+            if not _learned_admit(r["sym"],
+                                  int((T // 3600) % 24),
+                                  r["side"], r["tercile"],
+                                  r["mult"]):
+                continue
             if r["net"] is None or float(r["net"]) <= 0:
                 continue
             if r["sym"] == replaced["sym"] or r["sym"] in skip:
@@ -3039,6 +3189,12 @@ class JanStackNFillState:
         (default the filed _best key (-score, d))."""
         best = None
         for i, r in enumerate(rows):
+            # 2026-11-29 learned gate (see _best).
+            if not _learned_admit(r["sym"],
+                                  int((T // 3600) % 24),
+                                  r["side"], r["tercile"],
+                                  r["mult"]):
+                continue
             if r["net"] is None or float(r["net"]) < 15.00:
                 continue
             if r["sym"] == replaced["sym"] \
@@ -3066,8 +3222,13 @@ class JanStackNFillState:
             self.rec_exit.get(pk["sym"], -1),
             float("inf") if ex is None else int(ex))
         wk = self._week_key(pk["entry_s"])
-        self.run_net[wk] = (self.run_net.get(wk, 0.0)
-                            + float(pk["net"]))
+        # 2026-11-29: a pick whose exit is not yet
+        # resolvable in the live-form bars has net None;
+        # count it only when known (the inner fill's
+        # own commit convention).
+        if pk["net"] is not None:
+            self.run_net[wk] = (self.run_net.get(wk, 0.0)
+                                + float(pk["net"]))
 
     def process_slot(self, T, era, rows):
         made = self.arb.process_slot(T, era, rows)
@@ -3105,7 +3266,11 @@ class JanStackNFillState:
         out = []
         for pk in made:
             d = float(pk["mult"]) * float(pk["atr"])
-            loss = float(pk["net"]) <= 0
+            # 2026-11-29: an unresolved pick (net None in
+            # the live-form bars) is not a known loss, so
+            # it skips the loss-triggered replacement
+            # tiers and is recorded as-is.
+            loss = pk["net"] is not None and float(pk["net"]) <= 0
             bra = loss and d >= BMR_DIST_MIN
             blk = loss and self.main_run >= 1
             brd = (loss and not bra and not blk
@@ -3167,11 +3332,13 @@ class JanStackNFillState:
             if dropped:
                 continue
             if (PAIR_LO is not None
+                    and pk["net"] is not None
                     and float(pk["net"]) <= 0.0
                     and PAIR_LO <= d
                     and (PAIR_HI is None or d < PAIR_HI)
                     and any(
-                        float(q["net"]) <= 0.0
+                        q["net"] is not None
+                        and float(q["net"]) <= 0.0
                         and PAIR_LO
                         <= float(q["mult"]) * float(q["atr"])
                         and (PAIR_HI is None
@@ -3186,7 +3353,7 @@ class JanStackNFillState:
                 dp["source"] = "DROPPED"
                 self.drops.append(dp)
                 continue
-            if 0.0 < float(pk["net"]) < 15.00:
+            if pk["net"] is not None and 0.0 < float(pk["net"]) < 15.00:
                 alt = self._best_mr(rows, pk, T,
                                     slot_syms | recorded,
                                     key_fn=_mrp_key_smc)
@@ -3214,8 +3381,12 @@ class JanStackNFillState:
             self._record(keep, "MAIN")
             recorded.add(pk["sym"])
             out.append(keep)
-            self.main_run = (self.main_run + 1
-                             if float(pk["net"]) <= 0 else 0)
+            # 2026-11-29: an unresolved pick is neither
+            # a known loss nor a known win: the loss
+            # streak is left unchanged.
+            if pk["net"] is not None:
+                self.main_run = (self.main_run + 1
+                                 if float(pk["net"]) <= 0 else 0)
         wk = self._week_key(T)
         if self.run_net.get(wk, 0.0) < 0:
             add = self._best_add(rows, T,

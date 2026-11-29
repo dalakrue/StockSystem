@@ -138,7 +138,7 @@ FIXED_SL = 10  # RR12 R156 fixed-SL law: every trade's stop is this many pips on
 OFFICE_HOURS = ()
 
 # --- R4-018 GOVERNOR (frozen in the round slate) ---
-GOV_THETA = -40.0
+GOV_THETA = -1e9  # PASS-3 GOV-OFF (2026-11-29): governor never fires
 GOV_FORM = "GOV-2"
 
 # --- R4-029 CLAUSE P (frozen in the round slate) ---
@@ -186,6 +186,123 @@ WDIV_LW = {
     (8, 15, 1, 1): (28,),
     (9, 18, -1, 2): (30,),
 }
+
+
+# --- PASS-3 EXP-RERANK (2026-11-29): tier-1 firing offers ranked by
+# July's own Twelve Data discovery (2020-2023, check, n=239) shrunk
+# cell expectancy, (sym, hour, side, pos-bucket) -> shrunk EXP, k=10
+# toward global mean +1.39. Cells never seen in discovery fall back
+# to the base noisy-OR score. Tier 2/3, governor, WDIV, BMR, RW-ADD,
+# TP/SL, 28/28 gate, best-only untouched. ---
+CELL_EXP_78M = {
+    (0, 15, -1, 0): -1.69,  # AUDCAD SELL n=1 net=-32.5
+    (0, 15, -1, 1): -1.69,  # AUDCAD SELL n=1 net=-32.5
+    (0, 15, -1, 2): 2.27,  # AUDCAD SELL n=1 net=+11.0
+    (0, 18, -1, 0): 8.87,  # AUDCAD SELL n=6 net=+128.0
+    (0, 18, -1, 2): 9.22,  # AUDCAD SELL n=1 net=+87.5
+    (1, 17, -1, 0): -3.44,  # AUDCHF SELL n=11 net=-86.2
+    (1, 17, -1, 1): -1.69,  # AUDCHF SELL n=1 net=-32.5
+    (1, 18, -1, 0): -1.69,  # AUDCHF SELL n=1 net=-32.5
+    (1, 18, -1, 1): -1.69,  # AUDCHF SELL n=1 net=-32.5
+    (1, 18, -1, 2): 3.16,  # AUDCHF SELL n=9 net=+46.0
+    (2, 15, 1, 0): 7.09,  # AUDJPY BUY n=1 net=+64.0
+    (2, 15, 1, 2): 9.22,  # AUDJPY BUY n=1 net=+87.5
+    (2, 15, -1, 2): -1.69,  # AUDJPY SELL n=1 net=-32.5
+    (2, 18, 1, 2): -1.69,  # AUDJPY BUY n=1 net=-32.5
+    (3, 15, -1, 0): 3.82,  # AUDNZD SELL n=6 net=+47.2
+    (3, 15, -1, 2): 7.7,  # AUDNZD SELL n=2 net=+78.5
+    (3, 17, 1, 0): 0.59,  # AUDNZD BUY n=1 net=-7.5
+    (3, 17, -1, 0): -1.69,  # AUDNZD SELL n=1 net=-32.5
+    (3, 18, -1, 0): -4.25,  # AUDNZD SELL n=2 net=-65.0
+    (4, 15, -1, 2): 2.81,  # AUDUSD SELL n=1 net=+17.0
+    (5, 15, 1, 0): -1.69,  # CADCHF BUY n=1 net=-32.5
+    (5, 15, -1, 1): 7.68,  # CADCHF SELL n=1 net=+70.5
+    (5, 15, -1, 2): 15.65,  # CADCHF SELL n=6 net=+236.5
+    (5, 17, -1, 0): 2.5,  # CADCHF SELL n=1 net=+13.5
+    (5, 17, -1, 2): 1.09,  # CADCHF SELL n=1 net=-2.0
+    (5, 18, -1, 0): 0.5,  # CADCHF SELL n=1 net=-8.5
+    (6, 15, -1, 2): 9.22,  # CADJPY SELL n=1 net=+87.5
+    (7, 17, 1, 1): -1.69,  # CHFJPY BUY n=1 net=-32.5
+    (8, 15, 1, 2): -4.25,  # EURAUD BUY n=2 net=-65.0
+    (8, 17, -1, 1): 9.22,  # EURAUD SELL n=1 net=+87.5
+    (8, 18, -1, 1): -1.69,  # EURAUD SELL n=1 net=-32.5
+    (9, 15, -1, 2): -1.69,  # EURCAD SELL n=1 net=-32.5
+    (9, 18, -1, 2): -1.7,  # EURCAD SELL n=3 net=-36.0
+    (10, 15, -1, 1): 8.46,  # EURCHF SELL n=3 net=+96.0
+    (11, 15, 1, 0): -1.69,  # EURGBP BUY n=1 net=-32.5
+    (11, 15, -1, 0): -1.69,  # EURGBP SELL n=1 net=-32.5
+    (11, 15, -1, 1): 2.04,  # EURGBP SELL n=1 net=+8.5
+    (11, 15, -1, 2): 2.5,  # EURGBP SELL n=1 net=+13.5
+    (11, 17, 1, 2): 2.0,  # EURGBP BUY n=1 net=+8.0
+    (11, 18, 1, 0): 1.4,  # EURGBP BUY n=1 net=+1.5
+    (11, 18, 1, 1): 1.4,  # EURGBP BUY n=1 net=+1.5
+    (12, 15, -1, 1): 7.83,  # EURJPY SELL n=2 net=+80.0
+    (12, 15, -1, 2): 0.28,  # EURJPY SELL n=4 net=-10.0
+    (12, 17, 1, 0): -1.69,  # EURJPY BUY n=1 net=-32.5
+    (12, 18, 1, 2): 9.22,  # EURJPY BUY n=1 net=+87.5
+    (12, 18, -1, 2): 11.3,  # EURJPY SELL n=5 net=+155.5
+    (13, 15, 1, 0): -1.69,  # EURNZD BUY n=1 net=-32.5
+    (13, 15, 1, 1): 1.31,  # EURNZD BUY n=1 net=+0.5
+    (13, 17, -1, 0): -1.69,  # EURNZD SELL n=1 net=-32.5
+    (13, 17, -1, 2): 5.0,  # EURNZD SELL n=1 net=+41.0
+    (13, 18, -1, 0): 9.22,  # EURNZD SELL n=1 net=+87.5
+    (13, 18, -1, 1): -1.69,  # EURNZD SELL n=1 net=-32.5
+    (14, 18, -1, 2): -1.69,  # EURUSD SELL n=1 net=-32.5
+    (15, 15, 1, 0): 5.09,  # GBPAUD BUY n=20 net=+138.8
+    (15, 15, 1, 1): -1.69,  # GBPAUD BUY n=1 net=-32.5
+    (15, 15, 1, 2): -1.69,  # GBPAUD BUY n=1 net=-32.5
+    (15, 15, -1, 0): 0.28,  # GBPAUD SELL n=4 net=-10.0
+    (15, 17, -1, 0): -9.09,  # GBPAUD SELL n=31 net=-386.5
+    (15, 17, -1, 1): -3.86,  # GBPAUD SELL n=4 net=-68.0
+    (15, 17, -1, 2): 0.77,  # GBPAUD SELL n=13 net=+3.7
+    (15, 18, -1, 0): -7.67,  # GBPAUD SELL n=5 net=-129.0
+    (15, 18, -1, 1): -4.25,  # GBPAUD SELL n=2 net=-65.0
+    (15, 18, -1, 2): -0.0,  # GBPAUD SELL n=3 net=-14.0
+    (16, 15, -1, 0): 5.75,  # GBPCAD SELL n=2 net=+55.0
+    (16, 18, -1, 1): -1.69,  # GBPCAD SELL n=1 net=-32.5
+    (17, 17, -1, 0): -1.69,  # GBPCHF SELL n=1 net=-32.5
+    (17, 17, -1, 1): -1.69,  # GBPCHF SELL n=1 net=-32.5
+    (17, 18, -1, 0): -4.25,  # GBPCHF SELL n=2 net=-65.0
+    (17, 18, -1, 1): -1.69,  # GBPCHF SELL n=1 net=-32.5
+    (17, 18, -1, 2): 6.04,  # GBPCHF SELL n=1 net=+52.5
+    (18, 15, -1, 2): -1.69,  # GBPJPY SELL n=1 net=-32.5
+    (18, 18, 1, 2): 4.59,  # GBPJPY BUY n=1 net=+36.5
+    (19, 15, -1, 1): -1.69,  # GBPNZD SELL n=1 net=-32.5
+    (19, 15, -1, 2): 9.22,  # GBPNZD SELL n=1 net=+87.5
+    (19, 18, -1, 1): 9.22,  # GBPNZD SELL n=1 net=+87.5
+    (19, 18, -1, 2): 9.22,  # GBPNZD SELL n=1 net=+87.5
+    (20, 15, 1, 0): 7.5,  # GBPUSD BUY n=1 net=+68.5
+    (20, 17, 1, 2): 9.22,  # GBPUSD BUY n=1 net=+87.5
+    (20, 17, -1, 1): -1.69,  # GBPUSD SELL n=1 net=-32.5
+    (20, 18, -1, 0): -1.69,  # GBPUSD SELL n=1 net=-32.5
+    (21, 17, -1, 0): 1.04,  # NZDCAD SELL n=1 net=-2.5
+    (22, 15, -1, 0): -1.69,  # NZDCHF SELL n=1 net=-32.5
+    (22, 17, -1, 0): 1.77,  # NZDCHF SELL n=1 net=+5.5
+    (22, 18, -1, 1): -0.9,  # NZDCHF SELL n=3 net=-25.6
+    (22, 18, -1, 2): -1.69,  # NZDCHF SELL n=1 net=-32.5
+    (23, 15, -1, 2): -1.69,  # NZDJPY SELL n=1 net=-32.5
+    (23, 18, -1, 0): -3.58,  # NZDJPY SELL n=3 net=-60.5
+    (23, 18, -1, 1): -1.25,  # NZDJPY SELL n=2 net=-29.0
+    (24, 17, -1, 1): -1.21,  # NZDUSD SELL n=2 net=-28.5
+    (25, 15, -1, 0): -1.69,  # USDCAD SELL n=1 net=-32.5
+    (25, 17, -1, 1): -1.69,  # USDCAD SELL n=1 net=-32.5
+    (25, 18, -1, 1): -1.69,  # USDCAD SELL n=1 net=-32.5
+    (26, 15, -1, 0): -1.69,  # USDCHF SELL n=1 net=-32.5
+    (26, 18, -1, 2): -1.69,  # USDCHF SELL n=1 net=-32.5
+    (27, 15, -1, 0): 13.92,  # USDJPY SELL n=4 net=+181.0
+    (27, 15, -1, 1): -1.69,  # USDJPY SELL n=1 net=-32.5
+    (27, 18, -1, 0): 4.25,  # USDJPY SELL n=4 net=+45.5
+    (27, 18, -1, 1): 15.75,  # USDJPY SELL n=2 net=+175.0
+    (27, 18, -1, 2): -0.65,  # USDJPY SELL n=4 net=-23.0
+}
+
+
+def _rank78m_exp(row, hour):
+    """Shrunk discovery expectancy of a candidate row's cell, or None
+    when the cell was never picked in discovery."""
+    adj = row["pos_adj"]
+    bucket = 0 if adj < BUCKET_E1 else (1 if adj < BUCKET_E2 else 2)
+    return CELL_EXP_78M.get((SYM_IDX[row["sym"]], hour, row["side"], bucket))
 
 
 SYMBOLS = ["AUDCAD", "AUDCHF", "AUDJPY", "AUDNZD", "AUDUSD",
@@ -591,7 +708,11 @@ class FillState:
 
             def primary_val(tag, sym, tier):
                 if tier == 1:
-                    return adj_rank(tag, sym)
+                    _e = _rank78m_exp(
+                        rows[bb_[(tag, sym)]],
+                        (int(ts) % 86400) // 3600)
+                    return _e if _e is not None \
+                        else adj_rank(tag, sym)
                 if tier == 2:
                     return adj_rank(tag, sym) \
                         - eqsets[tag][sym]["tau"]
@@ -645,7 +766,11 @@ class FillState:
 
             def primary_val(tag, sym, tier):
                 if tier == 1:
-                    return adj_rank(tag, sym)
+                    _e = _rank78m_exp(
+                        rows[bb_[(tag, sym)]],
+                        (int(ts) % 86400) // 3600)
+                    return _e if _e is not None \
+                        else adj_rank(tag, sym)
                 if tier == 2:
                     return adj_rank(tag, sym) \
                         - eqsets[tag][sym]["tau"]

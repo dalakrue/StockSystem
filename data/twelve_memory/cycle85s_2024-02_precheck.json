@@ -1,0 +1,3093 @@
+{
+ "system": "cycle85s",
+ "cycle": "cycle85s",
+ "year": 2024,
+ "month": 2,
+ "mode": "PRECHECK",
+ "data_basis": "Twelve Data (local M5 + derived M15/H1, no API)",
+ "delivered": [
+  {
+   "check": "2024-02-01T11:30:00",
+   "symbol": "EURCAD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-01T11:00:00",
+   "entry_time": "2024-02-01T11:00:00",
+   "entry_px": 1.4524,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-03T11:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-01T13:30:00",
+   "symbol": "EURAUD",
+   "direction": "BUY",
+   "entry_candle": "2024-02-01T13:00:00",
+   "entry_time": "2024-02-01T13:00:00",
+   "entry_px": 1.6588,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-03T13:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-01T16:30:00",
+   "symbol": "EURGBP",
+   "direction": "SELL",
+   "entry_candle": "2024-02-01T16:00:00",
+   "entry_time": "2024-02-01T16:00:00",
+   "entry_px": 0.8538,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-03T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-02T11:30:00",
+   "symbol": "EURAUD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-02T11:00:00",
+   "entry_time": "2024-02-02T11:00:00",
+   "entry_px": 1.6481,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-04T11:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-02T13:30:00",
+   "symbol": "NZDCHF",
+   "direction": "SELL",
+   "entry_candle": "2024-02-02T13:00:00",
+   "entry_time": "2024-02-02T13:00:00",
+   "entry_px": 0.52710003,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-04T13:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-02T16:30:00",
+   "symbol": "AUDJPY",
+   "direction": "SELL",
+   "entry_candle": "2024-02-02T16:00:00",
+   "entry_time": "2024-02-02T16:00:00",
+   "entry_px": 96.6675,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-04T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-05T11:30:00",
+   "symbol": "EURAUD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-05T11:00:00",
+   "entry_time": "2024-02-05T11:00:00",
+   "entry_px": 1.654,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-07T11:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-05T13:30:00",
+   "symbol": "CADJPY",
+   "direction": "SELL",
+   "entry_candle": "2024-02-05T13:00:00",
+   "entry_time": "2024-02-05T13:00:00",
+   "entry_px": 110.1005,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-07T13:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-05T16:30:00",
+   "symbol": "EURCHF",
+   "direction": "BUY",
+   "entry_candle": "2024-02-05T16:00:00",
+   "entry_time": "2024-02-05T16:00:00",
+   "entry_px": 0.93484998,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-07T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-06T11:30:00",
+   "symbol": "CADCHF",
+   "direction": "BUY",
+   "entry_candle": "2024-02-06T11:00:00",
+   "entry_time": "2024-02-06T11:00:00",
+   "entry_px": 0.6444,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-08T11:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-06T13:30:00",
+   "symbol": "USDJPY",
+   "direction": "BUY",
+   "entry_candle": "2024-02-06T13:00:00",
+   "entry_time": "2024-02-06T13:00:00",
+   "entry_px": 148.59,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-08T13:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-06T16:30:00",
+   "symbol": "AUDCHF",
+   "direction": "BUY",
+   "entry_candle": "2024-02-06T16:00:00",
+   "entry_time": "2024-02-06T16:00:00",
+   "entry_px": 0.56699997,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-08T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-07T11:30:00",
+   "symbol": "GBPUSD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-07T11:00:00",
+   "entry_time": "2024-02-07T11:00:00",
+   "entry_px": 1.2626,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-09T11:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-07T13:30:00",
+   "symbol": "EURAUD",
+   "direction": "BUY",
+   "entry_candle": "2024-02-07T13:00:00",
+   "entry_time": "2024-02-07T13:00:00",
+   "entry_px": 1.6507,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-09T13:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-07T16:30:00",
+   "symbol": "NZDUSD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-07T16:00:00",
+   "entry_time": "2024-02-07T16:00:00",
+   "entry_px": 0.61115003,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-09T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-08T11:30:00",
+   "symbol": "CADCHF",
+   "direction": "SELL",
+   "entry_candle": "2024-02-08T11:00:00",
+   "entry_time": "2024-02-08T11:00:00",
+   "entry_px": 0.64850003,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-10T11:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-08T13:30:00",
+   "symbol": "NZDCHF",
+   "direction": "SELL",
+   "entry_candle": "2024-02-08T13:00:00",
+   "entry_time": "2024-02-08T13:00:00",
+   "entry_px": 0.53250003,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-10T13:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-08T16:30:00",
+   "symbol": "EURGBP",
+   "direction": "SELL",
+   "entry_candle": "2024-02-08T16:00:00",
+   "entry_time": "2024-02-08T16:00:00",
+   "entry_px": 0.8538,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-10T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-09T16:30:00",
+   "symbol": "NZDUSD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-09T16:00:00",
+   "entry_time": "2024-02-09T16:00:00",
+   "entry_px": 0.61435002,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-11T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-12T16:30:00",
+   "symbol": "EURGBP",
+   "direction": "SELL",
+   "entry_candle": "2024-02-12T16:00:00",
+   "entry_time": "2024-02-12T16:00:00",
+   "entry_px": 0.85360003,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-14T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-13T16:30:00",
+   "symbol": "NZDJPY",
+   "direction": "SELL",
+   "entry_candle": "2024-02-13T16:00:00",
+   "entry_time": "2024-02-13T16:00:00",
+   "entry_px": 91.28,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-15T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-14T11:30:00",
+   "symbol": "EURAUD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-14T11:00:00",
+   "entry_time": "2024-02-14T11:00:00",
+   "entry_px": 1.6524,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-16T11:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-14T13:30:00",
+   "symbol": "CADCHF",
+   "direction": "SELL",
+   "entry_candle": "2024-02-14T13:00:00",
+   "entry_time": "2024-02-14T13:00:00",
+   "entry_px": 0.65490001,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-16T13:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-14T16:30:00",
+   "symbol": "EURCHF",
+   "direction": "BUY",
+   "entry_candle": "2024-02-14T16:00:00",
+   "entry_time": "2024-02-14T16:00:00",
+   "entry_px": 0.95029998,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-16T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-15T11:30:00",
+   "symbol": "EURAUD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-15T11:00:00",
+   "entry_time": "2024-02-15T11:00:00",
+   "entry_px": 1.6517,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-17T11:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-15T13:30:00",
+   "symbol": "NZDCHF",
+   "direction": "SELL",
+   "entry_candle": "2024-02-15T13:00:00",
+   "entry_time": "2024-02-15T13:00:00",
+   "entry_px": 0.5381,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-17T13:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-15T16:30:00",
+   "symbol": "NZDCAD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-15T16:00:00",
+   "entry_time": "2024-02-15T16:00:00",
+   "entry_px": 0.82520002,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-17T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-16T11:30:00",
+   "symbol": "EURCAD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-16T11:00:00",
+   "entry_time": "2024-02-16T11:00:00",
+   "entry_px": 1.4517,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-18T11:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-16T13:30:00",
+   "symbol": "GBPUSD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-16T13:00:00",
+   "entry_time": "2024-02-16T13:00:00",
+   "entry_px": 1.2583,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-18T13:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-16T16:30:00",
+   "symbol": "AUDCHF",
+   "direction": "BUY",
+   "entry_candle": "2024-02-16T16:00:00",
+   "entry_time": "2024-02-16T16:00:00",
+   "entry_px": 0.57489997,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-18T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-19T11:30:00",
+   "symbol": "CADCHF",
+   "direction": "SELL",
+   "entry_candle": "2024-02-19T11:00:00",
+   "entry_time": "2024-02-19T11:00:00",
+   "entry_px": 0.65359998,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-21T11:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-19T13:30:00",
+   "symbol": "NZDCHF",
+   "direction": "SELL",
+   "entry_candle": "2024-02-19T13:00:00",
+   "entry_time": "2024-02-19T13:00:00",
+   "entry_px": 0.54100001,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-21T13:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-19T16:30:00",
+   "symbol": "CADJPY",
+   "direction": "BUY",
+   "entry_candle": "2024-02-19T16:00:00",
+   "entry_time": "2024-02-19T16:00:00",
+   "entry_px": 111.29,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-21T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-20T11:30:00",
+   "symbol": "EURAUD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-20T11:00:00",
+   "entry_time": "2024-02-20T11:00:00",
+   "entry_px": 1.6472,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-22T11:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-20T13:30:00",
+   "symbol": "EURCAD",
+   "direction": "BUY",
+   "entry_candle": "2024-02-20T13:00:00",
+   "entry_time": "2024-02-20T13:00:00",
+   "entry_px": 1.456,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-22T13:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-20T16:30:00",
+   "symbol": "AUDJPY",
+   "direction": "SELL",
+   "entry_candle": "2024-02-20T16:00:00",
+   "entry_time": "2024-02-20T16:00:00",
+   "entry_px": 98.38,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-22T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-21T11:30:00",
+   "symbol": "CADCHF",
+   "direction": "SELL",
+   "entry_candle": "2024-02-21T11:00:00",
+   "entry_time": "2024-02-21T11:00:00",
+   "entry_px": 0.6512,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-23T11:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-21T13:30:00",
+   "symbol": "EURUSD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-21T13:00:00",
+   "entry_time": "2024-02-21T13:00:00",
+   "entry_px": 1.0803,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-23T13:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-21T16:30:00",
+   "symbol": "EURCHF",
+   "direction": "BUY",
+   "entry_candle": "2024-02-21T16:00:00",
+   "entry_time": "2024-02-21T16:00:00",
+   "entry_px": 0.95179999,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-23T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-22T11:30:00",
+   "symbol": "EURAUD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-22T11:00:00",
+   "entry_time": "2024-02-22T11:00:00",
+   "entry_px": 1.6487,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-24T11:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-22T13:30:00",
+   "symbol": "GBPUSD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-22T13:00:00",
+   "entry_time": "2024-02-22T13:00:00",
+   "entry_px": 1.2669,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-24T13:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-22T16:30:00",
+   "symbol": "NZDCAD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-22T16:00:00",
+   "entry_time": "2024-02-22T16:00:00",
+   "entry_px": 0.83499998,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-24T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-23T11:30:00",
+   "symbol": "CADCHF",
+   "direction": "SELL",
+   "entry_candle": "2024-02-23T11:00:00",
+   "entry_time": "2024-02-23T11:00:00",
+   "entry_px": 0.65310001,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-25T11:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-23T13:30:00",
+   "symbol": "CADJPY",
+   "direction": "SELL",
+   "entry_candle": "2024-02-23T13:00:00",
+   "entry_time": "2024-02-23T13:00:00",
+   "entry_px": 111.698,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-25T13:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-23T16:30:00",
+   "symbol": "AUDUSD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-23T16:00:00",
+   "entry_time": "2024-02-23T16:00:00",
+   "entry_px": 0.65609998,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-25T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-26T11:30:00",
+   "symbol": "GBPUSD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-26T11:00:00",
+   "entry_time": "2024-02-26T11:00:00",
+   "entry_px": 1.2679,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-28T11:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-26T13:30:00",
+   "symbol": "AUDCHF",
+   "direction": "SELL",
+   "entry_candle": "2024-02-26T13:00:00",
+   "entry_time": "2024-02-26T13:00:00",
+   "entry_px": 0.5765,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-28T13:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-26T16:30:00",
+   "symbol": "NZDUSD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-26T16:00:00",
+   "entry_time": "2024-02-26T16:00:00",
+   "entry_px": 0.61729997,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-02-28T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-28T11:30:00",
+   "symbol": "GBPUSD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-28T11:00:00",
+   "entry_time": "2024-02-28T11:00:00",
+   "entry_px": 1.265,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-03-01T11:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-28T13:30:00",
+   "symbol": "EURAUD",
+   "direction": "BUY",
+   "entry_candle": "2024-02-28T13:00:00",
+   "entry_time": "2024-02-28T13:00:00",
+   "entry_px": 1.665,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-03-01T13:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-28T16:30:00",
+   "symbol": "CADCHF",
+   "direction": "BUY",
+   "entry_candle": "2024-02-28T16:00:00",
+   "entry_time": "2024-02-28T16:00:00",
+   "entry_px": 0.64880002,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-03-01T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-29T11:30:00",
+   "symbol": "EURCAD",
+   "direction": "SELL",
+   "entry_candle": "2024-02-29T11:00:00",
+   "entry_time": "2024-02-29T11:00:00",
+   "entry_px": 1.4731,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-03-02T11:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-29T13:30:00",
+   "symbol": "NZDCHF",
+   "direction": "SELL",
+   "entry_candle": "2024-02-29T13:00:00",
+   "entry_time": "2024-02-29T13:00:00",
+   "entry_px": 0.53530002,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-03-02T13:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  },
+  {
+   "check": "2024-02-29T16:30:00",
+   "symbol": "AUDJPY",
+   "direction": "SELL",
+   "entry_candle": "2024-02-29T16:00:00",
+   "entry_time": "2024-02-29T16:00:00",
+   "entry_px": 97.47,
+   "tp_pips": 90.0,
+   "sl_pips": 30.0,
+   "exit_time": "2024-03-02T16:00:00",
+   "dist": 30.0,
+   "layer": "persym",
+   "system": "cycle85s"
+  }
+ ],
+ "processed": [
+  "2024-02-01 11:30:00",
+  "2024-02-01 13:30:00",
+  "2024-02-01 16:30:00",
+  "2024-02-02 11:30:00",
+  "2024-02-02 13:30:00",
+  "2024-02-02 16:30:00",
+  "2024-02-05 11:30:00",
+  "2024-02-05 13:30:00",
+  "2024-02-05 16:30:00",
+  "2024-02-06 11:30:00",
+  "2024-02-06 13:30:00",
+  "2024-02-06 16:30:00",
+  "2024-02-07 11:30:00",
+  "2024-02-07 13:30:00",
+  "2024-02-07 16:30:00",
+  "2024-02-08 11:30:00",
+  "2024-02-08 13:30:00",
+  "2024-02-08 16:30:00",
+  "2024-02-09 16:30:00",
+  "2024-02-12 16:30:00",
+  "2024-02-13 16:30:00",
+  "2024-02-14 11:30:00",
+  "2024-02-14 13:30:00",
+  "2024-02-14 16:30:00",
+  "2024-02-15 11:30:00",
+  "2024-02-15 13:30:00",
+  "2024-02-15 16:30:00",
+  "2024-02-16 11:30:00",
+  "2024-02-16 13:30:00",
+  "2024-02-16 16:30:00",
+  "2024-02-19 11:30:00",
+  "2024-02-19 13:30:00",
+  "2024-02-19 16:30:00",
+  "2024-02-20 11:30:00",
+  "2024-02-20 13:30:00",
+  "2024-02-20 16:30:00",
+  "2024-02-21 11:30:00",
+  "2024-02-21 13:30:00",
+  "2024-02-21 16:30:00",
+  "2024-02-22 11:30:00",
+  "2024-02-22 13:30:00",
+  "2024-02-22 16:30:00",
+  "2024-02-23 11:30:00",
+  "2024-02-23 13:30:00",
+  "2024-02-23 16:30:00",
+  "2024-02-26 11:30:00",
+  "2024-02-26 13:30:00",
+  "2024-02-26 16:30:00",
+  "2024-02-28 11:30:00",
+  "2024-02-28 13:30:00",
+  "2024-02-28 16:30:00",
+  "2024-02-29 11:30:00",
+  "2024-02-29 13:30:00",
+  "2024-02-29 16:30:00"
+ ],
+ "fill": {
+  "inner": {
+   "max_exit": {
+    "EURCAD": "inf",
+    "EURAUD": 1709181000,
+    "EURGBP": 1707926400,
+    "NZDCHF": "inf",
+    "AUDJPY": "inf",
+    "CADJPY": 1708866000,
+    "EURCHF": 1708704000,
+    "CADCHF": "inf",
+    "USDJPY": 1707232500,
+    "AUDCHF": 1709125200,
+    "GBPUSD": 1709219700,
+    "NZDUSD": 1709136000,
+    "NZDJPY": 1707904800,
+    "NZDCAD": 1708725600,
+    "EURUSD": 1708563600,
+    "AUDUSD": 1708876800
+   },
+   "picks": [
+    {
+     "sym": "EURCAD",
+     "entry_s": 1706785200,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 1.4524,
+     "score": 0.5427800269905533,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1706794200,
+     "net": -32.5
+    },
+    {
+     "sym": "EURAUD",
+     "entry_s": 1706792400,
+     "side": 1,
+     "dist": 30.0,
+     "entry_px": 1.6588,
+     "score": 0.525039797489496,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1706802300,
+     "net": -32.5
+    },
+    {
+     "sym": "EURGBP",
+     "entry_s": 1706803200,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.8538,
+     "score": 0.5192191283292978,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707148800,
+     "net": -32.5
+    },
+    {
+     "sym": "EURAUD",
+     "entry_s": 1706871600,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 1.6481,
+     "score": 0.5544322897019992,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1706881500,
+     "net": -32.5
+    },
+    {
+     "sym": "NZDCHF",
+     "entry_s": 1706878800,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.52710003,
+     "score": 0.5447154471544715,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707051600,
+     "net": -18.49959999999956
+    },
+    {
+     "sym": "AUDJPY",
+     "entry_s": 1706889600,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 96.6675,
+     "score": 0.5327102803738317,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707062400,
+     "net": 17.25000000000051
+    },
+    {
+     "sym": "EURAUD",
+     "entry_s": 1707130800,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 1.654,
+     "score": 0.5544322897019992,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707146100,
+     "net": -32.5
+    },
+    {
+     "sym": "CADJPY",
+     "entry_s": 1707138000,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 110.1005,
+     "score": 0.5384325417223536,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707310800,
+     "net": 2.200300000000368
+    },
+    {
+     "sym": "EURCHF",
+     "entry_s": 1707148800,
+     "side": 1,
+     "dist": 30.0,
+     "entry_px": 0.93484998,
+     "score": 0.5304347826086957,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707321600,
+     "net": 25.9999000000008
+    },
+    {
+     "sym": "CADCHF",
+     "entry_s": 1707217200,
+     "side": 1,
+     "dist": 30.0,
+     "entry_px": 0.6444,
+     "score": 0.5333208302075518,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707390000,
+     "net": 38.50030000000032
+    },
+    {
+     "sym": "USDJPY",
+     "entry_s": 1707224400,
+     "side": 1,
+     "dist": 30.0,
+     "entry_px": 148.59,
+     "score": 0.5204059362723702,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707232500,
+     "net": -32.5
+    },
+    {
+     "sym": "AUDCHF",
+     "entry_s": 1707235200,
+     "side": 1,
+     "dist": 30.0,
+     "entry_px": 0.56699997,
+     "score": 0.5491803278688525,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707408000,
+     "net": 1.500100000000062
+    },
+    {
+     "sym": "GBPUSD",
+     "entry_s": 1707303600,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 1.2626,
+     "score": 0.5447871302444015,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707476400,
+     "net": 17.999999999998852
+    },
+    {
+     "sym": "EURAUD",
+     "entry_s": 1707310800,
+     "side": 1,
+     "dist": 30.0,
+     "entry_px": 1.6507,
+     "score": 0.525039797489496,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707321600,
+     "net": -32.5
+    },
+    {
+     "sym": "NZDUSD",
+     "entry_s": 1707321600,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.61115003,
+     "score": 0.5378151260504201,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707468300,
+     "net": -32.5
+    },
+    {
+     "sym": "CADCHF",
+     "entry_s": 1707390000,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.64850003,
+     "score": 0.5342741935483871,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707486300,
+     "net": -32.5
+    },
+    {
+     "sym": "NZDCHF",
+     "entry_s": 1707397200,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.53250003,
+     "score": 0.5371900826446281,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707450300,
+     "net": -32.5
+    },
+    {
+     "sym": "EURGBP",
+     "entry_s": 1707408000,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.8538,
+     "score": 0.5192191283292978,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707580800,
+     "net": 1.500100000000062
+    },
+    {
+     "sym": "NZDUSD",
+     "entry_s": 1707494400,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.61435002,
+     "score": 0.5378151260504201,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707667200,
+     "net": 82.00029999999997
+    },
+    {
+     "sym": "EURGBP",
+     "entry_s": 1707753600,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.85360003,
+     "score": 0.5192191283292978,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707926400,
+     "net": -11.499700000000832
+    },
+    {
+     "sym": "NZDJPY",
+     "entry_s": 1707840000,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 91.28,
+     "score": 0.5366465863453815,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707904800,
+     "net": -32.5
+    },
+    {
+     "sym": "EURAUD",
+     "entry_s": 1707908400,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 1.6524,
+     "score": 0.5544322897019992,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707957900,
+     "net": -32.5
+    },
+    {
+     "sym": "CADCHF",
+     "entry_s": 1707915600,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.65490001,
+     "score": 0.5446029776674938,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708088400,
+     "net": 9.500199999999683
+    },
+    {
+     "sym": "EURCHF",
+     "entry_s": 1707926400,
+     "side": 1,
+     "dist": 30.0,
+     "entry_px": 0.95029998,
+     "score": 0.5137614678899083,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1707988500,
+     "net": -32.5
+    },
+    {
+     "sym": "EURAUD",
+     "entry_s": 1707994800,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 1.6517,
+     "score": 0.5544322897019992,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708167600,
+     "net": 32.499999999998366
+    },
+    {
+     "sym": "NZDCHF",
+     "entry_s": 1708002000,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.5381,
+     "score": 0.5447154471544715,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708314300,
+     "net": -32.5
+    },
+    {
+     "sym": "NZDCAD",
+     "entry_s": 1708012800,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.82520002,
+     "score": 0.5478260869565217,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708325100,
+     "net": -32.5
+    },
+    {
+     "sym": "EURCAD",
+     "entry_s": 1708081200,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 1.4517,
+     "score": 0.5427800269905533,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708379100,
+     "net": -32.5
+    },
+    {
+     "sym": "GBPUSD",
+     "entry_s": 1708088400,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 1.2583,
+     "score": 0.5325447228231791,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708110000,
+     "net": -32.5
+    },
+    {
+     "sym": "AUDCHF",
+     "entry_s": 1708099200,
+     "side": 1,
+     "dist": 30.0,
+     "entry_px": 0.57489997,
+     "score": 0.5491803278688525,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708272000,
+     "net": 28.500399999999704
+    },
+    {
+     "sym": "CADCHF",
+     "entry_s": 1708340400,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.65359998,
+     "score": 0.5342741935483871,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708513200,
+     "net": 21.49979999999968
+    },
+    {
+     "sym": "NZDCHF",
+     "entry_s": 1708347600,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.54100001,
+     "score": 0.5371900826446281,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708427700,
+     "net": -32.5
+    },
+    {
+     "sym": "CADJPY",
+     "entry_s": 1708358400,
+     "side": 1,
+     "dist": 30.0,
+     "entry_px": 111.29,
+     "score": 0.5172920474500949,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708437600,
+     "net": -32.5
+    },
+    {
+     "sym": "EURAUD",
+     "entry_s": 1708426800,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 1.6472,
+     "score": 0.5544322897019992,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708450200,
+     "net": -32.5
+    },
+    {
+     "sym": "EURCAD",
+     "entry_s": 1708434000,
+     "side": 1,
+     "dist": 30.0,
+     "entry_px": 1.456,
+     "score": 0.5270920664493092,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708606800,
+     "net": 49.50000000000093
+    },
+    {
+     "sym": "AUDJPY",
+     "entry_s": 1708444800,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 98.38,
+     "score": 0.5327102803738317,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708564500,
+     "net": -32.5
+    },
+    {
+     "sym": "CADCHF",
+     "entry_s": 1708513200,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.6512,
+     "score": 0.5342741935483871,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708686000,
+     "net": -21.50009999999952
+    },
+    {
+     "sym": "EURUSD",
+     "entry_s": 1708520400,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 1.0803,
+     "score": 0.5377471867147383,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708563600,
+     "net": -32.5
+    },
+    {
+     "sym": "EURCHF",
+     "entry_s": 1708531200,
+     "side": 1,
+     "dist": 30.0,
+     "entry_px": 0.95179999,
+     "score": 0.5137614678899083,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708704000,
+     "net": 12.50009999999996
+    },
+    {
+     "sym": "EURAUD",
+     "entry_s": 1708599600,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 1.6487,
+     "score": 0.5544322897019992,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708607700,
+     "net": -32.5
+    },
+    {
+     "sym": "GBPUSD",
+     "entry_s": 1708606800,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 1.2669,
+     "score": 0.5325447228231791,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708692300,
+     "net": -32.5
+    },
+    {
+     "sym": "NZDCAD",
+     "entry_s": 1708617600,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.83499998,
+     "score": 0.5478260869565217,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708725600,
+     "net": -32.5
+    },
+    {
+     "sym": "CADCHF",
+     "entry_s": 1708686000,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.65310001,
+     "score": 0.5342741935483871,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708858800,
+     "net": 8.499999999999899
+    },
+    {
+     "sym": "CADJPY",
+     "entry_s": 1708693200,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 111.698,
+     "score": 0.5384325417223536,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708866000,
+     "net": 31.299999999999386
+    },
+    {
+     "sym": "AUDUSD",
+     "entry_s": 1708704000,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.65609998,
+     "score": 0.5237924131204763,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1708876800,
+     "net": 12.999600000000724
+    },
+    {
+     "sym": "GBPUSD",
+     "entry_s": 1708945200,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 1.2679,
+     "score": 0.5447871302444015,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1709118000,
+     "net": 26.500000000001247
+    },
+    {
+     "sym": "AUDCHF",
+     "entry_s": 1708952400,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.5765,
+     "score": 0.5289256198347108,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1709125200,
+     "net": 42.499700000000196
+    },
+    {
+     "sym": "NZDUSD",
+     "entry_s": 1708963200,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.61729997,
+     "score": 0.5378151260504201,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1709136000,
+     "net": 81.49959999999983
+    },
+    {
+     "sym": "GBPUSD",
+     "entry_s": 1709118000,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 1.265,
+     "score": 0.5447871302444015,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1709219700,
+     "net": -32.5
+    },
+    {
+     "sym": "EURAUD",
+     "entry_s": 1709125200,
+     "side": 1,
+     "dist": 30.0,
+     "entry_px": 1.665,
+     "score": 0.525039797489496,
+     "tier": 1,
+     "layer": "persym",
+     "exit": 1709181000,
+     "net": -32.5
+    },
+    {
+     "sym": "CADCHF",
+     "entry_s": 1709136000,
+     "side": 1,
+     "dist": 30.0,
+     "entry_px": 0.64880002,
+     "score": 0.5023130782695674,
+     "tier": 1,
+     "layer": "persym",
+     "exit": null,
+     "net": null
+    },
+    {
+     "sym": "EURCAD",
+     "entry_s": 1709204400,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 1.4731,
+     "score": 0.5427800269905533,
+     "tier": 1,
+     "layer": "persym",
+     "exit": null,
+     "net": null
+    },
+    {
+     "sym": "NZDCHF",
+     "entry_s": 1709211600,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 0.53530002,
+     "score": 0.5371900826446281,
+     "tier": 1,
+     "layer": "persym",
+     "exit": null,
+     "net": null
+    },
+    {
+     "sym": "AUDJPY",
+     "entry_s": 1709222400,
+     "side": -1,
+     "dist": 30.0,
+     "entry_px": 97.47,
+     "score": 0.5327102803738317,
+     "tier": 1,
+     "layer": "persym",
+     "exit": null,
+     "net": null
+    }
+   ],
+   "run_net": {},
+   "year_state": {}
+  },
+  "picks": [
+   {
+    "sym": "EURCAD",
+    "entry_s": 1706785200,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 1.4524,
+    "score": 0.5427800269905533,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1706794200,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURAUD",
+    "entry_s": 1706792400,
+    "side": 1,
+    "dist": 30.0,
+    "entry_px": 1.6588,
+    "score": 0.525039797489496,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1706802300,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURGBP",
+    "entry_s": 1706803200,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.8538,
+    "score": 0.5192191283292978,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707148800,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURAUD",
+    "entry_s": 1706871600,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 1.6481,
+    "score": 0.5544322897019992,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1706881500,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "NZDCHF",
+    "entry_s": 1706878800,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.52710003,
+    "score": 0.5447154471544715,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707051600,
+    "net": -18.49959999999956,
+    "source": "CTRL"
+   },
+   {
+    "sym": "AUDJPY",
+    "entry_s": 1706889600,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 96.6675,
+    "score": 0.5327102803738317,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707062400,
+    "net": 17.25000000000051,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURAUD",
+    "entry_s": 1707130800,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 1.654,
+    "score": 0.5544322897019992,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707146100,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "CADJPY",
+    "entry_s": 1707138000,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 110.1005,
+    "score": 0.5384325417223536,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707310800,
+    "net": 2.200300000000368,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURCHF",
+    "entry_s": 1707148800,
+    "side": 1,
+    "dist": 30.0,
+    "entry_px": 0.93484998,
+    "score": 0.5304347826086957,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707321600,
+    "net": 25.9999000000008,
+    "source": "CTRL"
+   },
+   {
+    "sym": "CADCHF",
+    "entry_s": 1707217200,
+    "side": 1,
+    "dist": 30.0,
+    "entry_px": 0.6444,
+    "score": 0.5333208302075518,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707390000,
+    "net": 38.50030000000032,
+    "source": "CTRL"
+   },
+   {
+    "sym": "USDJPY",
+    "entry_s": 1707224400,
+    "side": 1,
+    "dist": 30.0,
+    "entry_px": 148.59,
+    "score": 0.5204059362723702,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707232500,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "AUDCHF",
+    "entry_s": 1707235200,
+    "side": 1,
+    "dist": 30.0,
+    "entry_px": 0.56699997,
+    "score": 0.5491803278688525,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707408000,
+    "net": 1.500100000000062,
+    "source": "CTRL"
+   },
+   {
+    "sym": "GBPUSD",
+    "entry_s": 1707303600,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 1.2626,
+    "score": 0.5447871302444015,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707476400,
+    "net": 17.999999999998852,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURAUD",
+    "entry_s": 1707310800,
+    "side": 1,
+    "dist": 30.0,
+    "entry_px": 1.6507,
+    "score": 0.525039797489496,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707321600,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "NZDUSD",
+    "entry_s": 1707321600,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.61115003,
+    "score": 0.5378151260504201,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707468300,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "CADCHF",
+    "entry_s": 1707390000,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.64850003,
+    "score": 0.5342741935483871,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707486300,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "NZDCHF",
+    "entry_s": 1707397200,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.53250003,
+    "score": 0.5371900826446281,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707450300,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURGBP",
+    "entry_s": 1707408000,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.8538,
+    "score": 0.5192191283292978,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707580800,
+    "net": 1.500100000000062,
+    "source": "CTRL"
+   },
+   {
+    "sym": "NZDUSD",
+    "entry_s": 1707494400,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.61435002,
+    "score": 0.5378151260504201,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707667200,
+    "net": 82.00029999999997,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURGBP",
+    "entry_s": 1707753600,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.85360003,
+    "score": 0.5192191283292978,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707926400,
+    "net": -11.499700000000832,
+    "source": "CTRL"
+   },
+   {
+    "sym": "NZDJPY",
+    "entry_s": 1707840000,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 91.28,
+    "score": 0.5366465863453815,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707904800,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURAUD",
+    "entry_s": 1707908400,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 1.6524,
+    "score": 0.5544322897019992,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707957900,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "CADCHF",
+    "entry_s": 1707915600,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.65490001,
+    "score": 0.5446029776674938,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708088400,
+    "net": 9.500199999999683,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURCHF",
+    "entry_s": 1707926400,
+    "side": 1,
+    "dist": 30.0,
+    "entry_px": 0.95029998,
+    "score": 0.5137614678899083,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1707988500,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURAUD",
+    "entry_s": 1707994800,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 1.6517,
+    "score": 0.5544322897019992,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708167600,
+    "net": 32.499999999998366,
+    "source": "CTRL"
+   },
+   {
+    "sym": "NZDCHF",
+    "entry_s": 1708002000,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.5381,
+    "score": 0.5447154471544715,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708314300,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "NZDCAD",
+    "entry_s": 1708012800,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.82520002,
+    "score": 0.5478260869565217,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708325100,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURCAD",
+    "entry_s": 1708081200,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 1.4517,
+    "score": 0.5427800269905533,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708379100,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "GBPUSD",
+    "entry_s": 1708088400,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 1.2583,
+    "score": 0.5325447228231791,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708110000,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "AUDCHF",
+    "entry_s": 1708099200,
+    "side": 1,
+    "dist": 30.0,
+    "entry_px": 0.57489997,
+    "score": 0.5491803278688525,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708272000,
+    "net": 28.500399999999704,
+    "source": "CTRL"
+   },
+   {
+    "sym": "CADCHF",
+    "entry_s": 1708340400,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.65359998,
+    "score": 0.5342741935483871,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708513200,
+    "net": 21.49979999999968,
+    "source": "CTRL"
+   },
+   {
+    "sym": "NZDCHF",
+    "entry_s": 1708347600,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.54100001,
+    "score": 0.5371900826446281,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708427700,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "CADJPY",
+    "entry_s": 1708358400,
+    "side": 1,
+    "dist": 30.0,
+    "entry_px": 111.29,
+    "score": 0.5172920474500949,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708437600,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURAUD",
+    "entry_s": 1708426800,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 1.6472,
+    "score": 0.5544322897019992,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708450200,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURCAD",
+    "entry_s": 1708434000,
+    "side": 1,
+    "dist": 30.0,
+    "entry_px": 1.456,
+    "score": 0.5270920664493092,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708606800,
+    "net": 49.50000000000093,
+    "source": "CTRL"
+   },
+   {
+    "sym": "AUDJPY",
+    "entry_s": 1708444800,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 98.38,
+    "score": 0.5327102803738317,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708564500,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "CADCHF",
+    "entry_s": 1708513200,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.6512,
+    "score": 0.5342741935483871,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708686000,
+    "net": -21.50009999999952,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURUSD",
+    "entry_s": 1708520400,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 1.0803,
+    "score": 0.5377471867147383,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708563600,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURCHF",
+    "entry_s": 1708531200,
+    "side": 1,
+    "dist": 30.0,
+    "entry_px": 0.95179999,
+    "score": 0.5137614678899083,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708704000,
+    "net": 12.50009999999996,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURAUD",
+    "entry_s": 1708599600,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 1.6487,
+    "score": 0.5544322897019992,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708607700,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "GBPUSD",
+    "entry_s": 1708606800,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 1.2669,
+    "score": 0.5325447228231791,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708692300,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "NZDCAD",
+    "entry_s": 1708617600,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.83499998,
+    "score": 0.5478260869565217,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708725600,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "CADCHF",
+    "entry_s": 1708686000,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.65310001,
+    "score": 0.5342741935483871,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708858800,
+    "net": 8.499999999999899,
+    "source": "CTRL"
+   },
+   {
+    "sym": "CADJPY",
+    "entry_s": 1708693200,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 111.698,
+    "score": 0.5384325417223536,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708866000,
+    "net": 31.299999999999386,
+    "source": "CTRL"
+   },
+   {
+    "sym": "AUDUSD",
+    "entry_s": 1708704000,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.65609998,
+    "score": 0.5237924131204763,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1708876800,
+    "net": 12.999600000000724,
+    "source": "CTRL"
+   },
+   {
+    "sym": "GBPUSD",
+    "entry_s": 1708945200,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 1.2679,
+    "score": 0.5447871302444015,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1709118000,
+    "net": 26.500000000001247,
+    "source": "CTRL"
+   },
+   {
+    "sym": "AUDCHF",
+    "entry_s": 1708952400,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.5765,
+    "score": 0.5289256198347108,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1709125200,
+    "net": 42.499700000000196,
+    "source": "CTRL"
+   },
+   {
+    "sym": "NZDUSD",
+    "entry_s": 1708963200,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.61729997,
+    "score": 0.5378151260504201,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1709136000,
+    "net": 81.49959999999983,
+    "source": "CTRL"
+   },
+   {
+    "sym": "GBPUSD",
+    "entry_s": 1709118000,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 1.265,
+    "score": 0.5447871302444015,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1709219700,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURAUD",
+    "entry_s": 1709125200,
+    "side": 1,
+    "dist": 30.0,
+    "entry_px": 1.665,
+    "score": 0.525039797489496,
+    "tier": 0,
+    "layer": "persym",
+    "exit": 1709181000,
+    "net": -32.5,
+    "source": "CTRL"
+   },
+   {
+    "sym": "CADCHF",
+    "entry_s": 1709136000,
+    "side": 1,
+    "dist": 30.0,
+    "entry_px": 0.64880002,
+    "score": 0.5023130782695674,
+    "tier": 0,
+    "layer": "persym",
+    "exit": null,
+    "net": null,
+    "source": "CTRL"
+   },
+   {
+    "sym": "EURCAD",
+    "entry_s": 1709204400,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 1.4731,
+    "score": 0.5427800269905533,
+    "tier": 0,
+    "layer": "persym",
+    "exit": null,
+    "net": null,
+    "source": "CTRL"
+   },
+   {
+    "sym": "NZDCHF",
+    "entry_s": 1709211600,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 0.53530002,
+    "score": 0.5371900826446281,
+    "tier": 0,
+    "layer": "persym",
+    "exit": null,
+    "net": null,
+    "source": "CTRL"
+   },
+   {
+    "sym": "AUDJPY",
+    "entry_s": 1709222400,
+    "side": -1,
+    "dist": 30.0,
+    "entry_px": 97.47,
+    "score": 0.5327102803738317,
+    "tier": 0,
+    "layer": "persym",
+    "exit": null,
+    "net": null,
+    "source": "CTRL"
+   }
+  ],
+  "rec_exit": {
+   "EURCAD": "inf",
+   "EURAUD": 1709181000,
+   "EURGBP": 1707926400,
+   "NZDCHF": "inf",
+   "AUDJPY": "inf",
+   "CADJPY": 1708866000,
+   "EURCHF": 1708704000,
+   "CADCHF": "inf",
+   "USDJPY": 1707232500,
+   "AUDCHF": 1709125200,
+   "GBPUSD": 1709219700,
+   "NZDUSD": 1709136000,
+   "NZDJPY": 1707904800,
+   "NZDCAD": 1708725600,
+   "EURUSD": 1708563600,
+   "AUDUSD": 1708876800
+  },
+  "run_net": {
+   "2024-5": 0.0,
+   "2024-6": 0.0,
+   "2024-7": 0.0,
+   "2024-8": 0.0,
+   "2024-9": 0.0
+  },
+  "main_run": 54,
+  "recent": [
+   -32.5,
+   -32.5,
+   -32.5,
+   -32.5,
+   -18.49959999999956,
+   17.25000000000051,
+   -32.5,
+   2.200300000000368,
+   25.9999000000008,
+   38.50030000000032,
+   -32.5,
+   1.500100000000062,
+   17.999999999998852,
+   -32.5,
+   -32.5,
+   -32.5,
+   -32.5,
+   1.500100000000062,
+   82.00029999999997,
+   -11.499700000000832,
+   -32.5,
+   -32.5,
+   9.500199999999683,
+   -32.5,
+   32.499999999998366,
+   -32.5,
+   -32.5,
+   -32.5,
+   -32.5,
+   28.500399999999704,
+   21.49979999999968,
+   -32.5,
+   -32.5,
+   -32.5,
+   49.50000000000093,
+   -32.5,
+   -21.50009999999952,
+   -32.5,
+   12.50009999999996,
+   -32.5,
+   -32.5,
+   -32.5,
+   8.499999999999899,
+   31.299999999999386,
+   12.999600000000724,
+   26.500000000001247,
+   42.499700000000196,
+   81.49959999999983,
+   -32.5,
+   -32.5,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "census": {
+   "bmr_bra": 0,
+   "bmr_blk": 0,
+   "bmr_replace": 0,
+   "bmr_no_alt": 0,
+   "dens_drop": 0,
+   "denspair_drop": 0,
+   "adds": 0,
+   "bmr_nb_only": 0,
+   "ece_fills": 0,
+   "ece_no_rows": 0,
+   "ece_no_free": 0
+  }
+ },
+ "twelve_build": {
+  "slots_total": 63,
+  "slots_walked": 54,
+  "picks": 54,
+  "check_picks": 54,
+  "data_error_slots": 9,
+  "skipped": [
+   "2024-02-09 11:30:00",
+   "2024-02-09 13:30:00",
+   "2024-02-12 11:30:00",
+   "2024-02-12 13:30:00",
+   "2024-02-13 11:30:00",
+   "2024-02-13 13:30:00",
+   "2024-02-27 11:30:00",
+   "2024-02-27 13:30:00",
+   "2024-02-27 16:30:00"
+  ],
+  "skip_reasons": {
+   "2024-02-09 11:30:00": "M15 entry window incomplete for 2 symbols after M5 assembly: AUDCHF, EURGBP",
+   "2024-02-09 13:30:00": "M15 entry window incomplete for 2 symbols after M5 assembly: AUDCHF, EURGBP",
+   "2024-02-12 11:30:00": "M15 entry window incomplete for 1 symbols after M5 assembly: EURGBP",
+   "2024-02-12 13:30:00": "M15 entry window incomplete for 1 symbols after M5 assembly: EURGBP",
+   "2024-02-13 11:30:00": "M15 entry window incomplete for 1 symbols after M5 assembly: EURGBP",
+   "2024-02-13 13:30:00": "M15 entry window incomplete for 1 symbols after M5 assembly: EURGBP",
+   "2024-02-27 11:30:00": "H1 sig/entry candles missing for 1 symbols: AUDCHF",
+   "2024-02-27 13:30:00": "M15 entry window incomplete for 1 symbols after M5 assembly: AUDCHF",
+   "2024-02-27 16:30:00": "M15 entry window incomplete for 1 symbols after M5 assembly: AUDCHF"
+  },
+  "healed_slots": [],
+  "compared_against": "cycle85s_2024.json",
+  "compare": {
+   "shared_slots": 54,
+   "match": 10,
+   "differ": 44,
+   "only_built": 0,
+   "only_past": 0,
+   "similarity_pct": 18.51851851851852
+  },
+  "compare_rows": [
+   [
+    "2024-02-01 11:30:00",
+    [
+     "EURCAD",
+     "SELL",
+     1.4524
+    ],
+    [
+     "EURCAD",
+     "SELL",
+     1.45239
+    ],
+    "MATCH"
+   ],
+   [
+    "2024-02-01 13:30:00",
+    [
+     "EURAUD",
+     "BUY",
+     1.6588
+    ],
+    [
+     "EURAUD",
+     "BUY",
+     1.65871
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-01 16:30:00",
+    [
+     "EURGBP",
+     "SELL",
+     0.8538
+    ],
+    [
+     "GBPUSD",
+     "BUY",
+     1.26817
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-02 11:30:00",
+    [
+     "EURAUD",
+     "SELL",
+     1.6481
+    ],
+    [
+     "EURAUD",
+     "SELL",
+     1.64791
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-02 13:30:00",
+    [
+     "NZDCHF",
+     "SELL",
+     0.52710003
+    ],
+    [
+     "USDJPY",
+     "BUY",
+     146.579
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-02 16:30:00",
+    [
+     "AUDJPY",
+     "SELL",
+     96.6675
+    ],
+    [
+     "AUDJPY",
+     "SELL",
+     96.664
+    ],
+    "MATCH"
+   ],
+   [
+    "2024-02-05 11:30:00",
+    [
+     "EURAUD",
+     "SELL",
+     1.654
+    ],
+    [
+     "EURAUD",
+     "SELL",
+     1.65387
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-05 13:30:00",
+    [
+     "CADJPY",
+     "SELL",
+     110.1005
+    ],
+    [
+     "AUDNZD",
+     "BUY",
+     1.07206
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-05 16:30:00",
+    [
+     "EURCHF",
+     "BUY",
+     0.93484998
+    ],
+    [
+     "NZDCHF",
+     "BUY",
+     0.52669
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-06 11:30:00",
+    [
+     "CADCHF",
+     "BUY",
+     0.6444
+    ],
+    [
+     "AUDCAD",
+     "BUY",
+     0.87897
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-06 13:30:00",
+    [
+     "USDJPY",
+     "BUY",
+     148.59
+    ],
+    [
+     "CADJPY",
+     "SELL",
+     109.834
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-06 16:30:00",
+    [
+     "AUDCHF",
+     "BUY",
+     0.56699997
+    ],
+    [
+     "AUDCHF",
+     "SELL",
+     0.56685
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-07 11:30:00",
+    [
+     "GBPUSD",
+     "SELL",
+     1.2626
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     1.26274
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-07 13:30:00",
+    [
+     "EURAUD",
+     "BUY",
+     1.6507
+    ],
+    [
+     "EURAUD",
+     "BUY",
+     1.65054
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-07 16:30:00",
+    [
+     "NZDUSD",
+     "SELL",
+     0.61115003
+    ],
+    [
+     "AUDCHF",
+     "BUY",
+     0.56912
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-08 11:30:00",
+    [
+     "CADCHF",
+     "SELL",
+     0.64850003
+    ],
+    [
+     "CADCHF",
+     "SELL",
+     0.64845
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-08 13:30:00",
+    [
+     "NZDCHF",
+     "SELL",
+     0.53250003
+    ],
+    [
+     "NZDCHF",
+     "SELL",
+     0.53244
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-08 16:30:00",
+    [
+     "EURGBP",
+     "SELL",
+     0.8538
+    ],
+    [
+     "EURCHF",
+     "BUY",
+     0.94118
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-09 16:30:00",
+    [
+     "NZDUSD",
+     "SELL",
+     0.61435002
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.61432
+    ],
+    "MATCH"
+   ],
+   [
+    "2024-02-12 16:30:00",
+    [
+     "EURGBP",
+     "SELL",
+     0.85360003
+    ],
+    [
+     "EURGBP",
+     "SELL",
+     0.85349
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-13 16:30:00",
+    [
+     "NZDJPY",
+     "SELL",
+     91.28
+    ],
+    [
+     "AUDCHF",
+     "BUY",
+     0.5726
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-14 11:30:00",
+    [
+     "EURAUD",
+     "SELL",
+     1.6524
+    ],
+    [
+     "EURAUD",
+     "SELL",
+     1.65226
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-14 13:30:00",
+    [
+     "CADCHF",
+     "SELL",
+     0.65490001
+    ],
+    [
+     "EURUSD",
+     "SELL",
+     1.07056
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-14 16:30:00",
+    [
+     "EURCHF",
+     "BUY",
+     0.95029998
+    ],
+    [
+     "CADJPY",
+     "BUY",
+     111.116
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-15 11:30:00",
+    [
+     "EURAUD",
+     "SELL",
+     1.6517
+    ],
+    [
+     "EURAUD",
+     "SELL",
+     1.65166
+    ],
+    "MATCH"
+   ],
+   [
+    "2024-02-15 13:30:00",
+    [
+     "NZDCHF",
+     "SELL",
+     0.5381
+    ],
+    [
+     "NZDCHF",
+     "SELL",
+     0.538
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-15 16:30:00",
+    [
+     "NZDCAD",
+     "SELL",
+     0.82520002
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.82515
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-16 11:30:00",
+    [
+     "EURCAD",
+     "SELL",
+     1.4517
+    ],
+    [
+     "EURCAD",
+     "SELL",
+     1.45161
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-16 13:30:00",
+    [
+     "GBPUSD",
+     "SELL",
+     1.2583
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     1.25823
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-16 16:30:00",
+    [
+     "AUDCHF",
+     "BUY",
+     0.57489997
+    ],
+    [
+     "CHFJPY",
+     "BUY",
+     170.536
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-19 11:30:00",
+    [
+     "CADCHF",
+     "SELL",
+     0.65359998
+    ],
+    [
+     "NZDJPY",
+     "SELL",
+     92.108
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-19 13:30:00",
+    [
+     "NZDCHF",
+     "SELL",
+     0.54100001
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     1.26069
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-19 16:30:00",
+    [
+     "CADJPY",
+     "BUY",
+     111.29
+    ],
+    [
+     "CADJPY",
+     "BUY",
+     111.284
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-20 11:30:00",
+    [
+     "EURAUD",
+     "SELL",
+     1.6472
+    ],
+    [
+     "EURAUD",
+     "SELL",
+     1.64711
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-20 13:30:00",
+    [
+     "EURCAD",
+     "BUY",
+     1.456
+    ],
+    [
+     "EURCAD",
+     "BUY",
+     1.45596
+    ],
+    "MATCH"
+   ],
+   [
+    "2024-02-20 16:30:00",
+    [
+     "AUDJPY",
+     "SELL",
+     98.38
+    ],
+    [
+     "AUDCHF",
+     "SELL",
+     0.57795
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-21 11:30:00",
+    [
+     "CADCHF",
+     "SELL",
+     0.6512
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.8366
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-21 13:30:00",
+    [
+     "EURUSD",
+     "SELL",
+     1.0803
+    ],
+    [
+     "EURUSD",
+     "SELL",
+     1.08031
+    ],
+    "MATCH"
+   ],
+   [
+    "2024-02-21 16:30:00",
+    [
+     "EURCHF",
+     "BUY",
+     0.95179999
+    ],
+    [
+     "EURCHF",
+     "BUY",
+     0.95175
+    ],
+    "MATCH"
+   ],
+   [
+    "2024-02-22 11:30:00",
+    [
+     "EURAUD",
+     "SELL",
+     1.6487
+    ],
+    [
+     "EURAUD",
+     "SELL",
+     1.64872
+    ],
+    "MATCH"
+   ],
+   [
+    "2024-02-22 13:30:00",
+    [
+     "GBPUSD",
+     "SELL",
+     1.2669
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     1.26685
+    ],
+    "MATCH"
+   ],
+   [
+    "2024-02-22 16:30:00",
+    [
+     "NZDCAD",
+     "SELL",
+     0.83499998
+    ],
+    [
+     "AUDCHF",
+     "SELL",
+     0.57714
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-23 11:30:00",
+    [
+     "CADCHF",
+     "SELL",
+     0.65310001
+    ],
+    [
+     "EURAUD",
+     "SELL",
+     1.64966
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-23 13:30:00",
+    [
+     "CADJPY",
+     "SELL",
+     111.698
+    ],
+    [
+     "CADJPY",
+     "SELL",
+     111.697
+    ],
+    "MATCH"
+   ],
+   [
+    "2024-02-23 16:30:00",
+    [
+     "AUDUSD",
+     "SELL",
+     0.65609998
+    ],
+    [
+     "NZDCHF",
+     "BUY",
+     0.54533
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-26 11:30:00",
+    [
+     "GBPUSD",
+     "SELL",
+     1.2679
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     1.26784
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-26 13:30:00",
+    [
+     "AUDCHF",
+     "SELL",
+     0.5765
+    ],
+    [
+     "USDCHF",
+     "BUY",
+     0.87994
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-26 16:30:00",
+    [
+     "NZDUSD",
+     "SELL",
+     0.61729997
+    ],
+    [
+     "NZDUSD",
+     "BUY",
+     0.61722
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-28 11:30:00",
+    [
+     "GBPUSD",
+     "SELL",
+     1.265
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     1.26494
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-28 13:30:00",
+    [
+     "EURAUD",
+     "BUY",
+     1.665
+    ],
+    [
+     "USDCAD",
+     "BUY",
+     1.36041
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-28 16:30:00",
+    [
+     "CADCHF",
+     "BUY",
+     0.64880002
+    ],
+    [
+     "GBPCHF",
+     "BUY",
+     1.11354
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-29 11:30:00",
+    [
+     "EURCAD",
+     "SELL",
+     1.4731
+    ],
+    [
+     "EURGBP",
+     "SELL",
+     0.85615
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-29 13:30:00",
+    [
+     "NZDCHF",
+     "SELL",
+     0.53530002
+    ],
+    [
+     "CADJPY",
+     "BUY",
+     110.402
+    ],
+    "DIFFERENT"
+   ],
+   [
+    "2024-02-29 16:30:00",
+    [
+     "AUDJPY",
+     "SELL",
+     97.47
+    ],
+    [
+     "AUDCAD",
+     "BUY",
+     0.88306
+    ],
+    "DIFFERENT"
+   ]
+  ],
+  "live_replay": null
+ }
+}

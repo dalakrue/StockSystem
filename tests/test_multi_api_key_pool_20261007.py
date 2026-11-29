@@ -1,12 +1,12 @@
 """Tests for the 2026-10-07 multi-API parallel loading fix.
 
 The ONLY change in this fix is the data-acquisition layer: the app must
-detect every configured Twelve Data API key (up to 8) and rotate/parallelize
+detect every configured Twelve Data API key (up to 9) and rotate/parallelize
 OHLC downloads across all of them, while the output dataframe format and the
 strategy engine stay byte-identical.
 
 Covers:
-- pool detects keys 1..8 (keys 5/6 were silently ignored before the fix)
+- pool detects keys 1..9 (keys 5/6 were silently ignored before the fix)
 - round-robin rotation across all configured keys
 - rate-limited keys are skipped, no crash
 - enable_twelve_multi_key_loading=False still means key 1 only
@@ -49,9 +49,9 @@ def six_key_state():
     return state
 
 
-def test_pool_supports_up_to_eight_keys():
-    assert MAX_TWELVE_KEYS == 8
-    assert TWELVE_KEY_ALIASES == tuple(f"TWELVE_KEY_{i}" for i in range(1, 9))
+def test_pool_supports_up_to_nine_keys():
+    assert MAX_TWELVE_KEYS == 9
+    assert TWELVE_KEY_ALIASES == tuple(f"TWELVE_KEY_{i}" for i in range(1, 10))
 
 
 def test_pool_detects_six_configured_keys():
@@ -66,11 +66,13 @@ def test_resolve_twelve_key_for_indices_five_and_six(monkeypatch):
     state = six_key_state()
     assert resolve_twelve_key(state, "TWELVE_KEY_5") == "POOL-TEST-KEY-5"
     assert resolve_twelve_key(state, "TWELVE_KEY_6") == "POOL-TEST-KEY-6"
-    # Env-based keys 7/8 are also resolvable.
+    # Env-based keys 7/8/9 are also resolvable.
     monkeypatch.setenv("TWELVE_DATA_API_KEY_7", "ENV-KEY-SEVEN")
     monkeypatch.setenv("TWELVE_API_KEY_8", "ENV-KEY-EIGHT")
+    monkeypatch.setenv("TWELVE_DATA_API_KEY_9", "ENV-KEY-NINE")
     assert resolve_twelve_key({}, "TWELVE_KEY_7") == "ENV-KEY-SEVEN"
     assert resolve_twelve_key({}, "TWELVE_KEY_8") == "ENV-KEY-EIGHT"
+    assert resolve_twelve_key({}, "TWELVE_KEY_9") == "ENV-KEY-NINE"
 
 
 def test_round_robin_rotates_across_all_six_keys():
@@ -98,7 +100,7 @@ def test_rate_limited_key_is_skipped_not_crashed():
 def test_status_snapshot_covers_all_key_slots():
     pool = TwelveDataKeyPool.from_state(six_key_state())
     snapshot = pool.status_snapshot()
-    assert len(snapshot) == 8
+    assert len(snapshot) == 9
     configured = [alias for alias, info in snapshot.items() if info["configured"]]
     assert configured == [f"TWELVE_KEY_{i}" for i in range(1, 7)]
     # No raw credentials leak through the snapshot.

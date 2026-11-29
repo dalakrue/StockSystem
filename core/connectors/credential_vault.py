@@ -176,6 +176,7 @@ def restore_into_state(state: Any) -> dict[str, bool]:
         "TWELVE_DATA_KEY_6": "twelve_api_key_6",
         "TWELVE_DATA_KEY_7": "twelve_api_key_7",
         "TWELVE_DATA_KEY_8": "twelve_api_key_8",
+        "TWELVE_DATA_KEY_9": "twelve_api_key_9",
         "FINNHUB": "finnhub_api_key",
         "ALPHA_VANTAGE": "alpha_vantage_api_key",
         "FRED": "fred_api_key",

@@ -7,7 +7,7 @@ repository for a symbol universe in one run:
     python scripts/fast_first_load_twelvedata.py --timeframe H1
 
 Twelve Data keys are read from the environment (TWELVE_DATA_API_KEY_1 ..
-TWELVE_DATA_API_KEY_8) or from the app's saved secrets/state. Run from the
+TWELVE_DATA_API_KEY_9) or from the app's saved secrets/state. Run from the
 app root so ``core`` imports resolve.
 """
 from __future__ import annotations
@@ -51,7 +51,7 @@ def main() -> int:
     from core.data.multi_symbol_scheduler import MultiSymbolScheduler
 
     state: dict = {"enable_twelve_multi_key_loading": True}
-    for index in range(1, 9):
+    for index in range(1, 10):
         for env_name in (f"TWELVE_DATA_API_KEY_{index}", f"TWELVE_API_KEY_{index}"):
             value = os.environ.get(env_name, "").strip()
             if value:

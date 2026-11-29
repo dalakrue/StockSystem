@@ -132,12 +132,12 @@ def _iso(dt: datetime | pd.Timestamp) -> str:
 
 
 def _read_worker_keys() -> list[str]:
-    # Multi-API key pool: detect every configured Twelve Data key (1..8) so
+    # Multi-API key pool: detect every configured Twelve Data key (1..9) so
     # parallel chunk downloads rotate across all of them. Env names follow the
     # same convention as the app-side TwelveDataKeyPool.
     values: list[str] = []
     names: list[str] = []
-    for index in range(1, 9):
+    for index in range(1, 10):
         names.extend((f"TWELVE_DATA_API_KEY_{index}", f"TWELVE_API_KEY_{index}"))
     names.extend(("TWELVE_DATA_API_KEY", "TWELVE_API_KEY"))
     for name in names:
@@ -327,13 +327,13 @@ class _PrefetchClient:
     """Bounded I/O futures across all configured Twelve Data keys. Parent alone publishes chunks/checkpoints."""
     def __init__(self, job, store, client, symbol):
         self.client, self.job, self.store, self.symbol = client, job, store, symbol
-        # Worker fan-out scales with the detected multi-API key pool (up to 8),
+        # Worker fan-out scales with the detected multi-API key pool (up to 9),
         # but never below 1. Per-key per-minute limits are still enforced by
         # TwelveDataWorkerClient._next_key_index, so more keys = more parallel
         # requests, never more pressure on a single key.
         key_count = max(1, len(getattr(client, "keys", None) or [1]))
-        default_workers = min(8, key_count)
-        self.workers = max(1, min(8, int(_env('BUILD_DOWNLOAD_WORKERS', str(default_workers)))))
+        default_workers = min(9, key_count)
+        self.workers = max(1, min(9, int(_env('BUILD_DOWNLOAD_WORKERS', str(default_workers)))))
         self.pool = ThreadPoolExecutor(max_workers=self.workers)
         windows = chunk_windows(pd.Timestamp(job['start_date']).to_pydatetime(), pd.Timestamp(job['end_date']).to_pydatetime(), int(job['chunk_days']), job['timeframe'])
         self.pending = {}

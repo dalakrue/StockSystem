@@ -65,9 +65,11 @@ def _secret_from_mapping(state: Mapping[str, Any] | None, provider: str) -> str:
         TWELVE_POOL_PROVIDER: (
             "twelve_api_key_1", "twelve_api_key_2", "twelve_api_key_3", "twelve_api_key_4",
             "twelve_api_key_5", "twelve_api_key_6", "twelve_api_key_7", "twelve_api_key_8",
+            "twelve_api_key_9",
             "twelve_api_key", "second_api_key",
             "TWELVE_DATA_API_KEY_1", "TWELVE_DATA_API_KEY_2", "TWELVE_DATA_API_KEY_3", "TWELVE_DATA_API_KEY_4",
             "TWELVE_DATA_API_KEY_5", "TWELVE_DATA_API_KEY_6", "TWELVE_DATA_API_KEY_7", "TWELVE_DATA_API_KEY_8",
+            "TWELVE_DATA_API_KEY_9",
             "TWELVE_DATA_API_KEY", "TWELVE_API_KEY",
         ),
         "FINNHUB": ("finnhub_api_key", "FINNHUB_API_KEY"),

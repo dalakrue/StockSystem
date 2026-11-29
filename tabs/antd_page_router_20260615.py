@@ -201,7 +201,7 @@ def _render_twelve_key_pool_section() -> None:
     """Settings-tab Twelve Data multi-key pool connector (all available keys)."""
     with st.container(border=True):
         st.markdown('#### Twelve Data Key Pool')
-        st.caption('Paste up to 6 keys; downloads rotate across all valid keys automatically.')
+        st.caption('Paste up to 9 keys; downloads rotate across all valid keys automatically.')
         try:
             from core.secure_api_startup_20260619 import resolve_api_key
             resolved_key_1 = str(resolve_api_key('second_api', st.session_state) or '').strip()

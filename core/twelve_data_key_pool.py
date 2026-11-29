@@ -23,8 +23,8 @@ _POOL_STATE_KEY = "twelve_data_key_pool_runtime_20260708"
 # Maximum number of Twelve Data API keys the pool will detect and rotate.
 # Raising this is a data-loading-layer-only change: the strategy engine never
 # sees keys, only normalized OHLC frames.
-MAX_TWELVE_KEYS = int(os.environ.get("TWELVE_DATA_MAX_KEYS", "8") or 8)
-MAX_TWELVE_KEYS = max(1, min(8, MAX_TWELVE_KEYS))
+MAX_TWELVE_KEYS = int(os.environ.get("TWELVE_DATA_MAX_KEYS", "9") or 9)
+MAX_TWELVE_KEYS = max(1, min(9, MAX_TWELVE_KEYS))
 TWELVE_KEY_ALIASES = tuple(f"TWELVE_KEY_{index}" for index in range(1, MAX_TWELVE_KEYS + 1))
 _DEFAULT_MINUTE_LIMIT = int(os.environ.get("TWELVE_DATA_PER_KEY_MINUTE_LIMIT", "8") or 8)
 _DEFAULT_COOLDOWN_SECONDS = float(os.environ.get("TWELVE_DATA_429_COOLDOWN_SECONDS", "60") or 60)

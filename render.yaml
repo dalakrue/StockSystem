@@ -20,6 +20,16 @@ services:
         sync: false
       - key: TWELVE_DATA_API_KEY_4
         sync: false
+      - key: TWELVE_DATA_API_KEY_5
+        sync: false
+      - key: TWELVE_DATA_API_KEY_6
+        sync: false
+      - key: TWELVE_DATA_API_KEY_7
+        sync: false
+      - key: TWELVE_DATA_API_KEY_8
+        sync: false
+      - key: TWELVE_DATA_API_KEY_9
+        sync: false
       - key: BUILD_WORKER_POLL_SECONDS
         value: "3"
       - key: BUILD_STALE_MINUTES

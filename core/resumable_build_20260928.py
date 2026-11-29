@@ -806,11 +806,11 @@ def _local_twelve_keys(state: Mapping[str, Any] | None = None) -> list[str]:
     except Exception:
         pass
     # Legacy/simple state names are useful in tests and local deployments.
-    # Detect every configured key slot (1..8); the pool above already covered
+    # Detect every configured key slot (1..9); the pool above already covered
     # whichever keys the TwelveDataKeyPool resolves.
     state_map = state or {}
     legacy_names: list[str] = []
-    for index in range(1, 9):
+    for index in range(1, 10):
         legacy_names.extend((f"twelve_api_key_{index}", f"TWELVE_DATA_API_KEY_{index}"))
     legacy_names.extend(("twelve_api_key", "TWELVE_DATA_API_KEY"))
     for name in legacy_names:
@@ -842,7 +842,7 @@ def launch_local_build_worker(state: Mapping[str, Any], job_id: str, *, storage_
     env["BUILD_WORKER_POLL_SECONDS"] = "1"
     # Forward the full multi-API key pool to the worker: the worker rotates
     # chunks across every configured key, so cap only at the pool's max.
-    for index, key in enumerate(keys[:8], start=1):
+    for index, key in enumerate(keys[:9], start=1):
         env[f"TWELVE_DATA_API_KEY_{index}"] = key
         env[f"TWELVE_API_KEY_{index}"] = key
     # Force the child into the same local backend as the queued job. This is

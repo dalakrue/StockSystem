@@ -8,11 +8,11 @@
  "delivered": [
   {
    "check": "2025-03-04T11:30:00",
-   "symbol": "CHFJPY",
+   "symbol": "GBPCHF",
    "direction": "SELL",
    "entry_candle": "2025-03-04T11:00:00",
    "entry_time": "2025-03-04T11:00:00",
-   "entry_px": 166.89,
+   "entry_px": 1.1344,
    "tp_pips": 90.0,
    "sl_pips": 30.0,
    "exit_time": "2025-03-06T11:00:00",
@@ -21,113 +21,29 @@
    "system": "cycle86o"
   },
   {
-   "check": "2025-03-06T11:30:00",
-   "symbol": "GBPCHF",
-   "direction": "SELL",
-   "entry_candle": "2025-03-06T11:00:00",
-   "entry_time": "2025-03-06T11:00:00",
-   "entry_px": 1.1416,
-   "tp_pips": 90.0,
-   "sl_pips": 30.0,
-   "exit_time": "2025-03-08T11:00:00",
-   "mult": 0.5,
-   "layer": "first",
-   "system": "cycle86o"
-  },
-  {
-   "check": "2025-03-06T16:30:00",
+   "check": "2025-03-17T17:30:00",
    "symbol": "USDJPY",
    "direction": "BUY",
-   "entry_candle": "2025-03-06T16:00:00",
-   "entry_time": "2025-03-06T16:00:00",
-   "entry_px": 148.24001,
+   "entry_candle": "2025-03-17T17:00:00",
+   "entry_time": "2025-03-17T17:00:00",
+   "entry_px": 148.73,
    "tp_pips": 90.0,
    "sl_pips": 30.0,
-   "exit_time": "2025-03-08T16:00:00",
-   "mult": 0.5,
-   "layer": "first",
-   "system": "cycle86o"
-  },
-  {
-   "check": "2025-03-06T17:30:00",
-   "symbol": "AUDNZD",
-   "direction": "SELL",
-   "entry_candle": "2025-03-06T17:00:00",
-   "entry_time": "2025-03-06T17:00:00",
-   "entry_px": 1.1041,
-   "tp_pips": 90.0,
-   "sl_pips": 30.0,
-   "exit_time": "2025-03-08T17:00:00",
-   "mult": 0.5,
-   "layer": "first",
-   "system": "cycle86o"
-  },
-  {
-   "check": "2025-03-10T11:30:00",
-   "symbol": "CHFJPY",
-   "direction": "SELL",
-   "entry_candle": "2025-03-10T11:00:00",
-   "entry_time": "2025-03-10T11:00:00",
-   "entry_px": 167.55,
-   "tp_pips": 90.0,
-   "sl_pips": 30.0,
-   "exit_time": "2025-03-12T11:00:00",
-   "mult": 0.5,
-   "layer": "first",
-   "system": "cycle86o"
-  },
-  {
-   "check": "2025-03-17T11:30:00",
-   "symbol": "EURCAD",
-   "direction": "BUY",
-   "entry_candle": "2025-03-17T11:00:00",
-   "entry_time": "2025-03-17T11:00:00",
-   "entry_px": 1.5655,
-   "tp_pips": 90.0,
-   "sl_pips": 30.0,
-   "exit_time": "2025-03-19T11:00:00",
-   "mult": 0.5,
-   "layer": "first",
-   "system": "cycle86o"
-  },
-  {
-   "check": "2025-03-18T16:30:00",
-   "symbol": "GBPCHF",
-   "direction": "SELL",
-   "entry_candle": "2025-03-18T16:00:00",
-   "entry_time": "2025-03-18T16:00:00",
-   "entry_px": 1.1391,
-   "tp_pips": 90.0,
-   "sl_pips": 30.0,
-   "exit_time": "2025-03-20T16:00:00",
+   "exit_time": "2025-03-19T17:00:00",
    "mult": 0.5,
    "layer": "first",
    "system": "cycle86o"
   },
   {
    "check": "2025-03-18T17:30:00",
-   "symbol": "GBPJPY",
+   "symbol": "USDJPY",
    "direction": "BUY",
    "entry_candle": "2025-03-18T17:00:00",
    "entry_time": "2025-03-18T17:00:00",
-   "entry_px": 194.24001,
+   "entry_px": 149.42,
    "tp_pips": 90.0,
    "sl_pips": 30.0,
    "exit_time": "2025-03-20T17:00:00",
-   "mult": 0.5,
-   "layer": "first",
-   "system": "cycle86o"
-  },
-  {
-   "check": "2025-03-20T11:30:00",
-   "symbol": "CHFJPY",
-   "direction": "SELL",
-   "entry_candle": "2025-03-20T11:00:00",
-   "entry_time": "2025-03-20T11:00:00",
-   "entry_px": 168.42999,
-   "tp_pips": 90.0,
-   "sl_pips": 30.0,
-   "exit_time": "2025-03-22T11:00:00",
    "mult": 0.5,
    "layer": "first",
    "system": "cycle86o"
@@ -161,57 +77,15 @@
    "system": "cycle86o"
   },
   {
-   "check": "2025-03-24T16:30:00",
-   "symbol": "CHFJPY",
-   "direction": "BUY",
-   "entry_candle": "2025-03-24T16:00:00",
-   "entry_time": "2025-03-24T16:00:00",
-   "entry_px": 170.48,
-   "tp_pips": 90.0,
-   "sl_pips": 30.0,
-   "exit_time": "2025-03-26T16:00:00",
-   "mult": 0.5,
-   "layer": "first",
-   "system": "cycle86o"
-  },
-  {
-   "check": "2025-03-25T17:30:00",
-   "symbol": "GBPJPY",
-   "direction": "BUY",
-   "entry_candle": "2025-03-25T17:00:00",
-   "entry_time": "2025-03-25T17:00:00",
-   "entry_px": 194.070007,
-   "tp_pips": 90.0,
-   "sl_pips": 30.0,
-   "exit_time": "2025-03-27T17:00:00",
-   "mult": 0.5,
-   "layer": "first",
-   "system": "cycle86o"
-  },
-  {
-   "check": "2025-03-27T11:30:00",
+   "check": "2025-03-26T11:30:00",
    "symbol": "EURCAD",
    "direction": "BUY",
-   "entry_candle": "2025-03-27T11:00:00",
-   "entry_time": "2025-03-27T11:00:00",
-   "entry_px": 1.5408,
+   "entry_candle": "2025-03-26T11:00:00",
+   "entry_time": "2025-03-26T11:00:00",
+   "entry_px": 1.5373,
    "tp_pips": 90.0,
    "sl_pips": 30.0,
-   "exit_time": "2025-03-29T11:00:00",
-   "mult": 0.5,
-   "layer": "first",
-   "system": "cycle86o"
-  },
-  {
-   "check": "2025-03-31T16:30:00",
-   "symbol": "GBPCHF",
-   "direction": "SELL",
-   "entry_candle": "2025-03-31T16:00:00",
-   "entry_time": "2025-03-31T16:00:00",
-   "entry_px": 1.1401,
-   "tp_pips": 90.0,
-   "sl_pips": 30.0,
-   "exit_time": "2025-04-02T16:00:00",
+   "exit_time": "2025-03-28T11:00:00",
    "mult": 0.5,
    "layer": "first",
    "system": "cycle86o"
@@ -280,128 +154,48 @@
  ],
  "fill": {
   "max_exit": {
-   "CHFJPY": 1742900400,
-   "GBPCHF": "inf",
-   "USDJPY": 1741280400,
-   "AUDNZD": 1741453200,
-   "EURCAD": 1743172200,
-   "GBPJPY": 1742976900
+   "GBPCHF": 1742727600,
+   "USDJPY": 1742321700,
+   "GBPJPY": 1742778900,
+   "EURCAD": 1742997600
   },
   "picks": [
    {
-    "sym": "CHFJPY",
+    "sym": "GBPCHF",
     "entry_s": 1741086000,
     "side": -1,
     "mult": 0.5,
-    "entry_px": 166.89,
-    "atr": 23.285592857142895,
-    "score": 0.8068181818181877,
+    "entry_px": 1.1344,
+    "atr": 12.571428571428456,
+    "score": 0.85,
     "layer": "first",
-    "exit": 1741107600,
+    "exit": 1741119300,
     "net": -32.5,
     "source": "MAIN"
    },
    {
-    "sym": "GBPCHF",
-    "entry_s": 1741258800,
-    "side": -1,
+    "sym": "USDJPY",
+    "entry_s": 1742230800,
+    "side": 1,
     "mult": 0.5,
-    "entry_px": 1.1416,
-    "atr": 14.928571428571052,
-    "score": 0.8071705426356595,
+    "entry_px": 148.73,
+    "atr": 14.357042857142435,
+    "score": 0.85,
     "layer": "first",
-    "exit": 1741356900,
+    "exit": 1742266800,
     "net": 87.5,
     "source": "MAIN"
    },
    {
     "sym": "USDJPY",
-    "entry_s": 1741276800,
-    "side": 1,
-    "mult": 0.5,
-    "entry_px": 148.24001,
-    "atr": 26.785814285714032,
-    "score": 0.8355622608339092,
-    "layer": "first",
-    "exit": 1741280400,
-    "net": -32.5,
-    "source": "MAIN"
-   },
-   {
-    "sym": "AUDNZD",
-    "entry_s": 1741280400,
-    "side": -1,
-    "mult": 0.5,
-    "entry_px": 1.1041,
-    "atr": 6.5714285714286405,
-    "score": 0.8197674418604565,
-    "layer": "first",
-    "exit": 1741453200,
-    "net": 24.500000000001467,
-    "source": "MAIN"
-   },
-   {
-    "sym": "CHFJPY",
-    "entry_s": 1741604400,
-    "side": -1,
-    "mult": 0.5,
-    "entry_px": 167.55,
-    "atr": 17.142728571428126,
-    "score": 0.8500100010000889,
-    "layer": "first",
-    "exit": 1741608000,
-    "net": -32.5,
-    "source": "MAIN"
-   },
-   {
-    "sym": "EURCAD",
-    "entry_s": 1742209200,
-    "side": 1,
-    "mult": 0.5,
-    "entry_px": 1.5655,
-    "atr": 12.500000000000208,
-    "score": 0.8214285714284695,
-    "layer": "first",
-    "exit": 1742215500,
-    "net": -32.5,
-    "source": "MAIN"
-   },
-   {
-    "sym": "GBPCHF",
-    "entry_s": 1742313600,
-    "side": -1,
-    "mult": 0.5,
-    "entry_px": 1.1391,
-    "atr": 10.571428571428518,
-    "score": 0.8226744186046356,
-    "layer": "first",
-    "exit": 1742396400,
-    "net": -32.5,
-    "source": "MAIN"
-   },
-   {
-    "sym": "GBPJPY",
     "entry_s": 1742317200,
     "side": 1,
     "mult": 0.5,
-    "entry_px": 194.24001,
-    "atr": 26.49988214285709,
-    "score": 0.8357654069767729,
+    "entry_px": 149.42,
+    "atr": 15.78557142857144,
+    "score": 0.85,
     "layer": "first",
     "exit": 1742321700,
-    "net": -32.5,
-    "source": "MAIN"
-   },
-   {
-    "sym": "CHFJPY",
-    "entry_s": 1742468400,
-    "side": -1,
-    "mult": 0.5,
-    "entry_px": 168.42999,
-    "atr": 21.49971428571413,
-    "score": 0.875,
-    "layer": "first",
-    "exit": 1742486400,
     "net": -32.5,
     "source": "MAIN"
    },
@@ -412,7 +206,7 @@
     "mult": 0.5,
     "entry_px": 1.1404,
     "atr": 9.357142857142778,
-    "score": 0.875,
+    "score": 0.85,
     "layer": "first",
     "exit": 1742727600,
     "net": -15.499999999998568,
@@ -425,73 +219,32 @@
     "mult": 0.5,
     "entry_px": 192.83,
     "atr": 22.643028571429063,
-    "score": 0.875,
+    "score": 0.85,
     "layer": "first",
     "exit": 1742778900,
     "net": 87.5,
     "source": "MAIN"
    },
    {
-    "sym": "CHFJPY",
-    "entry_s": 1742832000,
-    "side": 1,
-    "mult": 0.5,
-    "entry_px": 170.48,
-    "atr": 14.142807142856991,
-    "score": 0.865393491807046,
-    "layer": "first",
-    "exit": 1742900400,
-    "net": -32.5,
-    "source": "MAIN"
-   },
-   {
-    "sym": "GBPJPY",
-    "entry_s": 1742922000,
-    "side": 1,
-    "mult": 0.5,
-    "entry_px": 194.070007,
-    "atr": 16.642725000000627,
-    "score": 0.8068231406311162,
-    "layer": "first",
-    "exit": 1742976900,
-    "net": -32.5,
-    "source": "MAIN"
-   },
-   {
     "sym": "EURCAD",
-    "entry_s": 1743073200,
+    "entry_s": 1742986800,
     "side": 1,
     "mult": 0.5,
-    "entry_px": 1.5408,
-    "atr": 12.499999999999575,
-    "score": 0.8125,
+    "entry_px": 1.5373,
+    "atr": 8.928571428571239,
+    "score": 0.85,
     "layer": "first",
-    "exit": 1743172200,
-    "net": 87.5,
-    "source": "MAIN"
-   },
-   {
-    "sym": "GBPCHF",
-    "entry_s": 1743436800,
-    "side": -1,
-    "mult": 0.5,
-    "entry_px": 1.1401,
-    "atr": 10.785714285714207,
-    "score": 0.84821428571429,
-    "layer": "first",
-    "exit": null,
-    "net": null,
+    "exit": 1742997600,
+    "net": -32.5,
     "source": "MAIN"
    }
   ],
   "run_net": {
    "2025-10": 0.0,
-   "2025-11": 0.0,
    "2025-12": 0.0,
-   "2025-13": 0.0,
-   "2025-14": 0.0
+   "2025-13": 0.0
   },
-  "main_run": 15,
+  "main_run": 6,
   "census": {
    "bra": 0,
    "blk": 0,
@@ -511,8 +264,8 @@
  "twelve_build": {
   "slots_total": 63,
   "slots_walked": 59,
-  "picks": 15,
-  "check_picks": 15,
+  "picks": 6,
+  "check_picks": 6,
   "data_error_slots": 4,
   "skipped": [
    "2025-03-14 11:30:00",
@@ -531,9 +284,9 @@
   "compare": {
    "shared_slots": 59,
    "match": 0,
-   "differ": 14,
+   "differ": 5,
    "only_built": 1,
-   "only_past": 38,
+   "only_past": 47,
    "similarity_pct": 0.0
   },
   "compare_rows": [
@@ -570,9 +323,9 @@
    [
     "2025-03-04 11:30:00",
     [
-     "CHFJPY",
+     "GBPCHF",
      "SELL",
-     166.89
+     1.1344
     ],
     [
      "EURUSD",
@@ -623,45 +376,33 @@
    ],
    [
     "2025-03-06 11:30:00",
-    [
-     "GBPCHF",
-     "SELL",
-     1.1416
-    ],
+    null,
     [
      "CHFJPY",
      "SELL",
      166.734
     ],
-    "DIFFERENT"
+    "ONLY IN STORED PAST"
    ],
    [
     "2025-03-06 16:30:00",
-    [
-     "USDJPY",
-     "BUY",
-     148.24001
-    ],
+    null,
     [
      "CADCHF",
      "BUY",
      0.62091
     ],
-    "DIFFERENT"
+    "ONLY IN STORED PAST"
    ],
    [
     "2025-03-06 17:30:00",
-    [
-     "AUDNZD",
-     "SELL",
-     1.1041
-    ],
+    null,
     [
      "EURAUD",
      "BUY",
      1.70428
     ],
-    "DIFFERENT"
+    "ONLY IN STORED PAST"
    ],
    [
     "2025-03-07 11:30:00",
@@ -695,17 +436,13 @@
    ],
    [
     "2025-03-10 11:30:00",
-    [
-     "CHFJPY",
-     "SELL",
-     167.55
-    ],
+    null,
     [
      "CHFJPY",
      "SELL",
      167.537
     ],
-    "DIFFERENT"
+    "ONLY IN STORED PAST"
    ],
    [
     "2025-03-10 16:30:00",
@@ -799,27 +536,27 @@
    ],
    [
     "2025-03-17 11:30:00",
-    [
-     "EURCAD",
-     "BUY",
-     1.5655
-    ],
+    null,
     [
      "USDJPY",
      "SELL",
      148.495
     ],
-    "DIFFERENT"
+    "ONLY IN STORED PAST"
    ],
    [
     "2025-03-17 17:30:00",
-    null,
+    [
+     "USDJPY",
+     "BUY",
+     148.73
+    ],
     [
      "EURAUD",
      "BUY",
      1.71174
     ],
-    "ONLY IN STORED PAST"
+    "DIFFERENT"
    ],
    [
     "2025-03-18 11:30:00",
@@ -833,24 +570,20 @@
    ],
    [
     "2025-03-18 16:30:00",
-    [
-     "GBPCHF",
-     "SELL",
-     1.1391
-    ],
+    null,
     [
      "EURCAD",
      "SELL",
      1.56367
     ],
-    "DIFFERENT"
+    "ONLY IN STORED PAST"
    ],
    [
     "2025-03-18 17:30:00",
     [
-     "GBPJPY",
+     "USDJPY",
      "BUY",
-     194.24001
+     149.42
     ],
     null,
     "ONLY IN TWELVE BUILD"
@@ -887,17 +620,13 @@
    ],
    [
     "2025-03-20 11:30:00",
-    [
-     "CHFJPY",
-     "SELL",
-     168.42999
-    ],
+    null,
     [
      "GBPAUD",
      "SELL",
      2.0591
     ],
-    "DIFFERENT"
+    "ONLY IN STORED PAST"
    ],
    [
     "2025-03-20 16:30:00",
@@ -959,17 +688,13 @@
    ],
    [
     "2025-03-24 16:30:00",
-    [
-     "CHFJPY",
-     "BUY",
-     170.48
-    ],
+    null,
     [
      "USDCAD",
      "SELL",
      1.4293
     ],
-    "DIFFERENT"
+    "ONLY IN STORED PAST"
    ],
    [
     "2025-03-24 17:30:00",
@@ -993,27 +718,27 @@
    ],
    [
     "2025-03-25 17:30:00",
-    [
-     "GBPJPY",
-     "BUY",
-     194.070007
-    ],
+    null,
     [
      "GBPNZD",
      "BUY",
      2.25809
     ],
-    "DIFFERENT"
+    "ONLY IN STORED PAST"
    ],
    [
     "2025-03-26 11:30:00",
-    null,
+    [
+     "EURCAD",
+     "BUY",
+     1.5373
+    ],
     [
      "EURAUD",
      "SELL",
      1.70552
     ],
-    "ONLY IN STORED PAST"
+    "DIFFERENT"
    ],
    [
     "2025-03-26 16:30:00",
@@ -1037,17 +762,13 @@
    ],
    [
     "2025-03-27 11:30:00",
-    [
-     "EURCAD",
-     "BUY",
-     1.5408
-    ],
+    null,
     [
      "EURCAD",
      "BUY",
      1.54067
     ],
-    "DIFFERENT"
+    "ONLY IN STORED PAST"
    ],
    [
     "2025-03-27 16:30:00",
@@ -1101,17 +822,13 @@
    ],
    [
     "2025-03-31 16:30:00",
-    [
-     "GBPCHF",
-     "SELL",
-     1.1401
-    ],
+    null,
     [
      "GBPCAD",
      "SELL",
      1.85349
     ],
-    "DIFFERENT"
+    "ONLY IN STORED PAST"
    ],
    [
     "2025-03-31 17:30:00",

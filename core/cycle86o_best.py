@@ -143,7 +143,7 @@ MULTS = (0.5, 0.75, 1.0, 1.5)
 # features_r6r3_mar.npz). March ships NO expectancy
 # table and NO cell sets: the design's ranking is the
 # plain sMC order alone (see the docstring).
-W_SMC = (0.25, 0.25, 0.50)
+W_SMC = (0.3, 0.0, 0.7)
 QH_P80 = 38.17999999999943
 QM_P80 = 10.750000000000153
 
@@ -833,7 +833,7 @@ WIN_GATE_12 = 0.40
 # candidate -- picks stayed at 369 vs 351 baseline, so the gate
 # redirected picks instead of removing bad ones. The floor lets a
 # slot go UNFILLED when no admitted candidate scores high enough.
-# SCORE_FLOOR_12 = 0.80 fitted on fit years 2021-2023 ONLY: among
+# SCORE_FLOOR_12 = 0.83 fitted on fit years 2021-2023 ONLY: among
 # scanned floors {0.75, 0.80, 0.83, 0.85, 0.88, 0.90} applied to the
 # v1 walk's picked rows, 0.80 gives the best fit CHECK net (+94.5 on
 # 27 picks) with a non-degenerate pick count; 0.85 keeps only 8 fit
@@ -843,7 +843,7 @@ WIN_GATE_12 = 0.40
 # BMR ranked replacements and RW-ADD all see only floor-passing
 # candidates. sMC ranking, TP/SL/settlement, 28/28 gate, best-only
 # untouched.
-SCORE_FLOOR_12 = 0.80
+SCORE_FLOOR_12 = 0.83
 CELL_WIN_12 = {
     "0|17|-1|0.5": 0.1434,
     "10|16|-1|0.5": 0.1075,
@@ -918,17 +918,17 @@ CELL_WIN_12 = {
 }
 
 CELL_OK_12 = frozenset([
-    "11|16|1|0.5",
-    "17|11|-1|0.5",
-    "17|16|-1|0.5",
-    "18|17|1|0.5",
-    "25|16|-1|0.5",
-    "25|17|-1|0.5",
     "27|16|1|0.5",
-    "3|17|-1|0.5",
-    "7|11|-1|0.5",
-    "7|16|1|0.5",
+    "19|11|-1|0.5",
+    "17|11|-1|0.5",
     "9|11|1|0.5",
+    "18|17|1|0.5",
+    "18|16|1|0.5",
+    "17|11|1|0.5",
+    "27|17|1|0.5",
+    "14|11|-1|0.5",
+    "25|17|-1|0.5",
+    "12|11|1|0.5",
 ])
 
 

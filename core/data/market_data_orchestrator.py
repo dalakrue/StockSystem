@@ -543,6 +543,101 @@ class MarketDataOrchestrator:
                 raise RuntimeError(f"{provider} returned no complete valid candles")
         return valid, message, metadata
 
+    def _m5_derived_frame(self, symbol, timeframe, cached_tf, *, bars, state,
+                          run_id, force_live, include_forming, expected,
+                          minimum_history):
+        """M5-first derivation for an M15/H1 load (user order
+        2026-11-29): build the missing tail of `cached_tf` from M5
+        bars instead of spending a provider call on this timeframe.
+        Returns a merged repo-format frame, or None to fall through
+        to the provider loop. Derived bars are in-memory only --
+        never persisted -- and real provider bars always win a
+        shared stamp. Attempt 1 uses stored M5; attempt 2 makes ONE
+        provider M5 fetch (which itself respects the pool, minute
+        limits and circuit breakers) and derives again."""
+        from core.derive_timeframes import derive_from_m5
+
+        def _to_ohlc(frame):
+            if frame is None or frame.empty:
+                return None
+            out = frame.copy()
+            out["open_time"] = pd.to_datetime(
+                out["open_time"], utc=True).dt.tz_localize(None)
+            out = out.set_index("open_time")
+            cols = ["Open", "High", "Low", "Close"]
+            if "volume" in out.columns:
+                cols.append("Volume")
+            return out.rename(columns={
+                "open": "Open", "high": "High", "low": "Low",
+                "close": "Close", "volume": "Volume"})[cols]
+
+        def _satisfies(combined):
+            if combined is None or combined.empty:
+                return False
+            if len(combined) < minimum_history:
+                return False
+            newest = combined.index.max()
+            exp = pd.Timestamp(expected)
+            if exp.tzinfo is not None:
+                exp = exp.tz_localize(None)
+            if newest < exp:
+                return False
+            if include_forming and newest <= exp:
+                return False
+            return True
+
+        base = _to_ohlc(cached_tf)
+        for attempt in range(2):
+            try:
+                m5 = self.repository.load(
+                    symbol, "M5", limit=5000, completed_only=True)
+            except Exception:
+                m5 = None
+            merged = None
+            if m5 is not None and not m5.empty:
+                derived = derive_from_m5(m5, timeframe)
+                if derived is not None and not derived.empty:
+                    if base is None:
+                        combined = derived
+                    else:
+                        extra = derived[
+                            ~derived.index.isin(base.index)]
+                        combined = pd.concat(
+                            [base, extra]).sort_index()
+                    if _satisfies(combined):
+                        # Back to repo format: real cached bars keep
+                        # their rows; derived bars get a full
+                        # normalized row (provider TWELVE_DATA,
+                        # source DERIVED_FROM_M5, in-memory only).
+                        if base is None:
+                            drows = derived
+                        else:
+                            drows = derived[
+                                ~derived.index.isin(base.index)]
+                        drepo = normalize_frame(
+                            drows.reset_index().rename(
+                                columns={"index": "open_time",
+                                         "Timestamp": "open_time"}),
+                            symbol=symbol, timeframe=timeframe,
+                            provider="TWELVE_DATA",
+                            source_status="DERIVED_FROM_M5")
+                        parts = [p for p in (cached_tf, drepo)
+                                 if p is not None and not p.empty]
+                        merged = pd.concat(parts).drop_duplicates(
+                            subset=["open_time"], keep="first") \
+                            .sort_values("open_time").tail(int(bars))
+                        return merged
+            if attempt == 0:
+                try:
+                    self.fetch(symbol=symbol, timeframe="M5",
+                               state=state, bars=5000, run_id=run_id,
+                               force_live=force_live)
+                except Exception:
+                    return None
+                continue
+            return None
+        return None
+
     def fetch(
         self,
         *,
@@ -593,6 +688,28 @@ class MarketDataOrchestrator:
         if cache_current and cache_sufficient and not force_live and forming_present:
             return self._cached_result(canonical_symbol, tf, cached, run_id=run_id, current=True)
 
+        # M5-FIRST (user order 2026-11-29): for M15/H1, derive the
+        # missing tail from M5 before spending a provider call on
+        # this timeframe. One M5 call per symbol replaces the
+        # M15/H1 call. Tail-fill only: the repository must already
+        # hold at least minimum_history bars of this timeframe, so
+        # a cold start still gets its full provider history as
+        # today. Derived bars are in-memory only and never
+        # persisted; a real provider bar always wins a shared
+        # stamp. (If the Twelve pool is circuit-open for M15/H1,
+        # derivation still runs -- it is a different data path --
+        # but the nested M5 fetch enforces its own pool limits,
+        # minute limits and circuit breakers.)
+        if tf in ("M15", "H1") and len(cached_completed) >= minimum_history:
+            derived_frame = self._m5_derived_frame(
+                canonical_symbol, tf, cached, bars=int(bars),
+                state=state, run_id=run_id, force_live=force_live,
+                include_forming=include_forming,
+                expected=expected, minimum_history=minimum_history)
+            if derived_frame is not None:
+                return self._cached_result(
+                    canonical_symbol, tf, derived_frame,
+                    run_id=run_id, current=True)
         attempts: list[dict[str, Any]] = []
         provider_order = tuple(canonical_provider_name(item) for item in provider_priority_for_state(state))
         primary_provider = provider_order[0]

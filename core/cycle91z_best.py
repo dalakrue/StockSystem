@@ -179,6 +179,72 @@ EQUATIONS = {
 }
 
 
+
+# ---- PASS 4 UNION-5 + NZDCAD (round 2; learned, fit on September's own Twelve Data
+# 2020-2023 settled picks only, pooled check+precheck, n=393,
+# UNION-5: drop-sim dominates set A in every period/mode
+# global exp -1.17 pips/pick) ----
+# Veto: the FIVE zero-win (sym|side) SELL cells (set C = set A +
+# EURCHF SELL; EURCHF SELL has the stronger train case, n=8, 0 wins,
+# exp -20.52, than GBPCAD SELL n=2) PLUS NZDCAD SELL (pass-4 round 2:
+# largest train cell, n=78 pooled, 33.3% win, era-consistent loser,
+# all picks at 18:30). NO Wednesday rule
+# (pass 2 proved the Wednesday re-deal poisons 2025).
+VETO91Z_CELLS = {("GBPAUD", -1), ("GBPCAD", -1),
+                 ("GBPCHF", -1), ("EURJPY", -1),
+                 ("EURCHF", -1), ("NZDCAD", -1)}
+# Learned (sym|side) expectancy, shrunk k=10 toward the global
+# prior: EXP10 = (net + 10*(-1.17)) / (n + 10). Cells never picked
+# in train read the prior CELL91Z_EXP_PRIOR (-1.17).
+CELL91Z_EXP_PRIOR = -1.17
+CELL91Z_EXP10 = {
+    ('AUDCAD', 1): -5.79,  # n=8 net=-92.6 raw_exp=-11.57 win=2/8
+    ('AUDCAD', -1): -8.29,  # n=48 net=-469.2 raw_exp=-9.78 win=14/48
+    ('AUDJPY', 1): 9.52,  # n=6 net=164.0 raw_exp=27.33 win=4/6
+    ('AUDJPY', -1): -6.39,  # n=2 net=-65.0 raw_exp=-32.50 win=0/2
+    ('AUDNZD', 1): 2.87,  # n=18 net=92.0 raw_exp=5.11 win=10/18
+    ('AUDNZD', -1): 2.70,  # n=14 net=76.4 raw_exp=5.46 win=6/14
+    ('CADCHF', -1): -3.10,  # n=6 net=-38.0 raw_exp=-6.33 win=2/6
+    ('CHFJPY', 1): -4.01,  # n=1 net=-32.5 raw_exp=-32.50 win=0/1
+    ('CHFJPY', -1): 5.92,  # n=63 net=443.9 raw_exp=7.05 win=26/63
+    ('EURCAD', -1): 11.31,  # n=4 net=170.0 raw_exp=42.50 win=2/4
+    ('EURCHF', 1): -4.42,  # n=4 net=-50.2 raw_exp=-12.55 win=2/4
+    ('EURCHF', -1): -9.77,  # n=8 net=-164.2 raw_exp=-20.52 win=0/8
+    ('EURGBP', 1): 8.94,  # n=18 net=262.0 raw_exp=14.56 win=12/18
+    ('EURGBP', -1): -1.98,  # n=4 net=-16.0 raw_exp=-4.00 win=2/4
+    ('EURJPY', -1): -12.92,  # n=6 net=-195.0 raw_exp=-32.50 win=0/6
+    ('EURNZD', -1): 3.61,  # n=2 net=55.0 raw_exp=27.50 win=1/2
+    ('EURUSD', 1): 6.11,  # n=2 net=85.0 raw_exp=42.50 win=2/2
+    ('EURUSD', -1): 9.78,  # n=2 net=129.0 raw_exp=64.50 win=2/2
+    ('GBPAUD', 1): -4.01,  # n=1 net=-32.5 raw_exp=-32.50 win=0/1
+    ('GBPAUD', -1): -10.73,  # n=15 net=-256.5 raw_exp=-17.10 win=3/15
+    ('GBPCAD', 1): -4.01,  # n=1 net=-32.5 raw_exp=-32.50 win=0/1
+    ('GBPCAD', -1): -6.39,  # n=2 net=-65.0 raw_exp=-32.50 win=0/2
+    ('GBPCHF', -1): -11.03,  # n=10 net=-209.0 raw_exp=-20.90 win=0/10
+    ('GBPJPY', -1): 14.47,  # n=12 net=330.0 raw_exp=27.50 win=6/12
+    ('GBPNZD', 1): -3.55,  # n=2 net=-31.0 raw_exp=-15.50 win=0/2
+    ('GBPNZD', -1): -6.92,  # n=13 net=-147.5 raw_exp=-11.35 win=3/13
+    ('GBPUSD', 1): -4.01,  # n=1 net=-32.5 raw_exp=-32.50 win=0/1
+    ('GBPUSD', -1): 3.95,  # n=2 net=59.0 raw_exp=29.50 win=2/2
+    ('NZDCAD', -1): -6.19,  # n=78 net=-533.2 raw_exp=-6.84 win=26/78
+    ('NZDCHF', 1): -3.35,  # n=12 net=-62.0 raw_exp=-5.17 win=6/12
+    ('NZDCHF', -1): -3.19,  # n=4 net=-33.0 raw_exp=-8.25 win=2/4
+    ('NZDJPY', 1): 8.07,  # n=8 net=157.0 raw_exp=19.62 win=6/8
+    ('NZDJPY', -1): -6.39,  # n=2 net=-65.0 raw_exp=-32.50 win=0/2
+    ('USDCAD', -1): 2.08,  # n=6 net=45.0 raw_exp=7.50 win=2/6
+    ('USDCHF', 1): 13.61,  # n=2 net=175.0 raw_exp=87.50 win=2/2
+    ('USDJPY', 1): -5.67,  # n=6 net=-79.0 raw_exp=-13.17 win=2/6
+}
+
+
+def _exp91z(row):
+    return CELL91Z_EXP10.get(
+        (row["sym"], row["side"]), CELL91Z_EXP_PRIOR)
+
+
+def _cell91z_row_ok(sym, side):
+    return (sym, side) not in VETO91Z_CELLS
+
 def _pip_of(sym):
     return 0.01 if "JPY" in sym else 0.0001
 
@@ -333,6 +399,10 @@ class FillState:
         self.blk_n = 0
         self.pend = 0
         self.main_run = 0
+        self._exp_rank = False
+        self.gate_drops = 0
+        self.gate_empty = 0
+        self.gate_redeal_slots = 0
         self.year_counts = {}
         self.ev = {e: {"slots_total": 0, "picks": 0,
                        "unfilled_no_rows": 0,
@@ -485,6 +555,17 @@ class FillState:
                 -keyf(rows[i]), SYM_IDX[rows[i]["sym"]],
                 0 if rows[i]["side"] > 0 else 1))
 
+        def best_x(idxs, keyf):
+            # Cross-symbol choice: score/margin-ranked normally;
+            # EXP-ranked (learned cell expectancy, ties by score)
+            # only on a re-deal slot (_exp_rank set by step()).
+            if self._exp_rank:
+                return min(idxs, key=lambda i: (
+                    -_exp91z(rows[i]), -rows[i]["score"],
+                    SYM_IDX[rows[i]["sym"]],
+                    0 if rows[i]["side"] > 0 else 1))
+            return best(idxs, keyf)
+
         def choose(cand):
             band_best, any_best = {}, {}
             for sym, idxs in cand.items():
@@ -497,13 +578,13 @@ class FillState:
                       if rows[i]["score"]
                       >= EQUATIONS[s]["tau"]}
             if firing:
-                return best(list(firing.values()),
-                            lambda r: r["score"]), 1
+                return best_x(list(firing.values()),
+                              lambda r: r["score"]), 1
             if band_best:
-                return best(list(band_best.values()),
-                            _margin), 2
-            return best(list(any_best.values()),
-                        _margin), 3
+                return best_x(list(band_best.values()),
+                              _margin), 2
+            return best_x(list(any_best.values()),
+                          _margin), 3
 
         pick, tier = choose(by_sym)
         # --- R4-030 governor (GOV-2): state = sum of
@@ -755,7 +836,36 @@ class _Form:
         era = "disc" if _dt.datetime.utcfromtimestamp(
             T).year <= 2023 else "audit"
         rows = _slot_rows(T, m15_bars)
-        picks = self.fill.process_slot(T, era, rows)
+        # PASS 4 UNION-5 trial-gated re-deal: run the plain fill once
+        # on a COPY of the state with the unfiltered rows. Only if
+        # the plain delivery would deliver a veto cell do we re-deal
+        # (filtered rows + EXP ranking); otherwise the real run is
+        # the base fill bit-for-bit. Filter lives here, before
+        # process_slot, so returned indices always align with the
+        # list step() indexes (pass-2 v1 lesson).
+        import copy as _copy
+        _trial = _copy.deepcopy(self.fill)
+        _trial_picks = _trial.process_slot(T, era, rows)
+        _veto_hit = any(
+            not _cell91z_row_ok(rows[p]["sym"], rows[p]["side"])
+            for p in _trial_picks)
+        if _veto_hit:
+            _n91z = len(rows)
+            rows = [r for r in rows
+                    if _cell91z_row_ok(r["sym"], r["side"])]
+            self.fill.gate_drops += _n91z - len(rows)
+            self.fill.gate_redeal_slots += 1
+            if not rows:
+                self.fill.gate_empty += 1
+                picks = []
+            else:
+                self.fill._exp_rank = True
+                try:
+                    picks = self.fill.process_slot(T, era, rows)
+                finally:
+                    self.fill._exp_rank = False
+        else:
+            picks = self.fill.process_slot(T, era, rows)
         entry_candle = pd.Timestamp(
             _dt.datetime.utcfromtimestamp(T))
         out = []

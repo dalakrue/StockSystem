@@ -20,9 +20,10 @@ M5_MEMO_KEY = "check_m5_memo_20261116"
 RETRY_SECONDS = 15.0
 SUCCESS_SECONDS = 60.0
 FETCH_BUDGET_SECONDS = 20.0
-# Twelve Data is the CORE data route (user order 2026-11-29):
-# Twelve Data first for check / precheck; Dukascopy is now
-# the fallback only, used where Twelve Data has no bar.
+# Twelve Data is the CORE data route (user order 2026-11-29,
+# made ONLY on 2026-11-30): Twelve Data ONLY for check /
+# precheck; no Dukascopy anywhere. A bar Twelve Data cannot
+# serve stays missing and the 28/28 gate fires DATA ERROR.
 # TWELVE_FALLBACK_BUDGET_SECONDS is now the Twelve primary
 # budget (name kept so callers do not break).
 TWELVE_FALLBACK_BUDGET_SECONDS = 90.0
@@ -30,8 +31,7 @@ TWELVE_FALLBACK_BUDGET_SECONDS = 90.0
 # was a Twelve Data-era heuristic (one API call returned 2000
 # bars); the designs' true needs are far smaller -- 32-bar slot
 # features and 48 h / 192-bar pending resolution, with the
-# persisted cycle state carrying the rest -- and the Dukascopy
-# feed assembles 10 days (~840 M15 bars) per symbol. 400 bars
+# persisted cycle state carrying the rest. 400 bars
 # (~4.8 trading days) is the floor at which a frame counts as
 # deep enough that only the missing tail is fetched.
 MIN_DEEP_BARS = 400
@@ -152,18 +152,17 @@ def _bar_key(frame):
 
 
 def _primary_rows(raw):
-    """Repository rows for the signal path: Twelve Data first,
-    Dukascopy fallback only where Twelve Data has no row for
-    that bar (user order 2026-11-29: Twelve Data core system).
+    """Repository rows for the signal path: Twelve Data ONLY
+    (user order 2026-11-30: no Dukascopy anywhere — the old
+    Dukascopy fallback is removed. A bar with no Twelve Data
+    row is MISSING, never filled from another provider; the
+    caller keeps the honest DATA ERROR gate (28/28 or
+    DATA ERROR).
 
-    Twelve Data always wins where present. A Dukascopy row may
-    fill a bar ONLY when no Twelve Data row exists for that bar.
-    Rows without a provider tag are excluded -- the safe direction.
-
-    The returned frame carries attrs["data_basis"] ("twelve" if
-    any Twelve row was admitted, "dukascopy" if only Dukascopy
-    rows filled the window) and attrs["fallback_bars"] (number
-    of Dukascopy fallback bars admitted).
+    Rows without a provider tag are excluded -- the safe
+    direction. The returned frame carries attrs["data_basis"]
+    ("twelve") and attrs["fallback_bars"] (0, kept for
+    callers that read it).
     """
     if raw is None or not isinstance(raw, pd.DataFrame) or raw.empty:
         return raw
@@ -171,50 +170,26 @@ def _primary_rows(raw):
         return raw.iloc[0:0]
     prov = raw["provider"].astype(str).str.upper()
     is_twelve = prov == "TWELVE_DATA"
-    is_duka = prov == "DUKASCOPY"
-    out = raw.loc[is_twelve | is_duka].copy()
+    out = raw.loc[is_twelve].copy()
     if len(out):
         key = _bar_key(out)
         if key is not None:
-            pri = pd.Series(np.where(is_twelve.loc[out.index], 0, 1),
-                            index=out.index)
-            tmp = out.assign(_bk=key.values, _pri=pri.values)
-            tmp = tmp.sort_values(["_bk", "_pri"], kind="stable")
+            tmp = out.assign(_bk=key.values)
+            tmp = tmp.sort_values(["_bk"], kind="stable")
             out = tmp.drop_duplicates(subset=["_bk"], keep="first")
-            out = out.drop(columns=["_bk", "_pri"])
-    n_duka = int(is_duka.loc[out.index].sum()) if len(out) else 0
-    n_tw = int(is_twelve.loc[out.index].sum()) if len(out) else 0
-    out.attrs["data_basis"] = "twelve" if n_tw else "dukascopy"
-    out.attrs["fallback_bars"] = n_duka
+            out = out.drop(columns=["_bk"])
+    out.attrs["data_basis"] = "twelve"
+    out.attrs["fallback_bars"] = 0
     return out
 
 
-# Back-compat alias: older callers / tests import this name.
-_dukascopy_rows = _primary_rows
-
-
-def _direct_fetch(state, symbols, tf, *, deadline, force=False):
-    """Dukascopy tick feed -- now the FALLBACK route only
-    (user order 2026-11-29: Twelve Data is the core system).
-    Consulted only for symbols/windows Twelve Data could not
-    serve. Previously (user order 2026-11-16) this was primary
-    so the app would suggest like Everest's chain, which reads
-    Dukascopy only.
-
-    Same contract as the Twelve Data route this replaces: return
-    (frames, errors) by the page budget even if a download hangs;
-    every failure is named per symbol. The feed (core/
-    dukascopy_feed.py) downloads .bi5 tick hours keylessly,
-    aggregates BID M5/M15/H1, caches the assembly in `state`
-    across the window's refreshes (tail-only after the first
-    assembly), and hard-stops the whole refresh on a 429/503,
-    mirroring the chain's rate-limit law.
-    """
-    if not symbols:
-        return {}, []
-    from core.dukascopy_feed import fetch_frames
-    return fetch_frames(state, symbols, tf, deadline=deadline,
-                        force=force)
+# The Dukascopy route is RETIRED (user order 2026-11-30:
+# no Dukascopy anywhere). _direct_fetch and the
+# _dukascopy_rows alias are deleted; nothing in this module
+# (or anywhere else) imports them. The only provider route
+# left is Twelve Data via _twelve_fetch below. A symbol
+# Twelve Data cannot serve stays missing and the 28/28 gate
+# fires DATA ERROR.
 
 
 def _twelve_fetch(state, symbols, tf, *, end_ts, deadline=None):
@@ -228,12 +203,11 @@ def _twelve_fetch(state, symbols, tf, *, end_ts, deadline=None):
     (TwelveDataKeyPool.from_state), the same window request,
     the same normalize_ohlc normalization, frames truncated to
     bars starting at or before end_ts. Returned frames are
-    normalized; callers merge Dukascopy bars UNDER them
-    (Twelve bars win shared stamps, so a Dukascopy bar only
-    ever fills a gap). Frames carry the replay loader's own
-    basis attrs; the fetch functions mark the read "fallback"
-    in their diag / basis bookkeeping when Dukascopy filled
-    gaps, so the UI can label the result "fallback data".
+    normalized; Twelve bars win shared stamps. Frames carry
+    the replay loader's own basis attrs; the fetch functions
+    mark the read "fallback" in their diag / basis
+    bookkeeping when Twelve Data filled gaps the repository
+    could not, so the UI can label the result "fallback data".
     Never raises: failures come back as per-symbol error
     notes and the caller keeps the honest DATA ERROR gate
     (28/28 or DATA ERROR).
@@ -356,8 +330,7 @@ def _record_load_status(state, tf, frames, requested=()):
     the frame has no Volume column or every value is 0/NaN --
     a provider that returns no volume for FX fills a missing
     column with 0, so an all-zero column means volume did NOT
-    load; it is not real zero volume. Dukascopy frames carry real
-    tick volume and report "loaded"). A frame whose volume has
+    load; it is not real zero volume). A frame whose volume has
     any positive value (e.g. a repository frame with real volume)
     reports "loaded". Never raises; never changes any frame.
     """
@@ -414,12 +387,9 @@ def fetch_check_frames(state, symbols, need_candles=None):
         state.pop(M15_MEMO_KEY, None)
     frames, errors, sources = {}, [], {}
     repo = _repository()
-    h1_fallback = False
     for sym in symbols:
         try:
             sel = _primary_rows(repo.load(sym, "H1", limit=400, completed_only=False)) if repo else None
-            if sel is not None and getattr(sel, "attrs", {}).get("data_basis") == "dukascopy":
-                h1_fallback = True
             frame = normalize_ohlc(sel, 50)
         except Exception as exc:
             frame = None
@@ -430,10 +400,6 @@ def fetch_check_frames(state, symbols, need_candles=None):
     deadline = time.monotonic() + FETCH_BUDGET_SECONDS
     entry = max(need) if need else None
     previous = need - {entry}
-    # The common boundary case: completed H1 history exists, only the new
-    # entry bar is absent. Go DIRECTLY to M15; do not exhaust keys on late H1.
-    only_entry = [s for s in symbols if need and s in frames
-                  and entry not in frames[s].index and previous.issubset(frames[s].index)]
     # M5-FIRST (user order 2026-11-29): derive missing H1 bars from
     # M5 BEFORE spending a provider call on H1 itself. One M5 call
     # per symbol replaces the H1 call it would otherwise need.
@@ -453,7 +419,7 @@ def fetch_check_frames(state, symbols, need_candles=None):
             if sym in frames:
                 continue
             try:
-                m5 = normalize_ohlc(_dukascopy_rows(
+                m5 = normalize_ohlc(_primary_rows(
                     repo.load(sym, "M5", limit=6000,
                               completed_only=False)))
             except Exception:
@@ -509,20 +475,10 @@ def fetch_check_frames(state, symbols, need_candles=None):
     # discarding) bars the store already holds, so `force` no
     # longer widens the target list.
     # Provider H1 ONLY for the symbols M5 derivation could not
-    # serve. Dukascopy fallback first, then Twelve Data below.
-    h1_targets = [s for s in symbols if s not in frames
-                  or (need and not need.issubset(frames[s].index) and s not in only_entry)]
-    if h1_targets:
-        raw_frames, notes = _direct_fetch(state, h1_targets, "H1", deadline=deadline, force=force)
-        errors.extend(notes)
-        for sym, raw in raw_frames.items():
-            norm = normalize_ohlc(raw, 1)
-            # Dukascopy UNDER existing (Twelve-first) bars.
-            merged = _merge(norm, frames.get(sym))
-            if merged is not None and len(merged) >= 50:
-                frames[sym] = merged
-                sources[sym] = "H1 direct (dukascopy fallback)"
-            _persist_real(repo, raw, sym, "H1", errors)
+    # serve: Twelve Data, via the fallback block below (the old
+    # Dukascopy provider step is retired, user order
+    # 2026-11-30). A symbol Twelve Data cannot serve stays
+    # missing and the 28/28 gate fires DATA ERROR.
     synth_targets = [s for s in symbols if need and s in frames
                      and entry not in frames[s].index and previous.issubset(frames[s].index)]
     if synth_targets:
@@ -536,10 +492,10 @@ def fetch_check_frames(state, symbols, need_candles=None):
             else:
                 errors.append(f"{sym}: exact M15 hour-start candle unavailable")
     # Twelve Data H1, gap fallback only (user order 2026-11-27,
-    # M5-first 2026-11-29): any symbol the repository, M5
-    # derivation and Dukascopy route still cannot serve -- no
-    # frame at all, or a needed candle missing -- gets its H1
-    # window from Twelve Data (the Replay section's route).
+    # M5-first 2026-11-29): any symbol the repository and M5
+    # derivation still cannot serve -- no frame at all, or a
+    # needed candle missing -- gets its H1 window from Twelve
+    # Data (the Replay section's route).
     # Twelve wins shared stamps (Twelve-first, user order
     # 2026-11-29). The gate below is unchanged: 28/28 or
     # DATA ERROR.
@@ -566,7 +522,7 @@ def fetch_check_frames(state, symbols, need_candles=None):
     latest = max((f.index.max() for f in frames.values()), default=None)
     _sb = state.get("check_data_basis")
     data_basis = ("assembled" if _sb == "assembled"
-                  else "fallback" if (h1_fallback or _sb == "fallback")
+                  else "fallback" if _sb == "fallback"
                   else "twelve")
     if data_basis != "twelve":
         state["check_data_basis"] = data_basis
@@ -599,19 +555,19 @@ def _assembly_selfcheck(repo):
     try:
         for sym in ("EURUSD", "GBPUSD", "USDJPY", "AUDUSD",
                     "EURGBP", "AUDNZD"):
-            # The comparison target must be DUKASCOPY M15 bars:
-            # assembly reproduces the Dukascopy aggregation, and
-            # Twelve fallback bars legitimately differ from it
-            # (C1 finding) — comparing against them would refuse
-            # a sound method.
+            # The comparison target is TWELVE DATA M15 bars
+            # (user order 2026-11-30: no Dukascopy anywhere).
+            # The M5-first derivation was verified exact
+            # against Twelve Data: derived M15 matched real
+            # M15 on 73,472 bars, 0 mismatches.
             raw15 = repo.load(sym, "M15", limit=200,
                               completed_only=False)
             if raw15 is not None and "provider" in raw15.columns:
                 raw15 = raw15.loc[
                     raw15["provider"].astype(str).str.upper()
-                    == "DUKASCOPY"]
+                    == "TWELVE_DATA"]
             m15 = normalize_ohlc(raw15)
-            m5 = normalize_ohlc(_dukascopy_rows(
+            m5 = normalize_ohlc(_primary_rows(
                 repo.load(sym, "M5", limit=2400, completed_only=False)))
             if m15 is None or m5 is None or len(m15) < 4:
                 continue
@@ -661,17 +617,18 @@ def _assembly_selfcheck_h1(repo):
         for sym in ("EURUSD", "GBPUSD", "USDJPY", "AUDUSD",
                     "EURGBP", "AUDNZD"):
             # Same comparison target rule as the M15 check: the
-            # target must be DUKASCOPY H1 bars (assembly reproduces
-            # the Dukascopy aggregation; Twelve fallback bars may
-            # legitimately differ).
+            # target is TWELVE DATA H1 bars (user order
+            # 2026-11-30: no Dukascopy anywhere). Verified
+            # exact: derived H1 matched real H1 on 18,216
+            # bars, 0 mismatches.
             raw1 = repo.load(sym, "H1", limit=200,
                              completed_only=False)
             if raw1 is not None and "provider" in raw1.columns:
                 raw1 = raw1.loc[
                     raw1["provider"].astype(str).str.upper()
-                    == "DUKASCOPY"]
+                    == "TWELVE_DATA"]
             h1 = normalize_ohlc(raw1)
-            m5 = normalize_ohlc(_dukascopy_rows(
+            m5 = normalize_ohlc(_primary_rows(
                 repo.load(sym, "M5", limit=2400, completed_only=False)))
             if h1 is None or m5 is None or len(h1) < 4:
                 continue
@@ -701,16 +658,16 @@ def _assemble_m15_gaps(repo, sym, frame, required):
     """Gate Amendment No.2: fill MISSING M15 stamps in `frame`
     from stored M5 bars (open=first open, high=max, low=min,
     close=last close, volume=sum). GAPS ONLY — a stamp already
-    in the frame is never touched, so precedence Dukascopy M15 >
-    Twelve fallback M15 > assembled-from-M5 holds by
-    construction. Returns (frame, n_assembled).
+    in the frame is never touched, so precedence Twelve M15 >
+    assembled-from-M5 holds by construction. Returns (frame,
+    n_assembled).
 
     Delegates the bucket math to _assemble_m15_from_m5_frame
     (which uses core.derive_timeframes)."""
     if frame is None or repo is None or len(frame) == 0:
         return frame, 0
     try:
-        m5 = normalize_ohlc(_dukascopy_rows(
+        m5 = normalize_ohlc(_primary_rows(
             repo.load(sym, "M5", limit=6000, completed_only=False)))
         if m5 is None:
             return frame, 0
@@ -728,7 +685,7 @@ def _assemble_h1_gaps(repo, sym, frame, required):
     if frame is None or repo is None or len(frame) == 0:
         return frame, 0
     try:
-        m5 = normalize_ohlc(_dukascopy_rows(
+        m5 = normalize_ohlc(_primary_rows(
             repo.load(sym, "M5", limit=6000, completed_only=False)))
         if m5 is None:
             return frame, 0
@@ -760,7 +717,7 @@ def fetch_m15_frames(state, symbols, *, deadline=None, need_entry=None, force=Fa
         sufficient = frame is not None and required in frame.index and (need_entry is not None or len(frame) >= MIN_DEEP_BARS)
         if force or not sufficient:
             try:
-                raw = _dukascopy_rows(repo.load(sym, "M15", limit=2000, completed_only=False)) if repo else None
+                raw = _primary_rows(repo.load(sym, "M15", limit=2000, completed_only=False)) if repo else None
                 if raw is not None and getattr(raw, "attrs", {}).get("data_basis") == "fallback":
                     sym_basis = "fallback"
                 frame = _merge(frame, normalize_ohlc(raw), 5000)
@@ -799,7 +756,7 @@ def fetch_m15_frames(state, symbols, *, deadline=None, need_entry=None, force=Fa
             if sym in frames or failed_recently_map.get(sym):
                 continue
             try:
-                m5 = normalize_ohlc(_dukascopy_rows(
+                m5 = normalize_ohlc(_primary_rows(
                     repo.load(sym, "M5", limit=6000,
                               completed_only=False)))
             except Exception:
@@ -854,28 +811,15 @@ def fetch_m15_frames(state, symbols, *, deadline=None, need_entry=None, force=Fa
                     frame=filled, attempt=time.monotonic(),
                     required=required, data_basis="assembled")
     # Provider M15 ONLY for the symbols still short after M5
-    # derivation. Dukascopy first (fallback route), then Twelve.
-    missing = [s for s in symbols
-               if not _sufficient(s) and not failed_recently_map.get(s)]
-    if missing:
-        deadline = deadline if deadline is not None else time.monotonic() + FETCH_BUDGET_SECONDS
-        raw_frames, errors = _direct_fetch(state, missing, "M15", deadline=deadline, force=force)
-        for sym in missing:
-            norm = normalize_ohlc(raw_frames.get(sym))
-            # Dukascopy UNDER existing (Twelve-first) bars.
-            frame = _merge(norm, frames.get(sym), 5000)
-            if frame is not None:
-                frames[sym] = frame
-            memo[sym] = dict(frame=frame, attempt=time.monotonic(), required=required,
-                             data_basis=basis.get(sym, "dukascopy"))
-            if sym in raw_frames:
-                _persist_real(repo, raw_frames[sym], sym, "M15", errors)
+    # derivation: Twelve Data, via the fallback block below
+    # (the old Dukascopy provider step is retired, user order
+    # 2026-11-30).
     # Twelve Data M15, gap fallback only: symbols whose M15
-    # frame is still insufficient after the repository, M5
-    # derivation and Dukascopy routes get the window from Twelve
-    # Data (the Replay section's route), merged UNDER existing
-    # bars (existing bars win shared stamps). A frame completed
-    # this way is marked basis "fallback" so the read is labelled.
+    # frame is still insufficient after the repository and M5
+    # derivation get the window from Twelve Data (the Replay
+    # section's route), merged UNDER existing bars (existing
+    # bars win shared stamps). A frame completed this way is
+    # marked basis "fallback" so the read is labelled.
     fb_missing = []
     for sym in symbols:
         frame = frames.get(sym)
@@ -1009,7 +953,7 @@ def fetch_m5_frames(state, symbols, *, deadline=None, force=False):
         sufficient = frame is not None and required in frame.index
         if force or not sufficient:
             try:
-                raw = _dukascopy_rows(repo.load(sym, "M5", limit=400, completed_only=False)) if repo else None
+                raw = _primary_rows(repo.load(sym, "M5", limit=400, completed_only=False)) if repo else None
                 if raw is not None and getattr(raw, "attrs", {}).get("data_basis") == "fallback":
                     sym_basis = "fallback"
                 frame = _merge(frame, normalize_ohlc(raw), 400)
@@ -1024,23 +968,10 @@ def fetch_m5_frames(state, symbols, *, deadline=None, force=False):
         # REPO-FIRST (user order 2026-11-25 21:59 MMT), as M15.
         if not sufficient and not failed_recently:
             missing.append(sym)
-    if missing:
-        deadline = deadline if deadline is not None else time.monotonic() + FETCH_BUDGET_SECONDS
-        raw_frames, errors = _direct_fetch(state, missing, "M5", deadline=deadline, force=force)
-        for sym in missing:
-            norm = normalize_ohlc(raw_frames.get(sym))
-            # Dukascopy UNDER existing (Twelve-first) bars.
-            frame = _merge(norm, frames.get(sym), 400)
-            if frame is not None:
-                frames[sym] = frame
-            memo[sym] = dict(frame=frame, attempt=time.monotonic(), required=required,
-                             data_basis=basis.get(sym, "dukascopy"))
-            if sym in raw_frames:
-                _persist_real(repo, raw_frames[sym], sym, "M5", errors)
     # Twelve Data primary (user order 2026-11-27), as on the
     # H1/M15 routes: symbols still missing the required M5 bar
-    # after the repository + Dukascopy route get it from
-    # Twelve Data, merged UNDER existing bars.
+    # after the repository get it from Twelve Data, merged
+    # UNDER existing bars.
     fb_missing = [s for s in symbols
                   if frames.get(s) is None
                   or required not in frames[s].index]

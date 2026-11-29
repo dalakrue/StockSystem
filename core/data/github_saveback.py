@@ -332,48 +332,14 @@ def _push_thread(repo_rel, raw, token):
 
 
 def saveback_walk_ledgers(root=None, token=None):
-    """Scan the walk-ledger dir and push every changed state file.
-
-    The scan (listdir + read + sha256 of small JSONs) is synchronous
-    and cheap; each actual push runs on a daemon thread so the signal
-    path never waits on the network. Returns the repo-relative paths
-    scheduled for pushing (possibly empty). Never raises."""
-    scheduled = []
-    try:
-        if token is None:
-            token = _secret_token()
-        if not token:
-            return scheduled
-        base = root or _repo_root()
-        ledger_dir = os.path.join(base, *_LEDGER_DIR_PARTS)
-        if not os.path.isdir(ledger_dir):
-            return scheduled
-        for fname in sorted(os.listdir(ledger_dir)):
-            if not fname.endswith(".json"):
-                continue
-            local = os.path.join(ledger_dir, fname)
-            repo_rel = "/".join(_LEDGER_DIR_PARTS + (fname,))
-            try:
-                with open(local, "rb") as fh:
-                    raw = fh.read()
-            except Exception:
-                continue
-            if not raw:
-                continue
-            digest = hashlib.sha256(raw).hexdigest()
-            with _LOCK:
-                if _PUSHED.get(repo_rel) == digest \
-                        or repo_rel in _INFLIGHT:
-                    continue
-                _INFLIGHT.add(repo_rel)
-            thread = threading.Thread(
-                target=_push_thread, args=(repo_rel, raw, token),
-                daemon=True, name=f"saveback-{fname}")
-            thread.start()
-            scheduled.append(repo_rel)
-    except Exception:
-        pass
-    return scheduled
+    """RETIRED (user order 2026-11-30): the old Dukascopy live
+    ledgers (data/walk_ledgers_new8/) are DELETED from the repo
+    and Twelve Data memory (data/twelve_memory/) is the live
+    ledger now. This function is kept as a no-op so the
+    signal path's call site (core.signal_mode) does not break,
+    and so the deleted folder can NEVER be re-created by a
+    save-back. Always returns [] (nothing scheduled)."""
+    return []
 
 
 # ----------------------------------------------------------------

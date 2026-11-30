@@ -33,6 +33,9 @@ from pathlib import Path as _Path
 
 _REPO_REL = "data/mt5_live.json"
 _HEARTBEAT_REL = "data/mt5_bridge_heartbeat.json"
+_HEARTBEAT_REPO_REL = "data/mt5_bridge_heartbeat.json"
+_HEARTBEAT_RAW_URL = ("https://raw.githubusercontent.com/dalakrue/"
+                      "StockSystem/main/data/mt5_bridge_heartbeat.json")
 # Doo Prime MT5 is a MetaTrader 5 terminal: the process is ALWAYS
 # terminal64.exe, whatever the broker. What differs is the install
 # path / server name, never the process name. Detection must
@@ -284,22 +287,22 @@ def load_snapshot():
 # Boot restore / background refresh (github_saveback pattern)
 # ----------------------------------------------------------------
 
-def _fetch_repo_bytes():
-    """The repo copy of the snapshot, or None. Tries the
+def _fetch_repo_bytes(repo_rel=_REPO_REL, raw_url=_RAW_URL):
+    """The repo copy of one file, or None. Tries the
     save-back token route first (the Contents API), then the
     public raw URL (the repo is public). Never raises."""
     try:
         from core.data import github_saveback as _gsb
         token = _gsb._secret_token()
         if token:
-            raw = _gsb._fetch_bytes(_REPO_REL, token)
+            raw = _gsb._fetch_bytes(repo_rel, token)
             if raw:
                 return raw
     except Exception:
         pass
     try:
         import urllib.request as _u
-        req = _u.Request(_RAW_URL, headers={
+        req = _u.Request(raw_url, headers={
             "User-Agent": "StockSystem-MT5-restore"})
         with _u.urlopen(req, timeout=20) as resp:
             if int(getattr(resp, "status", 200)) == 200:
@@ -309,37 +312,57 @@ def _fetch_repo_bytes():
     return None
 
 
+def _restore_repo_file(raw, local_path, parse):
+    """Replace a local file with the fetched repo bytes when
+    the fetched copy is newer (or the local one is missing /
+    unreadable). Atomic write. Returns True when replaced.
+    Never raises."""
+    try:
+        fresh = _json.loads(raw.decode("utf-8"))
+    except Exception:
+        return False
+    if not isinstance(fresh, dict):
+        return False
+    local = parse()
+    fresh_ts = parse_ts(fresh.get("updated_at_utc"))
+    local_ts = parse_ts(
+        local.get("updated_at_utc")) if local else None
+    if local is not None and fresh_ts is not None \
+            and local_ts is not None and fresh_ts <= local_ts:
+        return False  # local copy is already at least as new
+    path = local_path
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = str(path) + ".restore-tmp"
+    with open(tmp, "wb") as fh:
+        fh.write(raw)
+    _os.replace(tmp, path)
+    return True
+
+
 def _refresh_once():
-    """Fetch the repo snapshot and replace the local copy when
-    the fetched one is newer (or the local one is missing /
-    unreadable). Atomic write. Never raises."""
+    """Fetch the repo snapshot (and the EA/bridge heartbeat)
+    and replace the local copies when the fetched ones are
+    newer (or the local ones are missing / unreadable).
+    Atomic writes. Never raises. The heartbeat restore is
+    what lets the inside-MT5 EA (StockSystemBridge.mq5)
+    make MT5 detectable: the EA uploads both files to the
+    repo every 30 s, and the snapshot alone only proves
+    freshness — the heartbeat carries broker / account /
+    symbols_open for the status line."""
     global _LAST_FETCH_TS
     try:
         import time as _time
         with _LOCK:
             _LAST_FETCH_TS = _time.time()
         raw = _fetch_repo_bytes()
-        if not raw:
-            return
-        try:
-            fresh = _json.loads(raw.decode("utf-8"))
-        except Exception:
-            return
-        if not isinstance(fresh, dict):
-            return
-        local = load_snapshot()
-        fresh_ts = parse_ts(fresh.get("updated_at_utc"))
-        local_ts = parse_ts(
-            local.get("updated_at_utc")) if local else None
-        if local is not None and fresh_ts is not None \
-                and local_ts is not None and fresh_ts <= local_ts:
-            return  # local copy is already at least as new
-        path = snapshot_path()
-        path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = str(path) + ".restore-tmp"
-        with open(tmp, "wb") as fh:
-            fh.write(raw)
-        _os.replace(tmp, path)
+        if raw:
+            _restore_repo_file(raw, snapshot_path(),
+                               load_snapshot)
+        hb_raw = _fetch_repo_bytes(_HEARTBEAT_REPO_REL,
+                                   _HEARTBEAT_RAW_URL)
+        if hb_raw:
+            _restore_repo_file(hb_raw, heartbeat_path(),
+                               load_heartbeat)
     except Exception:
         pass
 

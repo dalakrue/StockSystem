@@ -1,18 +1,21 @@
 """Section 6 — MT5 Live Result (user order 2026-11-28).
 
-Shows the user's own MT5 account as the laptop bridge reports
-it: open positions with their live result and the time left
-before the system's 48 h exit horizon, today's closed results,
-and a weekly report with the statistics MT5 does not
+Shows the user's own MT5 account as the laptop bridge / EA
+reports it: open positions with their live result and the time
+left before the system's 48 h exit horizon, today's closed
+results, and a weekly report with the statistics MT5 does not
 auto-calculate (win rate, net pips, per-symbol and per-day
 nets, best/worst trade).
 
 Data comes ONLY from the local snapshot file
-(``data/mt5_live.json``, written by the bridge and restored
-from the repo on boot — see core.data.mt5_live). This section
-performs ZERO network fetches; when no snapshot exists it
-shows an honest waiting state and never fabricates a row.
-Net pips follow the system convention: net = gross - 2.5.
+(``data/mt5_live.json``, written by the bridge or the
+inside-MT5 EA and restored from the repo on boot — see
+core.data.mt5_live). This section performs ZERO network
+fetches; when no snapshot exists it shows one short
+NOT DETECTED line and nothing else — never a local candle
+store table, never long launcher instructions (user order
+2026-11-30). Net pips follow the system convention:
+net = gross - 2.5.
 """
 from __future__ import annotations
 
@@ -91,13 +94,10 @@ def _position_card(view):
         "</div>")
 
 
-_WATCHED_SYMBOLS = ["EURUSD", "EURGBP", "GBPUSD", "GBPCHF",
-                     "EURJPY", "AUDUSD", "USDJPY", "XAUUSD"]
-
-
 def _render_mt5_status(st, status):
-    """One auto-detect status line. Shows open/closed, broker,
-    account and last heartbeat — without any click."""
+    """One auto-detect status line. Short, plain, no
+    instructions: when MT5 is not detected the section shows
+    this line and nothing else (user order 2026-11-30)."""
     if status["terminal_open"]:
         broker = status["broker"] or "MT5"
         acct = (f" · Account {status['account']}"
@@ -110,36 +110,28 @@ def _render_mt5_status(st, status):
         st.warning(
             f"🟡 MT5 bridge seen, heartbeat "
             f"{status['heartbeat_age']} — terminal not "
-            f"confirmed open. Open MT5 on the laptop, or "
-            f"click '🔍 Detect & Open MT5' below.")
+            f"confirmed open.")
     elif status["snapshot_present"]:
         st.warning(
             f"🟡 Snapshot {status['snapshot_age']} but no "
-            f"bridge heartbeat — the bridge may have "
-            f"stopped. Restart run_laptop.bat on the laptop.")
+            f"bridge heartbeat.")
     else:
         st.error(
             "🔴 MT5 NOT DETECTED — no bridge heartbeat and "
-            "no snapshot. Opening the MT5 app alone is not "
-            "enough: the laptop bridge must also be running "
-            "(run_laptop.bat).")
+            "no snapshot.")
 
 
 def _render_plan_b(st, status, snap):
-    """Plan B button: '🔍 Detect & Open MT5'.
-    (a) Live-detects via the Doo Bridge URL when configured,
-    else via heartbeat/snapshot. (b) If MT5 is not running,
-    shows the exact terminal path to open (Doo Prime MT5 is
-    terminal64.exe — same process as any MT5, different
-    install path/server). (c) If no entry / no open trade,
-    shows OHLC + the opened symbol(s) instead of nothing."""
-    if not st.button("🔍 Detect & Open MT5",
-                     key="mt5_plan_b_detect_open",
-                     help="Detect MT5 / Doo Prime on the laptop, "
-                     "open it if it is not running, and show "
-                     "OHLC + opened symbols when there is no "
-                     "open trade."):
-        return
+    """Plan B: live-detect via the Doo Bridge URL when one is
+    configured — nothing else. No launcher instructions, no
+    local candle store table (user order 2026-11-30: Liam
+    does not want to see local OHLC). The inside-MT5 route
+    is the EA (laptop_bridge/StockSystemBridge.mq5): it
+    publishes the snapshot itself while MT5 is open, so no
+    .bat and no terminal are needed. Only called when a
+    snapshot/heartbeat already exists; when nothing is
+    detected the section shows the single NOT DETECTED line
+    and returns before this."""
     bridge_url = ""
     bridge_token = ""
     try:
@@ -149,69 +141,18 @@ def _render_plan_b(st, status, snap):
             "doo_bridge_token", "") or "")
     except Exception:
         pass
-    probe = _mt5.probe_doo_bridge(bridge_url, bridge_token) \
-        if bridge_url else None
+    if not bridge_url:
+        return
+    probe = _mt5.probe_doo_bridge(bridge_url, bridge_token)
     if probe and probe["ok"]:
         st.success(
             f"🟢 MT5 detected live via Doo Bridge — "
             f"{probe['broker'] or 'MT5'} · "
             f"Account {probe['account']} · "
-            f"{probe['positions']} open position(s) · "
-            f"symbols: "
-            f"{', '.join(probe['symbols_open']) or 'none open'}")
-        status = {**status, "terminal_open": True,
-                  "broker": probe["broker"] or status["broker"],
-                  "account": probe["account"] or status["account"],
-                  "symbols_open": probe["symbols_open"]}
+            f"{probe['positions']} open position(s)")
     elif probe:
         st.warning(
-            f"Doo Bridge probe failed: {probe['error']}. "
-            f"Falling back to heartbeat/snapshot detection.")
-    if not status["terminal_open"]:
-        st.warning(
-            "MT5 is not running (or not logged in) on the "
-            "laptop. Open it with the bridge launcher — "
-            "on the laptop, double-click run_laptop.bat "
-            "(laptop_bridge/ in this repo). It tries, in "
-            "order: " + "; ".join(_mt5.TERMINAL_PATH_CANDIDATES)
-            + ". Doo Prime MT5 is terminal64.exe — the same "
-            "process as any MetaTrader 5; only the install "
-            "path and server (e.g. DooPrime-Live) differ.")
-    # (c) No entry / no open trade -> OHLC + opened symbols.
-    open_syms = list(status.get("symbols_open") or [])
-    if snap:
-        open_syms += [str(r.get("symbol") or "") for r in
-                      (snap.get("open") or [])
-                      if isinstance(r, dict) and r.get("symbol")]
-    open_syms = sorted(set(open_syms))
-    st.markdown("#### 📊 Opened symbols + latest OHLC (H1, local "
-                "candle store)")
-    if open_syms:
-        st.caption(f"Opened in MT5: {', '.join(open_syms)}")
-    else:
-        st.caption("No symbol open in MT5 right now — showing "
-                   "the watched symbols instead.")
-    symbols = open_syms or _WATCHED_SYMBOLS
-    ohlc = _mt5.watched_ohlc(symbols, timeframe="H1")
-    rows = []
-    for sym in symbols:
-        row = ohlc.get(sym) or {}
-        rows.append({
-            "Symbol": sym,
-            "Open": _fmt_px(row.get("open")),
-            "High": _fmt_px(row.get("high")),
-            "Low": _fmt_px(row.get("low")),
-            "Close": _fmt_px(row.get("close")),
-            "Time": str(row.get("time") or row.get("timestamp")
-                        or "—"),
-        })
-    import pandas as _pd
-    st.dataframe(_pd.DataFrame(rows), use_container_width=True,
-                 hide_index=True)
-    if not any(r["Close"] != "—" for r in rows):
-        st.caption("No local H1 candles for these symbols yet — "
-                   "OHLC appears once the candle store has "
-                   "them (run a check / Twelve fetch first).")
+            f"Doo Bridge probe failed: {probe['error']}.")
 
 
 def render_mt5_live_section(st):
@@ -224,9 +165,9 @@ def render_mt5_live_section(st):
         "border-radius:10px;padding:10px 14px;font-size:20px;"
         "font-weight:800;'>📟 MT5 LIVE RESULT</div>"
         "<div style='font-size:14px;margin:6px 2px;'>"
-        "Your MT5 account as the laptop bridge reports it — "
-        "open trades, closed results, and the time left "
-        "before each trade's 48h close.</div>",
+        "Your MT5 account as the bridge or EA inside MT5 "
+        "reports it — open trades, closed results, and the "
+        "time left before each trade's 48h close.</div>",
         unsafe_allow_html=True)
 
     # --- Auto-detect + auto-refresh (MT5 fix, 2026-11-30) ---
@@ -248,17 +189,24 @@ def render_mt5_live_section(st):
     snap = _mt5.load_snapshot()
     status = _mt5.detect_terminal_status(snapshot=snap)
     _render_mt5_status(st, status)
+
+    # Not detected: header + the single NOT DETECTED line
+    # above, nothing else (user order 2026-11-30). No Plan B
+    # button, no launcher instructions, no local OHLC table.
+    # The fix for this state is the inside-MT5 EA
+    # (laptop_bridge/StockSystemBridge.mq5): attach it once
+    # inside MT5 and it publishes the snapshot itself.
+    if not snap and not status["heartbeat_present"]:
+        return
     _render_plan_b(st, status, snap)
 
     if not snap:
-        st.info(
-            "Waiting for the laptop bridge — open MT5 + "
-            "Tailscale on the laptop and run the MT5 Bridge "
-            "(run_laptop.bat); results appear here "
-            "automatically. If MT5 is already open on the "
-            "laptop, the bridge is not running yet — use "
-            "'🔍 Detect & Open MT5' below, or start "
-            "run_laptop.bat on the laptop.")
+        # Heartbeat only, no snapshot yet: the EA/bridge is
+        # seen but has not published a snapshot. Still one
+        # short line, nothing else.
+        st.caption("Snapshot not published yet — it appears "
+                   "here automatically once the EA/bridge "
+                   "publishes it.")
         return
 
     now = _dt.datetime.now(_dt.timezone.utc)

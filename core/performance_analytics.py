@@ -78,6 +78,9 @@ def collect_picks():
         base = cycle[:-len(":replay")] if source == "replay" \
             else cycle
         for e in row["entries"]:
+            if not isinstance(e, dict):
+                continue  # entries_json can hold a bare list entry;
+                # a list has no .get — skip it, do not crash
             sym = str(e.get("symbol") or "")
             if not sym or e.get("entry") is None:
                 continue
@@ -146,11 +149,37 @@ def ledger_stats():
                 state = json.loads(f.read_text())
             except Exception:
                 continue
+            # FIX (2026-11-30): walk_ledgers_hist/index.json is a
+            # LIST of {cycle, processed, delivered, ...}, not a
+            # dict — state.get() on it raised AttributeError:
+            # 'list' object has no attribute 'get', which killed
+            # the whole Performance Analytics section.
+            if isinstance(state, list):
+                for item in state:
+                    if not isinstance(item, dict):
+                        continue
+                    cyc = str(item.get("cycle") or keyf(f.stem))
+                    cur = out.setdefault(
+                        cyc, {"processed": 0, "delivered": 0})
+                    try:
+                        cur["processed"] += int(
+                            item.get("processed") or 0)
+                        cur["delivered"] += int(
+                            item.get("delivered") or 0)
+                    except Exception:
+                        pass
+                continue
+            if not isinstance(state, dict):
+                continue
             cyc = keyf(f.stem)
             cur = out.setdefault(
                 cyc, {"processed": 0, "delivered": 0})
-            cur["processed"] += len(state.get("processed", []))
-            cur["delivered"] += len(state.get("delivered", []))
+            proc = state.get("processed", [])
+            deli = state.get("delivered", [])
+            cur["processed"] += len(proc) if isinstance(
+                proc, list) else 0
+            cur["delivered"] += len(deli) if isinstance(
+                deli, list) else 0
     return out
 
 
@@ -178,6 +207,8 @@ def precheck_agreement():
         key = (mmt.strftime("%Y-%m-%d"), mmt.strftime("%H:%M"))
         pick = None
         for e in row["entries"]:
+            if not isinstance(e, dict):
+                continue
             if e.get("symbol"):
                 pick = (str(e.get("direction") or "").upper(),
                         str(e["symbol"]).upper())
@@ -185,6 +216,8 @@ def precheck_agreement():
         finals[key] = pick  # rows are newest-first: keep first
     pairs = agree = 0
     for r in rows:
+        if not isinstance(r, dict):
+            continue
         key = (str(r.get("date")), str(r.get("check")))
         if key not in finals:
             continue
@@ -253,7 +286,10 @@ def render_performance_analytics(st):
             "once checks, prechecks or Replay calculations "
             "have been recorded in the history store and the "
             "candle store can price them.")
-        led = ledger_stats()
+        try:
+            led = ledger_stats()
+        except Exception:
+            led = {}
         if led:
             import pandas as pd
             st.markdown("**Walk ledgers on record**")
@@ -314,7 +350,10 @@ def render_performance_analytics(st):
         f"🟥 loss {s['losses']} · ⬜ flat {s['flat']}</div>",
         unsafe_allow_html=True)
     import pandas as pd
-    led = ledger_stats()
+    try:
+        led = ledger_stats()
+    except Exception:
+        led = {}
     if s["per_cycle"]:
         st.markdown("**Per cycle (month system)**")
         rows = []

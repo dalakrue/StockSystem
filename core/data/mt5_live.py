@@ -32,6 +32,22 @@ import threading as _threading
 from pathlib import Path as _Path
 
 _REPO_REL = "data/mt5_live.json"
+_HEARTBEAT_REL = "data/mt5_bridge_heartbeat.json"
+# Doo Prime MT5 is a MetaTrader 5 terminal: the process is ALWAYS
+# terminal64.exe, whatever the broker. What differs is the install
+# path / server name, never the process name. Detection must
+# therefore never look for a "Doo Prime" process — it looks for
+# terminal64.exe + the broker server string in account_info().
+_TERMINAL_PROCESS = "terminal64.exe"
+# Common Doo Prime install locations (laptop, Windows). The
+# bridge script tries them in order; the first that exists wins.
+TERMINAL_PATH_CANDIDATES = [
+    r"C:\Program Files\Doo Prime MT5\terminal64.exe",
+    r"C:\Program Files (x86)\Doo Prime MT5\terminal64.exe",
+    r"C:\Program Files\MetaTrader 5\terminal64.exe",
+    r"C:\Program Files (x86)\MetaTrader 5\terminal64.exe",
+]
+_HEARTBEAT_FRESH_SECONDS = 300.0  # heartbeat older than 5 min = stale
 _RAW_URL = ("https://raw.githubusercontent.com/dalakrue/"
             "StockSystem/main/data/mt5_live.json")
 _EXIT_HORIZON_HOURS = 48.0
@@ -52,6 +68,180 @@ def snapshot_path() -> _Path:
         return _Path(env)
     return (_Path(__file__).resolve().parents[2]
             / "data" / "mt5_live.json")
+
+
+def heartbeat_path() -> _Path:
+    """Local bridge-heartbeat location. Written by the laptop
+    bridge (mt5_bridge.py) every ~30 s while MT5 is open."""
+    env = _os.environ.get("FOREX_MT5_HEARTBEAT_JSON")
+    if env:
+        return _Path(env)
+    return (_Path(__file__).resolve().parents[2]
+            / "data" / "mt5_bridge_heartbeat.json")
+
+
+def load_heartbeat():
+    """The bridge heartbeat dict, or None. Local read only.
+    Never raises. Shape (written by laptop_bridge/mt5_bridge.py):
+    {terminal_open, process, broker, server, account, login,
+     terminal_path, symbols_open[], updated_at_utc}."""
+    try:
+        path = heartbeat_path()
+        if not path.is_file() or path.stat().st_size == 0:
+            return None
+        with open(path, "r", encoding="utf-8") as fh:
+            data = _json.load(fh)
+        return data if isinstance(data, dict) else None
+    except Exception:
+        return None
+
+
+def probe_doo_bridge(bridge_url="", bridge_token="", timeout=8):
+    """Live probe of the Doo Bridge HTTP endpoint (the app's
+    existing doo_bridge_account_info route): GET ?account=1.
+    Returns a status dict, never raises, never blocks the UI
+    for more than `timeout` seconds. Call this ONLY from a
+    button click (Plan B) or an explicit refresh — never on
+    every render; normal auto-detect reads the local
+    heartbeat/snapshot files only."""
+    out = {"ok": False, "reachable": False, "terminal_open": False,
+           "broker": None, "server": None, "account": None,
+           "login": None, "positions": 0, "symbols_open": [],
+           "error": None, "checked_at_utc": None}
+    try:
+        import time as _time
+        out["checked_at_utc"] = _dt.datetime.now(
+            _dt.timezone.utc).isoformat()
+        url = str(bridge_url or "").strip()
+        if not url:
+            out["error"] = "No Doo Bridge URL configured"
+            return out
+        import urllib.request as _u
+        import urllib.parse as _up
+        full = url + ("&" if "?" in url else "?") + _up.urlencode(
+            {"account": "1"})
+        req = _u.Request(full, headers={
+            "User-Agent": "StockSystem-MT5-detect",
+            **({"Authorization": f"Bearer {bridge_token}"}
+               if bridge_token else {})})
+        with _u.urlopen(req, timeout=timeout) as resp:
+            if int(getattr(resp, "status", 200)) != 200:
+                out["error"] = f"Bridge HTTP {resp.status}"
+                return out
+            data = _json.loads(resp.read().decode("utf-8"))
+        if not isinstance(data, dict) or not data.get("ok", False):
+            out["error"] = str(data.get("message", data))[:200] \
+                if isinstance(data, dict) else "Invalid bridge reply"
+            return out
+        out["reachable"] = True
+        out["terminal_open"] = True  # a live account reply proves
+        # MT5 is open AND logged in on the laptop
+        acct = data.get("account") or {}
+        if isinstance(acct, dict):
+            out["account"] = acct.get("login") or acct.get("account")
+            out["login"] = out["account"]
+            out["broker"] = (acct.get("company") or acct.get("broker")
+                             or acct.get("server"))
+            out["server"] = acct.get("server")
+        pos = data.get("positions") or []
+        if isinstance(pos, list):
+            out["positions"] = len(pos)
+            out["symbols_open"] = sorted({str(r.get("symbol") or "")
+                for r in pos if isinstance(r, dict)
+                and r.get("symbol")})
+        out["ok"] = True
+        return out
+    except Exception as exc:  # noqa: BLE001 - status, not a crash
+        out["error"] = f"{type(exc).__name__}: {exc}"
+        return out
+
+
+def detect_terminal_status(snapshot=None, heartbeat=None, now=None):
+    """Auto-detect, file-based only (fast, no network):
+    terminal_open = heartbeat says open AND fresh (<5 min), OR
+    snapshot is fresh (<15 min). Returns a status dict the
+    section renders as one status line. Never raises.
+
+    ROOT CAUSE this fixes: the old section only knew
+    'snapshot file exists / does not exist'. Opening MT5 on
+    the laptop changes NOTHING on disk until the bridge
+    publishes a snapshot — so 'MT5 open' and 'bridge never
+    ran' looked identical (both: 'Waiting for the laptop
+    bridge'). The heartbeat file separates the two: bridge
+    running + MT5 open = heartbeat fresh; bridge not running
+    = no heartbeat at all, even if MT5 is open."""
+    if now is None:
+        now = _dt.datetime.now(_dt.timezone.utc)
+    if snapshot is None:
+        snapshot = load_snapshot()
+    if heartbeat is None:
+        heartbeat = load_heartbeat()
+    hb_ts = parse_ts((heartbeat or {}).get("updated_at_utc"))
+    hb_fresh = bool(hb_ts is not None and hb_ts is not None
+                    and (now - hb_ts).total_seconds()
+                    < _HEARTBEAT_FRESH_SECONDS)
+    snap_ts = parse_ts((snapshot or {}).get("updated_at_utc"))
+    snap_fresh = bool(snap_ts is not None
+                      and (now - snap_ts).total_seconds()
+                      < _STALE_AFTER_SECONDS)
+    terminal_open = bool(
+        (heartbeat or {}).get("terminal_open") and hb_fresh) \
+        or snap_fresh
+    broker = ((heartbeat or {}).get("broker")
+              or (snapshot or {}).get("broker")
+              or (snapshot or {}).get("server"))
+    server = ((heartbeat or {}).get("server")
+              or (snapshot or {}).get("server"))
+    account = ((heartbeat or {}).get("account")
+               or (snapshot or {}).get("account"))
+    symbols_open = list((heartbeat or {}).get("symbols_open") or [])
+    if snapshot:
+        symbols_open = sorted(set(symbols_open) | {
+            str(r.get("symbol") or "") for r in
+            (snapshot.get("open") or [])
+            if isinstance(r, dict) and r.get("symbol")})
+    return {
+        "terminal_open": terminal_open,
+        "heartbeat_present": heartbeat is not None,
+        "heartbeat_fresh": hb_fresh,
+        "heartbeat_age": snapshot_age_text(
+            {"updated_at_utc": (heartbeat or {}).get(
+                "updated_at_utc")}, now) if heartbeat else "no heartbeat",
+        "snapshot_present": snapshot is not None,
+        "snapshot_fresh": snap_fresh,
+        "snapshot_age": snapshot_age_text(snapshot, now)
+        if snapshot else "no snapshot",
+        "broker": broker, "server": server, "account": account,
+        "symbols_open": symbols_open,
+        "process": (heartbeat or {}).get("process")
+        or _TERMINAL_PROCESS,
+        "terminal_path": (heartbeat or {}).get("terminal_path"),
+    }
+
+
+def watched_ohlc(symbols, timeframe="H1", limit=1):
+    """Latest OHLC per symbol from the LOCAL candle store
+    (CandleRepository.latest/load) — the Plan B fallback when
+    no entry / no open trade is entered. No network. Returns
+    {symbol: {open, high, low, close, time} | None}. Never
+    raises; a symbol with no local candles returns None
+    (shown as '—', never invented)."""
+    out = {}
+    try:
+        from core.data.candle_repository import CandleRepository
+        repo = CandleRepository()
+    except Exception:
+        repo = None
+    for sym in dict.fromkeys(str(s or "").upper()
+                             for s in (symbols or []) if s):
+        row = None
+        if repo is not None:
+            try:
+                row = repo.latest(sym, timeframe)
+            except Exception:
+                row = None
+        out[sym] = row
+    return out
 
 
 def parse_ts(value):

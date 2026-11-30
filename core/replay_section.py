@@ -3,8 +3,9 @@ Twelve Data route, user order 2026-11-27).
 
 A dashboard section at the bottom, immediately before History.
 Pick a date, pick one of that date's check times, press
-Calculate: the app loads that slot's candles (H1 / M15 / M5,
-28 symbols) FROM THE TWELVE DATA API — the window ending at
+Calculate: the app loads that slot's M5 candles (28 symbols)
+FROM THE TWELVE DATA API and derives M15 (3 x M5) and H1
+(12 x M5) from them in the calculating step — the window ending at
 that slot, fetched at click time — and runs a RAW, STATELESS
 calculation on those candles: the month cycle's own equations
 on a fresh, empty form. No walked memory and no local candle
@@ -17,26 +18,38 @@ processed lists, read-only) is shown next to the fresh result
 with a MATCH / DIFFERENT verdict. The recorded result never
 feeds the calculation.
 
-Two results per slot:
+Two results per slot (the user picks which to run — CHECK,
+PRECHECK, or BOTH — with a radio in the section, default
+CHECK; only the chosen side is calculated):
 - CHECK: the full signal (symbol, side, entry, TP, SL) the
   equations produce for that slot, plus the runner-up /
   closest near-miss from the same read.
 - PRECHECK (check - 15 min): the same raw calculation on the
-  data as it stood 15 minutes before the check — only candles
-  completed by then. A precheck never waits for the entry
-  candle (user rule 2026-11-26): it is judged on the H1 sig
-  bar (completed by check - 30) and the history before it,
-  with the entry candle synthesized from the signal close —
-  the same method as the proven true-precheck walk.
+  data as it stood 15 minutes before the check — H1/M15/M5
+  all loaded from Twelve ending at the cutoff, the 32-bar
+  M15 window ending at the entry bar, the same 28/28 gate,
+  the same stateless panel evaluation, and the same
+  second-best / near-miss ranking as CHECK. A precheck never
+  waits for the entry candle (user rule 2026-11-26): it is
+  judged on the H1 sig bar (completed by check - 30) and the
+  history before it, with the entry candle synthesized flat
+  at the last completed M15 close — the same method as the
+  proven true-precheck walk.
+Every displayed pick, second-best and near-miss carries TP
+and SL (price + pips): dealt picks use their own tp/sl pips;
+second-best / near-miss use the cycle's FIXED_SL (default
+30) with TP = 3 x SL (90 pips).
 
 State safety: the evaluation runs on a temporary form file;
 the real walk ledgers are never stepped or written, and the
 GitHub save-back is disabled for the duration. The comparison
 lookup reads the ledger only.
 Gate: 28/28 or DATA ERROR, both sides — never a guessed
-signal. Data basis is labelled "Twelve Data" (or
-"assembled-from-M5 data" where an M15 bar had to be assembled
-from Twelve M5 bars, gaps only, real M15 always wins).
+signal. Data basis is labelled "assembled-from-M5 data":
+only M5 (5-min) OHLC is loaded from Twelve (user order
+2026-11-30, to cut time and API use); M15 (3 x M5) and H1
+(12 x M5) are derived from the loaded M5 bars in the
+calculating step, never fetched separately.
 """
 from __future__ import annotations
 
@@ -94,17 +107,22 @@ def slots_for_date(d: _dt.date):
 
 
 # ------------------------------------------------------------------
-# Twelve Data window loader (user order 2026-11-27)
+# Twelve Data window loader (user order 2026-11-27;
+# M5-only load, user order 2026-11-30)
 #
-# On Calculate, the slot's candles are fetched from the Twelve
-# Data API for the exact window the calculation consumes:
-# H1 ending at the entry hour, M15 and M5 ending at the entry
-# bar. Keys come from the app's own key pool (session state /
-# Streamlit secrets / vault), rotated per request under the
-# pool's per-minute limits. Frames are normalized to exactly
-# the shapes the evaluators already consume. Results are
-# cached per (symbol, timeframe, window end) for the life of
-# the app process, so re-clicking a slot costs no credits.
+# On Calculate, ONLY the slot's M5 (5-min) candles are
+# fetched from the Twelve Data API — one M5 request per
+# symbol, for the exact window the calculation consumes.
+# M15 (3 x M5) and H1 (12 x M5) are DERIVED from those M5
+# bars in the calculating step (see _derive_frames below),
+# never fetched separately: this cuts the Twelve calls to
+# one third and the wait to one load. Keys come from the
+# app's own key pool (session state / Streamlit secrets /
+# vault), rotated per request under the pool's per-minute
+# limits. Frames are normalized to exactly the shapes the
+# evaluators already consume. Results are cached per
+# (symbol, timeframe, window end) for the life of the app
+# process, so re-clicking a slot costs no credits.
 # ------------------------------------------------------------------
 
 _TWELVE_URL = "https://api.twelvedata.com/time_series"
@@ -474,6 +492,173 @@ def _pick_view(r):
                            f"T{tp:.5f},S{sl:.5f}")}
 
 
+def _fixed_sl_pips(mod) -> float:
+    """The cycle's FIXED_SL (default 30 pips); TP is 3 x SL."""
+    try:
+        return float(getattr(mod, "FIXED_SL", 30))
+    except Exception:
+        return 30.0
+
+
+def _tp_sl_px(sym: str, direction: str, entry: float, mod):
+    """(tp_px, sl_px, tp_pips, sl_pips) for a row that carries
+    no tp/sl of its own: FIXED_SL with TP = 3 x SL."""
+    pip = _pip_of(sym)
+    sgn = 1 if direction == "BUY" else -1
+    sl_pips = _fixed_sl_pips(mod)
+    tp_pips = 3.0 * sl_pips
+    return (float(entry) + sgn * tp_pips * pip,
+            float(entry) - sgn * sl_pips * pip,
+            tp_pips, sl_pips)
+
+
+def _second_best_view(r, mod, book: str) -> dict:
+    """TP/SL view of a runner-up candidate row (same fields
+    as _pick_view, plus the ranking book). Second-best rows
+    carry no tp/sl pips, so FIXED_SL / TP = 3 x SL applies."""
+    direction = "BUY" if r["side"] > 0 else "SELL"
+    entry = float(r["entry_px"])
+    tp, sl, tp_pips, sl_pips = _tp_sl_px(
+        r["sym"], direction, entry, mod)
+    return {"symbol": r["sym"], "direction": direction,
+            "entry_px": entry, "book": book,
+            "sMC": float(r["sMC"]), "score": float(r["score"]),
+            "pos_adj": float(r["pos_adj"]),
+            "tp_pips": tp_pips, "sl_pips": sl_pips,
+            "tp_px": tp, "sl_px": sl,
+            "status": "met the entry condition in this "
+                      "read; not dealt (runner-up)",
+            "tp_sl_line": (f"TP {tp:.5f} ({tp_pips:.0f} pips) "
+                           f"· SL {sl:.5f} ({sl_pips:.0f} pips)")}
+
+
+def _near_miss_view(nm: dict, mod) -> dict:
+    """TP/SL view of a near-miss (same FIXED_SL rule)."""
+    entry = float(nm["entry_px"])
+    tp, sl, tp_pips, sl_pips = _tp_sl_px(
+        nm["symbol"], nm["direction"], entry, mod)
+    return {"symbol": nm["symbol"],
+            "direction": nm["direction"], "entry_px": entry,
+            "tp_pips": tp_pips, "sl_pips": sl_pips,
+            "tp_px": tp, "sl_px": sl,
+            "status": (f"nearly met it — band position "
+                       f"{nm['pos_adj']:.3f}, "
+                       f"{nm['dist']:.3f} outside the band "
+                       f"[{nm['band'][0]}, {nm['band'][1]}]"),
+            "tp_sl_line": (f"TP {tp:.5f} ({tp_pips:.0f} pips) "
+                           f"· SL {sl:.5f} ({sl_pips:.0f} pips)")}
+
+
+def _finish_side(mod, month, frames, bars, slot, dealt):
+    """Picks + second-best + near-miss for one side, from a
+    stateless evaluation already run on that side's frames.
+    Shared by CHECK and PRECHECK so both sides rank and
+    display identically."""
+    picks = [_pick_view(r) for r in dealt]
+    dealt_keys = {(p["symbol"], p["direction"]) for p in picks}
+    second = None
+    for book, r in _candidate_rows(mod, frames, bars, slot):
+        key = (r["sym"], "BUY" if r["side"] > 0 else "SELL")
+        if key in dealt_keys:
+            continue
+        second = _second_best_view(r, mod, book)
+        break
+    near = None
+    if second is None:
+        nm = _near_miss(mod, bars, slot, dealt_keys)
+        if nm is not None:
+            near = _near_miss_view(nm, mod)
+    return {"status": "OK" if picks else "NO SIGNAL",
+            "picks": picks, "second_best": second,
+            "near_miss": near}
+
+
+def _synthesise_entry_bar(m15_frame, slot):
+    """The proven true-precheck synthesis: the entry bar
+    (slot - 15 min) flat at the last completed M15 close.
+    Returns (frame, True) with the synthesized bar appended,
+    or (frame, False) when there is no completed bar to
+    synthesize from. The synthesized bar is never a real
+    candle — it only lets the evaluation index the entry
+    bar, exactly as the true-precheck walk does."""
+    if m15_frame is None or not len(m15_frame):
+        return m15_frame, False
+    entry_bar = pd.Timestamp(slot) - pd.Timedelta(minutes=15)
+    if entry_bar in m15_frame.index:
+        return m15_frame, True
+    row = m15_frame.iloc[[-1]].copy()
+    last_close = float(row["Close"].iloc[0])
+    row.index = pd.DatetimeIndex([entry_bar])
+    for col in ("Open", "High", "Low", "Close"):
+        if col in row.columns:
+            row[col] = last_close
+    if "Datetime" in row.columns:
+        row["Datetime"] = entry_bar
+    out = pd.concat([m15_frame, row]).sort_index(kind="stable")
+    return out, True
+
+
+def _derive_tf_from_m5(m5_frame, minutes: int):
+    """Aggregate one symbol's M5 bars into a coarser
+    timeframe (M15 = 3 x M5, H1 = 12 x M5): open = first
+    open, high = max, low = min, close = last close,
+    volume = sum, grouped by the period start. A group is
+    kept only when it is complete (all M5 bars present),
+    except the most recent group, which may be the
+    in-progress bar — exactly what Twelve returns for the
+    latest bar. Returns a frame in the evaluators' shape
+    (OHLC + Datetime, index = bar start), or None."""
+    if m5_frame is None or not len(m5_frame):
+        return None
+    expected = minutes // 5
+    work = m5_frame.copy()
+    work["_grp"] = pd.DatetimeIndex(work.index).floor(
+        f"{minutes}min")
+    grouped = work.groupby("_grp").agg(
+        Open=("Open", "first"), High=("High", "max"),
+        Low=("Low", "min"), Close=("Close", "last"),
+        _n=("Open", "size"),
+        **({"Volume": ("Volume", "sum")}
+           if "Volume" in work.columns else {}))
+    if grouped.empty:
+        return None
+    last_grp = grouped.index.max()
+    keep = (grouped["_n"] == expected) | (
+        grouped.index == last_grp)
+    grouped = grouped[keep].drop(columns=["_n"])
+    grouped.index = pd.DatetimeIndex(grouped.index)
+    grouped = grouped.assign(Datetime=grouped.index)
+    return grouped.sort_index()
+
+
+def _derive_frames(m5_frames, h1_end, m15_end,
+                   h1_close_by=None):
+    """Derive H1 and M15 frames for every symbol from the
+    loaded M5 frames, in the calculating step (user order
+    2026-11-30: M5-only load). H1 bars start at or before
+    h1_end (and, when h1_close_by is given, only bars that
+    CLOSE by it — the precheck rule); M15 bars start at or
+    before m15_end. Returns (h1_frames, m15_frames); a
+    symbol with no derivable bars is absent from both."""
+    h1_frames, m15_frames = {}, {}
+    for sym, m5 in (m5_frames or {}).items():
+        h1 = _derive_tf_from_m5(m5, 60)
+        if h1 is not None:
+            h1 = h1.loc[:h1_end]
+            if h1_close_by is not None:
+                keep = h1.index + pd.Timedelta(
+                    minutes=60) <= pd.Timestamp(h1_close_by)
+                h1 = h1[keep]
+            if len(h1):
+                h1_frames[sym] = h1
+        m15 = _derive_tf_from_m5(m5, 15)
+        if m15 is not None:
+            m15 = m15.loc[:m15_end]
+            if len(m15):
+                m15_frames[sym] = m15
+    return h1_frames, m15_frames
+
+
 # ------------------------------------------------------------------
 # CHECK side — raw calculation on Twelve Data candles for the slot
 # ------------------------------------------------------------------
@@ -491,135 +676,148 @@ def replay_check(month: int, slot, state=None) -> dict:
         return {"status": "DATA ERROR",
                 "missing": f"Twelve Data key pool unavailable: "
                            f"{exc}",
-                "basis": "twelve"}
+                "basis": "assembled"}
     errors: list = []
-    frames = _twelve_frames(pool, symbols, "H1", ent, errors)
+    # M5-ONLY load (user order 2026-11-30): one M5 request
+    # per symbol, ending at the entry bar. H1 and M15 are
+    # derived from those M5 bars in the calculating step
+    # below — H1 and M15 are never fetched separately.
+    m5_frames = _twelve_frames(pool, symbols, "M5", entry_bar,
+                               errors)
+    frames, m15_frames = _derive_frames(
+        m5_frames, h1_end=ent, m15_end=entry_bar)
+    basis = "assembled"
     h1_missing = [s for s in symbols
                   if s not in frames or sig not in frames[s].index
                   or ent not in frames[s].index]
     if h1_missing:
         note = f"; {errors[0]}" if errors else ""
         return {"status": "DATA ERROR",
-                "missing": (f"H1 sig/entry candles from Twelve "
-                            f"Data for {len(h1_missing)} symbols: "
+                "missing": (f"H1 sig/entry candles (derived "
+                            f"from Twelve M5) for "
+                            f"{len(h1_missing)} symbols: "
                             f"{', '.join(h1_missing)}{note}"),
-                "basis": "twelve"}
+                "basis": basis}
 
-    m15_frames = _twelve_frames(pool, symbols, "M15", entry_bar,
-                                errors)
-    m5_frames = _twelve_frames(pool, symbols, "M5", entry_bar,
-                               errors)
-    basis = "twelve"
     bars = _m15_bars(mod, m15_frames)
     _ok, m15_missing = _window_ok(bars, slot)
     absent = [s for s in symbols if s not in bars]
     bad = sorted(set(m15_missing) | set(absent))
     if bad:
-        # Gaps only: assemble the missing M15 window bars from
-        # the Twelve M5 bars; real M15 always wins.
-        for sym in bad:
-            filled, n_asm = _assemble_m15_from_twelve_m5(
-                m15_frames.get(sym), m5_frames.get(sym), slot)
-            if n_asm:
-                m15_frames[sym] = filled
-                basis = "assembled"
-        bars = _m15_bars(mod, m15_frames)
-        _ok, m15_missing = _window_ok(bars, slot)
-        absent = [s for s in symbols if s not in bars]
-        bad = sorted(set(m15_missing) | set(absent))
-    if bad:
         note = f"; {errors[0]}" if errors else ""
         return {"status": "DATA ERROR",
-                "missing": (f"M15 entry bar / 32-bar window from "
-                            f"Twelve Data for {len(bad)} symbols: "
+                "missing": (f"M15 entry bar / 32-bar window "
+                            f"(derived from Twelve M5) for "
+                            f"{len(bad)} symbols: "
                             f"{', '.join(bad)}{note}"),
-                "basis": "twelve"}
+                "basis": basis}
 
     dealt = _stateless_entries(mod, month, frames, slot,
                                m15_frames=m15_frames,
                                m5_frames=m5_frames)
-    picks = [_pick_view(r) for r in dealt]
-    dealt_keys = {(p["symbol"], p["direction"]) for p in picks}
-
-    second = None
-    for book, r in _candidate_rows(mod, frames, bars, slot):
-        key = (r["sym"], "BUY" if r["side"] > 0 else "SELL")
-        if key in dealt_keys:
-            continue
-        second = {"symbol": r["sym"], "direction": key[1],
-                  "entry_px": float(r["entry_px"]),
-                  "book": book, "sMC": float(r["sMC"]),
-                  "score": float(r["score"]),
-                  "pos_adj": float(r["pos_adj"]),
-                  "status": "met the entry condition in this "
-                            "read; not dealt (runner-up)"}
-        break
-    near = None
-    if second is None:
-        nm = _near_miss(mod, bars, slot, dealt_keys)
-        if nm is not None:
-            near = {"symbol": nm["symbol"],
-                    "direction": nm["direction"],
-                    "entry_px": nm["entry_px"],
-                    "status": (f"nearly met it — band position "
-                               f"{nm['pos_adj']:.3f}, "
-                               f"{nm['dist']:.3f} outside the band "
-                               f"[{nm['band'][0]}, {nm['band'][1]}]")}
-    return {"status": "OK" if picks else "NO SIGNAL",
-            "picks": picks, "second_best": second,
-            "near_miss": near, "basis": basis}
+    out = _finish_side(mod, month, frames, bars, slot, dealt)
+    out["basis"] = basis
+    return out
 
 
 # ------------------------------------------------------------------
-# PRECHECK side — Twelve H1 as of check - 15 min
+# PRECHECK side — M5-only load, window ends check - 15 min
 # ------------------------------------------------------------------
 
 def replay_precheck(month: int, slot, state=None) -> dict:
-    """Precheck inputs at the cutoff (check - 15 min): the H1
-    sig frame — the sig bar completes by check - 30 — and the
-    history before it, loaded from Twelve Data. Only candles
-    COMPLETED by the cutoff count. The entry candle is NOT
-    required: a precheck never waits for it (user rule
-    2026-11-26); the combined evaluation synthesizes it from
-    the signal close, exactly as in the proven true-precheck
-    walk."""
+    """Precheck inputs at the cutoff (check - 15 min), run
+    FULLY like the check side. M5-ONLY load (user order
+    2026-11-30): the M5 window ends at check - 15 min — the
+    last M5 bar closes at the cutoff — and M15 (3 x M5) and
+    H1 (12 x M5) are derived from those M5 bars in the
+    calculating step, never fetched separately. The same
+    28/28 gate, the same 32-bar M15 window ending at the
+    entry bar, the same stateless panel evaluation, and the
+    same second-best / near-miss ranking as CHECK. Only
+    candles COMPLETED by the cutoff count — the proven
+    true-precheck cuts (twelve_memory _precheck_frames):
+    H1 bars closing by the cutoff (the sig bar completes by
+    check - 30 and is required), M15 bars closing by
+    check - 30, M5 bars closing by check - 20. The entry
+    candle (check - 15) is calculated from that window:
+    the 15-min entry bar is SYNTHESIZED flat at the last
+    completed M15 close, exactly as in the proven
+    true-precheck walk — no M5 bar closing after the cutoff
+    ever reaches the evaluation. The bar starting AT the
+    cutoff is never required."""
     system, mod = _month_module(month)
     symbols = list(mod.SYMBOLS)
     slot = pd.Timestamp(slot)
     cutoff = slot - pd.Timedelta(minutes=15)
     sig = slot - pd.Timedelta(hours=1, minutes=30)
+    ent = slot - pd.Timedelta(minutes=30)
+    m15_cut = slot - pd.Timedelta(minutes=30)
+    m5_cut = slot - pd.Timedelta(minutes=20)
     try:
         pool = _twelve_pool(state)
     except Exception as exc:
         return {"status": "DATA ERROR",
                 "missing": f"Twelve Data key pool unavailable: "
-                           f"{exc}"}
+                           f"{exc}",
+                "basis": "assembled"}
     errors: list = []
-    full = _twelve_frames(pool, symbols, "H1", sig, errors)
-    h1 = {}
-    for sym, f in full.items():
-        keep = f.index + pd.Timedelta(minutes=60) <= cutoff
-        h1[sym] = f[keep]
+    # M5-ONLY load (user order 2026-11-30): the M5 window
+    # ends at check - 15 min — the last M5 bar (starting
+    # check - 20) closes exactly at the cutoff. H1 and M15
+    # are derived from those M5 bars in the calculating step
+    # below, never fetched separately.
+    m5_frames = _twelve_frames(pool, symbols, "M5", m5_cut,
+                               errors)
+    h1, m15_frames = _derive_frames(
+        m5_frames, h1_end=sig, m15_end=m15_cut,
+        h1_close_by=cutoff)
+    basis = "assembled"
     h1_missing = [s for s in symbols
                   if s not in h1 or sig not in h1[s].index]
     if h1_missing:
         note = f"; {errors[0]}" if errors else ""
         return {"status": "DATA ERROR",
                 "missing": (
-                    f"H1 sig bar {sig} UTC from Twelve Data "
-                    f"missing for {len(h1_missing)} symbols: "
-                    f"{', '.join(h1_missing)}{note}")}
+                    f"H1 sig bar {sig} UTC (derived from "
+                    f"Twelve M5) missing for "
+                    f"{len(h1_missing)} symbols: "
+                    f"{', '.join(h1_missing)}{note}"),
+                "basis": basis}
 
-    # Evaluate statelessly on the cutoff-truncated H1 frames
-    # via the combined path (m15_frames=None): the entry
-    # candle is synthesized from the signal close.
-    dealt = _stateless_entries(mod, month, h1, slot)
-    # Same pick view as the check side (user order 2026-11-28
-    # consistency: every displayed pick carries TP/SL) — the
-    # extra keys are additive; the calculation is unchanged.
-    picks = [_pick_view(r) for r in dealt]
-    return {"status": "OK" if picks else "NO SIGNAL",
-            "picks": picks}
+    # The M5 frames end at check - 20, so the entry bar
+    # itself can never be assembled from after-cutoff data
+    # — it is synthesized below instead.
+    # Synthesize the entry bar (check - 15) flat at the last
+    # completed M15 close — the proven true-precheck method.
+    for sym in symbols:
+        if sym not in m15_frames:
+            continue
+        filled, ok = _synthesise_entry_bar(m15_frames[sym],
+                                           slot)
+        if ok:
+            m15_frames[sym] = filled
+    bars = _m15_bars(mod, m15_frames)
+    _ok, m15_missing = _window_ok(bars, slot)
+    absent = [s for s in symbols if s not in bars]
+    bad = sorted(set(m15_missing) | set(absent))
+    if bad:
+        note = f"; {errors[0]}" if errors else ""
+        return {"status": "DATA ERROR",
+                "missing": (f"M15 entry bar / 32-bar window "
+                            f"(derived from Twelve M5) for "
+                            f"{len(bad)} symbols: "
+                            f"{', '.join(bad)}{note}"),
+                "basis": basis}
+
+    # Stateless panel evaluation on the cutoff frames, at
+    # the check slot — the same call the check side makes,
+    # with the entry candle synthesized, never waited for.
+    dealt = _stateless_entries(mod, month, h1, slot,
+                               m15_frames=m15_frames,
+                               m5_frames=m5_frames)
+    out = _finish_side(mod, month, h1, bars, slot, dealt)
+    out["basis"] = basis
+    return out
 
 
 # ------------------------------------------------------------------
@@ -748,17 +946,42 @@ def _compare(check: dict, past: dict) -> str:
             f"{calc['direction']} @ {calc['entry_px']:.5f}.")
 
 
-def replay_slot(d: _dt.date, slot, state=None) -> dict:
-    check = replay_check(d.month, slot, state=state)
-    precheck = replay_precheck(d.month, slot, state=state)
+def _not_run() -> dict:
+    """Placeholder for a side the user did not choose to run."""
+    return {"status": "NOT RUN", "picks": [],
+            "second_best": None, "near_miss": None,
+            "basis": ""}
+
+
+def replay_slot(d: _dt.date, slot, state=None,
+                mode: str = "CHECK") -> dict:
+    """Run only the side(s) the user chose: CHECK, PRECHECK,
+    or BOTH (default CHECK). The unchosen side is NOT RUN —
+    no Twelve calls are made for it. Compare-to-past uses
+    the chosen side (CHECK for CHECK/BOTH, PRECHECK for
+    PRECHECK); BOTH also carries the precheck comparison."""
+    mode = str(mode or "CHECK").upper()
+    if mode not in ("CHECK", "PRECHECK", "BOTH"):
+        mode = "CHECK"
+    check = (replay_check(d.month, slot, state=state)
+             if mode in ("CHECK", "BOTH") else _not_run())
+    precheck = (replay_precheck(d.month, slot, state=state)
+                if mode in ("PRECHECK", "BOTH") else _not_run())
     _system, mod = _month_module(d.month)
     past = _recorded_past(mod, slot)
-    return {"date": str(d), "slot": str(slot),
-            "month": int(d.month),
-            "recorded_at_utc": _dt.datetime.now(
-                _dt.timezone.utc).isoformat(),
-            "check": check, "precheck": precheck,
-            "past": past, "compare": _compare(check, past)}
+    primary = check if mode in ("CHECK", "BOTH") else precheck
+    out = {"date": str(d), "slot": str(slot),
+           "month": int(d.month), "mode": mode,
+           "recorded_at_utc": _dt.datetime.now(
+               _dt.timezone.utc).isoformat(),
+           "check": check, "precheck": precheck,
+           "past": past,
+           "compare_side": ("CHECK" if mode in ("CHECK", "BOTH")
+                            else "PRECHECK"),
+           "compare": _compare(primary, past)}
+    if mode == "BOTH":
+        out["compare_precheck"] = _compare(precheck, past)
+    return out
 
 
 # ------------------------------------------------------------------
@@ -776,6 +999,51 @@ def _default_replay_date():
     while d.weekday() >= 5:  # Sat/Sun -> back to Friday
         d -= _dt.timedelta(days=1)
     return d
+
+
+def _render_side(st, title: str, side: dict,
+                 big_entry: bool = False):
+    """Display one replay side: picks, second-best and
+    near-miss — every one of them with TP and SL."""
+    st.markdown(f"**{title}**")
+    if side.get("status") == "NOT RUN":
+        return
+    if side["status"] == "DATA ERROR":
+        st.error(f"DATA ERROR — {side.get('missing', '')}")
+        return
+    if side["status"] == "NO SIGNAL":
+        st.markdown("**NO SIGNAL** — no symbol met the entry "
+                    "condition in this read.")
+    else:
+        for p in side["picks"]:
+            if big_entry:
+                st.markdown(
+                    f"<div style='font-size:22px;font-weight:800;"
+                    f"margin:4px 0;'>{p['entry_line']}</div>",
+                    unsafe_allow_html=True)
+            st.markdown(
+                f"{p['symbol']} {p['direction']} @ "
+                f"{p['entry_px']:.5f} · TP {p['tp_px']:.5f} "
+                f"({p['tp_pips']:.0f} pips) · SL {p['sl_px']:.5f} "
+                f"({p['sl_pips']:.0f} pips) · "
+                f"{_moved_text_rp(p['symbol'], p['direction'], p['entry_px'])}")
+    if side.get("second_best"):
+        s = side["second_best"]
+        st.markdown(
+            f"Second best: **{s['symbol']} {s['direction']} @ "
+            f"{s['entry_px']:.5f}** — {s['status']} "
+            f"({s['book']} book, sMC {s['sMC']:.4f}, "
+            f"score {s['score']:.4f}) · "
+            f"{s.get('tp_sl_line', '')}")
+    elif side.get("near_miss"):
+        n = side["near_miss"]
+        st.markdown(
+            f"Closest near-miss: **{n['symbol']} "
+            f"{n['direction']} @ {n['entry_px']:.5f}** — "
+            f"{n['status']} · {n.get('tp_sl_line', '')}")
+    lbl = _basis_label(side.get("basis", ""))
+    if lbl:
+        st.caption(f"Data basis: {lbl}")
 
 
 def render_replay_section(st):
@@ -802,6 +1070,14 @@ def render_replay_section(st):
     labels = [lbl for _ts, lbl in slots]
     choice = st.selectbox("Check time", labels, key="replay_slot")
     slot = dict((lbl, ts) for ts, lbl in slots)[choice]
+    # Side to calculate (user order 2026-11-30): CHECK,
+    # PRECHECK, or BOTH. Default CHECK. Only the chosen
+    # side(s) are calculated on Calculate; the choice lives
+    # in session state via the widget key.
+    side_choice = st.radio(
+        "Side to calculate",
+        ["CHECK", "PRECHECK", "BOTH"],
+        index=0, key="replay_side", horizontal=True)
 
     if st.button("Calculate", key="replay_calc"):
         with st.spinner("Calculating — loading this slot's "
@@ -809,59 +1085,43 @@ def render_replay_section(st):
                         "the raw calculation…"):
             try:
                 st.session_state["replay_result"] = replay_slot(
-                    d, slot, state=st.session_state)
+                    d, slot, state=st.session_state,
+                    mode=side_choice)
             except Exception as exc:
                 st.session_state["replay_result"] = {
                     "date": str(d), "slot": str(slot),
+                    "mode": side_choice,
                     "check": {"status": "DATA ERROR",
                               "missing": f"calculation failed: "
                                          f"{type(exc).__name__}: "
-                                         f"{exc}"},
+                                         f"{exc}",
+                              "picks": [], "second_best": None,
+                              "near_miss": None, "basis": ""},
                     "precheck": {"status": "DATA ERROR",
-                                 "missing": "not run"}}
+                                 "missing": "not run",
+                                 "picks": [], "second_best": None,
+                                 "near_miss": None, "basis": ""}}
     res = st.session_state.get("replay_result")
     if not res or res.get("slot") != str(slot) \
             or res.get("date") != str(d):
         return
+    if res.get("mode") and res["mode"] != side_choice:
+        st.caption(f"Side changed to {side_choice} — press "
+                   f"Calculate to run it.")
+        return
 
-    chk = res["check"]
-    st.markdown("**CHECK**")
-    if chk["status"] == "DATA ERROR":
-        st.error(f"DATA ERROR — {chk.get('missing', '')}")
-    elif chk["status"] == "NO SIGNAL":
-        st.markdown("**NO SIGNAL** — no symbol met the entry "
-                    "condition in this read.")
-    else:
-        for p in chk["picks"]:
-            st.markdown(
-                f"<div style='font-size:22px;font-weight:800;"
-                f"margin:4px 0;'>{p['entry_line']}</div>",
-                unsafe_allow_html=True)
-            st.markdown(
-                f"{p['symbol']} {p['direction']} @ "
-                f"{p['entry_px']:.5f} · TP {p['tp_px']:.5f} "
-                f"({p['tp_pips']:.0f} pips) · SL {p['sl_px']:.5f} "
-                f"({p['sl_pips']:.0f} pips) · "
-                f"{_moved_text_rp(p['symbol'], p['direction'], p['entry_px'])}")
-    if chk.get("second_best"):
-        s = chk["second_best"]
-        st.markdown(
-            f"Second best: **{s['symbol']} {s['direction']} @ "
-            f"{s['entry_px']:.5f}** — {s['status']} "
-            f"({s['book']} book, sMC {s['sMC']:.4f}, "
-            f"score {s['score']:.4f})")
-    elif chk.get("near_miss"):
-        n = chk["near_miss"]
-        st.markdown(
-            f"Closest near-miss: **{n['symbol']} "
-            f"{n['direction']} @ {n['entry_px']:.5f}** — "
-            f"{n['status']}")
-    lbl = _basis_label(chk.get("basis", ""))
-    if lbl:
-        st.caption(f"Data basis: {lbl}")
+    if side_choice in ("CHECK", "BOTH"):
+        _render_side(st, "CHECK", res["check"],
+                     big_entry=True)
+    if side_choice in ("PRECHECK", "BOTH"):
+        _render_side(st, "PRECHECK (check − 15 min)",
+                     res["precheck"])
 
     past = res.get("past") or {"kind": "none"}
-    st.markdown("**COMPARE TO PAST**")
+    compare_side = res.get("compare_side", "CHECK")
+    primary = (res["check"] if compare_side == "CHECK"
+               else res["precheck"])
+    st.markdown(f"**COMPARE TO PAST ({compare_side})**")
     _hist_note = (" (from the historical archive)"
                   if past.get("source") == "hist" else "")
     if past["kind"] == "pick":
@@ -898,7 +1158,7 @@ def render_replay_section(st):
                 _chips.append(
                     f"<span style='{_chip_css}background:#ea580c;'>"
                     f"⚠️ DIFFERENT</span>")
-            _calc0 = (chk.get("picks") or [None])[0]
+            _calc0 = (primary.get("picks") or [None])[0]
             if _calc0:
                 _chips.append(
                     f"<span style='{_chip_css}background:#2563eb;'>"
@@ -939,16 +1199,9 @@ def render_replay_section(st):
         if res.get("narration_reason"):
             st.caption(f"🧾 {res['narration_reason']}")
 
-    pre = res["precheck"]
-    st.markdown("**PRECHECK (check − 15 min)**")
-    if pre["status"] == "DATA ERROR":
-        st.error(f"DATA ERROR — {pre.get('missing', '')}")
-    elif pre["status"] == "NO SIGNAL":
-        st.markdown("**NO SIGNAL**")
-    else:
-        for p in pre["picks"]:
-            st.markdown(
-                f"**{p['symbol']} {p['direction']} @ "
-                f"{p['entry_px']:.5f}** · TP {p['tp_px']:.5f} "
-                f"· SL {p['sl_px']:.5f} · "
-                f"{_moved_text_rp(p['symbol'], p['direction'], p['entry_px'])}")
+    # BOTH: the precheck comparison too (the CHECK one is
+    # shown above, under COMPARE TO PAST (CHECK)).
+    if res.get("mode") == "BOTH" and res.get(
+            "compare_precheck"):
+        st.markdown("**COMPARE TO PAST (PRECHECK)**")
+        st.markdown(res["compare_precheck"])

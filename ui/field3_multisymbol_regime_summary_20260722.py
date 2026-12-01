@@ -12732,6 +12732,15 @@ def _manual_check_calculate(month, slot, state=None):
                 replace=False)
     except Exception:
         pass
+    # FIX Dec 1: publish Section 1 to the ONE shared
+    # signal bus — same signal Replay shows.
+    try:
+        from core.shared_signal_20261201 import (
+            publish_signal as _pub_s1)
+        _pub_s1(state, "check", chk, slot, slot.date(),
+                "manual-check")
+    except Exception:
+        pass
     return {"slot": slot, "check": chk, "past": past,
             "compare": compare, "method": method,
             "verification": verification}
@@ -12810,6 +12819,15 @@ def _manual_precheck_calculate(month, slot, state=None):
                 pass
     except Exception:
         pass
+    # FIX Dec 1: publish Section 2 to the ONE shared
+    # signal bus — same signal Replay shows.
+    try:
+        from core.shared_signal_20261201 import (
+            publish_signal as _pub_s2)
+        _pub_s2(state, "precheck", pre, slot, slot.date(),
+                "manual-precheck")
+    except Exception:
+        pass
     return {"slot": slot, "precheck": pre, "past": past,
             "compare": _manual_precheck_compare_text(pre, past)}
 
@@ -12824,6 +12842,22 @@ def _render_manual_result_block(st, result, kind):
     past = result["past"]
     st.markdown("**CALCULATED CHECK**" if kind == "check"
                 else "**CALCULATED PRECHECK**")
+    # FIX Dec 1: BIG coloured card (entry 32px, TP green /
+    # SL red 20px) at the top of every manual result.
+    try:
+        from core.shared_signal_20261201 import (
+            big_signal_card_html as _card_m)
+        _res_m = result.get("check" if kind == "check"
+                            else "precheck") or {}
+        _pk_m = (_res_m.get("picks") or [None])[0]
+        if _pk_m:
+            st.markdown(_card_m(
+                _pk_m, _res_m.get("second_best"),
+                "CALCULATED CHECK" if kind == "check"
+                else "CALCULATED PRECHECK"),
+                unsafe_allow_html=True)
+    except Exception:
+        pass
     if res.get("status") == "DATA ERROR":
         st.error(f"DATA ERROR — {res.get('missing', '')}")
     elif res.get("status") == "NO SIGNAL" \
@@ -13062,10 +13096,13 @@ def _render_combined_signals_table(st, state, month):
     2026-11-27). Returns the live payload (or None)."""
     payload = _render_combined_signals_table_live(st, state,
                                                   month)
+    # FIX Dec 1: a failed Section 1 Calculate must SAY so,
+    # never vanish silently.
     try:
         _render_manual_check_calculate(st, state, month)
-    except Exception:
-        pass
+    except Exception as _s1_exc:
+        st.error(f"Section 1 Calculate failed: "
+                 f"{type(_s1_exc).__name__}: {_s1_exc}")
     return payload
 
 
@@ -14246,13 +14283,16 @@ def render_multisymbol_regime_summary(
             _render_canon(st, _feed)
     except Exception:
         _feed = None
+    # FIX Dec 1: the canonical feed is a DISPLAY CACHE
+    # only — it must NEVER hide the live calculation.
+    # Sections 1/2 always render their own live signal
+    # below the chain panel, so a stale/empty feed can
+    # never blank the dashboard at check time.
     if (_active_month is not None and _feed is not None
             and _active_month == _cur_month
             and int(_feed.get("month", 0)) == _cur_month):
-        payload = None
         st.caption("REAL signal above — from the chain, updated hourly.")
-    else:
-        payload = _panel["render"](st, state)
+    payload = _panel["render"](st, state)
 
     # Downloads sit BELOW the signals table (full-width, mobile-friendly).
     if payload is not None:
@@ -14282,11 +14322,11 @@ def render_multisymbol_regime_summary(
             # canonical feed panel above (user order
             # 2026-11-22) — the app's own possible-read is
             # retired for that month.
-            if not (_feed is not None
-                    and _active_month == _cur_month):
-                _render_precheck_possible(st, state, _active_month)
-    except Exception:
-        pass
+            # FIX Dec 1: precheck always renders too.
+            _render_precheck_possible(st, state, _active_month)
+    except Exception as _pc_exc:
+        st.error(f"Precheck section failed: "
+                 f"{type(_pc_exc).__name__}: {_pc_exc}")
 
     # Today's precheck signals -- all-day CARDS under the precheck
     # section (user order 2026-11-16): every precheck run of the
@@ -14297,12 +14337,14 @@ def render_multisymbol_regime_summary(
     # 2026-11-27): pick any slot, force the precheck
     # calculation, compare with the walked memory. Additive —
     # the automatic precheck above is unchanged.
+    # FIX Dec 1: a failed Section 2 Calculate must SAY so.
     try:
         if _active_month is not None:
             _render_precheck_manual_calculate(st, state,
                                               _active_month)
-    except Exception:
-        pass
+    except Exception as _s2_exc:
+        st.error(f"Section 2 Calculate failed: "
+                 f"{type(_s2_exc).__name__}: {_s2_exc}")
 
     if not (_feed is not None and _active_month == _cur_month):
         _render_precheck_day_table(st)

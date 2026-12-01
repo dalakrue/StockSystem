@@ -145,8 +145,19 @@ def render_history_section(st):
         "padding:10px 14px;font-size:20px;font-weight:800;'>"
         "⚪ HISTORY — past results</div>",
         unsafe_allow_html=True)
-    if not feed:
-        st.caption("History is not available right now.")
+    # FIX Dec 1: history NEVER goes blank on a stale feed
+    # or a reboot — fall back to the Git-backed local
+    # history table (eval-history SQLite + precheck log,
+    # restored on boot by github_saveback).
+    if feed is None:
+        try:
+            from core.shared_signal_20261201 import (
+                history_table_html as _hist,
+                load_history_rows as _rows)
+            st.markdown(_hist(_rows()),
+                        unsafe_allow_html=True)
+        except Exception:
+            st.caption("History is not available right now.")
         return
     st.caption("Last 24 checks and prechecks. "
                f"Updated {feed.get('generated_at_mmt')} MMT.")

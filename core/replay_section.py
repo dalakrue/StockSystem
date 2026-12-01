@@ -1020,6 +1020,18 @@ def _render_side(st, title: str, side: dict,
     st.markdown(f"**{title}**")
     if side.get("status") == "NOT RUN":
         return
+    # FIX Dec 1: BIG coloured signal card first (entry 32px,
+    # TP green / SL red 20px) - same card Sections 1/2 use.
+    try:
+        from core.shared_signal_20261201 import (
+            big_signal_card_html as _card)
+        _picks = side.get("picks") or []
+        if _picks:
+            st.markdown(_card(_picks[0],
+                              side.get("second_best"),
+                              title), unsafe_allow_html=True)
+    except Exception:
+        pass
     if side["status"] == "DATA ERROR":
         st.error(f"DATA ERROR — {side.get('missing', '')}")
         return
@@ -1092,6 +1104,13 @@ def render_replay_section(st):
         index=0, key="replay_side", horizontal=True)
 
     if st.button("Calculate", key="replay_calc"):
+        # FIX Dec 1: Calculate reloads LATEST data first —
+        # evict this slot's Twelve cache (it caches even None
+        # frames) so a re-run never reuses stale bars.
+        try:
+            _TWELVE_CACHE.clear()
+        except Exception:
+            pass
         with st.spinner("Calculating — loading this slot's "
                         "candles from Twelve Data and running "
                         "the raw calculation…"):
@@ -1099,6 +1118,20 @@ def render_replay_section(st):
                 st.session_state["replay_result"] = replay_slot(
                     d, slot, state=st.session_state,
                     mode=side_choice)
+                # FIX Dec 1: publish to the ONE shared signal
+                # bus so Sections 1/2 show the same signal.
+                try:
+                    from core.shared_signal_20261201 import (
+                        publish_signal as _pub)
+                    _res = st.session_state["replay_result"]
+                    _side = ("CHECK" if side_choice == "CHECK"
+                             else "PRECHECK")
+                    _pub(st.session_state, _side.lower(),
+                         _res.get("check" if _side == "CHECK"
+                                  else "precheck"),
+                         slot, d, "replay")
+                except Exception:
+                    pass
             except Exception as exc:
                 st.session_state["replay_result"] = {
                     "date": str(d), "slot": str(slot),
@@ -1210,6 +1243,42 @@ def render_replay_section(st):
                 res["narration_reason"] = None
         if res.get("narration_reason"):
             st.caption(f"🧾 {res['narration_reason']}")
+
+    # FIX Dec 1: TRADE-DESIGN compare (not only memory
+    # compare) — current design vs second-best vs best
+    # symbol by stored settled net, for THIS slot TODAY.
+    try:
+        from core.shared_signal_20261201 import (
+            trade_design_compare_html as _tdc)
+        st.markdown("**TRADE-DESIGN COMPARE — best symbol to "
+                    "meet the entry condition (today)**")
+        _settled = None
+        try:
+            import json as _js, os as _os
+            _mem = _os.path.join(
+                _os.getcwd(), "data", "twelve_memory")
+            _settled = []
+            if _os.path.isdir(_mem):
+                for _fn in sorted(_os.listdir(_mem))[:200]:
+                    if not _fn.endswith(".json"):
+                        continue
+                    try:
+                        with open(_os.path.join(_mem, _fn),
+                                  encoding="utf-8") as _fh:
+                            _d = _js.load(_fh)
+                        for _pk in (_d.get("picks") or []):
+                            if isinstance(_pk, dict) and \
+                                    _pk.get("net") is not None:
+                                _settled.append(_pk)
+                    except Exception:
+                        continue
+        except Exception:
+            _settled = None
+        st.markdown(_tdc((primary.get("picks") or [None])[0],
+                         primary.get("second_best"), past,
+                         _settled), unsafe_allow_html=True)
+    except Exception:
+        pass
 
     # BOTH: the precheck comparison too (the CHECK one is
     # shown above, under COMPARE TO PAST (CHECK)).

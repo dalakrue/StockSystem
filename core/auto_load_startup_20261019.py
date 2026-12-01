@@ -218,6 +218,70 @@ def _merge_detached(state: MutableMapping[str, Any],
             state[key] = value
 
 
+_LATEST28_FLAG = "latest28_refresh_20261201"
+_LATEST28_RUNNING = False
+
+
+def maybe_refresh_latest_28_async(state):
+    """FIX Dec 1: first open auto-loads ALL 28 symbols'
+    latest data. Background daemon thread, once per
+    session, never blocks the paint, never raises.
+    M5 only (one M5 call per stale symbol, cache-first);
+    M15/H1 are derived from M5, never fetched. Uses the
+    15-key pool scheduler (15 workers on remote head).
+    Sets state["latest28_status_20261201"] =
+    {"loaded": n, "total": 28, "as_of": "..."}.
+    """
+    global _LATEST28_RUNNING
+    try:
+        if state.get(_LATEST28_FLAG) or _LATEST28_RUNNING:
+            return {"attempted": False, "ok": False,
+                    "reason": "already_attempted_or_running"}
+        _LATEST28_RUNNING = True
+        state[_LATEST28_FLAG] = True
+
+        def _run():
+            global _LATEST28_RUNNING
+            try:
+                from core.fixed_fx_universe_20260918 import (
+                    TARGET_FX_SYMBOLS as _SYMS)
+                from core.data.multi_symbol_scheduler import (
+                    MultiSymbolScheduler as _Sched)
+                from core.data.deployment_migrations_20260705 import (
+                    DEFAULT_DB_PATH as _DB)
+                sched = _Sched(db_path=_DB,
+                               max_live_requests_per_window=7)
+                report = sched.run(symbols=list(_SYMS),
+                                   timeframe="M5", state=state)
+                results = (report.get("results") or {}
+                           if isinstance(report, dict) else {})
+                loaded = sum(
+                    1 for s in _SYMS
+                    if isinstance(results.get(s), dict)
+                    and results[s].get("frame") is not None)
+                import datetime as _dt
+                state["latest28_status_20261201"] = {
+                    "loaded": loaded, "total": len(_SYMS),
+                    "as_of": _dt.datetime.now(
+                        _dt.timezone.utc).strftime("%H:%M UTC")}
+            except Exception as _exc:
+                state["latest28_status_20261201"] = {
+                    "loaded": 0, "total": 28,
+                    "error": f"{type(_exc).__name__}: {_exc}"}
+            finally:
+                _LATEST28_RUNNING = False
+
+        import threading as _th
+        _th.Thread(target=_run, daemon=True,
+                   name="latest28_refresh").start()
+        return {"attempted": True, "ok": True,
+                "reason": "latest28_started_in_background"}
+    except Exception as _exc:
+        _LATEST28_RUNNING = False
+        return {"attempted": False, "ok": False,
+                "reason": f"{type(_exc).__name__}: {_exc}"}
+
+
 def maybe_auto_load_field3_async(
         state: MutableMapping[str, Any]) -> dict[str, Any]:
     """Non-blocking startup auto-load. Never raises.

@@ -1301,20 +1301,10 @@ def render_twelve_memory_section(st):
         "font-weight:800;margin-left:8px;vertical-align:2px;'>"
         "⭐ HIGHLIGHT</span></div>",
         unsafe_allow_html=True)
-    st.caption(
-        "Pick a month, year, check type and exit type, then "
-        "Start: the app downloads that month's candles "
-        "(H1 / M15 / M5, 28 symbols) from the Twelve Data API, "
-        "walks the month's cycle over them to build its "
-        "memory, compares the result against the stored "
-        "past, and gives you an Excel (XLSX) download. CHECK "
-        "also settles the picks in a live replay on the "
-        "downloaded Twelve candles; PRECHECK records each "
-        "slot's true precheck (data cut at check − 15 min) "
-        "instead. Calculation data: Twelve Data only. The "
-        "app's live memory is not touched. A full month "
-        "takes a while — keep this tab open and watch the "
-        "progress bar.")
+    # FIX Dec 1: one line, not 20 lines of prose.
+    st.caption("Month · check type · exit — Start builds memory "
+               "from Twelve Data, compares vs stored past, "
+               "downloads XLSX.")
     c1, c2 = st.columns(2)
     with c1:
         month_name = st.selectbox(
@@ -1333,7 +1323,8 @@ def render_twelve_memory_section(st):
         exit_label = st.selectbox(
             "Exit type (live replay, CHECK mode)",
             ["48h close", "TP/SL only (no time exit)"],
-            index=0, key="twmem_exit_type")
+            index=1, key="twmem_exit_type")  # FIX Dec 1:
+            # default TP/SL only (no 48h cap, design law)
     exit_type = "48h" if exit_label.startswith("48h") \
         else "tpsl"
     month = _MONTH_NAMES.index(month_name) + 1
@@ -1568,14 +1559,15 @@ def render_twelve_memory_section(st):
         key=f"twmem_dljson_{year}_{month}")
     if result.get("replay"):
         _tot = result["replay"]["totals"]
-        st.markdown(
-            f"**Live replay (the build's own Twelve M15, "
-            f"TP +90 / SL −30, net = gross − 2.5 per pick, "
-            f"exit: {'48h close' if result.get('exit_type') == '48h' else 'TP/SL only'}): "
-            f"TP {_tot['tp']} · SL {_tot['sl']} · "
-            f"{_tot['other_label']} {_tot['other']} — "
-            f"gross {_tot['gross']:+.1f} pips, "
-            f"net {_tot['net']:+.1f} pips.**")
+        # FIX Dec 1: live-replay totals as a TABLE, not prose.
+        st.dataframe(pd.DataFrame([{
+            "Exit": ("48h close" if result.get('exit_type') == '48h'
+                     else "TP/SL only"),
+            "TP": _tot['tp'], "SL": _tot['sl'],
+            _tot['other_label']: _tot['other'],
+            "Gross": round(_tot['gross'], 1),
+            "Net": round(_tot['net'], 1),
+        }]), use_container_width=True, hide_index=True)
     _lines = result.get("pick_lines")
     if _lines:
         if result.get("check_type") == "PRECHECK":
@@ -1587,10 +1579,19 @@ def render_twelve_memory_section(st):
     else:
         picks = result["state"].get("delivered", [])
         if picks:
+            # FIX Dec 1: fallback table carries TP/SL too.
             st.dataframe(pd.DataFrame([{
                 "check (UTC)": str(d["check"]).replace(
                     "T", " "),
                 "symbol": d["symbol"],
                 "direction": d["direction"],
                 "entry": d["entry_px"],
+                "TP": (d.get("tp_px") if d.get("tp_px") is not None
+                       else (d["entry_px"] + 0.0090
+                             if d["direction"] == "BUY"
+                             else d["entry_px"] - 0.0090)),
+                "SL": (d.get("sl_px") if d.get("sl_px") is not None
+                       else (d["entry_px"] - 0.0030
+                             if d["direction"] == "BUY"
+                             else d["entry_px"] + 0.0030)),
             } for d in picks]), use_container_width=True)

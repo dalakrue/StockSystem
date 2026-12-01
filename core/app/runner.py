@@ -320,6 +320,15 @@ def run_app():
                 maybe_auto_load_field3_async)
 
             _auto_outcome = maybe_auto_load_field3_async(st.session_state)
+            # FIX Dec 1: first open auto-loads all 28
+            # symbols' latest data (M5 only, background).
+            try:
+                from core.auto_load_startup_20261019 import (
+                    maybe_refresh_latest_28_async)
+                st.session_state["latest28_outcome_20261201"] = (
+                    maybe_refresh_latest_28_async(st.session_state))
+            except Exception:
+                pass
             # Keep the outcome visible for diagnosis instead of
             # swallowing it silently (fix 2026-11-25).
             st.session_state["auto_load_outcome_20261125"] = _auto_outcome
@@ -372,10 +381,14 @@ def run_app():
             _in_live_window = bool(_icw(_month_win) or _ipw(_month_win))
         except Exception:
             _in_live_window = False
-        if _in_live_window and should_enable_full_autorefresh(st.session_state, tab, str(runtime_context.get("active_subpage", ""))):
-            st_autorefresh(interval=600000, key="ten_min_refresh")
-        else:
-            st.session_state["ten_min_refresh_disabled_reason_20260617"] = "Outside precheck/check windows, phone low-heat mode, or non-live/closed page"
+        # FIX Dec 1: NO auto-refresh at all. The 10-min
+        # autorefresh re-ran the whole dashboard (with its
+        # synchronous 28-symbol Twelve load) inside the
+        # check window and froze the page for ~10 min.
+        # The dashboard now stays live; data refreshes on
+        # Calculate / Refresh, and the background auto-load
+        # fills the latest 28 symbols on first open.
+        st.session_state["ten_min_refresh_disabled_reason_20260617"] = "Auto-refresh removed Dec 1, 2026 — dashboard stays live at check time; refresh via Calculate / Refresh."
     except Exception:
         pass
 

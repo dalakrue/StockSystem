@@ -170,18 +170,37 @@ def render_mt5_live_section(st):
         "time left before each trade's 48h close.</div>",
         unsafe_allow_html=True)
 
-    # --- Auto-detect + auto-refresh (MT5 fix, 2026-11-30) ---
-    # Poll every 60 s (streamlit-autorefresh, already a
-    # dependency) so a fresh heartbeat/snapshot appears
-    # without a manual rerun. Falls back to a manual
-    # Refresh button when autorefresh is unavailable.
-    try:
-        from streamlit_autorefresh import st_autorefresh as _ar
-        _ar(interval=60_000, key="mt5_live_autorefresh")
-    except Exception:
-        if st.button("🔄 Refresh MT5 status",
-                     key="mt5_live_refresh"):
-            st.rerun()
+    # FIX Dec 1: NO auto-refresh here. A 60 s autorefresh
+    # re-ran the WHOLE dashboard every minute and was part
+    # of the check-time freeze. Status refreshes on the
+    # manual Refresh button / any rerun only.
+    if st.button("🔄 Refresh MT5 status",
+                 key="mt5_live_refresh"):
+        st.rerun()
+
+    # FIX Dec 1: CONNECT button — FORCE-opens Doo Prime
+    # MT5 (terminal64.exe) on the laptop. Streamlit Cloud
+    # cannot run a laptop exe, so this signals the laptop
+    # (Doo Bridge /launch, else a GitHub flag the bridge
+    # loop acts on). It never auto-opens MT5 by itself.
+    if st.button("🔌 Connect Doo Prime MT5",
+                 key="mt5_connect_doo_prime"):
+        try:
+            from core.shared_signal_20261201 import (
+                request_doo_prime_launch as _launch)
+            _ok, _msg = _launch(
+                st.session_state,
+                str(st.session_state.get("doo_bridge_url", "")
+                    or "").strip(),
+                str(st.session_state.get("doo_bridge_token", "")
+                    or ""))
+            if _ok:
+                st.success(_msg)
+            else:
+                st.error(_msg)
+        except Exception as _exc:
+            st.error(f"Connect failed: {type(_exc).__name__}: "
+                     f"{_exc}")
 
     # Boot restore / background refresh — non-blocking; the
     # render below reads the local files only (zero fetches).

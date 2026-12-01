@@ -249,7 +249,15 @@ def maybe_refresh_latest_28_async(state):
             return {"attempted": False, "ok": False,
                     "reason": "already_attempted_or_running"}
         _LATEST28_RUNNING = True
-        state[_LATEST28_FLAG] = True
+        # Dec 1 (early-calc fix): the done flag is set ONLY
+        # when the background thread lands successfully (see
+        # _run below). The old code set it BEFORE the thread
+        # started, so a failed first attempt — no key, store
+        # unreadable, scheduler error — blocked every retry
+        # for the rest of the session and first open never
+        # auto-loaded. Now a failure leaves the flag clear and
+        # the next rerun retries (the runner calls this on
+        # every render).
 
         def _run():
             global _LATEST28_RUNNING
@@ -275,10 +283,22 @@ def maybe_refresh_latest_28_async(state):
                     "loaded": loaded, "total": len(_SYMS),
                     "as_of": _dt.datetime.now(
                         _dt.timezone.utc).strftime("%H:%M UTC")}
+                # Dec 1: mark done ONLY on a successful run
+                # (at least one symbol loaded). A failed run
+                # leaves the flag clear so a later rerun
+                # retries instead of never auto-loading.
+                if loaded > 0:
+                    state[_LATEST28_FLAG] = True
             except Exception as _exc:
                 state["latest28_status_20261201"] = {
                     "loaded": 0, "total": 28,
                     "error": f"{type(_exc).__name__}: {_exc}"}
+                # Dec 1: failure must NOT set the done flag —
+                # clear it so the next rerun retries.
+                try:
+                    state.pop(_LATEST28_FLAG, None)
+                except Exception:
+                    pass
             finally:
                 _LATEST28_RUNNING = False
 
@@ -359,4 +379,5 @@ def maybe_auto_load_field3_async(
 
 
 __all__ = ["maybe_auto_load_field3", "maybe_auto_load_field3_async",
+           "maybe_refresh_latest_28_async",
            "AUTO_LOAD_FLAG", "AUTO_LOAD_ERROR"]

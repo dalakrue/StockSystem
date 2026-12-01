@@ -50,6 +50,22 @@ only M5 (5-min) OHLC is loaded from Twelve (user order
 2026-11-30, to cut time and API use); M15 (3 x M5) and H1
 (12 x M5) are derived from the loaded M5 bars in the
 calculating step, never fetched separately.
+
+EARLY CALCULATE (Dec 1, Liam): the Calculate buttons work
+from 10 minutes before the check time. The old CHECK
+demanded bars up to the check time itself — the M15 entry
+bar (slot - 15 min) has not closed yet at check - 10 min —
+so it answered DATA ERROR ("not get data"). An early CHECK
+now loads the LAST CLOSED bars instead (the precheck-style
+cutoff frames: M5 ending check - 20 min, M15 ending
+check - 30 min, entry bar synthesized flat at the last
+completed M15 close) and is labelled "early — last closed
+bars, check time not yet reached". A slot further than 10
+minutes ahead is refused with a clear not-yet message
+instead of a misleading missing-bars error. After the check
+time has passed, a calculated signal also carries its NET:
+settled net when TP/SL was hit, else floating net at the
+latest price (both net of the 2.5-pip cost).
 """
 from __future__ import annotations
 
@@ -130,6 +146,77 @@ _TWELVE_TF = {"H1": ("1h", 450, 60), "M15": ("15min", 400, 15),
               "M5": ("5min", 400, 5)}
 _TWELVE_CACHE: dict = {}
 _TWELVE_WAIT_LIMIT_S = 150.0
+
+# EARLY CALCULATE (Dec 1, Liam) — see the module docstring.
+# A Calculate from this many minutes before the check time
+# runs on the last closed bars. TRADE_COST_PIPS is the
+# per-trade cost the memory's "@2.5-pip net" convention nets
+# off every settled and floating net.
+EARLY_CALC_MINUTES = 10
+TRADE_COST_PIPS = 2.5
+EARLY_LABEL = ("early — last closed bars, check time not yet "
+               "reached")
+PRECHECK_TPSL_LABEL = ("precheck price — TP/SL re-calculated "
+                       "at check-time price")
+
+
+def _now_utc_naive():
+    """Current UTC as a naive Timestamp (the slots in this
+    module are naive UTC)."""
+    return pd.Timestamp(_dt.datetime.now(
+        _dt.timezone.utc).replace(tzinfo=None))
+
+
+def _is_early_slot(slot, now=None) -> bool:
+    """True when ``now`` is inside the early-Calculate window
+    for ``slot``: [slot - 10 min, slot)."""
+    now_ts = (pd.Timestamp(now) if now is not None
+              else _now_utc_naive())
+    slot_ts = pd.Timestamp(slot)
+    return ((slot_ts - pd.Timedelta(minutes=EARLY_CALC_MINUTES))
+            <= now_ts < slot_ts)
+
+
+def slot_reached_or_early(slot, now=None) -> bool:
+    """True once the early window has opened for ``slot``
+    (now >= slot - 10 min) — i.e. a calculation for the slot
+    may run on real data. False for slots further ahead."""
+    now_ts = (pd.Timestamp(now) if now is not None
+              else _now_utc_naive())
+    return (now_ts >= pd.Timestamp(slot)
+            - pd.Timedelta(minutes=EARLY_CALC_MINUTES))
+
+
+def _not_yet_message(slot) -> str:
+    """Clear refusal for a slot whose early window has not
+    opened yet (Dec 1): never a misleading missing-bars
+    DATA ERROR for a future slot."""
+    try:
+        mmt = (pd.Timestamp(slot) + pd.Timedelta(
+            hours=6, minutes=30)).strftime("%H:%M")
+        opens = (pd.Timestamp(slot) - pd.Timedelta(
+            minutes=EARLY_CALC_MINUTES) + pd.Timedelta(
+            hours=6, minutes=30)).strftime("%H:%M")
+    except Exception:
+        mmt, opens = str(slot), ""
+    return (f"check time not yet reached — the {mmt} MMT check "
+            f"opens for early Calculate {EARLY_CALC_MINUTES} "
+            f"minutes before, at {opens} MMT")
+
+
+def _next_slot_index(slots, now=None) -> int:
+    """Default check-time picker index (Dec 1): the next
+    upcoming slot for the picked date — the first slot at or
+    after now, else 0 (all slots passed, or a past/future
+    date)."""
+    if not slots:
+        return 0
+    now_ts = (pd.Timestamp(now) if now is not None
+              else _now_utc_naive())
+    for i, (ts, _lbl) in enumerate(slots):
+        if pd.Timestamp(ts) >= now_ts:
+            return i
+    return 0
 
 
 def _twelve_symbol(sym: str) -> str:
@@ -685,21 +772,369 @@ def _derive_frames(m5_frames, h1_end, m15_end,
     return h1_frames, m15_frames
 
 
+def _cutoff_frames(pool, mod, symbols, slot, errors,
+                   progress_cb=None):
+    """Frames as of the precheck cutoff (check - 15 min),
+    shared by replay_precheck and the EARLY check (Dec 1):
+    M5 loaded ending at check - 20 min, H1 derived with bars
+    closing by the cutoff, M15 ending at check - 30 min, and
+    the entry bar (check - 15 min) SYNTHESIZED flat at the
+    last completed M15 close — the proven true-precheck
+    method. Only candles COMPLETED by the cutoff count, so
+    this construction works from check - 10 min (and any
+    later time before the check): it never demands the
+    not-yet-closed entry bar. Returns (h1, m15_frames,
+    m5_frames, sig_stamp)."""
+    slot = pd.Timestamp(slot)
+    cutoff = slot - pd.Timedelta(minutes=15)
+    sig = slot - pd.Timedelta(hours=1, minutes=30)
+    m15_cut = slot - pd.Timedelta(minutes=30)
+    m5_cut = slot - pd.Timedelta(minutes=20)
+    m5_frames = _twelve_frames(pool, symbols, "M5", m5_cut,
+                               errors, progress_cb=progress_cb)
+    h1, m15_frames = _derive_frames(
+        m5_frames, h1_end=sig, m15_end=m15_cut,
+        h1_close_by=cutoff)
+    for sym in symbols:
+        if sym not in m15_frames:
+            continue
+        filled, ok = _synthesise_entry_bar(m15_frames[sym],
+                                           slot)
+        if ok:
+            m15_frames[sym] = filled
+    return h1, m15_frames, m5_frames, sig
+
+
+# ------------------------------------------------------------------
+# Signal NET (Dec 1, Liam) — settled net when TP/SL was hit,
+# else floating net at the latest price. Both net of the
+# 2.5-pip trade cost (the memory's "@2.5-pip net"
+# convention). Local-read floating net needs no fetch.
+# ------------------------------------------------------------------
+
+def floating_net_text(symbol, direction, entry) -> str:
+    """\"floating net: +X.X pips (after 2.5 cost)\" for one
+    open signal, from the latest locally stored close
+    (core.data.moved_pips — local read only, no provider
+    call). \"\" when no later price exists. Never raises."""
+    try:
+        from core.data.moved_pips import moved_pips as _mp
+        mv = _mp(symbol, direction, entry)
+        if mv is None:
+            return ""
+        return (f"floating net: "
+                f"{float(mv) - TRADE_COST_PIPS:+.1f} pips "
+                f"(after 2.5 cost)")
+    except Exception:
+        return ""
+
+
+def signal_net(symbol, direction, entry_px, tp_px, sl_px,
+               slot, state=None, now=None, m5_frame=None):
+    """Net of one signal entered at ``slot`` (the :30 check
+    stamp). Walks M5 bars from the check time in time order:
+    the first bar whose range touches TP settles a win, the
+    first touching SL settles a loss; a bar touching BOTH in
+    the same 5 minutes settles at SL (conservative — the
+    adverse level is assumed hit first). No touch yet means
+    floating at the latest close. Net is always after the
+    2.5-pip cost: win +tp_pips - 2.5, loss -(sl_pips + 2.5),
+    floating moved_pips - 2.5. Returns {status, net_pips,
+    text, latest_px, note}; status is settled_tp /
+    settled_sl / floating / no_price. Never raises; when the
+    M5 window does not reach back to the entry (older than
+    the ~33 h a 400-bar load covers) settlement is NOT
+    guessed — the result is floating with a note."""
+    out = {"status": "no_price", "net_pips": None,
+           "text": "", "latest_px": None, "note": ""}
+    try:
+        entry = float(entry_px)
+        pip = _pip_of(symbol)
+        sgn = 1 if str(direction).upper() == "BUY" else -1
+        tp_pips = (abs(float(tp_px) - entry) / pip
+                   if tp_px is not None else 90.0)
+        sl_pips = (abs(float(sl_px) - entry) / pip
+                   if sl_px is not None else 30.0)
+        tp = float(tp_px) if tp_px is not None else (
+            entry + sgn * tp_pips * pip)
+        sl = float(sl_px) if sl_px is not None else (
+            entry - sgn * sl_pips * pip)
+        entry_ts = pd.Timestamp(slot)
+        frame = m5_frame
+        if frame is None or not len(frame) \
+                or pd.Timestamp(frame.index.min()) > entry_ts:
+            # Fresh M5 load ending now (one call, this
+            # symbol only) for the post-entry walk.
+            try:
+                pool = _twelve_pool(state)
+            except Exception:
+                pool = None
+            if pool is not None:
+                errors: list = []
+                frames = _twelve_frames(
+                    pool, [symbol], "M5",
+                    pd.Timestamp(now) if now is not None
+                    else _now_utc_naive(), errors)
+                frame = frames.get(symbol)
+            if frame is None or not len(frame):
+                frame = None
+        if frame is not None and len(frame):
+            frame = frame.sort_index()
+            if pd.Timestamp(frame.index.min()) <= entry_ts:
+                post = frame.loc[entry_ts:]
+                for _ts, _row in post.iterrows():
+                    try:
+                        hi = float(_row["High"])
+                        lo = float(_row["Low"])
+                    except Exception:
+                        continue
+                    if sgn > 0:
+                        tp_hit = hi >= tp
+                        sl_hit = lo <= sl
+                    else:
+                        tp_hit = lo <= tp
+                        sl_hit = hi >= sl
+                    if tp_hit and sl_hit:
+                        # Both touched in one 5-min bar:
+                        # conservative — settle at SL.
+                        out.update({
+                            "status": "settled_sl",
+                            "net_pips": round(
+                                -(sl_pips + TRADE_COST_PIPS), 1),
+                            "text": (
+                                f"Net: "
+                                f"{-(sl_pips + TRADE_COST_PIPS):+.1f} "
+                                f"pips — SL hit (settled, after "
+                                f"2.5 cost; TP and SL both touched "
+                                f"in one 5-min bar)")})
+                        return out
+                    if tp_hit:
+                        out.update({
+                            "status": "settled_tp",
+                            "net_pips": round(
+                                tp_pips - TRADE_COST_PIPS, 1),
+                            "text": (
+                                f"Net: "
+                                f"{tp_pips - TRADE_COST_PIPS:+.1f} "
+                                f"pips — TP hit (settled, after "
+                                f"2.5 cost)")})
+                        return out
+                    if sl_hit:
+                        out.update({
+                            "status": "settled_sl",
+                            "net_pips": round(
+                                -(sl_pips + TRADE_COST_PIPS), 1),
+                            "text": (
+                                f"Net: "
+                                f"{-(sl_pips + TRADE_COST_PIPS):+.1f} "
+                                f"pips — SL hit (settled, after "
+                                f"2.5 cost)")})
+                        return out
+                latest = float(frame["Close"].iloc[-1])
+                moved = (latest - entry) * sgn / pip
+                out.update({
+                    "status": "floating",
+                    "net_pips": round(moved - TRADE_COST_PIPS, 1),
+                    "latest_px": latest,
+                    "text": (
+                        f"Net (floating): "
+                        f"{moved - TRADE_COST_PIPS:+.1f} pips at "
+                        f"latest price {latest:.5f} (after 2.5 "
+                        f"cost)")})
+                return out
+            out["note"] = ("settlement not checked — the loaded "
+                           "M5 window starts after the entry")
+        # No post-entry bars: fall back to the latest locally
+        # stored close for a floating net only.
+        try:
+            from core.data.moved_pips import (
+                latest_stored_close as _latest,
+                moved_pips as _mp)
+            latest = _latest(symbol)
+            if latest is not None:
+                moved = _mp(symbol, direction, entry,
+                            latest=latest)
+                if moved is not None:
+                    out.update({
+                        "status": "floating",
+                        "net_pips": round(
+                            float(moved) - TRADE_COST_PIPS, 1),
+                        "latest_px": float(latest),
+                        "text": (
+                            f"Net (floating): "
+                            f"{float(moved) - TRADE_COST_PIPS:+.1f} "
+                            f"pips at latest price "
+                            f"{float(latest):.5f} (after 2.5 cost)"),
+                        "note": out["note"]})
+                    return out
+        except Exception:
+            pass
+        return out
+    except Exception:
+        return out
+
+
+def attach_signal_nets(side, slot, state=None, now=None):
+    """Attach {"net": signal_net(...)} to a calculated side's
+    pick and second-best — only once the slot has passed
+    (before the check there is no entry yet, so no net).
+    Never raises; on any failure the side is returned
+    unchanged (renderers fall back to the local floating
+    net)."""
+    try:
+        if not isinstance(side, dict):
+            return side
+        if side.get("status") == "DATA ERROR":
+            return side
+        now_ts = (pd.Timestamp(now) if now is not None
+                  else _now_utc_naive())
+        if now_ts < pd.Timestamp(slot):
+            return side
+        picks = side.get("picks") or []
+        if picks:
+            p = picks[0]
+            p["net"] = signal_net(
+                p.get("symbol"), p.get("direction"),
+                p.get("entry_px"), p.get("tp_px"),
+                p.get("sl_px"), slot, state=state, now=now_ts)
+        sb = side.get("second_best")
+        if isinstance(sb, dict):
+            sb["net"] = signal_net(
+                sb.get("symbol"), sb.get("direction"),
+                sb.get("entry_px"), sb.get("tp_px"),
+                sb.get("sl_px"), slot, state=state, now=now_ts)
+        return side
+    except Exception:
+        return side
+
+
+def precheck_tpsl_display(pre_pick, slot, state=None,
+                          now=None):
+    """TP/SL display for a PRECHECK pick under Liam's Dec 1
+    entry rule (this reverses his earlier check - 1 min
+    rule): the precheck signal is ENTERED AT CHECK TIME, and
+    TP/SL are calculated from the CHECK-TIME price. Before
+    the check time, TP/SL come from the last available price
+    (the precheck pick's own entry) and the label says so.
+    At/after the check time the check-time price is the
+    CHECK pick's entry for the same slot and symbol (shared
+    signal bus) when one exists, else the latest locally
+    stored close for the symbol. Returns {entry_px, tp_px,
+    sl_px, basis, label, entry_rule}; basis is
+    precheck_price / check_time_price / latest_price. This
+    changes ONLY the app's display — stored precheck memory
+    files keep their own entry rule. Never raises."""
+    try:
+        sym = pre_pick.get("symbol")
+        direction = pre_pick.get("direction")
+        pip = _pip_of(sym)
+        sgn = 1 if str(direction).upper() == "BUY" else -1
+        tp_pips = float(pre_pick.get("tp_pips") or 90.0)
+        sl_pips = float(pre_pick.get("sl_pips") or 30.0)
+
+        def _tpsl(entry):
+            return (entry + sgn * tp_pips * pip,
+                    entry - sgn * sl_pips * pip)
+
+        now_ts = (pd.Timestamp(now) if now is not None
+                  else _now_utc_naive())
+        slot_ts = pd.Timestamp(slot)
+        entry_rule = "enter_at_check_time"
+        if now_ts < slot_ts:
+            entry = float(pre_pick.get("entry_px"))
+            tp, sl = _tpsl(entry)
+            return {"entry_px": entry, "tp_px": tp,
+                    "sl_px": sl, "basis": "precheck_price",
+                    "label": PRECHECK_TPSL_LABEL,
+                    "entry_rule": entry_rule}
+        # At/after check time: same-symbol CHECK pick first.
+        check_entry = None
+        try:
+            from core.shared_signal_20261201 import (
+                get_shared_signal as _get_bus)
+            bus = _get_bus(state or {})
+            if (isinstance(bus, dict)
+                    and bus.get("kind") == "check"
+                    and str(bus.get("slot")) == str(slot_ts)):
+                _bp = bus.get("pick") or {}
+                if (_bp.get("symbol") == sym
+                        and _bp.get("entry_px") is not None):
+                    check_entry = float(_bp["entry_px"])
+        except Exception:
+            check_entry = None
+        if check_entry is not None:
+            tp, sl = _tpsl(check_entry)
+            return {"entry_px": check_entry, "tp_px": tp,
+                    "sl_px": sl, "basis": "check_time_price",
+                    "label": ("TP/SL re-calculated at check-time "
+                              f"price (check entry "
+                              f"{check_entry:.5f})"),
+                    "entry_rule": entry_rule}
+        try:
+            from core.data.moved_pips import (
+                latest_stored_close as _latest)
+            latest = _latest(sym)
+        except Exception:
+            latest = None
+        if latest is not None:
+            tp, sl = _tpsl(float(latest))
+            return {"entry_px": float(latest), "tp_px": tp,
+                    "sl_px": sl, "basis": "latest_price",
+                    "label": ("TP/SL from latest price — "
+                              "re-calculated at check-time price"),
+                    "entry_rule": entry_rule}
+        entry = float(pre_pick.get("entry_px"))
+        tp, sl = _tpsl(entry)
+        return {"entry_px": entry, "tp_px": tp, "sl_px": sl,
+                "basis": "precheck_price",
+                "label": ("check-time price not available — "
+                          "TP/SL from precheck price"),
+                "entry_rule": entry_rule}
+    except Exception:
+        return {"entry_px": pre_pick.get("entry_px"),
+                "tp_px": pre_pick.get("tp_px"),
+                "sl_px": pre_pick.get("sl_px"),
+                "basis": "precheck_price",
+                "label": PRECHECK_TPSL_LABEL,
+                "entry_rule": "enter_at_check_time"}
+
+
 # ------------------------------------------------------------------
 # CHECK side — raw calculation on Twelve Data candles for the slot
 # ------------------------------------------------------------------
 
 def replay_check(month: int, slot, state=None,
-                 progress_cb=None) -> dict:
+                 progress_cb=None, early=None, now=None) -> dict:
     """progress_cb — FIX Dec 1 (freeze): optional, threaded to the
     M5 load below (also read from the state dict when this runs
-    on a background job thread)."""
+    on a background job thread).
+
+    early — EARLY CALCULATE (Dec 1, Liam): None (default)
+    auto-detects — inside [slot - 10 min, slot) the check runs
+    on the LAST CLOSED bars (the precheck-style cutoff frames
+    with the entry bar synthesized flat at the last completed
+    M15 close) and the result carries early=True + early_label.
+    Pass True to force it, False to force the full check. A
+    slot further than 10 minutes ahead is refused with a
+    clear not-yet DATA ERROR, never a misleading missing-bars
+    error. ``now`` is an injectable clock (tests); None means
+    real now."""
     system, mod = _month_module(month)
     symbols = list(mod.SYMBOLS)
     slot = pd.Timestamp(slot)
     sig = slot - pd.Timedelta(hours=1, minutes=30)
     ent = slot - pd.Timedelta(minutes=30)
     entry_bar = slot - pd.Timedelta(minutes=15)
+    now_ts = (pd.Timestamp(now) if now is not None
+              else _now_utc_naive())
+    if early is None:
+        early = _is_early_slot(slot, now_ts)
+    if early and now_ts >= slot:
+        early = False
+    if not early and not slot_reached_or_early(slot, now_ts):
+        return {"status": "DATA ERROR",
+                "missing": _not_yet_message(slot),
+                "basis": "assembled", "not_yet": True}
     try:
         pool = _twelve_pool(state)
     except Exception as exc:
@@ -719,6 +1154,49 @@ def replay_check(month: int, slot, state=None,
                 "_check_async_progress_cb_20261201")
         except Exception:
             _cb = None
+    if early:
+        # EARLY: last closed bars only — the precheck-style
+        # cutoff frames. The H1 entry bar (slot - 30 min) has
+        # not closed yet, so it is NOT required here; the sig
+        # bar and the 32-bar M15 window ending at the
+        # synthesized entry bar are the gate.
+        h1f, m15_frames, m5_frames, _sig_e = _cutoff_frames(
+            pool, mod, symbols, slot, errors, progress_cb=_cb)
+        basis = "assembled"
+        h1_missing = [s for s in symbols
+                      if s not in h1f or sig not in h1f[s].index]
+        if h1_missing:
+            note = f"; {errors[0]}" if errors else ""
+            return {"status": "DATA ERROR",
+                    "missing": (f"H1 sig bar {sig} UTC (derived "
+                                f"from Twelve M5) missing for "
+                                f"{len(h1_missing)} symbols: "
+                                f"{', '.join(h1_missing)}{note}"),
+                    "basis": basis, "early": True,
+                    "early_label": EARLY_LABEL}
+        slot_eval = pd.Timestamp(slot).floor("h")
+        bars = _m15_bars(mod, m15_frames)
+        _ok, m15_missing = _window_ok(bars, slot_eval)
+        absent = [s for s in symbols if s not in bars]
+        bad = sorted(set(m15_missing) | set(absent))
+        if bad:
+            note = f"; {errors[0]}" if errors else ""
+            return {"status": "DATA ERROR",
+                    "missing": (f"M15 entry bar / 32-bar window "
+                                f"(derived from Twelve M5) for "
+                                f"{len(bad)} symbols: "
+                                f"{', '.join(bad)}{note}"),
+                    "basis": basis, "early": True,
+                    "early_label": EARLY_LABEL}
+        dealt = _stateless_entries(mod, month, h1f, slot_eval,
+                                   m15_frames=m15_frames,
+                                   m5_frames=m5_frames)
+        out = _finish_side(mod, month, h1f, bars, slot_eval,
+                           dealt)
+        out["basis"] = basis
+        out["early"] = True
+        out["early_label"] = EARLY_LABEL
+        return out
     m5_frames = _twelve_frames(pool, symbols, "M5", entry_bar,
                                errors, progress_cb=_cb)
     frames, m15_frames = _derive_frames(
@@ -805,11 +1283,7 @@ def replay_precheck(month: int, slot, state=None,
     system, mod = _month_module(month)
     symbols = list(mod.SYMBOLS)
     slot = pd.Timestamp(slot)
-    cutoff = slot - pd.Timedelta(minutes=15)
     sig = slot - pd.Timedelta(hours=1, minutes=30)
-    ent = slot - pd.Timedelta(minutes=30)
-    m15_cut = slot - pd.Timedelta(minutes=30)
-    m5_cut = slot - pd.Timedelta(minutes=20)
     try:
         pool = _twelve_pool(state)
     except Exception as exc:
@@ -818,16 +1292,17 @@ def replay_precheck(month: int, slot, state=None,
                            f"{exc}",
                 "basis": "assembled"}
     errors: list = []
-    # M5-ONLY load (user order 2026-11-30): the M5 window
-    # ends at check - 15 min — the last M5 bar (starting
-    # check - 20) closes exactly at the cutoff. H1 and M15
-    # are derived from those M5 bars in the calculating step
-    # below, never fetched separately.
-    m5_frames = _twelve_frames(pool, symbols, "M5", m5_cut,
-                               errors, progress_cb=_cb_pre)
-    h1, m15_frames = _derive_frames(
-        m5_frames, h1_end=sig, m15_end=m15_cut,
-        h1_close_by=cutoff)
+    # M5-ONLY load (user order 2026-11-30): the cutoff frames
+    # (shared _cutoff_frames — same construction the EARLY
+    # check uses): the M5 window ends at check - 20 min, H1
+    # bars close by the cutoff, M15 ends at check - 30 min,
+    # and the entry bar (check - 15) is synthesized flat at
+    # the last completed M15 close. No M5 bar closing after
+    # the cutoff ever reaches the evaluation. The bar starting
+    # AT the cutoff is never required.
+    h1, m15_frames, m5_frames, _sig_p = _cutoff_frames(
+        pool, mod, symbols, slot, errors,
+        progress_cb=_cb_pre)
     basis = "assembled"
     h1_missing = [s for s in symbols
                   if s not in h1 or sig not in h1[s].index]
@@ -841,18 +1316,8 @@ def replay_precheck(month: int, slot, state=None,
                     f"{', '.join(h1_missing)}{note}"),
                 "basis": basis}
 
-    # The M5 frames end at check - 20, so the entry bar
-    # itself can never be assembled from after-cutoff data
-    # — it is synthesized below instead.
-    # Synthesize the entry bar (check - 15) flat at the last
-    # completed M15 close — the proven true-precheck method.
-    for sym in symbols:
-        if sym not in m15_frames:
-            continue
-        filled, ok = _synthesise_entry_bar(m15_frames[sym],
-                                           slot)
-        if ok:
-            m15_frames[sym] = filled
+    # The entry bar was already synthesized inside
+    # _cutoff_frames (flat at the last completed M15 close).
     # FIX Dec 1 (replay slot-time split): same H:00 floor as the
     # CHECK side above -- pick, gate and candidates all evaluate
     # the same hour slot; the cutoff windows above stay derived
@@ -1030,6 +1495,18 @@ def replay_slot(d: _dt.date, slot, state=None,
              if mode in ("CHECK", "BOTH") else _not_run())
     precheck = (replay_precheck(d.month, slot, state=state)
                 if mode in ("PRECHECK", "BOTH") else _not_run())
+    # NET (Dec 1): once the slot has passed, attach each
+    # side's settled/floating net to its pick + second-best.
+    # Precheck TP/SL display (Dec 1 entry rule: entered at
+    # check time, TP/SL from the check-time price).
+    if mode in ("CHECK", "BOTH"):
+        attach_signal_nets(check, slot, state=state)
+    if mode in ("PRECHECK", "BOTH"):
+        attach_signal_nets(precheck, slot, state=state)
+        _pp = (precheck.get("picks") or [None])[0]
+        if _pp is not None:
+            precheck["precheck_tpsl"] = precheck_tpsl_display(
+                _pp, slot, state=state)
     _system, mod = _month_module(d.month)
     past = _recorded_past(mod, slot)
     primary = check if mode in ("CHECK", "BOTH") else precheck
@@ -1052,25 +1529,50 @@ def replay_slot(d: _dt.date, slot, state=None,
 # ------------------------------------------------------------------
 
 def _default_replay_date():
-    """Default replay date (fix 2026-11-26): the most recent
-    weekday BEFORE today. The old default was today, whose slots
-    have usually not completed yet, so the first thing a user saw
-    on pressing Calculate was a DATA ERROR for a slot whose data
-    cannot exist yet. Yesterday's (or Friday's) slots are
-    complete and calculable."""
-    d = _dt.date.today() - _dt.timedelta(days=1)
-    while d.weekday() >= 5:  # Sat/Sun -> back to Friday
-        d -= _dt.timedelta(days=1)
-    return d
+    """Default replay date (fix Dec 1, Liam): TODAY, always.
+    The old default was the most recent weekday BEFORE today
+    (yesterday, or Friday) — complete slots, but the wrong
+    day: Liam opens the app to calculate TODAY's checks, and
+    the picker defaulted to yesterday. Today it is today; on
+    a weekend slots_for_date returns [] and the picker says
+    so honestly (no check times on a weekend). The check-time
+    picker itself always offers ALL of that date's check
+    times (Dec: 5:30 / 7:30 / 8:30 PM MMT), defaulting to
+    the next upcoming one via _next_slot_index."""
+    return _dt.date.today()
+
+
+def _net_line_rp(pick):
+    """One-line net for a displayed Replay pick: the attached
+    settled/floating net when the calculation attached one,
+    else the local floating net. \"\" when neither exists.
+    Never raises."""
+    try:
+        net = (pick or {}).get("net") or {}
+        if net.get("text"):
+            return str(net["text"])
+        return floating_net_text(pick.get("symbol"),
+                                 pick.get("direction"),
+                                 pick.get("entry_px"))
+    except Exception:
+        return ""
 
 
 def _render_side(st, title: str, side: dict,
-                 big_entry: bool = False):
+                 big_entry: bool = False, slot=None,
+                 kind=None):
     """Display one replay side: picks, second-best and
-    near-miss — every one of them with TP and SL."""
+    near-miss — every one of them with TP and SL, and (Dec 1)
+    with its net: settled/floating net per pick, floating net
+    per second-best / near-miss, the early label for an early
+    calculation, and the precheck TP/SL rule line."""
     st.markdown(f"**{title}**")
     if side.get("status") == "NOT RUN":
         return
+    # Early label (Dec 1): an early calculation says so.
+    if side.get("early"):
+        st.caption(f"⏰ Early — "
+                   f"{side.get('early_label', EARLY_LABEL)}")
     # FIX Dec 1: BIG coloured signal card first (entry 32px,
     # TP green / SL red 20px) - same card Sections 1/2 use.
     try:
@@ -1102,20 +1604,51 @@ def _render_side(st, title: str, side: dict,
                 f"({p['tp_pips']:.0f} pips) · SL {p['sl_px']:.5f} "
                 f"({p['sl_pips']:.0f} pips) · "
                 f"{_moved_text_rp(p['symbol'], p['direction'], p['entry_px'])}")
+            _nl = _net_line_rp(p)
+            if _nl:
+                st.markdown(f"**{_nl}**")
+    # Precheck TP/SL rule (Dec 1 entry rule: entered at check
+    # time, TP/SL from the check-time price). Before the check
+    # the label alone rides here; at/after the check the
+    # re-calculated TP/SL ride with it.
+    if kind == "precheck":
+        _pt = side.get("precheck_tpsl")
+        if isinstance(_pt, dict) and _pt.get("label"):
+            try:
+                _before = (slot is not None
+                           and _now_utc_naive()
+                           < pd.Timestamp(slot))
+            except Exception:
+                _before = False
+            if _before or _pt.get("basis") == "precheck_price":
+                st.caption(f"⏰ Entry at check time — "
+                           f"{_pt['label']}.")
+            else:
+                st.markdown(
+                    f"**Entry at check time — TP "
+                    f"{float(_pt['tp_px']):.5f} · SL "
+                    f"{float(_pt['sl_px']):.5f}** · "
+                    f"{_pt['label']}")
     if side.get("second_best"):
         s = side["second_best"]
+        _sb_net = _net_line_rp(s)
         st.markdown(
             f"Second best: **{s['symbol']} {s['direction']} @ "
             f"{s['entry_px']:.5f}** — {s['status']} "
             f"({s['book']} book, sMC {s['sMC']:.4f}, "
             f"score {s['score']:.4f}) · "
-            f"{s.get('tp_sl_line', '')}")
+            f"{s.get('tp_sl_line', '')}"
+            + (f" · {_sb_net}" if _sb_net else ""))
     elif side.get("near_miss"):
         n = side["near_miss"]
+        _nm_net = floating_net_text(
+            n.get("symbol"), n.get("direction"),
+            n.get("entry_px"))
         st.markdown(
             f"Closest near-miss: **{n['symbol']} "
             f"{n['direction']} @ {n['entry_px']:.5f}** — "
-            f"{n['status']} · {n.get('tp_sl_line', '')}")
+            f"{n['status']} · {n.get('tp_sl_line', '')}"
+            + (f" · {_nm_net}" if _nm_net else ""))
     lbl = _basis_label(side.get("basis", ""))
     if lbl:
         st.caption(f"Data basis: {lbl}")
@@ -1143,7 +1676,11 @@ def render_replay_section(st):
                    "(weekend, or no system for that month).")
         return
     labels = [lbl for _ts, lbl in slots]
-    choice = st.selectbox("Check time", labels, key="replay_slot")
+    # Dec 1: default to the next upcoming check time today
+    # (not always the first slot of the day).
+    choice = st.selectbox("Check time", labels,
+                          index=_next_slot_index(slots),
+                          key="replay_slot")
     slot = dict((lbl, ts) for ts, lbl in slots)[choice]
     # Side to calculate (user order 2026-11-30): CHECK,
     # PRECHECK, or BOTH. Default CHECK. Only the chosen
@@ -1208,10 +1745,10 @@ def render_replay_section(st):
 
     if side_choice in ("CHECK", "BOTH"):
         _render_side(st, "CHECK", res["check"],
-                     big_entry=True)
+                     big_entry=True, slot=slot, kind="check")
     if side_choice in ("PRECHECK", "BOTH"):
         _render_side(st, "PRECHECK (check − 15 min)",
-                     res["precheck"])
+                     res["precheck"], slot=slot, kind="precheck")
 
     past = res.get("past") or {"kind": "none"}
     compare_side = res.get("compare_side", "CHECK")

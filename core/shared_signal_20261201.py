@@ -20,8 +20,9 @@ section now reads/writes the same dict:
 
 Rules honoured: M5 only (M15 = 3xM5, H1 = 12xM5), 15-key
 pool via core.replay_section, 28 symbols, no XAUUSD,
-TP 90 / SL 30 pips, precheck law (calc check-11m,
-entry check-1m), entries/day never reduced. No live
+TP 90 / SL 30 pips, precheck rule (Dec 1: calc check-11m,
+entry AT CHECK TIME — not check-1m; TP/SL re-calculated at
+the check-time price), entries/day never reduced. No live
 Twelve calls in this module — it only formats and
 publishes what the caller already calculated.
 No key values anywhere in this file.

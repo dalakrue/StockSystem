@@ -1571,8 +1571,7 @@ def _render_side(st, title: str, side: dict,
         return
     # Early label (Dec 1): an early calculation says so.
     if side.get("early"):
-        st.caption(f"⏰ Early — "
-                   f"{side.get('early_label', EARLY_LABEL)}")
+        st.caption(f"⏰ {side.get('early_label', EARLY_LABEL)}")
     # FIX Dec 1: BIG coloured signal card first (entry 32px,
     # TP green / SL red 20px) - same card Sections 1/2 use.
     try:

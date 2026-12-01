@@ -12988,8 +12988,7 @@ def _render_manual_result_block(st, result, kind):
     # Early label (Dec 1): an early calculation says so.
     if res.get("early"):
         st.caption(
-            f"⏰ Early — "
-            f"{res.get('early_label', 'early — last closed bars, check time not yet reached')}")
+            f"⏰ {res.get('early_label', 'early — last closed bars, check time not yet reached')}")
     # FIX Dec 1: BIG coloured card (entry 32px, TP green /
     # SL red 20px) at the top of every manual result.
     try:

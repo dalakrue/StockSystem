@@ -3135,8 +3135,22 @@ def _c22_window_mmt_label(hour_utc):
 
 def _fetch_c22_frames(state, need_candles=None):
     from core.check_candle_runtime import fetch_check_frames
+    _cb = None
+    try:
+        _cb = state.get("_check_async_progress_cb_20261201")
+    except Exception:
+        _cb = None
     frames, latest, diag = fetch_check_frames(
-        state, _CYCLE22_PANEL_SYMBOLS, need_candles)
+        state, _CYCLE22_PANEL_SYMBOLS, need_candles, progress_cb=_cb)
+    # FIX Dec 1 (freeze): the fetch is done — the evaluation that
+    # follows runs on the same background thread; report the phase
+    # so the progress line keeps moving instead of freezing on
+    # the last fetch count.
+    if _cb is not None:
+        try:
+            _cb("evaluating", 0, 0, "")
+        except Exception:
+            pass
     # 2026-11-16 repair (app migration): the ported cycle modules
     # convert the H1 frames through _bars_from_frame, which reads the
     # time from a "Datetime" COLUMN; the runtime's normalized frames
@@ -12640,10 +12654,18 @@ def _manual_check_calculate(month, slot, state=None):
         _compare, _month_module, _recorded_past, replay_check,
         replay_precheck)
     slot = _pd.Timestamp(slot)
-    chk = replay_check(int(month), slot, state=state)
+    # FIX Dec 1 (freeze): progress callback rides in the detached
+    # state when this runs on a background job thread.
+    _cb = None
+    try:
+        _cb = (state or {}).get("_check_async_progress_cb_20261201")
+    except Exception:
+        _cb = None
+    chk = replay_check(int(month), slot, state=state, progress_cb=_cb)
     method = "full"
     if chk.get("status") == "DATA ERROR":
-        pre = replay_precheck(int(month), slot, state=state)
+        pre = replay_precheck(int(month), slot, state=state,
+                              progress_cb=_cb)
         if pre.get("status") != "DATA ERROR":
             chk = {"status": pre["status"],
                    "picks": pre.get("picks", []),
@@ -12791,7 +12813,15 @@ def _manual_precheck_calculate(month, slot, state=None):
     from core.replay_section import (
         _month_module, _recorded_past, replay_precheck)
     slot = _pd.Timestamp(slot)
-    pre = replay_precheck(int(month), slot, state=state)
+    # FIX Dec 1 (freeze): progress callback rides in the detached
+    # state when this runs on a background job thread.
+    _cb = None
+    try:
+        _cb = (state or {}).get("_check_async_progress_cb_20261201")
+    except Exception:
+        _cb = None
+    pre = replay_precheck(int(month), slot, state=state,
+                          progress_cb=_cb)
     _system, mod = _month_module(int(month))
     past = _recorded_past(mod, slot)
     # Record into the synced precheck day log (user order
@@ -12997,35 +13027,72 @@ def _render_manual_check_calculate(st, state, month):
                           key=f"manual_check_slot_{month}")
     slot = {lbl: ts for ts, lbl in slots}[choice]
     res_key = f"manual_check_result_{month}"
+    _mjob_key = f"manual_check_job_{month}"
     if st.button("Calculate check",
                  key=f"manual_check_btn_{month}"):
-        bar = st.progress(0.0)
-        note = st.empty()
-
-        def _stage(frac, text):
-            bar.progress(min(max(float(frac), 0.0), 1.0))
-            note.caption(
-                f"{text} — **{int(round(100 * frac))}%**")
-
-        _stage(0.05, "Loading this slot's candles and "
-                     "calculating the check")
+        # FIX Dec 1 (freeze): Calculate NO LONGER runs on the UI
+        # thread — it starts a background job. The page stays
+        # live; the result appears below (via the 5 s poll) when
+        # the job finishes. Same calculation, same compare.
+        from core.check_async_20261201 import (
+            ensure_job as _mc_ensure, job_key as _mc_key)
+        _mk = _mc_key("manual-check", month, str(slot))
         try:
-            result = _manual_check_calculate(
-                month, slot, state=st.session_state)
-        except Exception as exc:
-            result = {
-                "slot": slot,
-                "check": {"status": "DATA ERROR",
-                          "missing": (f"calculation failed: "
-                                      f"{type(exc).__name__}: "
-                                      f"{exc}")},
-                "past": {"kind": "none"},
-                "compare": ("Not compared — the calculation "
-                            "did not run."),
-                "method": "full"}
-        st.session_state[res_key] = result
-        _stage(0.85, "Comparing with the walked memory")
-        _stage(1.0, "Done")
+            state[_mjob_key] = _mk
+        except Exception:
+            pass
+        _mc_ensure(
+            state, key=_mk,
+            target=lambda _detached, _m=month, _s=slot: (
+                _manual_check_calculate(_m, _s, state=_detached)),
+            restart_terminal=True)
+    # Job status / claim — runs on every render, never fetches.
+    try:
+        from core.check_async_20261201 import (
+            claim_result as _mc_claim, get_job as _mc_get,
+            mark_claimed as _mc_mark,
+            progress_frac as _mc_frac, progress_text as _mc_text)
+        _mk2 = state.get(_mjob_key)
+        if _mk2:
+            _mjob = _mc_get(_mk2)
+            _mclaimed = _mc_claim(state, _mk2)
+            if _mclaimed is not None:
+                _mres = _mclaimed.get("result")
+                _merr = _mclaimed.get("error")
+                if _merr is not None:
+                    st.session_state[res_key] = {
+                        "slot": slot,
+                        "check": {"status": "DATA ERROR",
+                                  "missing": (f"calculation failed: "
+                                              f"{_merr}")},
+                        "past": {"kind": "none"},
+                        "compare": ("Not compared — the calculation "
+                                    "did not run."),
+                        "method": "full"}
+                elif _mres is not None:
+                    st.session_state[res_key] = _mres
+                    # The worker published to its detached state —
+                    # re-publish on the UI thread so Sections 1/2
+                    # and Replay share the ONE signal.
+                    try:
+                        from core.shared_signal_20261201 import (
+                            publish_signal as _mc_pub)
+                        _mc_pub(state, "check", _mres.get("check"),
+                                slot, slot.date(), "manual-check")
+                    except Exception:
+                        pass
+                _mc_mark(state, _mk2, _mclaimed.get("run_id"))
+            elif _mjob is not None \
+                    and _mjob.get("status") == "running":
+                _mfrac = _mc_frac(_mjob)
+                st.caption(
+                    f"⏳ Calculating check in background — "
+                    f"{_mc_text(_mjob)}. The dashboard stays "
+                    f"live; the result appears below when ready.")
+                if _mfrac is not None:
+                    st.progress(_mfrac)
+    except Exception:
+        pass
     result = st.session_state.get(res_key)
     if result and str(result.get("slot")) == str(slot):
         _render_manual_result_block(st, result, "check")
@@ -13057,34 +13124,73 @@ def _render_precheck_manual_calculate(st, state, month):
                           key=f"manual_pre_slot_{month}")
     slot = {lbl: ts for ts, lbl in slots}[choice]
     res_key = f"manual_pre_result_{month}"
+    _pjob_key = f"manual_pre_job_{month}"
     if st.button("Calculate precheck",
                  key=f"manual_pre_btn_{month}"):
-        bar = st.progress(0.0)
-        note = st.empty()
-
-        def _stage(frac, text):
-            bar.progress(min(max(float(frac), 0.0), 1.0))
-            note.caption(
-                f"{text} — **{int(round(100 * frac))}%**")
-
-        _stage(0.05, "Loading this slot's candles and "
-                     "calculating the precheck")
+        # FIX Dec 1 (freeze): Calculate NO LONGER runs on the UI
+        # thread — it starts a background job. The page stays
+        # live; the result appears below (via the 5 s poll) when
+        # the job finishes. Same calculation, same compare.
+        from core.check_async_20261201 import (
+            ensure_job as _mp_ensure, job_key as _mp_key)
+        _pk = _mp_key("manual-precheck", month, str(slot))
         try:
-            result = _manual_precheck_calculate(
-                month, slot, state=st.session_state)
-        except Exception as exc:
-            result = {
-                "slot": slot,
-                "precheck": {"status": "DATA ERROR",
-                             "missing": (f"calculation failed: "
-                                         f"{type(exc).__name__}"
-                                         f": {exc}")},
-                "past": {"kind": "none"},
-                "compare": ("Not compared — the calculation "
-                            "did not run.")}
-        st.session_state[res_key] = result
-        _stage(0.85, "Comparing with the walked memory")
-        _stage(1.0, "Done")
+            state[_pjob_key] = _pk
+        except Exception:
+            pass
+        _mp_ensure(
+            state, key=_pk,
+            target=lambda _detached, _m=month, _s=slot: (
+                _manual_precheck_calculate(_m, _s, state=_detached)),
+            restart_terminal=True,
+            serialize_key="precheck-day-log-20261201")
+    # Job status / claim — runs on every render, never fetches.
+    try:
+        from core.check_async_20261201 import (
+            claim_result as _mp_claim, get_job as _mp_get,
+            mark_claimed as _mp_mark,
+            progress_frac as _mp_frac, progress_text as _mp_text)
+        _pk2 = state.get(_pjob_key)
+        if _pk2:
+            _pjob = _mp_get(_pk2)
+            _pclaimed = _mp_claim(state, _pk2)
+            if _pclaimed is not None:
+                _pres = _pclaimed.get("result")
+                _perr = _pclaimed.get("error")
+                if _perr is not None:
+                    st.session_state[res_key] = {
+                        "slot": slot,
+                        "precheck": {"status": "DATA ERROR",
+                                     "missing": (f"calculation failed: "
+                                                 f"{_perr}")},
+                        "past": {"kind": "none"},
+                        "compare": ("Not compared — the calculation "
+                                    "did not run.")}
+                elif _pres is not None:
+                    st.session_state[res_key] = _pres
+                    # The worker published to its detached state —
+                    # re-publish on the UI thread so Sections 1/2
+                    # and Replay share the ONE signal.
+                    try:
+                        from core.shared_signal_20261201 import (
+                            publish_signal as _mp_pub)
+                        _mp_pub(state, "precheck",
+                                _pres.get("precheck"),
+                                slot, slot.date(), "manual-precheck")
+                    except Exception:
+                        pass
+                _mp_mark(state, _pk2, _pclaimed.get("run_id"))
+            elif _pjob is not None \
+                    and _pjob.get("status") == "running":
+                _pfrac = _mp_frac(_pjob)
+                st.caption(
+                    f"⏳ Calculating precheck in background — "
+                    f"{_mp_text(_pjob)}. The dashboard stays "
+                    f"live; the result appears below when ready.")
+                if _pfrac is not None:
+                    st.progress(_pfrac)
+    except Exception:
+        pass
     result = st.session_state.get(res_key)
     if result and str(result.get("slot")) == str(slot):
         _render_manual_result_block(st, result, "precheck")
@@ -13158,26 +13264,86 @@ def _render_combined_signals_table_live(st, state, month):
                  or _payload_data_failed(payload))
             and not state.get(_open_key))
         fresh_this_window = False
+        _ck_job = None
+        # FIX Dec 1 (freeze): the Refresh button's forced refresh
+        # is honoured here (peek, do not pop yet — the job below
+        # pops it once the forced job has started).
+        _force_refresh = False
+        try:
+            _force_refresh = bool(
+                state.get("force_signal_refresh", False))
+        except Exception:
+            _force_refresh = False
         if (live_ok
                 and latest_win is not None
                 and (stored_win is None or stored_win != latest_win
-                or _payload_data_failed(payload))
-                and not _combined_recent_fail(latest_win, state, month)
+                or _payload_data_failed(payload) or _force_refresh)
+                and (_force_refresh
+                     or not _combined_recent_fail(
+                         latest_win, state, month))
                 and _c22_data_loaded(state)):
-            try:
-                state[_open_key] = True
-            except Exception:
-                pass
-            with st.spinner(f"Evaluating {cfg['month_name']} signals..."):
-                new_payload = _evaluate_combined_window(
-                    state, month, int(latest_win.hour), day=latest_win.normalize())
-            if new_payload is not None:
-                payload = new_payload
-                fresh_this_window = True
-                if _payload_data_failed(new_payload):
+            # The check evaluation NEVER runs on the UI thread any
+            # more: it runs on a background daemon thread
+            # (core.check_async_20261201). This render only
+            # starts/claims the job and shows live progress — the
+            # page stays responsive while the Twelve load runs.
+            # If it is slow, the progress line below moves and the
+            # signal appears when ready. Same evaluation, same
+            # payload, same fail marking as before.
+            from core.check_async_20261201 import (
+                claim_result as _ck_claim,
+                ensure_job as _ck_ensure,
+                get_job as _ck_get,
+                job_key as _ck_key,
+                mark_claimed as _ck_mark,
+            )
+            _ck_key = _ck_key("check", month, str(latest_win))
+            _ck_job = _ck_ensure(
+                state, key=_ck_key,
+                target=_evaluate_combined_window,
+                args=(month, int(latest_win.hour)),
+                kwargs={"day": latest_win.normalize()},
+                restart_terminal=True,
+                force_refresh=_force_refresh)
+            if _force_refresh:
+                try:
+                    state.pop("force_signal_refresh", None)
+                except Exception:
+                    pass
+            _claimed = _ck_claim(state, _ck_key)
+            if _claimed is not None:
+                _res, _err = (_claimed.get("result"),
+                              _claimed.get("error"))
+                if _err is not None:
                     _combined_mark_fail(latest_win, state, month)
-            else:
-                _combined_mark_fail(latest_win, state, month)
+                    try:
+                        state[_open_key] = True
+                    except Exception:
+                        pass
+                    _ck_mark(state, _ck_key, _claimed.get("run_id"))
+                    _ck_job = _ck_get(_ck_key)
+                elif _res is not None:
+                    _stored = False
+                    try:
+                        state[cfg["state_key"]] = _res
+                        state[_open_key] = True
+                        _stored = True
+                    except Exception:
+                        _stored = False
+                    if _stored:
+                        _ck_mark(state, _ck_key,
+                                 _claimed.get("run_id"))
+                        payload = _res
+                        fresh_this_window = True
+                        if _payload_data_failed(_res):
+                            _combined_mark_fail(
+                                latest_win, state, month)
+                else:
+                    _combined_mark_fail(latest_win, state, month)
+                    try:
+                        state[_open_key] = True
+                    except Exception:
+                        pass
 
         # CHECK SIGNAL IN BOXES, NOT A TABLE (user order 2026-11-16
         # 23:26 MMT): the check signals show like the precheck -- as
@@ -13192,6 +13358,24 @@ def _render_combined_signals_table_live(st, state, month):
             f"\U0001F3AF {cfg['month_name']} signals \u2014 "
             f"{cfg['best_label']} (Best only)</span></div>",
             unsafe_allow_html=True)
+        # FIX Dec 1 (freeze): live progress while the background
+        # check job runs — the page never sits dead. The stored
+        # signal above (if any) stays visible meanwhile.
+        try:
+            if _ck_job is not None \
+                    and _ck_job.get("status") == "running":
+                from core.check_async_20261201 import (
+                    progress_frac as _ck_frac,
+                    progress_text as _ck_text)
+                st.caption(
+                    f"⏳ Check calculating in background — "
+                    f"{_ck_text(_ck_job)}. The dashboard stays "
+                    f"live; the signal appears below when ready.")
+                _ck_frac = _ck_frac(_ck_job)
+                if _ck_frac is not None:
+                    st.progress(_ck_frac)
+        except Exception:
+            pass
         if not live_ok:
             st.caption(_check_window_note(month, now_utc))
         win_ts = None
@@ -13559,19 +13743,17 @@ def _precheck_top(entries):
         return None
 
 
-def _compute_precheck_possible(month, state):
-    """POSSIBLE (pre-check) result dict for one month panel, or None.
+def _precheck_gate_20261201(month):
+    """(check_label) if the precheck may run NOW, else None.
 
-    Keys: status ('pick' | 'none' | 'no_data'), check_label, and for
-    'pick' also symbol/direction/entry/sl/tp/pct/grade/second.
-    Cached in session state against a fingerprint of the loaded
-    candles, so re-renders recompute only when the data moved.
-    Never raises."""
+    FIX Dec 1 (freeze): the gate from _compute_precheck_possible,
+    extracted so the renderer can test it on the UI thread WITHOUT
+    fetching — the fetch itself now runs on a background job.
+    Never fetches, never raises."""
     import datetime as _dt
     import importlib as _il
     import pandas as _pd
     try:
-        from core.signal_mode import evaluate_combined_entries
         _mname, _sysid, _nn, _code = _MONTH_PANEL_ORDER[int(month) - 1]
         _mod = _il.import_module(f"core.cycle{_nn}_best")
         check_hours = getattr(_mod, f"CYCLE{str(_nn).upper()}_CHECK_HOURS")
@@ -13589,6 +13771,29 @@ def _compute_precheck_possible(month, state):
             if not (_entry_naive - _pd.Timedelta(minutes=_PRECHECK_LEAD_MINUTES)
                     <= _pd.Timestamp(now_utc) < _entry_naive):
                 return None
+        return check_label
+    except Exception:
+        return None
+
+
+def _compute_precheck_possible(month, state):
+    """POSSIBLE (pre-check) result dict for one month panel, or None.
+
+    Keys: status ('pick' | 'none' | 'no_data'), check_label, and for
+    'pick' also symbol/direction/entry/sl/tp/pct/grade/second.
+    Cached in session state against a fingerprint of the loaded
+    candles, so re-renders recompute only when the data moved.
+    Never raises."""
+    import datetime as _dt
+    import importlib as _il
+    import pandas as _pd
+    try:
+        from core.signal_mode import evaluate_combined_entries
+        # FIX Dec 1 (freeze): gate extracted (no fetch) — see
+        # _precheck_gate_20261201. The rest is unchanged.
+        check_label = _precheck_gate_20261201(int(month))
+        if check_label is None:
+            return None
         sig_stamp = check_label - _pd.Timedelta(hours=1, minutes=30)
         ent_stamp = check_label - _pd.Timedelta(minutes=30)
         frames, _latest_ts, _diag = _fetch_c22_frames(
@@ -13901,10 +14106,90 @@ def _render_precheck_possible(st, state, month):
     """POSSIBLE (pre-check) display block for the visible panel.
 
     Display only -- labelled as a pre-check, never the final signal.
-    Never raises."""
+    Never raises.
+
+    FIX Dec 1 (freeze): the precheck NEVER computes on the UI
+    thread any more. It runs on a background daemon thread
+    (core.check_async_20261201); this render shows the last
+    cached result for this check + live progress while the job
+    runs, and claims the finished result into the fingerprint
+    cache. The job re-runs at most once a minute inside the
+    window (same cadence as before, same credits) — just
+    off-thread, so the page never freezes."""
     try:
-        result = _compute_precheck_possible(month, state)
+        from core.check_async_20261201 import (
+            claim_result as _pc_claim,
+            ensure_job as _pc_ensure,
+            get_job as _pc_get,
+            job_key as _pc_key,
+            mark_claimed as _pc_mark,
+            progress_frac as _pc_frac,
+            progress_text as _pc_text,
+        )
+        _cl = _precheck_gate_20261201(int(month))
+        if _cl is None:
+            return
+
+        def _pc_target(_detached, _month=int(month)):
+            _r = _compute_precheck_possible(_month, _detached)
+            _fp = None
+            try:
+                _cache = _detached.get(_PRECHECK_STATE_KEY) or {}
+                _hit = _cache.get(int(_month)) or {}
+                _fp = _hit.get("fp")
+            except Exception:
+                _fp = None
+            return {"result": _r, "fp": _fp}
+
+        _pkey = _pc_key("precheck", month, str(_cl))
+        _pjob = _pc_ensure(
+            state, key=_pkey, target=_pc_target,
+            restart_after_s=60.0,
+            serialize_key="precheck-day-log-20261201")
+        _pclaimed = _pc_claim(state, _pkey)
+        if _pclaimed is not None and _pclaimed.get("error") is None:
+            _pres = (_pclaimed.get("result") or {}).get("result")
+            _pfp = (_pclaimed.get("result") or {}).get("fp")
+            if _pres is not None:
+                _stored = False
+                try:
+                    _cache = state.get(_PRECHECK_STATE_KEY)
+                    if not isinstance(_cache, dict):
+                        _cache = {}
+                    _cache[int(month)] = {"fp": _pfp, "result": _pres}
+                    state[_PRECHECK_STATE_KEY] = _cache
+                    _stored = True
+                except Exception:
+                    _stored = False
+                if _stored:
+                    _pc_mark(state, _pkey,
+                             _pclaimed.get("run_id"))
+        # Last cached result for THIS check (stale labels never
+        # render — a new check starts a new job above).
+        result = None
+        try:
+            _hit = (state.get(_PRECHECK_STATE_KEY) or {}).get(
+                int(month)) or {}
+            _cand = _hit.get("result")
+            if isinstance(_cand, dict) \
+                    and str(_cand.get("check_label")) == str(_cl):
+                result = _cand
+        except Exception:
+            result = None
+        _snap = _pc_get(_pkey)
+        if _snap is not None and _snap.get("status") == "running":
+            st.caption(
+                f"⏳ Precheck calculating in background — "
+                f"{_pc_text(_snap)}. The dashboard stays live; "
+                f"the signal appears below when ready.")
+            _pfrac = _pc_frac(_snap)
+            if _pfrac is not None:
+                st.progress(_pfrac)
         if result is None:
+            if _snap is not None and _snap.get("status") == "running":
+                st.caption("First precheck for this check is "
+                           "calculating — it will appear here when "
+                           "ready.")
             return
         _render_precheck_result(st, result)
         # Data-load honesty (user order 2026-11-16): the precheck
@@ -14113,6 +14398,18 @@ def render_multisymbol_regime_summary(
     2026-11-16 23:11 MMT).
     """
     _auto_refresh_field3(st)
+    # FIX Dec 1 (freeze): while a background check/precheck job
+    # is running for this session, poll every 5 s so progress
+    # moves and the finished signal appears without a click.
+    # The poll rerun fetches NOTHING — the render reads stored
+    # results only — it only repaints. It stops by itself when
+    # the job finishes.
+    try:
+        from core.check_async_20261201 import (
+            install_poll_refresh as _ck_poll)
+        _ck_poll(st.session_state)
+    except Exception:
+        pass
     # History restore on boot (user order 2026-11-27): if this
     # deployment's local history files are missing (fresh
     # redeploy), pull the save-backed copies back from GitHub

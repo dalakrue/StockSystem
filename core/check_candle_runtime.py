@@ -192,9 +192,14 @@ def _primary_rows(raw):
 # fires DATA ERROR.
 
 
-def _twelve_fetch(state, symbols, tf, *, end_ts, deadline=None):
+def _twelve_fetch(state, symbols, tf, *, end_ts, deadline=None,
+                    progress_cb=None):
     """Twelve Data PRIMARY frames for the check route (user
     order 2026-11-29: Twelve Data core system).
+
+    progress_cb(phase, done, total, symbol) — FIX Dec 1 (freeze):
+    reports each symbol attempt so the background job's progress
+    line keeps moving. Optional; None = old behaviour.
 
     Twelve Data is consulted FIRST for symbols/windows the
     repository could not serve. It mirrors the Replay
@@ -215,6 +220,12 @@ def _twelve_fetch(state, symbols, tf, *, end_ts, deadline=None):
     frames, errors = {}, []
     if not symbols:
         return frames, errors
+    _cb = progress_cb
+    if _cb is None:
+        try:
+            _cb = state.get("_check_async_progress_cb_20261201")
+        except Exception:
+            _cb = None
     try:
         from core import replay_section as _rs
         pool = _rs._twelve_pool(state)
@@ -223,13 +234,19 @@ def _twelve_fetch(state, symbols, tf, *, end_ts, deadline=None):
                         f"{type(exc).__name__}: {exc}"]
     prev_wait = _rs._TWELVE_WAIT_LIMIT_S
     try:
-        for sym in symbols:
+        for _pi, sym in enumerate(symbols):
             if deadline is not None:
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     errors.append(
                         f"{sym} {tf}: Twelve Data primary "
                         f"skipped (budget exhausted)")
+                    if _cb is not None:
+                        try:
+                            _cb(f"twelve-{tf}", _pi + 1,
+                                len(symbols), sym)
+                        except Exception:
+                            pass
                     continue
                 # Bound the pool's per-request wait by the
                 # budget this route was given.
@@ -245,6 +262,11 @@ def _twelve_fetch(state, symbols, tf, *, end_ts, deadline=None):
                               f"{type(exc).__name__}: {exc}")
             if frame is not None:
                 frames[sym] = frame
+            if _cb is not None:
+                try:
+                    _cb(f"twelve-{tf}", _pi + 1, len(symbols), sym)
+                except Exception:
+                    pass
     finally:
         _rs._TWELVE_WAIT_LIMIT_S = prev_wait
     # Store the loaded OHLC (user order 2026-11-28, amended
@@ -371,13 +393,23 @@ def _merge(old, new, limit=400):
     return out.loc[~out.index.duplicated(keep="last")].sort_index().tail(limit)
 
 
-def fetch_check_frames(state, symbols, need_candles=None):
-    """Return normalized H1, latest timestamp, and honest per-window readiness."""
+def fetch_check_frames(state, symbols, need_candles=None,
+                       progress_cb=None):
+    """Return normalized H1, latest timestamp, and honest per-window readiness.
+
+    progress_cb — FIX Dec 1 (freeze): optional per-symbol progress
+    callback, threaded to every Twelve step below."""
     symbols = tuple(symbols)
     need = {utc_naive(c) for c in (() if need_candles is None else need_candles)}
     key = (symbols, tuple(sorted(need)))
     now_mono = time.monotonic()
     force = bool(state.pop("force_signal_refresh", False))
+    _cb = progress_cb
+    if _cb is None:
+        try:
+            _cb = state.get("_check_async_progress_cb_20261201")
+        except Exception:
+            _cb = None
     memo = state.get(H1_MEMO_KEY)
     if not force and isinstance(memo, dict) and memo.get("key") == key:
         ttl = SUCCESS_SECONDS if memo["result"][2]["ready"] == len(symbols) else RETRY_SECONDS
@@ -447,7 +479,8 @@ def fetch_check_frames(state, symbols, need_candles=None):
             pd.Timestamp.now(tz="UTC")).floor("h")
         _m5_frames, _m5_notes = _twelve_fetch(
             state, _h1_short, "M5", end_ts=_fb_end,
-            deadline=time.monotonic() + TWELVE_FALLBACK_BUDGET_SECONDS)
+            deadline=time.monotonic() + TWELVE_FALLBACK_BUDGET_SECONDS,
+            progress_cb=_cb)
         errors.extend(_m5_notes)
         for sym in _h1_short:
             if sym not in _m5_frames:
@@ -482,7 +515,7 @@ def fetch_check_frames(state, symbols, need_candles=None):
     synth_targets = [s for s in symbols if need and s in frames
                      and entry not in frames[s].index and previous.issubset(frames[s].index)]
     if synth_targets:
-        m15 = fetch_m15_frames(state, synth_targets, deadline=deadline, need_entry=entry, force=force)
+        m15 = fetch_m15_frames(state, synth_targets, deadline=deadline, need_entry=entry, force=force, progress_cb=_cb)
         errors.extend(state.get("check_m15_last_errors", []))
         for sym in synth_targets:
             row = entry_candle_from_m15(m15.get(sym), entry)
@@ -506,7 +539,8 @@ def fetch_check_frames(state, symbols, need_candles=None):
             pd.Timestamp.now(tz="UTC")).floor("h")
         fb_frames, fb_notes = _twelve_fetch(
             state, fb_targets, "H1", end_ts=fb_end,
-            deadline=time.monotonic() + TWELVE_FALLBACK_BUDGET_SECONDS)
+            deadline=time.monotonic() + TWELVE_FALLBACK_BUDGET_SECONDS,
+            progress_cb=_cb)
         errors.extend(fb_notes)
         for sym, raw in fb_frames.items():
             norm = normalize_ohlc(raw, 1)
@@ -694,8 +728,18 @@ def _assemble_h1_gaps(repo, sym, frame, required):
     return _assemble_h1_from_m5_frame(m5, frame, required)
 
 
-def fetch_m15_frames(state, symbols, *, deadline=None, need_entry=None, force=False):
-    """Deep, current M15 shared by the entry fallback and all M15 B systems."""
+def fetch_m15_frames(state, symbols, *, deadline=None, need_entry=None, force=False,
+                     progress_cb=None):
+    """Deep, current M15 shared by the entry fallback and all M15 B systems.
+
+    progress_cb — FIX Dec 1 (freeze): optional, threaded to the
+    Twelve steps below."""
+    _cb = progress_cb
+    if _cb is None:
+        try:
+            _cb = state.get("_check_async_progress_cb_20261201")
+        except Exception:
+            _cb = None
     symbols = tuple(symbols)
     now = pd.Timestamp.now(tz="UTC").tz_localize(None)
     required = utc_naive(need_entry) if need_entry is not None else now.floor("15min") - pd.Timedelta(minutes=15)
@@ -783,7 +827,8 @@ def fetch_m15_frames(state, symbols, *, deadline=None, need_entry=None, force=Fa
     if missing:
         m5_frames, m5_errors = _twelve_fetch(
             state, missing, "M5", end_ts=required,
-            deadline=time.monotonic() + TWELVE_FALLBACK_BUDGET_SECONDS)
+            deadline=time.monotonic() + TWELVE_FALLBACK_BUDGET_SECONDS,
+            progress_cb=_cb)
         errors.extend(m5_errors)
         for sym in missing:
             if sym not in m5_frames:
@@ -830,7 +875,8 @@ def fetch_m15_frames(state, symbols, *, deadline=None, need_entry=None, force=Fa
     if fb_missing:
         fb_frames, fb_errors = _twelve_fetch(
             state, fb_missing, "M15", end_ts=required,
-            deadline=time.monotonic() + TWELVE_FALLBACK_BUDGET_SECONDS)
+            deadline=time.monotonic() + TWELVE_FALLBACK_BUDGET_SECONDS,
+            progress_cb=_cb)
         errors.extend(fb_errors)
         for sym in fb_missing:
             raw = fb_frames.get(sym)
@@ -924,7 +970,16 @@ def m15_window_complete(frame, check_ts):
     return len(data) - 1 - pos >= M15_FORWARD_BARS
 
 
-def fetch_m5_frames(state, symbols, *, deadline=None, force=False):
+def fetch_m5_frames(state, symbols, *, deadline=None, force=False,
+                    progress_cb=None):
+    """progress_cb — FIX Dec 1 (freeze): optional, threaded to the
+    Twelve step below."""
+    _cb = progress_cb
+    if _cb is None:
+        try:
+            _cb = state.get("_check_async_progress_cb_20261201")
+        except Exception:
+            _cb = None
     """Current M5 frames, repository-first like fetch_m15_frames.
 
     Added 2026-11-16 (app migration repair): cycle86n's shape
@@ -978,7 +1033,8 @@ def fetch_m5_frames(state, symbols, *, deadline=None, force=False):
     if fb_missing:
         fb_frames, fb_errors = _twelve_fetch(
             state, fb_missing, "M5", end_ts=required,
-            deadline=time.monotonic() + TWELVE_FALLBACK_BUDGET_SECONDS)
+            deadline=time.monotonic() + TWELVE_FALLBACK_BUDGET_SECONDS,
+            progress_cb=_cb)
         errors.extend(fb_errors)
         for sym, raw in fb_frames.items():
             norm = normalize_ohlc(raw)

@@ -234,6 +234,17 @@ def maybe_refresh_latest_28_async(state):
     """
     global _LATEST28_RUNNING
     try:
+        # FIX Dec 1 (freeze): never contend with a live check /
+        # precheck job for Twelve credits — defer (do NOT set
+        # the flag, so a later rerun retries once the job lands).
+        try:
+            from core.check_async_20261201 import (
+                any_job_running as _ck_any)
+            if _ck_any():
+                return {"attempted": False, "ok": False,
+                        "reason": "deferred_check_job_running"}
+        except Exception:
+            pass
         if state.get(_LATEST28_FLAG) or _LATEST28_RUNNING:
             return {"attempted": False, "ok": False,
                     "reason": "already_attempted_or_running"}

@@ -262,12 +262,21 @@ def _twelve_frame(pool, sym, tf, end_ts, errors):
     return frame
 
 
-def _twelve_frames(pool, symbols, tf, end_ts, errors):
+def _twelve_frames(pool, symbols, tf, end_ts, errors,
+                   progress_cb=None):
+    """progress_cb — FIX Dec 1 (freeze): optional per-symbol
+    progress callback (phase, done, total, symbol)."""
     out = {}
-    for sym in symbols:
+    for _pi, sym in enumerate(symbols):
         f = _twelve_frame(pool, sym, tf, end_ts, errors)
         if f is not None:
             out[sym] = f
+        if progress_cb is not None:
+            try:
+                progress_cb(f"twelve-{tf}", _pi + 1,
+                            len(symbols), sym)
+            except Exception:
+                pass
     # Store the loaded OHLC (user order 2026-11-28): bars
     # loaded from Twelve are persisted into the app's candle
     # store (INSERT OR IGNORE — existing bars always win),
@@ -675,7 +684,11 @@ def _derive_frames(m5_frames, h1_end, m15_end,
 # CHECK side — raw calculation on Twelve Data candles for the slot
 # ------------------------------------------------------------------
 
-def replay_check(month: int, slot, state=None) -> dict:
+def replay_check(month: int, slot, state=None,
+                 progress_cb=None) -> dict:
+    """progress_cb — FIX Dec 1 (freeze): optional, threaded to the
+    M5 load below (also read from the state dict when this runs
+    on a background job thread)."""
     system, mod = _month_module(month)
     symbols = list(mod.SYMBOLS)
     slot = pd.Timestamp(slot)
@@ -694,8 +707,15 @@ def replay_check(month: int, slot, state=None) -> dict:
     # per symbol, ending at the entry bar. H1 and M15 are
     # derived from those M5 bars in the calculating step
     # below — H1 and M15 are never fetched separately.
+    _cb = progress_cb
+    if _cb is None:
+        try:
+            _cb = (state or {}).get(
+                "_check_async_progress_cb_20261201")
+        except Exception:
+            _cb = None
     m5_frames = _twelve_frames(pool, symbols, "M5", entry_bar,
-                               errors)
+                               errors, progress_cb=_cb)
     frames, m15_frames = _derive_frames(
         m5_frames, h1_end=ent, m15_end=entry_bar)
     basis = "assembled"
@@ -736,7 +756,18 @@ def replay_check(month: int, slot, state=None) -> dict:
 # PRECHECK side — M5-only load, window ends check - 15 min
 # ------------------------------------------------------------------
 
-def replay_precheck(month: int, slot, state=None) -> dict:
+def replay_precheck(month: int, slot, state=None,
+                    progress_cb=None) -> dict:
+    """progress_cb — FIX Dec 1 (freeze): optional, threaded to the
+    M5 load below (also read from the state dict when this runs
+    on a background job thread)."""
+    _cb_pre = progress_cb
+    if _cb_pre is None:
+        try:
+            _cb_pre = (state or {}).get(
+                "_check_async_progress_cb_20261201")
+        except Exception:
+            _cb_pre = None
     """Precheck inputs at the cutoff (check - 15 min), run
     FULLY like the check side. M5-ONLY load (user order
     2026-11-30): the M5 window ends at check - 15 min — the
@@ -779,7 +810,7 @@ def replay_precheck(month: int, slot, state=None) -> dict:
     # are derived from those M5 bars in the calculating step
     # below, never fetched separately.
     m5_frames = _twelve_frames(pool, symbols, "M5", m5_cut,
-                               errors)
+                               errors, progress_cb=_cb_pre)
     h1, m15_frames = _derive_frames(
         m5_frames, h1_end=sig, m15_end=m15_cut,
         h1_close_by=cutoff)

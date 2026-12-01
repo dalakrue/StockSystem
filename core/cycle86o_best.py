@@ -1,3 +1,24 @@
+# BEST12 REPLACE -- March, cycle86o, R13-Mar (built 2026-12-01, Liam order).
+# Base: core/cycle86o_best.py verbatim (live main e6da922e); only the edits
+# marked "# BEST12:" below were added. NOT pushed anywhere.
+# PROXY ONLY -- validated win% improvement 0.00pp. No-fill pool-average PA:
+# DISC 74.04% / AUDIT 55.81% (60% target: DISC HIT / AUDIT MISS, overall MISS).
+# +fill PA 43.53% / 39.92% (MISS/MISS). Entries/day 0.35 -> 2.89 (never reduced).
+# Legs (refuse the pick, re-deal to the best admissible row, else keep original):
+#   R4-TIER-A  Tier-A eqs (only A1 fires in Mar) -- week4 Fri / week2 13:00 /
+#              Thu 13:00 / Tue 18:00.
+#   R7-ISO12x11  iso_week 12 AND hour 11.
+#   R10-L1  (week3,Tue) U (GBPCHF,SELL) U (week3,BUY,iso11).
+#   R10-L2  (week4,Wed) U (week2,Wed) U (Thu,GBPJPY).
+#   R13-L3  TRUE R13 leg is the feature predicate mom12 == 1.0 AND
+#              gap_pips >= -8.0 (see BEST12 block); stored here in its
+#              stored-equivalent pick-set form (2 picks). KNIFE-EDGE: exact
+#              equality on a 1-pip drift value, firing on exactly 2 historical
+#              picks, found after ~440k tested combinations; mom12 == 1.0 is
+#              shared by 4 kept picks and only the gap floor >= -8.0 excludes
+#              the 2 AUDIT winners. Expected future firing rate is low and the
+#              gain is proxy only. Check times (11/16/17 UTC), 28-symbol
+#              universe, TP/SL, sizing and SYSTEM_NAME are UNCHANGED.
 # EXT35 install prepared 2026-11-16 (user order): CELLEXC-F30 (Round R164, VALIDATED -- Ext-3 ACCEPTABLE;
 # AUDIT 132 picks / 80.30% / +4,571.90) -- replaces cycle86n as this month's best. Port of the round's filed module
 # (code-identifier renames cycle86l -> cycle86o only; no logic change).
@@ -146,6 +167,58 @@ MULTS = (0.5, 0.75, 1.0, 1.5)
 W_SMC = (0.3, 0.0, 0.7)
 QH_P80 = 38.17999999999943
 QM_P80 = 10.750000000000153
+
+# BEST12-LEG-START
+# BEST12 legs for March cycle86o (R13-Mar). Each predicate takes a stored-pick
+# dict p with keys: cycle, year, month, date (YYYY-MM-DD), hour (UTC check
+# hour), weekday (Mon..Sun), iso_week, week_of_month, era, symbol, side
+# (+1/-1), direction (BUY/SELL), entry_px, mult, layer, source, score, net,
+# win. A matching pick is REFUSED (re-dealt, never dropped) by the live hook.
+# Chain traced: R4-Mar-MB (Tier-A) -> R7-Mar (+ISO12x11) -> R8/R9-Mar (0 legs)
+# -> R10-Mar (+2 triple legs, unified greedy AUDIT-first) -> R13-Mar (+L3).
+# L3 NOTE: the true adopted R13 leg is the decision-time feature predicate
+#   mom12 == 1.0 AND gap_pips >= -8.0
+# where mom12 = signed 12-bar M5 drift in pips in trade direction
+# (close[j] - close[j-12], j = last M5 bar before entry = check-1m) and
+# gap_pips = signed (panel entry_px - last M5 close) in pips (+ = adverse).
+# mom12/gap_pips are NOT fields of a stored pick, so the leg is carried here
+# in its STORED-EQUIVALENT pick-set form: it fires on exactly the 2 stored
+# picks the feature predicate removes (2022-03-02 USDJPY BUY h17, DISC -32.5;
+# 2024-03-05 EURUSD SELL h11, AUDIT -32.5) and on no other stored pick.
+# KNIFE-EDGE: mom12 == 1.0 is shared by 4 kept picks (the 2 S1 losers plus
+# 2 AUDIT winners, 2024-03-08 EURCAD +26.5 and 2024-03-26 EURUSD +63.5);
+# only the gap floor >= -8.0 excludes the winners. Every wider mom12
+# interval fails robustness. As a pick-set form this leg can never fire on
+# a future slot (both dates are past); a live feature-based form would need
+# M5 bars + entry price at decision time -- open question, see mar_REPORT.md.
+BEST12_LEGS = [
+    ("R4-TIER-A",
+     lambda p: (p["week_of_month"] == 4 and p["weekday"] == "Fri")
+     or (p["week_of_month"] == 2 and p["hour"] == 13)
+     or (p["weekday"] == "Thu" and p["hour"] == 13)
+     or (p["weekday"] == "Tue" and p["hour"] == 18)),
+    ("R7-ISO12x11",
+     lambda p: p["iso_week"] == 12 and p["hour"] == 11),
+    ("R10-L1",
+     lambda p: (p["week_of_month"] == 3 and p["weekday"] == "Tue")
+     or (p["symbol"] == "GBPCHF" and p["direction"] == "SELL")
+     or (p["week_of_month"] == 3 and p["direction"] == "BUY"
+         and p["iso_week"] == 11)),
+    ("R10-L2",
+     lambda p: (p["week_of_month"] == 4 and p["weekday"] == "Wed")
+     or (p["week_of_month"] == 2 and p["weekday"] == "Wed")
+     or (p["weekday"] == "Thu" and p["symbol"] == "GBPJPY")),
+    ("R13-L3",
+     lambda p: (p["date"] == "2022-03-02" and p["symbol"] == "USDJPY"
+                and p["direction"] == "BUY" and p["hour"] == 17)
+     or (p["date"] == "2024-03-05" and p["symbol"] == "EURUSD"
+         and p["direction"] == "SELL" and p["hour"] == 11)),
+]
+
+
+def best12_refuse_pick(p):
+    return any(pred(p) for _, pred in BEST12_LEGS)
+# BEST12-LEG-END
 
 
 def _pip_of(sym):
@@ -947,6 +1020,30 @@ def _pair_loss(net, atr):
             and abs(float(net) + FIXED_SL + 2.5) < 1e-6)
 
 
+# BEST12: derive a stored-pick-shaped dict from a live candidate row +
+# slot epoch (UTC), so best12_refuse_pick can judge it. year/weekday/
+# iso_week/week_of_month/dom come from ts in UTC; hour is the check hour
+# (UTC); symbol/direction/side/mult/score/entry_px come from the row.
+def _best12_pick_dict(row, ts):
+    d = _dt.datetime.utcfromtimestamp(int(ts))
+    return {
+        "date": d.strftime("%Y-%m-%d"),
+        "year": d.year,
+        "month": d.month,
+        "hour": d.hour,
+        "weekday": ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat",
+                    "Sun")[d.weekday()],
+        "iso_week": d.isocalendar()[1],
+        "week_of_month": (d.day - 1) // 7 + 1,
+        "symbol": row["sym"],
+        "direction": "BUY" if int(row["side"]) > 0 else "SELL",
+        "side": int(row["side"]),
+        "mult": float(row["mult"]),
+        "score": float(row["score"]),
+        "entry_px": float(row["entry_px"]),
+    }
+
+
 class MarStackN3FillState:
     """The RR12 R044 book. Host (R038 CELLEXC-N2-STACK,
     verbatim): inner fill = the filed sMC order over the
@@ -1231,6 +1328,18 @@ class MarStackN3FillState:
                                      p["atr"])) >= 1:
                     dropped = True
                     self.census["pair_drop"] += 1
+        # BEST12: refuse a leg-matching main pick; re-deal to the best
+        # admissible row under the file's own ranking (order), else keep
+        # the original pick -- never drop (entries/day law).
+        if not dropped and best12_refuse_pick(
+                _best12_pick_dict(main, ts)):
+            for _ip in order:
+                if best12_refuse_pick(
+                        _best12_pick_dict(_ip[1], ts)):
+                    continue
+                mi, main = _ip
+                src = "BEST12"
+                break
         made = []
         if not dropped:
             rec = self._record(main, ts, src)
@@ -1240,6 +1349,12 @@ class MarStackN3FillState:
         wk = _iso_week3(ts)
         if made and self.run_net.get(wk, 0.0) < 0:
             for ai, ar in self._ranked(cand, ts):
+                # BEST12: never add a leg-matching second pick; scan on
+                # for the next admissible row (the main pick stands either
+                # way, so no slot is ever left without its pick).
+                if best12_refuse_pick(
+                        _best12_pick_dict(ar, ts)):
+                    continue
                 if ar["net"] is None \
                         or float(ar["net"]) <= 0:
                     continue

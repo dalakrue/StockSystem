@@ -1,3 +1,26 @@
+# BEST12 REPLACE — FEBRUARY cycle85s, R16-Feb (Liam order, 2026-12-01).
+# Base: core/cycle85s_best.py verbatim (live main e6da922e); ONLY the
+# BEST12 header (this comment), the BEST12-LEG block, the
+# _best12_pick_dict helper, and the BEST12 live hooks were added.
+# Everything else — check times (11/13/16 UTC), 28-symbol universe,
+# TP/SL (FIXED_SL 30, TP 3x), sizing, SYSTEM_NAME — is unchanged.
+# Target (best improved Feb candidate, self-learning, DISC-only 60%
+# target): R16-Feb — DISC no-fill PA 58.00%, AUDIT 51.73% (proxy
+# only, validated 0.00pp); entries/day 2.83 -> 2.83 (never reduced).
+# Legs (removal only; 23 predicates, R4-FC + R7 + R9 + R10 + R11 + R12
+# + R14 + R16): R4-FC A1 (4,Fri), A2 (2,13), A3 (Thu,13), A4 (Tue,18)
+# [vacuous on Feb hours], W4 (week=4); R7 (AUDJPY,3); R9 (SELL,2,16),
+# ISO8x13 (iso8,13); R10 (iso5,11), (EURGBP,1), (BUY,Fri,16),
+# (EURJPY,1); R11 x7 (all incl. (EURAUD,iso8)); R12 x2 quads; R14
+# dom=21 U (EURAUD,dom16) U (GBPUSD,dom10); R16 (EURCHF,dom6) U
+# (GBPNZD,dom17) U (1,Thu) U (GBPUSD,dom4). ISO8x13 is KEPT in the
+# base (6th consecutive round), not a new leg.
+# Ranking NOT implemented: F102 (R15) / F124 (R16) are FILL rankings
+# (which second-best to pick on fill/re-deal slots), NOT removal
+# legs. The +fill PA 58.00% is the proxy number from the R16 report;
+# no fill ranking is implemented in this file. Fills in Feb: 0.
+# Feb fork COLLAPSED to one pricing after the clock fix (flip rate
+# 0/262, R16). All R16 gains are PROXY; validated improvement 0.00pp.
 # EXT9 install (2026-11-19, user order 2026-11-18 22:54 MMT): February
 # BEST system -- the Ext-9 R401 V3 design, ACCEPTABLE under the
 # Extension 9 standard (28 per-symbol equations). Port of the
@@ -74,6 +97,68 @@ import os
 
 import numpy as np
 import pandas as pd
+
+# BEST12-LEG-START
+# BEST12 removal legs for February cycle85s (R16-Feb). Each leg is a
+# predicate over a stored-pick dict p with keys: cycle, year, month,
+# date ("YYYY-MM-DD"), hour (UTC check hour), weekday ("Mon".."Sun"),
+# iso_week, week_of_month, era ("DISC"/"AUDIT"), symbol, side (+1/-1),
+# direction ("BUY"/"SELL"), entry_px, mult, layer, source, score, net,
+# win, dom (day of month, int; = int(date[-2:])). A pick is refused
+# iff ANY leg matches it. Legs are unions of conjunctions of atoms;
+# (SYM,w) = symbol AND week_of_month w; (SYM,isoN) = symbol AND
+# iso_week N; (SYM,domD) = symbol AND dom D; (w,Day) = week_of_month w
+# AND weekday Day; (isoN,h) = iso_week N AND hour h; dom=D = dom D
+# (any symbol). R4-FC = F-A Tier-A eqs A1..A4 + Week-4 pocket.
+# ISO8x13 entered at R9 as a design-basis leg and is KEPT in the base.
+# F102/F124 fill rankings are NOT legs and are NOT implemented here.
+BEST12_LEGS = [
+    ("R4-FC-A1 (4,Fri)", lambda p: p["week_of_month"] == 4 and p["weekday"] == "Fri"),
+    ("R4-FC-A2 (2,13)", lambda p: p["week_of_month"] == 2 and p["hour"] == 13),
+    ("R4-FC-A3 (Thu,13)", lambda p: p["weekday"] == "Thu" and p["hour"] == 13),
+    ("R4-FC-A4 (Tue,18) [vacuous]", lambda p: p["weekday"] == "Tue" and p["hour"] == 18),
+    ("R4-FC-W4 (week=4)", lambda p: p["week_of_month"] == 4),
+    ("R7 (AUDJPY,3)", lambda p: p["symbol"] == "AUDJPY" and p["week_of_month"] == 3),
+    ("R9 (SELL,2,16)", lambda p: p["direction"] == "SELL" and p["week_of_month"] == 2 and p["hour"] == 16),
+    ("R9 ISO8x13 (iso8,13)", lambda p: p["iso_week"] == 8 and p["hour"] == 13),
+    ("R10 (iso5,11)", lambda p: p["iso_week"] == 5 and p["hour"] == 11),
+    ("R10 (EURGBP,1)", lambda p: p["symbol"] == "EURGBP" and p["week_of_month"] == 1),
+    ("R10 (BUY,Fri,16)", lambda p: p["direction"] == "BUY" and p["weekday"] == "Fri" and p["hour"] == 16),
+    ("R10 (EURJPY,1)", lambda p: p["symbol"] == "EURJPY" and p["week_of_month"] == 1),
+    ("R11 (EURAUD,iso8) U (USDJPY,iso6) U (SELL,2,Mon)", lambda p: (p["symbol"] == "EURAUD" and p["iso_week"] == 8) or (p["symbol"] == "USDJPY" and p["iso_week"] == 6) or (p["direction"] == "SELL" and p["week_of_month"] == 2 and p["weekday"] == "Mon")),
+    ("R11 (EURAUD,iso8) U (iso6,Thu) U (AUDCAD,1)", lambda p: (p["symbol"] == "EURAUD" and p["iso_week"] == 8) or (p["iso_week"] == 6 and p["weekday"] == "Thu") or (p["symbol"] == "AUDCAD" and p["week_of_month"] == 1)),
+    ("R11 (AUDCHF,3) U (EURAUD,iso8) U (AUDUSD,iso8)", lambda p: (p["symbol"] == "AUDCHF" and p["week_of_month"] == 3) or (p["symbol"] == "EURAUD" and p["iso_week"] == 8) or (p["symbol"] == "AUDUSD" and p["iso_week"] == 8)),
+    ("R11 (AUDUSD,1) U (EURAUD,iso8) U (EURCHF,Thu,16)", lambda p: (p["symbol"] == "AUDUSD" and p["week_of_month"] == 1) or (p["symbol"] == "EURAUD" and p["iso_week"] == 8) or (p["symbol"] == "EURCHF" and p["weekday"] == "Thu" and p["hour"] == 16)),
+    ("R11 (EURJPY,3) U (EURAUD,iso8) U (EURUSD,3,16)", lambda p: (p["symbol"] == "EURJPY" and p["week_of_month"] == 3) or (p["symbol"] == "EURAUD" and p["iso_week"] == 8) or (p["symbol"] == "EURUSD" and p["week_of_month"] == 3 and p["hour"] == 16)),
+    ("R11 (3,Fri,16) U (EURAUD,iso8) U (GBPJPY,Wed,11)", lambda p: (p["week_of_month"] == 3 and p["weekday"] == "Fri" and p["hour"] == 16) or (p["symbol"] == "EURAUD" and p["iso_week"] == 8) or (p["symbol"] == "GBPJPY" and p["weekday"] == "Wed" and p["hour"] == 11)),
+    ("R11 (EURAUD,iso8) U (NZDCAD,iso6) U (EURCHF,iso7,16)", lambda p: (p["symbol"] == "EURAUD" and p["iso_week"] == 8) or (p["symbol"] == "NZDCAD" and p["iso_week"] == 6) or (p["symbol"] == "EURCHF" and p["iso_week"] == 7 and p["hour"] == 16)),
+    ("R12 (EURAUD,iso8) U (NZDJPY,Fri,13) U (GBPUSD,1,Wed) U (EURAUD,1,11)", lambda p: (p["symbol"] == "EURAUD" and p["iso_week"] == 8) or (p["symbol"] == "NZDJPY" and p["weekday"] == "Fri" and p["hour"] == 13) or (p["symbol"] == "GBPUSD" and p["week_of_month"] == 1 and p["weekday"] == "Wed") or (p["symbol"] == "EURAUD" and p["week_of_month"] == 1 and p["hour"] == 11)),
+    ("R12 (EURAUD,iso8) U (GBPUSD,3,Thu) U (GBPUSD,iso8,Tue) U (EURAUD,iso7,Wed)", lambda p: (p["symbol"] == "EURAUD" and p["iso_week"] == 8) or (p["symbol"] == "GBPUSD" and p["week_of_month"] == 3 and p["weekday"] == "Thu") or (p["symbol"] == "GBPUSD" and p["iso_week"] == 8 and p["weekday"] == "Tue") or (p["symbol"] == "EURAUD" and p["iso_week"] == 7 and p["weekday"] == "Wed")),
+    ("R14 dom=21 U (EURAUD,dom16) U (GBPUSD,dom10)", lambda p: p["dom"] == 21 or (p["symbol"] == "EURAUD" and p["dom"] == 16) or (p["symbol"] == "GBPUSD" and p["dom"] == 10)),
+    ("R16 (EURCHF,dom6) U (GBPNZD,dom17) U (1,Thu) U (GBPUSD,dom4)", lambda p: (p["symbol"] == "EURCHF" and p["dom"] == 6) or (p["symbol"] == "GBPNZD" and p["dom"] == 17) or (p["week_of_month"] == 1 and p["weekday"] == "Thu") or (p["symbol"] == "GBPUSD" and p["dom"] == 4)),
+]
+
+
+def best12_refuse_pick(p):
+    return any(pred(p) for _, pred in BEST12_LEGS)
+# BEST12-LEG-END
+
+
+def _best12_pick_dict(row, ts):  # BEST12: live slot row + slot ts -> stored-pick dict for the BEST12 legs.
+    _d = _dt.datetime.utcfromtimestamp(int(ts))  # BEST12:
+    return {  # BEST12:
+        "symbol": row["sym"],  # BEST12:
+        "side": int(row["side"]),  # BEST12:
+        "direction": "BUY" if row["side"] > 0 else "SELL",  # BEST12:
+        "hour": (int(ts) % 86400) // 3600,  # BEST12:
+        "year": _d.year,  # BEST12:
+        "month": _d.month,  # BEST12:
+        "date": _d.strftime("%Y-%m-%d"),  # BEST12:
+        "dom": _d.day,  # BEST12:
+        "weekday": _d.strftime("%a"),  # BEST12:
+        "iso_week": _d.isocalendar()[1],  # BEST12:
+        "week_of_month": (_d.day - 1) // 7 + 1,  # BEST12:
+    }  # BEST12:
 
 SYSTEM_NAME = "cycle85s"
 STATUS_LABEL = 'EXT9 R401 FSTACK-BMRNB0.00-3TF-NF15-ECE-F30 (February stack: 3TF shape-blend ranks the replacement search, every-check-entry fill, FIXED-SL walk: SL = 30 pips on every symbol and trade, TP = 3 x SL) on cycle85s at RR 1:3 LAW; ACCEPTABLE under the Extension 9 standard (battery failed set empty; 28 per-symbol equations); graded in GRADING_RR13_401.md'
@@ -1088,6 +1173,17 @@ class FillState:
                         < (w_y + wo) / (p_y + 1) - 1e-12:
                     self.prot_refusals += 1
                     pick = pick_off
+        # BEST12: refuse a leg-matching pick; re-deal to the best
+        # admissible row at the same slot on the file's own ranking
+        # (the WDIV pick_name key); keep the original if none exists.
+        if best12_refuse_pick(_best12_pick_dict(rows[pick], ts)):  # BEST12:
+            _best12_alt = [i for i in cand_rows  # BEST12:
+                           if not best12_refuse_pick(_best12_pick_dict(rows[i], ts))]  # BEST12:
+            if _best12_alt:  # BEST12:
+                pick = min(_best12_alt, key=lambda i: (  # BEST12:
+                    _ov(i), -rankf(rows[i]),  # BEST12:
+                    SYM_IDX[rows[i]["sym"]],  # BEST12:
+                    0 if rows[i]["side"] > 0 else 1))  # BEST12:
         e["picks"] += 1
         rec = self._record(rows[pick], ts, tier)
         if rec["net"] is not None:
@@ -1508,6 +1604,7 @@ class FebStackF51FillState:
         slot rows -- walked down until a symbol that is
         free is found. Returns the row or None."""
         best = None
+        best_adm = None  # BEST12: best row matching no BEST12 leg.
         for i, r in enumerate(rows):
             if r["sym"] in skip:
                 continue
@@ -1521,7 +1618,14 @@ class FebStackF51FillState:
                    0 if r["side"] > 0 else 1)
             if best is None or key < best[0]:
                 best = (key, r)
-        return best[1] if best else None
+            if not best12_refuse_pick(_best12_pick_dict(r, T)):  # BEST12:
+                if best_adm is None or key < best_adm[0]:  # BEST12:
+                    best_adm = (key, r)  # BEST12:
+        if best is None:  # BEST12:
+            return None  # BEST12:
+        if best12_refuse_pick(_best12_pick_dict(best[1], T)):  # BEST12:
+            return best_adm[1] if best_adm is not None else best[1]  # BEST12:
+        return best[1]
 
     def _record_ece(self, row, T):
         """Record an ECE pick exactly like _record, with

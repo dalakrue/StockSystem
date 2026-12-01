@@ -1,3 +1,27 @@
+# BEST12: REPLACE -- April cycle87p -- R10-Apr (2026-12-01)
+# Base: core/cycle87p_best.py verbatim (per brief, identical to live main
+# e6da922e); only the BEST12 block and the BEST12 live hook below were
+# added. Nothing else changed: check times (16,17,18 UTC), 28-symbol
+# universe, TP/SL (TP 3x SL 18, 48h cap, cost 2.5), sizing, SYSTEM_NAME.
+# R10-Apr (self-learning, DISC-only 60% target): no-fill PROXY PA 69.28%
+# DISC / 38.39% AUDIT (validated win% improvement 0.00pp -- all gains
+# proxy, unvalidated). Entries/day 0.52 -> 2.96 (never reduced; the hook
+# re-deals 1-for-1 or keeps the original pick).
+# Legs (accumulated R7+R8+R9+R10; R4-Apr-AB base removed nothing):
+#  R7  (EURGBP, week_of_month=3)
+#  R8  (week_of_month=3, Tue) U (week_of_month=3, Mon)
+#  R9  (Fri, iso_week=17)
+#  R10-L1 (week2,Wed) U (Thu,EURCAD) U (Tue,NZDCHF)
+#  R10-L2 (week2,Fri) U (week2,Wed) U (Mon,17:00)
+# CAVEATS (carried): Apr entry price PINNED to panel entry_px (R6/R7);
+# legs are panel-only -- R10-L1 FAILS both-pricings (alt AUDIT +77.5) and
+# removes an AUDIT WINNER (2024-04-04 EURCAD BUY +51.5); R10-L2 panel DISC
+# net is -10.0, carried by one partial-win pick flipping to a panel loss.
+# AUDIT ceiling from the R10 final is 49.42% -- AUDIT 38.39% is far below
+# 60% and that is expected, not an error. The legs are union assemblies
+# with no shared mechanism (310/432 both-neg triples passed panel-only
+# robustness at that search width).
+# DO NOT PUSH. See apr_REPORT.md for the graded verification.
 # EXT35 install prepared 2026-11-16 (user order): ASTACK-F18 (Round R153, VALIDATED -- Ext-3 ACCEPTABLE;
 # AUDIT 123 picks / 72.36% / +3,377.40) -- replaces cycle87o as this month's best. Port of the round's filed module
 # (code-identifier renames cycle87m -> cycle87p only; no logic change).
@@ -78,6 +102,50 @@ import os
 
 import numpy as np
 import pandas as pd
+
+# BEST12-LEG-START
+# BEST12: leg definitions for Apr cycle87p, R10-Apr -- refuse leg-matching
+# picks and re-deal. Each leg is a union of conjunctions over stored-pick
+# fields. Each lambda takes a pick dict p with keys: symbol, direction, hour (UTC
+# check hour), weekday (Mon..Sun), iso_week, week_of_month, year.
+BEST12_LEGS = [
+    ("R7-Apr (EURGBP, week_of_month=3)",
+     lambda p: p["symbol"] == "EURGBP" and p["week_of_month"] == 3),
+    ("R8-Apr (week_of_month=3, Tue) U (week_of_month=3, Mon)",
+     lambda p: p["week_of_month"] == 3 and p["weekday"] in ("Tue", "Mon")),
+    ("R9-Apr (Fri, iso_week=17)",
+     lambda p: p["weekday"] == "Fri" and p["iso_week"] == 17),
+    ("R10-Apr-L1 (week2,Wed) U (Thu,EURCAD) U (Tue,NZDCHF)",
+     lambda p: (p["week_of_month"] == 2 and p["weekday"] == "Wed")
+     or (p["weekday"] == "Thu" and p["symbol"] == "EURCAD")
+     or (p["weekday"] == "Tue" and p["symbol"] == "NZDCHF")),
+    ("R10-Apr-L2 (week2,Fri) U (week2,Wed) U (Mon,17:00)",
+     lambda p: (p["week_of_month"] == 2 and p["weekday"] == "Fri")
+     or (p["week_of_month"] == 2 and p["weekday"] == "Wed")
+     or (p["weekday"] == "Mon" and p["hour"] == 17)),
+]
+
+
+def best12_refuse_pick(p):
+    return any(pred(p) for _, pred in BEST12_LEGS)
+
+
+def _best12_live_pick(row, ts):
+    """Build the stored-pick field dict for a live candidate row at slot
+    timestamp ts (UTC): year/weekday/iso_week/week_of_month from ts, hour
+    = UTC check hour, symbol/direction from the row."""
+    dt = _dt.datetime.utcfromtimestamp(int(ts))
+    return {
+        "symbol": row["sym"],
+        "direction": "BUY" if row["side"] > 0 else "SELL",
+        "hour": (int(ts) % 86400) // 3600,
+        "weekday": ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat",
+                    "Sun")[dt.weekday()],
+        "iso_week": dt.isocalendar()[1],
+        "week_of_month": (dt.day - 1) // 7 + 1,
+        "year": dt.year,
+    }
+# BEST12-LEG-END
 
 SYSTEM_NAME = "cycle87p"
 STATUS_LABEL = 'NOT VALIDATED -- RR12 R153 ASTACK-F18 (ASTACK-N machinery with the trade walk overridden to one FIXED SL on every symbol and trade: SL 18 pips, TP = 3 x SL = 54 pips, SL-first, 48h cap, cost 2.5; host layer distances verbatim; DENS-PAIR class net re-based to -(FIXED_SL + 2.5), band verbatim) -- EXTENSION 3 fixed-SL construction at RR 1:3 LAW (TP = 3 x SL); see GRADING_RR12_153.md'
@@ -659,6 +727,41 @@ class FillState:
                     src, i = off
                     refused = True
                     e["refusals"] += 1
+        # BEST12: refuse a leg-matching pick; re-deal to the best
+        # admissible row at the same slot in the file's own ranking:
+        # first the ballot order over the books' picks, then the
+        # champion win ranking (_win_pick) over the remaining unblocked
+        # rows, best first. If no admissible replacement exists, KEEP
+        # the original pick (never drop).
+        if best12_refuse_pick(_best12_live_pick(rows[i], ts)):
+            _b12_cands = []
+            _b12_seen = set()
+            if elig:
+                for _b12_b, _b12_j in sorted(elig, key=vkey):
+                    if _b12_j not in _b12_seen:
+                        _b12_seen.add(_b12_j)
+                        _b12_cands.append((_b12_b, _b12_j))
+            _b12_rest = [j for j, r in enumerate(rows)
+                         if self.max_exit.get(r["sym"], -1) <= ts
+                         and j not in _b12_seen]
+            while _b12_rest:
+                _b12_nxt = _win_pick(rows, _b12_rest)
+                if _b12_nxt is None:
+                    break
+                _b12_rest.remove(_b12_nxt)
+                _b12_seen.add(_b12_nxt)
+                _b12_cands.append(("CH", _b12_nxt))
+            _b12_redeal = None
+            for _b12_b, _b12_j in _b12_cands:
+                if _b12_j == i:
+                    continue
+                if best12_refuse_pick(
+                        _best12_live_pick(rows[_b12_j], ts)):
+                    continue
+                _b12_redeal = (_b12_b, _b12_j)
+                break
+            if _b12_redeal is not None:
+                src, i = _b12_redeal
         e["picks"] += 1
         self._record(rows[i], ts, src, refused)
         return [i]

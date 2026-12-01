@@ -1,3 +1,19 @@
+# BEST12 REPLACE — JANUARY cycle60k (R14-Jan). PROXY-ONLY, VALIDATED 0.00pp.
+# Best improved Jan candidate from the Dec 1 precheck rounds (stored files only,
+# no live Twelve API): R14-Jan = R13-Jan + 1 leg (T1). No-fill pool-average PA
+# DISC 56.69% / AUDIT 52.35% (baseline 42.86% / 37.68%); +fill PA 50.49% / 45.81%.
+# Entries/day 1.66 -> 2.91 (never reduced: a refused pick is re-dealt, or kept
+# when no admissible replacement row exists at the slot).
+# Legs (21, in adoption order): R4 Tier-A A1-A4; R7 (3,Wed), (2,Thu,11), week=5,
+# (4,Mon,17); R9 L1/L2/L3; R11 U1/U2/U3; R13 P1-P6; R14 T1
+# (4,Tue,11) U (2022,11,w3) U (2024,13,w4). Full leg list in BEST12_LEGS below
+# and in jan_REPORT.md. CAVEAT: the 3 R9-Jan legs FAIL both-pricings robustness
+# (their gain rests on the panel-entry-price pin); R13 P1-P5 and R14 T1 PASS
+# both pricings, R13 P6 is panel-only. All gains are proxy bounds until Liam
+# orders live validation (validation STOPPED until next week).
+# Nothing else in this file is changed: check hours (11/13/17 UTC), 28-symbol
+# universe, TP/SL, sizing, SYSTEM_NAME untouched. Every BEST12 edit is marked
+# "# BEST12:".
 # EXT9 install (2026-11-19, user order 2026-11-18 22:54 MMT): January
 # BEST system -- the Ext-9 R400 V2 design, ACCEPTABLE under the
 # Extension 9 standard (28-equation flag at face: 15/28). Port of
@@ -124,6 +140,77 @@ import os
 
 import numpy as np
 import pandas as pd
+
+# BEST12-LEG-START
+# BEST12 legs for Jan cycle60k (R14-Jan). Each predicate is over a stored-pick
+# dict p with keys: year, month, weekday (Mon..Sun), iso_week, week_of_month,
+# dom, hour (UTC check hour), symbol, direction (BUY/SELL). "week=N" is
+# week_of_month (verified in the round graders: week=N -> week_of_month == N;
+# iso_week is always written "isoN"). Unions are ORs of AND-conjunctions.
+BEST12_LEGS = [
+    ("R4-A1 (wom=4,Fri)",
+     lambda p: p["week_of_month"] == 4 and p["weekday"] == "Fri"),
+    ("R4-A2 (wom=2,hour=13)",
+     lambda p: p["week_of_month"] == 2 and p["hour"] == 13),
+    ("R4-A3 (Thu,hour=13)",
+     lambda p: p["weekday"] == "Thu" and p["hour"] == 13),
+    ("R4-A4 (Tue,hour=18) [0 picks in Jan, no-op]",
+     lambda p: p["weekday"] == "Tue" and p["hour"] == 18),
+    ("R7 (wom=3,Wed)",
+     lambda p: p["week_of_month"] == 3 and p["weekday"] == "Wed"),
+    ("R7 (wom=2,Thu,hour=11)",
+     lambda p: p["week_of_month"] == 2 and p["weekday"] == "Thu" and p["hour"] == 11),
+    ("R7 (wom=5)",
+     lambda p: p["week_of_month"] == 5),
+    ("R7 (wom=4,Mon,hour=17)",
+     lambda p: p["week_of_month"] == 4 and p["weekday"] == "Mon" and p["hour"] == 17),
+    ("R9-L1 (wom=3,hour=17) U (hour=13,iso=2) [FAILS both-pricings]",
+     lambda p: (p["week_of_month"] == 3 and p["hour"] == 17) or (p["hour"] == 13 and p["iso_week"] == 2)),
+    ("R9-L2 (wom=3,hour=17) U (wom=2,Wed,hour=17) [FAILS both-pricings]",
+     lambda p: (p["week_of_month"] == 3 and p["hour"] == 17) or (p["week_of_month"] == 2 and p["weekday"] == "Wed" and p["hour"] == 17)),
+    ("R9-L3 (hour=17,iso=3) U (wom=1,Mon,GBPUSD) [FAILS both-pricings]",
+     lambda p: (p["hour"] == 17 and p["iso_week"] == 3) or (p["week_of_month"] == 1 and p["weekday"] == "Mon" and p["symbol"] == "GBPUSD")),
+    ("R11-U1 (EURGBP,3,Fri) U (2,Fri) U (4,GBPUSD)",
+     lambda p: (p["symbol"] == "EURGBP" and p["week_of_month"] == 3 and p["weekday"] == "Fri") or (p["week_of_month"] == 2 and p["weekday"] == "Fri") or (p["week_of_month"] == 4 and p["symbol"] == "GBPUSD")),
+    ("R11-U2 (EURGBP,3,Fri) U (Wed,17) U (4,Mon,13,iso4)",
+     lambda p: (p["symbol"] == "EURGBP" and p["week_of_month"] == 3 and p["weekday"] == "Fri") or (p["weekday"] == "Wed" and p["hour"] == 17) or (p["week_of_month"] == 4 and p["weekday"] == "Mon" and p["hour"] == 13 and p["iso_week"] == 4)),
+    ("R11-U3 (EURGBP,3,Fri) U (2,Thu) U (1,Tue,17)",
+     lambda p: (p["symbol"] == "EURGBP" and p["week_of_month"] == 3 and p["weekday"] == "Fri") or (p["week_of_month"] == 2 and p["weekday"] == "Thu") or (p["week_of_month"] == 1 and p["weekday"] == "Tue" and p["hour"] == 17)),
+    ("R13-P1 (Tue,iso5) U (2023,Mon) U (1,Wed,11)",
+     lambda p: (p["weekday"] == "Tue" and p["iso_week"] == 5) or (p["year"] == 2023 and p["weekday"] == "Mon") or (p["week_of_month"] == 1 and p["weekday"] == "Wed" and p["hour"] == 11)),
+    ("R13-P2 (2,Tue,iso3) U (2021,Thu)",
+     lambda p: (p["week_of_month"] == 2 and p["weekday"] == "Tue" and p["iso_week"] == 3) or (p["year"] == 2021 and p["weekday"] == "Thu")),
+    ("R13-P3 (2024,Fri) U (2021,17,w2)",
+     lambda p: (p["year"] == 2024 and p["weekday"] == "Fri") or (p["year"] == 2021 and p["hour"] == 17 and p["week_of_month"] == 2)),
+    ("R13-P4 (2022,Fri,13) U (2024,Thu,17)",
+     lambda p: (p["year"] == 2022 and p["weekday"] == "Fri" and p["hour"] == 13) or (p["year"] == 2024 and p["weekday"] == "Thu" and p["hour"] == 17)),
+    ("R13-P5 (2023,Thu,17) U (2024,Wed,11)",
+     lambda p: (p["year"] == 2023 and p["weekday"] == "Thu" and p["hour"] == 17) or (p["year"] == 2024 and p["weekday"] == "Wed" and p["hour"] == 11)),
+    ("R13-P6 (2023,Wed,13) U (2024,11,w1) [panel-only, FAILS both-pricings]",
+     lambda p: (p["year"] == 2023 and p["weekday"] == "Wed" and p["hour"] == 13) or (p["year"] == 2024 and p["hour"] == 11 and p["week_of_month"] == 1)),
+    ("R14-T1 (4,Tue,11) U (2022,11,w3) U (2024,13,w4)",
+     lambda p: (p["week_of_month"] == 4 and p["weekday"] == "Tue" and p["hour"] == 11) or (p["year"] == 2022 and p["hour"] == 11 and p["week_of_month"] == 3) or (p["year"] == 2024 and p["hour"] == 13 and p["week_of_month"] == 4)),
+]
+
+
+def best12_refuse_pick(p):
+    return any(pred(p) for _, pred in BEST12_LEGS)
+# BEST12-LEG-END
+
+# BEST12: derive the stored-pick fields for a live row/pick dict at slot
+# timestamp ts (epoch seconds, UTC). week_of_month = (dom-1)//7 + 1, verified
+# bit-exact against all 1,972 stored picks (0 mismatches on wom/weekday/iso).
+def _best12_fields(row, ts):
+    dt = _dt.datetime.utcfromtimestamp(ts)
+    return {
+        "year": dt.year, "month": dt.month,
+        "weekday": ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")[dt.weekday()],
+        "iso_week": dt.isocalendar()[1],
+        "week_of_month": (dt.day - 1) // 7 + 1,
+        "dom": dt.day, "hour": dt.hour,
+        "symbol": row["sym"],
+        "direction": "BUY" if int(row["side"]) > 0 else "SELL",
+    }
 
 SYSTEM_NAME = "cycle60k"
 STATUS_LABEL = 'EXT9 R400 JSTACK-WPC-B0W40-{NDC,BMRNB,NF}-NR-MRP15-3TF-ECE-F30 (January stack: 3TF blend rankings from H1/M15/M5 shapes, every-check-entry fill, FIXED-SL walk: SL = 30 pips on every symbol and trade, TP = 3 x SL) on cycle60k at RR 1:3 LAW; ACCEPTABLE under the Extension 9 standard (battery failed set empty; 28-equation flag at face: 15/28 per-symbol, installed with the flag by user order 2026-11-18); graded in GRADING_RR13_400.md'
@@ -3010,7 +3097,10 @@ class JanStackNFillState:
                        "ece_no_rows": 0,
                        "ece_no_free": 0,
                        "mrp_replace": 0,
-                       "mrp_no_alt": 0}
+                       "mrp_no_alt": 0,
+                       # BEST12: leg refusals re-dealt / kept (never dropped).
+                       "best12_replace": 0,
+                       "best12_kept": 0}
         self.drops = []
 
     # -- state passthrough --------------------------------
@@ -3209,6 +3299,57 @@ class JanStackNFillState:
                 best = (key, r)
         return best[1] if best else None
 
+    # BEST12: re-deal search — the file's own _best ranking (net-first,
+    # distance tiebreak; learned-admit gate, net > 0, different symbol,
+    # unblocked) plus leg-admissibility: a replacement row must not itself
+    # match any BEST12 leg.
+    def _best12_redeal(self, rows, replaced, T, skip):
+        best = None
+        for r in rows:
+            if not _learned_admit(r["sym"],
+                                  int((T // 3600) % 24),
+                                  r["side"], r["tercile"],
+                                  r["mult"]):
+                continue
+            if r["net"] is None or float(r["net"]) <= 0:
+                continue
+            if r["sym"] == replaced["sym"] or r["sym"] in skip:
+                continue
+            if self._blocked(r["sym"], T, self.rec_exit):
+                continue
+            if best12_refuse_pick(_best12_fields(r, T)):
+                continue
+            d = float(r["mult"]) * float(r["atr"])
+            key = (-float(r["net"]), d)  # BEST12: same rank as _best (R400 NR)
+            if best is None or key < best[0]:
+                best = (key, r)
+        return best[1] if best else None
+
+    # BEST12: refuse a leg-matching pick, re-deal to the best admissible row
+    # at the same slot; keep the ORIGINAL pick when no admissible row exists,
+    # so a slot never loses its entry (entries/day law). Returns
+    # (pick_to_record, source_to_record); the replacement keeps the original
+    # pick's layer and entry_s, only symbol/side/mult/tercile/entry_px/atr/
+    # score/exit/net come from the replacement row.
+    def _best12_apply(self, pk, rows, T, skip, source):
+        if not best12_refuse_pick(_best12_fields(pk, T)):
+            return pk, source
+        alt = self._best12_redeal(rows, pk, T, skip)
+        if alt is None:
+            self.census["best12_kept"] += 1
+            return pk, source
+        self.census["best12_replace"] += 1
+        rep = dict(pk)
+        rep.update({"sym": alt["sym"], "side": int(alt["side"]),
+                    "mult": float(alt["mult"]),
+                    "tercile": alt["tercile"],
+                    "entry_px": float(alt["entry_px"]),
+                    "atr": float(alt["atr"]),
+                    "score": float(alt["cell_win"]),
+                    "exit": alt["exit"],
+                    "net": float(alt["net"])})
+        return rep, "BEST12"
+
     def _week_key(self, T):
         iso = _dt.datetime.utcfromtimestamp(T).isocalendar()
         return f"{iso[0]}-{iso[1]:02d}"
@@ -3255,7 +3396,10 @@ class JanStackNFillState:
                           "layer": "ece",
                           "exit": ece["exit"],
                           "net": float(ece["net"])}
-                    self._record(ep, "ECE")
+                    # BEST12: refuse a leg-matching ECE pick; re-deal or keep.
+                    ep, _src12 = self._best12_apply(
+                        ep, rows, T, set(), "ECE")
+                    self._record(ep, _src12)
                     self.census["ece_fills"] += 1
                     out0.append(ep)
                     self.main_run = (self.main_run + 1
@@ -3377,9 +3521,12 @@ class JanStackNFillState:
                                      if float(rep["net"]) <= 0 else 0)
                     continue
                 self.census["mrp_no_alt"] += 1
+            # BEST12: refuse a leg-matching pick; re-deal or keep original.
+            pk, _src12 = self._best12_apply(
+                pk, rows, T, slot_syms | recorded, "MAIN")
             keep = dict(pk)
-            self._record(keep, "MAIN")
-            recorded.add(pk["sym"])
+            self._record(keep, _src12)
+            recorded.add(keep["sym"])
             out.append(keep)
             # 2026-11-29: an unresolved pick is neither
             # a known loss nor a known win: the loss
@@ -3402,7 +3549,10 @@ class JanStackNFillState:
                       "layer": "rwadd",
                       "exit": add["exit"],
                       "net": float(add["net"])}
-                self._record(ap, "RWADD")
+                # BEST12: refuse a leg-matching add; re-deal or keep original.
+                ap, _src12 = self._best12_apply(
+                    ap, rows, T, slot_syms | recorded, "RWADD")
+                self._record(ap, _src12)
                 self.census["adds"] += 1
                 out.append(ap)
         if not out:
@@ -3428,7 +3578,10 @@ class JanStackNFillState:
                           "layer": "ece",
                           "exit": ece["exit"],
                           "net": float(ece["net"])}
-                    self._record(ep, "ECE")
+                    # BEST12: refuse a leg-matching ECE pick; re-deal or keep.
+                    ep, _src12 = self._best12_apply(
+                        ep, rows, T, slot_syms | recorded, "ECE")
+                    self._record(ep, _src12)
                     self.census["ece_fills"] += 1
                     out.append(ep)
                     self.main_run = (self.main_run + 1

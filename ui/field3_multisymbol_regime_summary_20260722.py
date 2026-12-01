@@ -3295,6 +3295,37 @@ def _moved_text_safe(symbol, direction, entry):
         return "moved: —"
 
 
+def _floating_net_text_safe(symbol, direction, entry):
+    """Floating net for a displayed pick (Dec 1, Liam):
+    "floating net: +X.X pips (after 2.5 cost)" — the moved
+    pips net of the 2.5-pip trade cost, at the latest locally
+    stored price. "" when no later price exists. Local read
+    only — no provider call is ever made for this figure.
+    Never raises."""
+    try:
+        from core.replay_section import (
+            floating_net_text as _fnt)
+        return _fnt(symbol, direction, entry)
+    except Exception:
+        return ""
+
+
+def _net_line_safe(pick):
+    """One-line net for a displayed manual-calculation pick:
+    the attached settled/floating net when the calculation
+    attached one, else the local floating net. "" when
+    neither exists. Never raises."""
+    try:
+        net = (pick or {}).get("net") or {}
+        if net.get("text"):
+            return str(net["text"])
+        return _floating_net_text_safe(
+            pick.get("symbol"), pick.get("direction"),
+            pick.get("entry_px"))
+    except Exception:
+        return ""
+
+
 def _eval_test_status(res):
     """Full-way test verdict for a calculated result dict
     (user order 2026-11-28): PASS when the evaluation
@@ -12095,11 +12126,15 @@ def _render_second_best(st, sb):
                        "completely -- ranked from the last "
                        "completed bar, ending "
                        f"{sb.get('bar_utc', '')})")
+        _sb_fn = _floating_net_text_safe(
+            sb.get("symbol"), sb.get("direction"),
+            sb.get("entry"))
         st.warning(
             "SECOND-BEST (nearest-met) -- NOT a signal: "
             f"{sb['direction']} {sb['symbol']} -- entry "
             f"{sb['entry']:.{_d}f} | SL {sb['sl']:.{_d}f} | TP "
-            f"{sb['tp']:.{_d}f}{_pct_txt}{_fb_txt}")
+            f"{sb['tp']:.{_d}f}{_pct_txt}{_fb_txt}"
+            + (f" \u00b7 {_sb_fn}" if _sb_fn else ""))
         if sb.get("near_text"):
             st.caption(
                 str(sb["near_text"]) + ". Shown because no "
@@ -12520,6 +12555,10 @@ def _render_check_signal_boxes(st, disp, window_mmt, system_label):
                 # against the latest locally stored price.
                 _mv = _moved_text_safe(_sym, _dir,
                                        _r.get("Entry"))
+                # Floating net (Dec 1, Liam): moved pips net
+                # of the 2.5-pip cost, at the latest price.
+                _fn = _floating_net_text_safe(
+                    _sym, _dir, _r.get("Entry"))
             except Exception:
                 continue
             _cards.append(
@@ -12535,7 +12574,10 @@ def _render_check_signal_boxes(st, disp, window_mmt, system_label):
                 f"{_html.escape(_ent)} | TP {_html.escape(_tp)} | "
                 f"SL {_html.escape(_sl)} \u00b7 Score "
                 f"{_html.escape(_sc)} \u00b7 "
-                f"{_html.escape(_mv)}</div>"
+                f"{_html.escape(_mv)}"
+                + (f" \u00b7 {_html.escape(_fn)}"
+                   if _fn else "")
+                + "</div>"
                 f"<div style='margin-top:2px;font-size:12px;"
                 f"color:#475569;'>Strategy: "
                 f"{_html.escape(_strat)}</div>"
@@ -12611,6 +12653,10 @@ def _render_check_filled_box(st, filled, window_mmt, system_label):
             # Moved since entry (user order 2026-11-28).
             f"<div style='margin-top:2px;'>"
             f"{_html.escape(_moved_text_safe(filled.get('symbol'), filled.get('direction'), filled.get('entry')))}</div>",
+            # Floating net (Dec 1, Liam): moved pips net of
+            # the 2.5-pip cost, at the latest price.
+            f"<div style='margin-top:2px;'>"
+            f"{_html.escape(_floating_net_text_safe(filled.get('symbol'), filled.get('direction'), filled.get('entry')))}</div>",
         ]
         _pct = filled.get("near_pct")
         if isinstance(_pct, (int, float)):
@@ -12684,14 +12730,35 @@ def _manual_check_calculate(month, slot, state=None):
     chk = replay_check(int(month), slot, state=state, progress_cb=_cb)
     method = "full"
     if chk.get("status") == "DATA ERROR":
-        pre = replay_precheck(int(month), slot, state=state,
-                              progress_cb=_cb)
-        if pre.get("status") != "DATA ERROR":
-            chk = {"status": pre["status"],
-                   "picks": pre.get("picks", []),
-                   "basis": "twelve",
-                   "missing": chk.get("missing", "")}
-            method = "synthesized"
+        # EARLY CALCULATE (Dec 1): the check-moment fallback
+        # below runs ONLY once the slot's early window has
+        # opened (now >= slot - 10 min) or the slot has passed.
+        # Before that the DATA ERROR above is the honest
+        # answer ("check time not yet reached") — falling back
+        # to the precheck read for a far-future slot would
+        # calculate it from today's bars and mislabel it as
+        # that slot's signal.
+        from core.replay_section import (
+            slot_reached_or_early as _slot_ok)
+        if _slot_ok(slot):
+            pre = replay_precheck(int(month), slot, state=state,
+                                  progress_cb=_cb)
+            if pre.get("status") != "DATA ERROR":
+                chk = {"status": pre["status"],
+                       "picks": pre.get("picks", []),
+                       "basis": "twelve",
+                       "missing": chk.get("missing", "")}
+                method = "synthesized"
+    if chk.get("early"):
+        method = "early"
+    # NET (Dec 1): once the slot has passed, attach the
+    # settled/floating net to the pick + second-best.
+    try:
+        from core.replay_section import (
+            attach_signal_nets as _attach_nets)
+        _attach_nets(chk, slot, state=state)
+    except Exception:
+        pass
     _system, mod = _month_module(int(month))
     past = _recorded_past(mod, slot)
     compare = _compare(chk, past)
@@ -12844,6 +12911,31 @@ def _manual_precheck_calculate(month, slot, state=None):
                           progress_cb=_cb)
     _system, mod = _month_module(int(month))
     past = _recorded_past(mod, slot)
+    # NET (Dec 1): once the slot has passed, attach the
+    # settled/floating net to the pick + second-best.
+    try:
+        from core.replay_section import (
+            attach_signal_nets as _attach_nets_pre)
+        _attach_nets_pre(pre, slot, state=state)
+    except Exception:
+        pass
+    # PRECHECK TP/SL DISPLAY (Dec 1 entry rule — this
+    # reverses the earlier check - 1 min rule): the precheck
+    # signal is ENTERED AT CHECK TIME, TP/SL from the
+    # check-time price. Before the check, TP/SL from the last
+    # available price, labelled as precheck price. Display
+    # only — the stored precheck memory convention is NOT
+    # changed (the day log below still records symbol + side
+    # only).
+    _pre_tpsl = None
+    try:
+        _pick0_pre = (pre.get("picks") or [None])[0]
+        if _pick0_pre is not None:
+            from core.replay_section import (
+                precheck_tpsl_display as _ptd)
+            _pre_tpsl = _ptd(_pick0_pre, slot, state=state)
+    except Exception:
+        _pre_tpsl = None
     # Record into the synced precheck day log (user order
     # 2026-11-28: EVERY evaluation records, manual Calculate
     # included — the same store the live precheck writes,
@@ -12879,6 +12971,7 @@ def _manual_precheck_calculate(month, slot, state=None):
     except Exception:
         pass
     return {"slot": slot, "precheck": pre, "past": past,
+            "precheck_tpsl": _pre_tpsl,
             "compare": _manual_precheck_compare_text(pre, past)}
 
 
@@ -12892,6 +12985,11 @@ def _render_manual_result_block(st, result, kind):
     past = result["past"]
     st.markdown("**CALCULATED CHECK**" if kind == "check"
                 else "**CALCULATED PRECHECK**")
+    # Early label (Dec 1): an early calculation says so.
+    if res.get("early"):
+        st.caption(
+            f"⏰ Early — "
+            f"{res.get('early_label', 'early — last closed bars, check time not yet reached')}")
     # FIX Dec 1: BIG coloured card (entry 32px, TP green /
     # SL red 20px) at the top of every manual result.
     try:
@@ -12915,14 +13013,20 @@ def _render_manual_result_block(st, result, kind):
         st.markdown("**NO SIGNAL** — no entry at this slot.")
         sb = res.get("second_best")
         if sb:
+            _sb_net = _net_line_safe(sb)
             st.markdown(
                 f"Second best (closest real candidate): "
-                f"**{sb['symbol']} {sb['direction']}**")
+                f"**{sb['symbol']} {sb['direction']}**"
+                + (f" · {_sb_net}" if _sb_net else ""))
         nm = res.get("near_miss")
         if nm:
+            _nm_net = _floating_net_text_safe(
+                nm.get("symbol"), nm.get("direction"),
+                nm.get("entry_px"))
             st.markdown(
                 f"Near miss: **{nm['symbol']} "
-                f"{nm['direction']}** — {nm['reason']}")
+                f"{nm['direction']}** — {nm['reason']}"
+                + (f" · {_nm_net}" if _nm_net else ""))
     else:
         for p in res["picks"]:
             if p.get("entry_line"):
@@ -12932,6 +13036,9 @@ def _render_manual_result_block(st, result, kind):
                     f"{p['sl_px']:.5f} (TP {p['tp_pips']:.0f} "
                     f"/ SL {p['sl_pips']:.0f} pips) · "
                     f"{_moved_text_safe(p.get('symbol'), p.get('direction'), p.get('entry_px'))}")
+                _nl = _net_line_safe(p)
+                if _nl:
+                    st.markdown(f"**{_nl}**")
             else:
                 st.markdown(
                     f"### {p['symbol']} {p['direction']} @ "
@@ -12952,6 +13059,26 @@ def _render_manual_result_block(st, result, kind):
                     st.markdown(f"{_tpsl} · {_mv_m}")
                 else:
                     st.markdown(_mv_m)
+                _nl = _net_line_safe(p)
+                if _nl:
+                    st.markdown(f"**{_nl}**")
+    # Precheck TP/SL rule (Dec 1 entry rule — this reverses
+    # the earlier check - 1 min rule: entered AT CHECK TIME,
+    # TP/SL from the check-time price). Before the check the
+    # label alone rides here; at/after the check the
+    # re-calculated TP/SL ride with it.
+    if kind == "precheck":
+        _pt = result.get("precheck_tpsl")
+        if isinstance(_pt, dict) and _pt.get("label"):
+            if _pt.get("basis") == "precheck_price":
+                st.caption(f"⏰ Entry at check time — "
+                           f"{_pt['label']}.")
+            else:
+                st.markdown(
+                    f"**Entry at check time — TP "
+                    f"{float(_pt['tp_px']):.5f} · SL "
+                    f"{float(_pt['sl_px']):.5f}** · "
+                    f"{_pt['label']}")
     # Full-way test verdict beside the signal (user order
     # 2026-11-28): PASS for a completed evaluation (a
     # NO SIGNAL with PASS is a valid, different statement
@@ -12974,6 +13101,13 @@ def _render_manual_result_block(st, result, kind):
             "in the loaded data, so the entry was synthesized "
             "from the signal close — the same method as the "
             "live final at the check moment.")
+    if result.get("method") == "early":
+        st.caption(
+            "Early read: the M15 entry bar has not closed yet, "
+            "so this uses the last closed M15 bar with the "
+            "entry synthesized flat at its close — the same "
+            "method as the precheck. Re-calculate at the check "
+            "time for the final read.")
     # Finnhub verification stamp (user order 2026-11-28):
     # the cross-check verdict under a calculated check,
     # worded by OpenRouter when configured, else the plain
@@ -13006,12 +13140,16 @@ def _render_manual_result_block(st, result, kind):
             past.get("symbol"), past.get("direction"),
             past.get("entry_px"), tp_pips=past.get("tp_pips"),
             sl_pips=past.get("sl_pips"))
+        _past_net = _floating_net_text_safe(
+            past.get("symbol"), past.get("direction"),
+            past.get("entry_px"))
         st.markdown(
             f"Recorded in the walked memory: "
             f"**{past['symbol']} {past['direction']} @ "
             f"{past['entry_px']:.5f}**"
             + (f" \u00b7 {_tpsl_p}" if _tpsl_p else "")
-            + f" \u00b7 {_moved_text_safe(past.get('symbol'), past.get('direction'), past.get('entry_px'))}")
+            + f" \u00b7 {_moved_text_safe(past.get('symbol'), past.get('direction'), past.get('entry_px'))}"
+            + (f" \u00b7 {_past_net}" if _past_net else ""))
     elif past.get("kind") == "no_signal":
         st.markdown(
             "Recorded in the walked memory: **NO SIGNAL**")
@@ -13027,7 +13165,7 @@ def _render_manual_check_calculate(st, state, month):
     progress bar + memory compare, under the live check
     table."""
     from core.replay_section import (
-        _default_replay_date, slots_for_date)
+        _default_replay_date, _next_slot_index, slots_for_date)
     st.markdown("---")
     st.markdown("**🧮 Calculate a chosen check**")
     st.caption(
@@ -13035,7 +13173,9 @@ def _render_manual_check_calculate(st, state, month):
         "loads that slot's candles, calculates the check for "
         "it, and compares the result with the walked memory's "
         "recorded result for the same slot. The live table "
-        "above is unchanged.")
+        "above is unchanged. From 10 minutes before a check "
+        "time, Calculate runs on the last closed bars (early "
+        "read).")
     d = st.date_input("Date", value=_default_replay_date(),
                       key=f"manual_check_date_{month}")
     slots = slots_for_date(d)
@@ -13043,7 +13183,9 @@ def _render_manual_check_calculate(st, state, month):
         st.caption("No check times on this date (weekend).")
         return
     labels = [lbl for _ts, lbl in slots]
+    # Dec 1: default to the next upcoming check time today.
     choice = st.selectbox("Check time", labels,
+                          index=_next_slot_index(slots),
                           key=f"manual_check_slot_{month}")
     slot = {lbl: ts for ts, lbl in slots}[choice]
     res_key = f"manual_check_result_{month}"
@@ -13123,7 +13265,7 @@ def _render_precheck_manual_calculate(st, state, month):
     progress bar + memory compare, under the live precheck
     blocks."""
     from core.replay_section import (
-        _default_replay_date, slots_for_date)
+        _default_replay_date, _next_slot_index, slots_for_date)
     st.markdown("---")
     st.markdown("**🧮 Calculate a chosen precheck**")
     st.caption(
@@ -13132,7 +13274,9 @@ def _render_precheck_manual_calculate(st, state, month):
         "at the signal close, entry synthesized — the early "
         "read) and compares it with the walked memory's "
         "recorded check for the same slot. The automatic "
-        "precheck above is unchanged.")
+        "precheck above is unchanged. The precheck signal is "
+        "entered at check time; its TP/SL are re-calculated "
+        "at the check-time price.")
     d = st.date_input("Date", value=_default_replay_date(),
                       key=f"manual_pre_date_{month}")
     slots = slots_for_date(d)
@@ -13140,7 +13284,9 @@ def _render_precheck_manual_calculate(st, state, month):
         st.caption("No check times on this date (weekend).")
         return
     labels = [lbl for _ts, lbl in slots]
+    # Dec 1: default to the next upcoming check time today.
     choice = st.selectbox("Check time", labels,
+                          index=_next_slot_index(slots),
                           key=f"manual_pre_slot_{month}")
     slot = {lbl: ts for ts, lbl in slots}[choice]
     res_key = f"manual_pre_result_{month}"
@@ -13872,7 +14018,15 @@ def _compute_precheck_possible(month, state):
                       "symbol": top[0], "direction": top[1],
                       "entry": top[2], "tp": _tp_x, "sl": _sl_x,
                       "dec": 3 if _pip >= 0.01 else 5,
-                      "pct": pct, "grade": grade, "second": top[5]}
+                      "pct": pct, "grade": grade, "second": top[5],
+                      # Dec 1 entry rule (reverses the earlier
+                      # check - 1 min rule): entered AT CHECK
+                      # TIME; TP/SL from the check-time price.
+                      # Before the check the tp/sl above are
+                      # from the precheck (last available)
+                      # price.
+                      "entry_rule": "enter_at_check_time",
+                      "tpsl_basis": "precheck_price"}
         # Data-load honesty (user order 2026-11-16): stamp what
         # could not be loaded onto the fresh result (cached copies
         # carry it too; a fingerprint hit means the data has not
@@ -14054,15 +14208,23 @@ def _render_precheck_result(st, result):
             _mv_pc = _moved_text_safe(
                 result.get("symbol"), result.get("direction"),
                 result.get("entry"))
+            # Floating net (Dec 1, Liam).
+            _fn_pc = _floating_net_text_safe(
+                result.get("symbol"), result.get("direction"),
+                result.get("entry"))
             st.markdown(
                 f"**\U0001f50e POSSIBLE (pre-check \u2014 not the final signal): "
                 f"{result['direction']} {result['symbol']}** \u2014 entry "
                 f"~{result['entry']:.{_d}f} | SL {result['sl']:.{_d}f} | "
-                f"TP {result['tp']:.{_d}f} \u00b7 {_mv_pc} \u2014 chance ~{result['pct']}% "
+                f"TP {result['tp']:.{_d}f} \u00b7 {_mv_pc}"
+                + (f" \u00b7 {_fn_pc}" if _fn_pc else "")
+                + f" \u2014 chance ~{result['pct']}% "
                 f"({result['grade']}){_src}")
             st.caption(f"Pre-check for the {_mmt} MMT check, read from the "
-                       "still-forming signal candle. The final signal is "
-                       "computed at the check time and can differ.")
+                       "still-forming signal candle. Entry at check time "
+                       "— precheck price — TP/SL re-calculated at "
+                       "check-time price. The final signal is computed "
+                       "at the check time and can differ.")
         elif result["status"] == "none":
             # Probability beside the result (user order 2026-11-16
             # ~20:56 MMT): with no candidate, the headline itself
@@ -14091,6 +14253,10 @@ def _render_precheck_result(st, result):
                 try:
                     _d_pf = int(_sb_h.get("dec", 5))
                     _pct_pf = _sb_h.get("near_pct")
+                    _fn_pf = _floating_net_text_safe(
+                        _sb_h.get("symbol"),
+                        _sb_h.get("direction"),
+                        _sb_h.get("entry"))
                     _pct_pf_txt = (
                         f" \u00b7 nearly met {_pct_pf:.0f}%"
                         if isinstance(_pct_pf, (int, float)) else "")
@@ -14103,7 +14269,8 @@ def _render_precheck_result(st, result):
                         f"{float(_sb_h['sl']):.{_d_pf}f} | TP "
                         f"{float(_sb_h['tp']):.{_d_pf}f}"
                         f" \u00b7 {_moved_text_safe(_sb_h.get('symbol'), _sb_h.get('direction'), _sb_h.get('entry'))}"
-                        f"{_pct_pf_txt} \u2014 taken as the "
+                        + (f" \u00b7 {_fn_pf}" if _fn_pf else "")
+                        + f"{_pct_pf_txt} \u2014 taken as the "
                         f"filled entry if no equation fires at "
                         f"the {_mmt} check.")
                 except Exception:

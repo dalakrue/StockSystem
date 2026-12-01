@@ -248,7 +248,12 @@ def _twelve_frame(pool, sym, tf, end_ts, errors):
     frame = None
     if values:
         raw = pd.DataFrame(values)
-        frame = normalize_ohlc(raw, 1)
+        # FIX Dec 1 (Twelve +11h stamp shift): Twelve wire stamps
+        # run 11 h ahead of true UTC (verified Dec 1: latest bar
+        # stamped Dec 2 00:05, fetched 13:05 UTC). Corrected
+        # once at ingest here -- the single Twelve ingest point
+        # shared by the check, precheck and replay routes.
+        frame = normalize_ohlc(raw, 1, twelve_stamps=True)
         if frame is not None:
             frame = frame.loc[:end_ts]
             if frame.empty:
@@ -731,6 +736,15 @@ def replay_check(month: int, slot, state=None,
                             f"{', '.join(h1_missing)}{note}"),
                 "basis": basis}
 
+    # FIX Dec 1 (replay slot-time split): the cycle form floors
+    # the H:30 slot to H:00 for the dealt pick while the gate
+    # and the candidate ranking used the H:30 stamp. Floor the
+    # slot to the hour once here, at the evaluation boundary,
+    # so pick, gate and candidates all evaluate the same H:00
+    # slot. The data windows above stay derived from the H:30
+    # stamp (flooring before the derivation would put sig/ent
+    # on non-hour bars and DATA ERROR every slot).
+    slot = pd.Timestamp(slot).floor("h")
     bars = _m15_bars(mod, m15_frames)
     _ok, m15_missing = _window_ok(bars, slot)
     absent = [s for s in symbols if s not in bars]
@@ -839,6 +853,12 @@ def replay_precheck(month: int, slot, state=None,
                                            slot)
         if ok:
             m15_frames[sym] = filled
+    # FIX Dec 1 (replay slot-time split): same H:00 floor as the
+    # CHECK side above -- pick, gate and candidates all evaluate
+    # the same hour slot; the cutoff windows above stay derived
+    # from the H:30 stamp, and the entry-bar synthesis above
+    # already ran on that stamp.
+    slot = pd.Timestamp(slot).floor("h")
     bars = _m15_bars(mod, m15_frames)
     _ok, m15_missing = _window_ok(bars, slot)
     absent = [s for s in symbols if s not in bars]

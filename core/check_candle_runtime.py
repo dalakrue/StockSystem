@@ -42,8 +42,25 @@ def utc_naive(value):
     return ts.tz_convert("UTC").tz_localize(None) if ts.tzinfo else ts
 
 
-def normalize_ohlc(frame, min_bars=1):
-    """Accept repository, direct-provider, and already-indexed frames."""
+# Twelve Data wire stamps run 11 h ahead of true UTC (verified
+# Dec 1 2026: the latest bar of the 7:30 PM check fetch was
+# stamped Dec 2 00:05, fetched at 13:05 UTC). The app must
+# correct the shift at ingest -- once, here -- or every check,
+# precheck and replay reads the wrong window.
+TWELVE_STAMP_SHIFT_HOURS = 11
+
+
+def normalize_ohlc(frame, min_bars=1, *, twelve_stamps=False):
+    """Accept repository, direct-provider, and already-indexed frames.
+
+    twelve_stamps=True: the frame is raw Twelve Data wire data
+    whose stamps run TWELVE_STAMP_SHIFT_HOURS ahead of true UTC;
+    the stamps are shifted back at ingest. Repository frames
+    already carry true UTC and must never pass this flag -- a
+    second shift would corrupt them. Only the Twelve ingest
+    point (core.replay_section._twelve_frame, shared by the
+    check, precheck and replay routes) passes True, so a bar is
+    shifted exactly once."""
     if not isinstance(frame, pd.DataFrame) or frame.empty:
         return None
     out = frame.copy()
@@ -57,6 +74,8 @@ def normalize_ohlc(frame, min_bars=1):
         idx = pd.to_datetime(out.index, utc=True, errors="coerce")
     else:
         return None
+    if twelve_stamps:
+        idx = idx - pd.Timedelta(hours=TWELVE_STAMP_SHIFT_HOURS)
     out.index = pd.DatetimeIndex(idx).tz_localize(None)
     out = out.rename(columns={c: str(c).title() for c in out.columns
                               if str(c).lower() in ("open", "high", "low", "close", "volume")})

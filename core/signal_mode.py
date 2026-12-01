@@ -2633,12 +2633,19 @@ def select_entries(signals: pd.DataFrame, open_symbols=(), k=2) -> pd.DataFrame:
 # ============================================================================
 
 def _evaluate_and_select_for(system_name, frames, check_time_utc,
-                             open_symbols=()):
+                             open_symbols=(), m5_frames=None):
     """Evaluate + select one named system through this router.
 
     The router is global-state based (_ACTIVE); the named system is
     activated for the call and the caller's active system is always
-    restored (finally), following the router's existing pattern."""
+    restored (finally), following the router's existing pattern.
+
+    FIX Dec 1 (app CHECK drops the M5 panel): the real M5 panel is
+    threaded through to the cycle module's panel_entries, so the
+    check ranks from the same real M5 panel precheck and replay
+    use. Without it every row ranks with the neutral shape score
+    (sF = 0.5). Modules whose panel_entries takes no m5_frames
+    keep the exact old call (signature-checked, never forced)."""
     global _ACTIVE
     previous = _ACTIVE
     try:
@@ -2772,8 +2779,26 @@ def _evaluate_and_select_for(system_name, frames, check_time_utc,
             # the module's panel path can produce.
             mod = __import__(f"core.cycle{system_name[5:]}_best",
                              fromlist=["panel_entries"])
-            entries = mod.panel_entries(
-                frames, check_time_utc, open_symbols=open_symbols)
+            # FIX Dec 1 (app CHECK drops the M5 panel): pass the
+            # real M5 panel when the module accepts it; older
+            # modules keep the exact old call.
+            try:
+                import inspect as _inspect
+                _params = _inspect.signature(
+                    mod.panel_entries).parameters
+                _accepts_m5 = (
+                    "m5_frames" in _params or any(
+                        p.kind == _inspect.Parameter.VAR_KEYWORD
+                        for p in _params.values()))
+            except (TypeError, ValueError):
+                _accepts_m5 = False
+            if _accepts_m5:
+                entries = mod.panel_entries(
+                    frames, check_time_utc,
+                    open_symbols=open_symbols, m5_frames=m5_frames)
+            else:
+                entries = mod.panel_entries(
+                    frames, check_time_utc, open_symbols=open_symbols)
             if entries is None or not isinstance(entries,
                                                   pd.DataFrame):
                 entries = pd.DataFrame()
@@ -2813,7 +2838,8 @@ def _tag_combined(entries, system_name, is_second_best):
     return out
 
 
-def evaluate_combined_entries(month, frames, check_time_utc, open_symbols=()):
+def evaluate_combined_entries(month, frames, check_time_utc, open_symbols=(),
+                              m5_frames=None):
     """Combined best-first entries for one month at one check time.
 
     Returns (entries_df, source) with source always 'BEST'
@@ -2822,13 +2848,19 @@ def evaluate_combined_entries(month, frames, check_time_utc, open_symbols=()):
     (MONTH_SYSTEMS[month]) is evaluated and its selection (possibly
     empty) is returned; no second-best system exists or is ever
     evaluated. Every returned row carries source_system and
-    is_second_best (always False) columns."""
+    is_second_best (always False) columns.
+
+    FIX Dec 1 (app CHECK drops the M5 panel): m5_frames is the
+    real M5 panel, threaded to the cycle module so the check
+    ranks from the same real M5 panel precheck and replay use.
+    None keeps the old neutral-sF behaviour."""
     month = int(month)
     if month not in MONTH_SYSTEMS:
         raise ValueError(f"unknown month {month!r}; expected 1..12")
     best = MONTH_SYSTEMS[month]
     best_entries = _evaluate_and_select_for(
-        best, frames, check_time_utc, open_symbols=open_symbols)
+        best, frames, check_time_utc, open_symbols=open_symbols,
+        m5_frames=m5_frames)
     # BEST-ONLY (2026-11-06 update): no second-best fallback exists;
     # an empty or incomplete best selection is returned as-is.
     return _tag_combined(best_entries, best, False), "BEST"

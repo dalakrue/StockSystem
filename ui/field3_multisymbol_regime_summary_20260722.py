@@ -12294,6 +12294,25 @@ def _evaluate_combined_window(state, month, hour_utc, day=None):
             except Exception:
                 pass
             return None
+        # FIX Dec 1 (app CHECK drops the M5 panel): the check
+        # evaluation ranks from the real M5 panel -- fetch it
+        # through the shared M5 route (repository-first, then
+        # Twelve) and thread it to the evaluation below, so the
+        # CHECK ranks from the same real M5 panel precheck and
+        # replay use. A failed M5 fetch keeps the old neutral-sF
+        # behaviour and is recorded on diag.
+        m5_frames = None
+        try:
+            from core.check_candle_runtime import (
+                fetch_m5_frames as _fetch_m5_dec1)
+            m5_frames = _fetch_m5_dec1(
+                state, _CYCLE22_PANEL_SYMBOLS)
+            diag = dict(diag or {})
+            diag["m5_symbols"] = len(m5_frames or {})
+        except Exception as _m5_exc:
+            diag = dict(diag or {})
+            diag.setdefault("m5_error",
+                            f"{type(_m5_exc).__name__}: {_m5_exc}")
         # Readiness (2026-11-16 fix, user order): count the symbols
         # carrying BOTH check candles up front. At or above the
         # _C22_MIN_EVALUABLE floor the window evaluates with the
@@ -12313,7 +12332,8 @@ def _evaluate_combined_window(state, month, hour_utc, day=None):
             if n_evaluable < _C22_MIN_EVALUABLE:
                 raise ValueError("check_candles_incomplete")
             entries, source = evaluate_combined_entries(
-                month, frames, check_label, open_symbols=())
+                month, frames, check_label, open_symbols=(),
+                m5_frames=m5_frames)
             _require_evaluator_status(entries)
         except Exception as exc:
             diag = dict(diag or {})

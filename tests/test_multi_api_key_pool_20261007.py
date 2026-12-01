@@ -50,8 +50,8 @@ def six_key_state():
 
 
 def test_pool_supports_up_to_nine_keys():
-    assert MAX_TWELVE_KEYS == 9
-    assert TWELVE_KEY_ALIASES == tuple(f"TWELVE_KEY_{i}" for i in range(1, 10))
+    assert MAX_TWELVE_KEYS == 15
+    assert TWELVE_KEY_ALIASES == tuple(f"TWELVE_KEY_{i}" for i in range(1, 16))
 
 
 def test_pool_detects_six_configured_keys():
@@ -73,6 +73,11 @@ def test_resolve_twelve_key_for_indices_five_and_six(monkeypatch):
     assert resolve_twelve_key({}, "TWELVE_KEY_7") == "ENV-KEY-SEVEN"
     assert resolve_twelve_key({}, "TWELVE_KEY_8") == "ENV-KEY-EIGHT"
     assert resolve_twelve_key({}, "TWELVE_KEY_9") == "ENV-KEY-NINE"
+    monkeypatch.setenv("TWELVE_DATA_API_KEY_10", "ENV-KEY-TEN")
+    monkeypatch.setenv("TWELVE_DATA_API_KEY_15", "ENV-KEY-FIFTEEN")
+    assert resolve_twelve_key({}, "TWELVE_KEY_10") == "ENV-KEY-TEN"
+    assert resolve_twelve_key({}, "TWELVE_KEY_15") == "ENV-KEY-FIFTEEN"
+    assert resolve_twelve_key({}, "TWELVE_KEY_11") == ""
 
 
 def test_round_robin_rotates_across_all_six_keys():
@@ -100,7 +105,7 @@ def test_rate_limited_key_is_skipped_not_crashed():
 def test_status_snapshot_covers_all_key_slots():
     pool = TwelveDataKeyPool.from_state(six_key_state())
     snapshot = pool.status_snapshot()
-    assert len(snapshot) == 9
+    assert len(snapshot) == 15
     configured = [alias for alias, info in snapshot.items() if info["configured"]]
     assert configured == [f"TWELVE_KEY_{i}" for i in range(1, 7)]
     # No raw credentials leak through the snapshot.

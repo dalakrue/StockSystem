@@ -23,8 +23,8 @@ _POOL_STATE_KEY = "twelve_data_key_pool_runtime_20260708"
 # Maximum number of Twelve Data API keys the pool will detect and rotate.
 # Raising this is a data-loading-layer-only change: the strategy engine never
 # sees keys, only normalized OHLC frames.
-MAX_TWELVE_KEYS = int(os.environ.get("TWELVE_DATA_MAX_KEYS", "9") or 9)
-MAX_TWELVE_KEYS = max(1, min(9, MAX_TWELVE_KEYS))
+MAX_TWELVE_KEYS = int(os.environ.get("TWELVE_DATA_MAX_KEYS", "15") or 15)
+MAX_TWELVE_KEYS = max(1, min(15, MAX_TWELVE_KEYS))
 TWELVE_KEY_ALIASES = tuple(f"TWELVE_KEY_{index}" for index in range(1, MAX_TWELVE_KEYS + 1))
 _DEFAULT_MINUTE_LIMIT = int(os.environ.get("TWELVE_DATA_PER_KEY_MINUTE_LIMIT", "8") or 8)
 _DEFAULT_COOLDOWN_SECONDS = float(os.environ.get("TWELVE_DATA_429_COOLDOWN_SECONDS", "60") or 60)
@@ -118,7 +118,7 @@ def resolve_twelve_key(state: Mapping[str, Any] | None, alias: str) -> str:
     state_map = state if _state_getter_compatible(state) else {}
     text = str(alias or "TWELVE_KEY_1").upper().replace("API_KEY", "KEY").replace("DATA_", "")
     import re
-    m = re.search(rf"(?:KEY|TWELVE)(?:_?)([1-{MAX_TWELVE_KEYS}])$", text)
+    m = re.search(r"(?:KEY|TWELVE)(?:_?)([1-9]|1[0-5])$", text)
     index = int(m.group(1)) if m else 1
     # Key 1 also accepts the legacy single-key names.
     names = (f"twelve_api_key_{index}", f"twelve_data_api_key_{index}", f"TWELVE_DATA_API_KEY_{index}", f"TWELVE_API_KEY_{index}")
@@ -220,6 +220,7 @@ class TwelveDataKeyPool:
                 "cooldown_until_epoch": 0.0,
                 "failure_reason": "",
                 "connected": False,
+                "invalid_key": False,
             }
             keys[alias] = item
         return item
@@ -261,7 +262,8 @@ class TwelveDataKeyPool:
                 snapshot[alias] = {
                     "alias": alias,
                     "configured": True,
-                    "connected": bool(item.get("connected")),
+                    "invalid_key": bool(item.get("invalid_key")),
+                    "connected": bool(item.get("connected")) and not bool(item.get("invalid_key")),
                     "masked_key": key_info["masked_key"],
                     "remaining_credits": remaining,
                     "used_credits": int(item.get("used_this_window") or 0),
@@ -280,6 +282,8 @@ class TwelveDataKeyPool:
             for key_info in self.keys():
                 item = self._state_for_alias(key_info["alias"], key_info["fingerprint"])
                 self._refresh_window(item)
+                if item.get("invalid_key"):
+                    continue  # 401-invalid key: never leased again this session
                 cooldown_until = float(item.get("cooldown_until_epoch") or 0.0)
                 if cooldown_until > now:
                     continue
@@ -292,7 +296,8 @@ class TwelveDataKeyPool:
             if not candidates:
                 return None
             # True round-robin across available keys; quotas/cooldowns still gate selection.
-            candidates.sort(key=lambda value: value[2]["alias"])
+            # Numeric sort: string sort would put TWELVE_KEY_10 before KEY_2.
+            candidates.sort(key=lambda value: int(value[2]["alias"].rsplit("_", 1)[-1]))
             preferred = self.rotation_cursor % len(candidates)
             remaining, _, key_info, item = candidates[preferred]
             self.rotation_cursor = (preferred + 1) % len(candidates)
@@ -369,6 +374,23 @@ class TwelveDataKeyPool:
 
     def mark_429(self, alias: str, *, retry_after: float | None = None, reason: str = "HTTP_429") -> None:
         self.mark_failure(alias, reason, rate_limited=True, retry_after=retry_after)
+
+    def mark_401(self, alias: str, *, reason: str = "HTTP_401_INVALID_KEY") -> None:
+        """Permanently (for this session) retire a key Twelve rejected with 401.
+
+        Keys 1 and 7 returned 401 on 2026-11-30; without this, every request
+        leased to them fails and the pool retries the same dead key. The key
+        stays configured (visible as INVALID_KEY in the status snapshot) so
+        Liam can replace it in Secrets; it is simply never leased again.
+        """
+        with _LOCK:
+            key = next((item for item in self.keys() if item["alias"] == alias), None)
+            if not key:
+                return
+            state = self._state_for_alias(alias, key["fingerprint"])
+            state["invalid_key"] = True
+            state["connected"] = False
+            state["failure_reason"] = "INVALID_KEY_401"
 
 
 def test_twelve_data_key(state: MutableMapping[str, Any] | Mapping[str, Any] | None = None, *, alias: str = "TWELVE_KEY_1") -> dict[str, Any]:

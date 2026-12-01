@@ -132,12 +132,12 @@ def _iso(dt: datetime | pd.Timestamp) -> str:
 
 
 def _read_worker_keys() -> list[str]:
-    # Multi-API key pool: detect every configured Twelve Data key (1..9) so
+    # Multi-API key pool: detect every configured Twelve Data key (1..15) so
     # parallel chunk downloads rotate across all of them. Env names follow the
     # same convention as the app-side TwelveDataKeyPool.
     values: list[str] = []
     names: list[str] = []
-    for index in range(1, 10):
+    for index in range(1, 16):
         names.extend((f"TWELVE_DATA_API_KEY_{index}", f"TWELVE_API_KEY_{index}"))
     names.extend(("TWELVE_DATA_API_KEY", "TWELVE_API_KEY"))
     for name in names:

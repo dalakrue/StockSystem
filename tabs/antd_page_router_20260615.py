@@ -201,7 +201,7 @@ def _render_twelve_key_pool_section() -> None:
     """Settings-tab Twelve Data multi-key pool connector (all available keys)."""
     with st.container(border=True):
         st.markdown('#### Twelve Data Key Pool')
-        st.caption('Paste up to 9 keys; downloads rotate across all valid keys automatically.')
+        st.caption('Paste up to 15 keys; downloads rotate across all valid keys automatically.')
         try:
             from core.secure_api_startup_20260619 import resolve_api_key
             resolved_key_1 = str(resolve_api_key('second_api', st.session_state) or '').strip()
@@ -213,10 +213,10 @@ def _render_twelve_key_pool_section() -> None:
         existing_key_2 = str(st.session_state.get('twelve_api_key_2') or st.session_state.get('TWELVE_DATA_API_KEY_2') or resolved_key_2 or '')
         key1 = st.text_input('Twelve Data API Key 1', value=existing_key_1, type='password', key='settings_twelve_data_api_key_1_20260708')
         key2 = st.text_input('Twelve Data API Key 2', value=existing_key_2, type='password', key='settings_twelve_data_api_key_2_20260708')
-        # Extra key slots 3..6 so the app no longer limits the pool to 2 keys.
+        # Extra key slots 3..15 so the app no longer limits the pool to 2 keys.
         extra_cols = st.columns(2)
         extra_keys = {}
-        for position, index in enumerate((3, 4, 5, 6)):
+        for position, index in enumerate((3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)):
             existing = str(st.session_state.get(f'twelve_api_key_{index}') or st.session_state.get(f'TWELVE_DATA_API_KEY_{index}') or '')
             with extra_cols[position % 2]:
                 extra_keys[index] = st.text_input(
@@ -240,7 +240,7 @@ def _render_twelve_key_pool_section() -> None:
             try:
                 from core.connectors.credential_vault import save_credential
                 saved_reports = []
-                for index in (1, 2, 3, 4, 5, 6):
+                for index in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15):
                     saved = save_credential(f'TWELVE_DATA_KEY_{index}', st.session_state.get(f'twelve_api_key_{index}') or '')
                     if str(st.session_state.get(f'twelve_api_key_{index}') or '').strip():
                         saved_reports.append(f'Key {index}: {saved.get("status", saved.get("ok"))}')

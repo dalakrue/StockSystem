@@ -210,6 +210,18 @@ def _twelve_fetch_values(pool, sym, interval, bars, end_ts,
         if isinstance(data, dict):
             msg = str(data.get("message") or data.get("status")
                       or "")[:160]
+        if resp.status_code in (401, 403) or "invalid api key" in msg.lower():
+            # Dead key (e.g. keys 1 and 7, 401 on 2026-11-30): retire it in
+            # the pool and retry the same window with the next key.
+            try:
+                pool.mark_401(lease.alias, reason=msg or "HTTP_401_INVALID_KEY")
+            except Exception:
+                pass
+            time.sleep(1.0)
+            waited += 1.0
+            if waited >= _TWELVE_WAIT_LIMIT_S:
+                return None, "Twelve Data: invalid API key (401)"
+            continue
         last_note = f"Twelve Data: {msg or 'no candle rows'}"
         if "limit" in last_note.lower() or resp.status_code == 429:
             time.sleep(5.0)

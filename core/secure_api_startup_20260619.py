@@ -6,6 +6,7 @@ is idempotent per authenticated symbol/timeframe session and keeps manual Run Ca
 from __future__ import annotations
 
 import os
+import re
 import threading
 import time
 import json
@@ -118,6 +119,19 @@ def _provider_config(provider: str) -> dict[str, Any] | None:
                 ("twelve_data", "key_2"), ("twelve", "key_2"),
             ),
         }
+    if name.startswith("twelve_key_") and name[11:].isdigit() and 3 <= int(name[11:]) <= 15:
+        _n = int(name[11:])
+        return {
+            "logical": f"TWELVE_DATA_KEY_{_n}",
+            "state": (f"twelve_api_key_{_n}", f"twelve_data_api_key_{_n}", f"TWELVE_DATA_API_KEY_{_n}", f"TWELVE_API_KEY_{_n}"),
+            "env": (f"TWELVE_DATA_API_KEY_{_n}", f"TWELVE_API_KEY_{_n}"),
+            "secret_paths": (
+                ("api_keys", f"twelve_data_key_{_n}"), ("api_keys", f"twelve_api_key_{_n}"),
+                ("api_keys", f"second_api_{_n}"), (f"TWELVE_DATA_API_KEY_{_n}",),
+                ("twelve_data", f"api_key_{_n}"), ("twelve", f"api_key_{_n}"),
+                ("twelve_data", f"key_{_n}"), ("twelve", f"key_{_n}"),
+            ),
+        }
     if name in {"alpha_vantage", "alphavantage", "alpha"}:
         return {
             "logical": "ALPHA_VANTAGE",
@@ -212,6 +226,7 @@ _STATUS_TTL = 20.0
 def _status_fingerprint(state: Mapping[str, Any]) -> str:
     parts = []
     for prov in ("finnhub", "second_api", "twelve_key_2",
+                 *(f"twelve_key_{n}" for n in range(3, 16)),
                  "alpha_vantage", "fred"):
         cfg = _provider_config(prov)
         if not cfg:
@@ -249,11 +264,18 @@ def secure_secret_status(state: Mapping[str, Any] | None = None) -> dict[str, An
     }
     key1 = bool(resolve_api_key("second_api", state))
     key2 = bool(resolve_api_key("twelve_key_2", state))
+    try:
+        from core.twelve_data_key_pool import TwelveDataKeyPool
+        pool_keys = TwelveDataKeyPool.from_state(state).active_key_count()
+    except Exception:
+        pool_keys = int(key1) + int(key2)
     _out = {
         "finnhub_configured": bool(resolve_api_key("finnhub", state)),
         "second_api_configured": key1,
         "twelve_key_1_configured": key1,
         "twelve_key_2_configured": key2,
+        "twelve_pool_key_count": pool_keys,
+        "twelve_pool_configured": pool_keys > 0,
         "alpha_vantage_configured": bool(resolve_api_key("alpha_vantage", state)),
         "fred_configured": bool(resolve_api_key("fred", state)),
         "finnhub_source": sources["finnhub"],
@@ -321,7 +343,12 @@ def _connect_market(state: MutableMapping[str, Any]) -> dict[str, Any]:
         requested_mode = "twelve_pool"
     mode = requested_mode
     key = resolve_api_key("finnhub" if mode == "finnhub" else "second_api", state) if state.get("use_secure_api_keys_20260619", True) else str(state.get("finnhub_api_key" if mode == "finnhub" else "twelve_api_key") or "")
-    if mode in {"twelve_pool", "twelve"} and not (resolve_api_key("second_api", state) or resolve_api_key("twelve_key_2", state)) and state.get("last_df") is None:
+    try:
+        from core.twelve_data_key_pool import TwelveDataKeyPool
+        _pool_configured = TwelveDataKeyPool.from_state(state).has_available_key()
+    except Exception:
+        _pool_configured = bool(resolve_api_key("second_api", state) or resolve_api_key("twelve_key_2", state))
+    if mode in {"twelve_pool", "twelve"} and not _pool_configured and state.get("last_df") is None:
         return {"ok": False, "status": "SKIPPED", "message": "Twelve Data key pool is not configured."}
     if mode == "finnhub" and not key and state.get("last_df") is None:
         return {"ok": False, "status": "SKIPPED", "message": "Finnhub API key is not configured."}

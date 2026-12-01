@@ -806,11 +806,11 @@ def _local_twelve_keys(state: Mapping[str, Any] | None = None) -> list[str]:
     except Exception:
         pass
     # Legacy/simple state names are useful in tests and local deployments.
-    # Detect every configured key slot (1..9); the pool above already covered
+    # Detect every configured key slot (1..15); the pool above already covered
     # whichever keys the TwelveDataKeyPool resolves.
     state_map = state or {}
     legacy_names: list[str] = []
-    for index in range(1, 10):
+    for index in range(1, 16):
         legacy_names.extend((f"twelve_api_key_{index}", f"TWELVE_DATA_API_KEY_{index}"))
     legacy_names.extend(("twelve_api_key", "TWELVE_DATA_API_KEY"))
     for name in legacy_names:

@@ -65,11 +65,13 @@ def _secret_from_mapping(state: Mapping[str, Any] | None, provider: str) -> str:
         TWELVE_POOL_PROVIDER: (
             "twelve_api_key_1", "twelve_api_key_2", "twelve_api_key_3", "twelve_api_key_4",
             "twelve_api_key_5", "twelve_api_key_6", "twelve_api_key_7", "twelve_api_key_8",
-            "twelve_api_key_9",
+            "twelve_api_key_9", "twelve_api_key_10", "twelve_api_key_11", "twelve_api_key_12",
+            "twelve_api_key_13", "twelve_api_key_14", "twelve_api_key_15",
             "twelve_api_key", "second_api_key",
             "TWELVE_DATA_API_KEY_1", "TWELVE_DATA_API_KEY_2", "TWELVE_DATA_API_KEY_3", "TWELVE_DATA_API_KEY_4",
             "TWELVE_DATA_API_KEY_5", "TWELVE_DATA_API_KEY_6", "TWELVE_DATA_API_KEY_7", "TWELVE_DATA_API_KEY_8",
-            "TWELVE_DATA_API_KEY_9",
+            "TWELVE_DATA_API_KEY_9", "TWELVE_DATA_API_KEY_10", "TWELVE_DATA_API_KEY_11", "TWELVE_DATA_API_KEY_12",
+            "TWELVE_DATA_API_KEY_13", "TWELVE_DATA_API_KEY_14", "TWELVE_DATA_API_KEY_15",
             "TWELVE_DATA_API_KEY", "TWELVE_API_KEY",
         ),
         "FINNHUB": ("finnhub_api_key", "FINNHUB_API_KEY"),
@@ -1151,6 +1153,9 @@ class MarketDataOrchestrator:
         message = str(raw[2] if isinstance(raw, tuple) and len(raw) >= 3 else "")
         upper = message.upper()
         if not ok:
+            if "401" in upper or "INVALID API KEY" in upper or "UNAUTHORIZED" in upper:
+                pool.mark_401(lease.alias, reason=message or "HTTP_401_INVALID_KEY")
+                raise ProviderPermanentError(f"{lease.alias}_INVALID_KEY_401: {message or 'HTTP 401'}")
             if "429" in upper or "RATE" in upper or "QUOTA" in upper or "LIMIT" in upper:
                 pool.mark_429(lease.alias, reason=message or f"{lease.alias}_RATE_LIMIT")
                 raise ProviderRateLimited(f"{lease.alias.replace('TWELVE_', '')}_RATE_LIMIT: {message or 'HTTP 429'}")

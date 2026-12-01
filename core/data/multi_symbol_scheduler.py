@@ -346,12 +346,12 @@ class MultiSymbolScheduler:
                 if selector_assigned_alias in {"TWELVE_KEY_1","TWELVE_KEY_2"}:
                     allowances={selector_assigned_alias:allowances.get(selector_assigned_alias,{})}
                 healthy_keys=sum(1 for v in allowances.values() if v.get("configured") and not v.get("cooldown_active"))
-                # Parallel key-pool scheduler: fan out up to 9 workers whenever at
+                # Parallel key-pool scheduler: fan out up to 15 workers whenever at
                 # least one configured, non-cooldown key exists. The key pool
                 # itself handles leasing and rate limits; the old "credits cover
                 # the whole batch" gate serialized everything and is removed.
                 if healthy_keys>=1:
-                    safe_parallel_workers=min(9,max(1,len(plan)))
+                    safe_parallel_workers=min(15,max(1,len(plan)))
             except Exception:
                 safe_parallel_workers=1
 

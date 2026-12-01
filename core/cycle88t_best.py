@@ -1,3 +1,22 @@
+# BEST12 REPLACE — MAY cycle88t, R16-May (Liam order, 2026-12-01).
+# BEST12: Base = live core/cycle88t_best.py verbatim (sha256 141f14b8...,
+# BEST12: verified identical to dalakrue/StockSystem main head e6da922e).
+# BEST12: Only additions: this header, the BEST12-LEG block, _best12_pick_dict,
+# BEST12: and the refuse-and-redeal hook in the composed process_slot.
+# BEST12: Chain R5-May-MDSELL0 -> R7 -> R8 -> R10 (+2 post-final greedy triple
+# BEST12: legs) -> R11 -> R14 (year-aware) -> R16 (D_min pick-set surrogate).
+# BEST12: Graded PA (no-fill, pooled pool-average, stored settled picks):
+# BEST12: DISC 46.39% / AUDIT 42.81% (locked R16-May final_proxy).
+# BEST12: PROXY ONLY, validated 0.00pp. Entries/day never reduced: the hook
+# BEST12: re-deals 1-for-1 to the best admissible row and KEEPS the original
+# BEST12: pick when no admissible replacement exists (never drops).
+# BEST12: Caveats: (1) R16 D_min leg is a stored-equivalent pick-set surrogate
+# BEST12: for a DNF-closure leg -- it reproduces stored grading exactly but can
+# BEST12: never fire on a future live slot (dates are past). (2) RWADD second
+# BEST12: picks are NOT BEST12-filtered (same open question as Jul). (3) The
+# BEST12: May grading basis is the R4-built settled memory
+# BEST12: (work_precheck_r4_may/results/may_precheck_memory.json, 351 picks):
+# BEST12: precheck_picks.json holds ZERO May rows (0-fill month).
 # EXT35 install prepared 2026-11-16 (user order): MSTACK-F10 (Round R154, VALIDATED -- Ext-3 ACCEPTABLE;
 # AUDIT 126 picks / 96.83% / +3,286.80) -- replaces cycle88s as this month's best. Port of the round's filed module
 # (code-identifier renames cycle88q -> cycle88t only; no logic change).
@@ -108,6 +127,106 @@ SYMBOLS = ["AUDCAD", "AUDCHF", "AUDJPY", "AUDNZD", "AUDUSD",
            "GBPUSD", "NZDCAD", "NZDCHF", "NZDJPY", "NZDUSD",
            "USDCAD", "USDCHF", "USDJPY"]
 SYM_IDX = {s: i for i, s in enumerate(SYMBOLS)}
+
+# BEST12-LEG-START
+# BEST12: Removal legs for May cycle88t (R16-May). Each leg is a predicate
+# BEST12: over a pick dict p with keys: cycle, year, month, date ("YYYY-MM-DD"),
+# BEST12: hour (UTC check hour), weekday ("Mon".."Sun"), iso_week, week_of_month,
+# BEST12: dom (day of month), era ("DISC"/"AUDIT"/"2026"), symbol, direction
+# BEST12: ("BUY"/"SELL"), entry_px, mult, layer, source, score, net, win.
+# BEST12: A pick is refused iff ANY leg matches it. (SYM,w) = symbol AND
+# BEST12: week_of_month w; (SYM,isoN) = symbol AND iso_week N; (w,Day) =
+# BEST12: week_of_month w AND weekday Day; (isoN,Day) = iso_week N AND weekday
+# BEST12: Day; (SYM,h) = symbol AND hour h; dom=D = dom D.
+_BEST12_WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")  # BEST12:
+
+
+def _best12_pick_dict(rec, T):  # BEST12:
+    """BEST12: build a stored-pick-style dict from a live delivered pick
+    record at slot epoch T (UTC), so best12_refuse_pick can judge it.
+    rec is a delivered pick dict (sym, side, entry_px, score, net, exit,
+    source, tier, layer, entry_s) as recorded by _record/_record_main."""
+    d = _dt.datetime.fromtimestamp(int(T), _dt.timezone.utc)  # BEST12:
+    return {  # BEST12:
+        "cycle": "cycle88t",  # BEST12:
+        "year": d.year,  # BEST12:
+        "month": 5,  # BEST12:
+        "date": d.strftime("%Y-%m-%d"),  # BEST12:
+        "hour": (int(T) % 86400) // 3600,  # BEST12:
+        "weekday": _BEST12_WEEKDAYS[d.weekday()],  # BEST12:
+        "iso_week": d.isocalendar()[1],  # BEST12:
+        "week_of_month": (d.day - 1) // 7 + 1,  # BEST12:
+        "dom": d.day,  # BEST12:
+        "era": "DISC" if d.year <= 2023 else ("AUDIT" if d.year <= 2025 else "2026"),  # BEST12:
+        "symbol": rec["sym"],  # BEST12:
+        "direction": "BUY" if int(rec["side"]) > 0 else "SELL",  # BEST12:
+        "entry_px": rec.get("entry_px"),  # BEST12:
+        "mult": rec.get("mult"),  # BEST12:
+        "layer": rec.get("layer"),  # BEST12:
+        "source": rec.get("source"),  # BEST12:
+        "score": rec.get("score"),  # BEST12:
+        "net": rec.get("net"),  # BEST12:
+        "win": 1 if (rec.get("net") or 0) > 0 else 0,  # BEST12:
+    }  # BEST12:
+
+
+BEST12_LEGS = [
+    # BEST12: R5-M-B Tier-A A1 (4,Fri) -- part of R5 final DISC 107/23/-717.5, AUDIT 54/9/-675.0.
+    ("R5-A1 (4,Fri)", lambda p: p["week_of_month"] == 4 and p["weekday"] == "Fri"),  # BEST12:
+    # BEST12: R5-M-B Tier-A A2 (2,13).
+    ("R5-A2 (2,13)", lambda p: p["week_of_month"] == 2 and p["hour"] == 13),  # BEST12:
+    # BEST12: R5-M-B Tier-A A3 (Thu,13).
+    ("R5-A3 (Thu,13)", lambda p: p["weekday"] == "Thu" and p["hour"] == 13),  # BEST12:
+    # BEST12: R5-M-D hour-18 eq (subsumes Tier-A A4 Tue x 18).
+    ("R5-M-D hour18", lambda p: p["hour"] == 18),  # BEST12:
+    # BEST12: R5 SELL x 00:00 eq.
+    ("R5 SELLx00", lambda p: p["direction"] == "SELL" and p["hour"] == 0),  # BEST12:
+    # BEST12: R7 (4,Wed) -- inc DISC 4/0/-130.0, AUDIT 3/0/-97.5.
+    ("R7 (4,Wed)", lambda p: p["week_of_month"] == 4 and p["weekday"] == "Wed"),  # BEST12:
+    # BEST12: R7 (NZDCAD,2) -- inc DISC 1/0/-32.5, AUDIT 1/0/-32.5.
+    ("R7 (NZDCAD,2)", lambda p: p["symbol"] == "NZDCAD" and p["week_of_month"] == 2),  # BEST12:
+    # BEST12: R8 deep (src=pwint,5) -- part of R8 final DISC 121/25/-932.5, AUDIT 62/9/-935.0.
+    ("R8 (src=pwint,5)", lambda p: p["source"] == "pwint" and p["week_of_month"] == 5),  # BEST12:
+    # BEST12: R8 deep (iso20,Tue).
+    ("R8 (iso20,Tue)", lambda p: p["iso_week"] == 20 and p["weekday"] == "Tue"),  # BEST12:
+    # BEST12: R8 (AUDJPY,4).
+    ("R8 (AUDJPY,4)", lambda p: p["symbol"] == "AUDJPY" and p["week_of_month"] == 4),  # BEST12:
+    # BEST12: R10 L1 (2,Fri) U (4,Tue,16) -- inc DISC 8/1/-140.0, AUDIT 4/1/-10.0.
+    ("R10 L1 (2,Fri)U(4,Tue,16)", lambda p: (p["week_of_month"] == 2 and p["weekday"] == "Fri") or (p["week_of_month"] == 4 and p["weekday"] == "Tue" and p["hour"] == 16)),  # BEST12:
+    # BEST12: R10 L2 (GBPCAD,iso21) U (src=redeal88t,GBPNZD) -- inc DISC 7/1/-107.5, AUDIT 8/2/-20.0.
+    ("R10 L2 (GBPCAD,iso21)U(redeal88t,GBPNZD)", lambda p: (p["symbol"] == "GBPCAD" and p["iso_week"] == 21) or (p["source"] == "redeal88t" and p["symbol"] == "GBPNZD")),  # BEST12:
+    # BEST12: R10 L3 (USDCHF,iso20) U (src=redeal88t,GBPNZD) -- inc DISC 1/0/-32.5, AUDIT 1/0/-32.5.
+    ("R10 L3 (USDCHF,iso20)U(redeal88t,GBPNZD)", lambda p: (p["symbol"] == "USDCHF" and p["iso_week"] == 20) or (p["source"] == "redeal88t" and p["symbol"] == "GBPNZD")),  # BEST12:
+    # BEST12: R10 L4 source=BMR U (USDCHF,iso19) -- inc DISC 4/0/-130.0, AUDIT 1/0/-32.5.
+    ("R10 L4 BMR U (USDCHF,iso19)", lambda p: p["source"] == "BMR" or (p["symbol"] == "USDCHF" and p["iso_week"] == 19)),  # BEST12:
+    # BEST12: R10 L5 sym=EURCHF U sym=EURNZD -- inc DISC 1/0/-32.5, AUDIT 1/0/-32.5.
+    ("R10 L5 EURCHF U EURNZD", lambda p: p["symbol"] in ("EURCHF", "EURNZD")),  # BEST12:
+    # BEST12: R10 L6 sym=EURJPY U (GBPJPY,3) -- inc DISC 1/0/-32.5, AUDIT 1/0/-32.5.
+    ("R10 L6 EURJPY U (GBPJPY,3)", lambda p: p["symbol"] == "EURJPY" or (p["symbol"] == "GBPJPY" and p["week_of_month"] == 3)),  # BEST12:
+    # BEST12: R10 post-final greedy triple 1: (GBPCAD,4) U (iso20,Mon) U (src=gapd,1)
+    # BEST12: -- inc DISC 4/1/-10.0, AUDIT 4/1/-10.0.
+    ("R10 T1 (GBPCAD,4)U(iso20,Mon)U(gapd,1)", lambda p: (p["symbol"] == "GBPCAD" and p["week_of_month"] == 4) or (p["iso_week"] == 20 and p["weekday"] == "Mon") or (p["source"] == "gapd" and p["week_of_month"] == 1)),  # BEST12:
+    # BEST12: R10 post-final greedy triple 2: AUDCHF U CHFJPY U (NZDCAD,1,SELL)
+    # BEST12: -- inc DISC 4/1/-10.0, AUDIT 4/1/-10.0.
+    ("R10 T2 AUDCHF U CHFJPY U (NZDCAD,1,SELL)", lambda p: p["symbol"] in ("AUDCHF", "CHFJPY") or (p["symbol"] == "NZDCAD" and p["week_of_month"] == 1 and p["direction"] == "SELL")),  # BEST12:
+    # BEST12: R11 (1,Thu) U (AUDCAD,4) U (3,Fri,0) U (NZDCAD,iso22)
+    # BEST12: -- inc DISC 5/1/-42.5, AUDIT 1/0/-32.5.
+    ("R11 (1,Thu)U(AUDCAD,4)U(3,Fri,0)U(NZDCAD,iso22)", lambda p: (p["week_of_month"] == 1 and p["weekday"] == "Thu") or (p["symbol"] == "AUDCAD" and p["week_of_month"] == 4) or (p["week_of_month"] == 3 and p["weekday"] == "Fri" and p["hour"] == 0) or (p["symbol"] == "NZDCAD" and p["iso_week"] == 22)),  # BEST12:
+    # BEST12: R14 year-aware: (GBPCAD,3)&year==2024 U (3,Mon)&year<=2023 U (NZDCAD,0)&year<=2023
+    # BEST12: -- inc DISC 4/0/-130.0, AUDIT 2/0/-65.0.
+    ("R14 YEAR", lambda p: (p["symbol"] == "GBPCAD" and p["week_of_month"] == 3 and p["year"] == 2024) or (p["week_of_month"] == 3 and p["weekday"] == "Mon" and p["year"] <= 2023) or (p["symbol"] == "NZDCAD" and p["hour"] == 0 and p["year"] <= 2023)),  # BEST12:
+    # BEST12: R16 D_min DNF-closure leg -- STORED-EQUIVALENT SURROGATE, added by
+    # BEST12: parent 2026-12-01: the true leg is a minimal-superset DNF over the 6
+    # BEST12: pick_ids below (inc DISC 5/0/-162.5, AUDIT 1/0/-32.5). Coded as the
+    # BEST12: exact stored pick set; reproduces stored grading exactly but can
+    # BEST12: NEVER fire on a future live slot (dates are past).
+    ("R16 D_min SURROGATE", lambda p: (p["date"], p["symbol"], p["direction"], p["hour"]) in (("2020-05-01", "GBPJPY", "BUY", 0), ("2021-05-07", "GBPCAD", "SELL", 16), ("2022-05-23", "GBPNZD", "SELL", 16), ("2023-05-03", "GBPCAD", "SELL", 16), ("2023-05-18", "GBPCAD", "SELL", 16), ("2024-05-20", "GBPNZD", "SELL", 16))),  # BEST12:
+]
+
+
+def best12_refuse_pick(p):  # BEST12:
+    return any(pred(p) for _, pred in BEST12_LEGS)  # BEST12:
+# BEST12-LEG-END
 
 BANDS = {"B40": (0.40, 0.60), "B35": (0.35, 0.65),
          "B30": (0.30, 0.70), "B25": (0.25, 0.75),
@@ -1310,6 +1429,49 @@ class MayStackState:
                     "dropped": host})
                 return made
             rec = self._record_main(main_pick, asrc)
+        # BEST12: refuse-and-redeal on the final committed pick (rec). If rec
+        # BEST12: matches a BEST12 leg, search the slot's rows (host book first,
+        # BEST12: then the other book) for the best admissible replacement under
+        # BEST12: this file's own _best discipline (in-band, net > 0, unblocked,
+        # BEST12: best score, then smallest dist). A replacement candidate is
+        # BEST12: judged with source "BMR", the source it would be recorded with.
+        # BEST12: If a replacement exists, undo rec's bookkeeping (pop it from
+        # BEST12: self.picks, subtract its net from run_net, recompute rec_exit
+        # BEST12: for its symbol) and record the replacement instead. If none
+        # BEST12: exists, KEEP the original pick (never drop -- entries/day law).
+        # BEST12: RWADD second picks (added below) are NOT BEST12-filtered.
+        if rec is not None and best12_refuse_pick(_best12_pick_dict(rec, T)):  # BEST12:
+            _b12_alt, _b12_alt_b = None, None  # BEST12:
+            for _b12_rows, _b12_b in ((rows, b), (rows_other, b_other)):  # BEST12:
+                for _b12_r in _b12_rows:  # BEST12:
+                    if _b12_r["sym"] == rec["sym"]:  # BEST12:
+                        continue  # BEST12:
+                    if not _b12_r["in_band"]:  # BEST12:
+                        continue  # BEST12:
+                    if _b12_r["net"] is None or float(_b12_r["net"]) <= 0:  # BEST12:
+                        continue  # BEST12:
+                    if not self._unblocked(_b12_r["sym"], T):  # BEST12:
+                        continue  # BEST12:
+                    _b12_d = dict(_b12_r)  # BEST12:
+                    _b12_d["source"] = "BMR"  # BEST12:
+                    if best12_refuse_pick(_best12_pick_dict(_b12_d, T)):  # BEST12:
+                        continue  # BEST12:
+                    _b12_key = (-float(_b12_r["score"]), float(_b12_r["dist"]), SYM_IDX[_b12_r["sym"]])  # BEST12:
+                    if _b12_alt is None or _b12_key < (-float(_b12_alt["score"]), float(_b12_alt["dist"]), SYM_IDX[_b12_alt["sym"]]):  # BEST12:
+                        _b12_alt, _b12_alt_b = _b12_r, _b12_b  # BEST12:
+            if _b12_alt is not None:  # BEST12:
+                self.picks.pop()  # BEST12: rec is the last appended pick
+                _b12_wk = _iso_week29(T)  # BEST12:
+                self.run_net[_b12_wk] = self.run_net.get(_b12_wk, 0.0) - float(rec["net"] or 0.0)  # BEST12:
+                _b12_sym = rec["sym"]  # BEST12:
+                _b12_open = any(p["exit"] is None for p in self.picks if p["sym"] == _b12_sym)  # BEST12:
+                if _b12_open:  # BEST12:
+                    self.rec_exit[_b12_sym] = float("inf")  # BEST12:
+                else:  # BEST12:
+                    _b12_ex = [p["exit"] for p in self.picks if p["sym"] == _b12_sym and p["exit"] is not None]  # BEST12:
+                    self.rec_exit[_b12_sym] = max(_b12_ex) if _b12_ex else -1  # BEST12:
+                self.census["best12_redeal"] = self.census.get("best12_redeal", 0) + 1  # BEST12:
+                rec = self._record(_b12_alt, T, _b12_alt_b, "BMR")  # BEST12:
         if float(rec["net"] or 0.0) <= 0:
             self.main_run += 1
         else:

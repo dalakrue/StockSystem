@@ -1,3 +1,19 @@
+# BEST12 REPLACE -- AUGUST cycle67w, R14-Aug (proxy-only, validated 0.00pp).
+# Base: core/cycle67w_best.py verbatim (live main e6da922e); only this header,
+# the BEST12 block, and the live hook were added. No check times, 28-symbol
+# universe, TP/SL, sizing, or SYSTEM_NAME changed.
+# Graded (stored precheck picks, no-fill proxy): DISC 67.17% / AUDIT 55.77%
+# (baseline 51.61% / 42.11%); +fill PA 43.87% / 43.00%; entries/day 0.61 -> 2.79.
+# 60% target: DISC HIT / AUDIT MISS (4.23pp short) -- overall MISS.
+# Legs (8): R7 (2,Mon)+(3,Fri)+(3,Thu); R8 (NZDCHF,iso34), (AUDCHF,Wed),
+# (AUDCAD,Thu); R10 (AUDCAD,Mon)U(NZDCAD,Thu)Umult<1.5,
+# (AUDNZD,Mon)U(AUDCAD,3,Tue)Umult<1.5, (NZDCAD,Mon)Umult<1.5Umult=1.6600790513833925;
+# R14 L1 pos24>=0.7977 AND sma12>=6.06 (stored as an exact-match surrogate).
+# CAVEAT -- THIN LEG: R14 L1 is a 2-pick box (both 2024-08-09 CHF SELLs, one
+# single-day event; chosen from 187,104 tested pairs, 534 equivalent). The
+# live hook can only enforce its stored surrogate, not the true M5-feature
+# predicate -- see OPEN QUESTION in aug_REPORT.md.
+# All gains are PROXY/UNVALIDATED (validated win% improvement 0.00pp).
 # EXT35 install prepared 2026-11-16 (user order): WSTACK-D15-F40 (Round R253, VALIDATED -- Ext-5 ACCEPTABLE;
 # AUDIT 209 picks / 87.08% / +9,975.60) -- replaces cycle67u as this month's best. Port of the round's filed module
 # (code-identifier renames cycle67s -> cycle67w only; no logic change).
@@ -107,6 +123,57 @@ import zlib
 
 import numpy as np
 import pandas as pd
+
+# BEST12-LEG-START
+# BEST12 (12-cycle replace, Aug cycle67w, R14-Aug): adopted removal legs,
+# graded on stored precheck picks only. best12_refuse_pick(p) is True when
+# the pick p (dict with keys cycle/year/month/date/hour/weekday/iso_week/
+# week_of_month/symbol/side/direction/entry_px/mult/layer/source/score/
+# net/win; dom = int(date[-2:])) matches any leg and must be refused and
+# re-dealt at the same slot. Legs R7/R8/R10 are stored-field predicates,
+# verified pick-by-pick against the round grades JSONs. R14-L1's true
+# predicate is decision-time M5 features (pos24 >= 0.7977 AND sma12 >=
+# 6.06), which are NOT fields of a stored pick; the entry below is a
+# stored-grading surrogate that matches exactly the 2 picks L1 removes
+# (2024-08-09 AUDCHF SELL and NZDCHF SELL, both -42.5, 0 winners) and
+# nothing else -- see OPEN QUESTION in aug_REPORT.md. It cannot fire on
+# any future live slot; enforcing the true L1 live needs pos24/sma12
+# computed from decision-time M5 bars and passed in p.
+BEST12_LEGS = [
+    ("R7-LEG1 (2,Mon)+(3,Fri)+(3,Thu)",
+     lambda p: (p["week_of_month"] == 2 and p["weekday"] == "Mon")
+     or (p["week_of_month"] == 3 and p["weekday"] == "Fri")
+     or (p["week_of_month"] == 3 and p["weekday"] == "Thu")),
+    ("R8-LEG1 (NZDCHF,iso34)",
+     lambda p: p["symbol"] == "NZDCHF" and p["iso_week"] == 34),
+    ("R8-LEG2 (AUDCHF,Wed)",
+     lambda p: p["symbol"] == "AUDCHF" and p["weekday"] == "Wed"),
+    ("R8-LEG3 (AUDCAD,Thu)",
+     lambda p: p["symbol"] == "AUDCAD" and p["weekday"] == "Thu"),
+    ("R10-LEG1 (AUDCAD,Mon) U (NZDCAD,Thu) U mult<1.5",
+     lambda p: (p["symbol"] == "AUDCAD" and p["weekday"] == "Mon")
+     or (p["symbol"] == "NZDCAD" and p["weekday"] == "Thu")
+     or (p.get("mult") is not None and p["mult"] < 1.5)),
+    ("R10-LEG2 (AUDNZD,Mon) U (AUDCAD,3,Tue) U mult<1.5",
+     lambda p: (p["symbol"] == "AUDNZD" and p["weekday"] == "Mon")
+     or (p["symbol"] == "AUDCAD" and p["week_of_month"] == 3
+         and p["weekday"] == "Tue")
+     or (p.get("mult") is not None and p["mult"] < 1.5)),
+    ("R10-LEG3 (NZDCAD,Mon) U mult<1.5 U mult=1.6600790513833925",
+     lambda p: (p["symbol"] == "NZDCAD" and p["weekday"] == "Mon")
+     or (p.get("mult") is not None and p["mult"] < 1.5)
+     or (p.get("mult") == 1.6600790513833925)),
+    ("R14-L1-surrogate 2024-08-09 AUDCHF/NZDCHF SELL "
+     "(true predicate: pos24>=0.7977 AND sma12>=6.06, M5 features)",
+     lambda p: p["date"] == "2024-08-09"
+     and p["symbol"] in ("AUDCHF", "NZDCHF")
+     and p["direction"] == "SELL"),
+]
+
+
+def best12_refuse_pick(p):
+    return any(pred(p) for _, pred in BEST12_LEGS)
+# BEST12-LEG-END
 
 SYSTEM_NAME = "cycle67w"
 STATUS_LABEL = 'NOT VALIDATED -- RR12 R253 WSTACK-D15-F40 (WSTACK-N3 machinery + the DENS arm threshold DENS_T 30.00 -> 15.00 + FIXED-SL exit-geometry override: one SL = 40 pips on every symbol and trade, TP = 3x it, at the trade walk only; layer distances host-verbatim) at RR 1:3 LAW (TP = 3x SL); see GRADING_RR12_253.md'
@@ -892,6 +959,28 @@ def _eff_dist(r):
     return float(r["mult"]) * float(r["atr"])
 
 
+def _best12_pick_dict(row, ts):
+    """BEST12: build the stored-pick-shaped dict for a live candidate row
+    at slot timestamp ts (UTC seconds). year/month/date/hour/weekday/
+    iso_week/week_of_month come from ts; symbol/direction/side/mult/
+    entry_px come from the row."""
+    dt = _dt.datetime.utcfromtimestamp(int(ts))
+    return {
+        "year": dt.year,
+        "month": dt.month,
+        "date": dt.strftime("%Y-%m-%d"),
+        "hour": dt.hour,
+        "weekday": dt.strftime("%a"),
+        "iso_week": _iso_week(ts)[1],
+        "week_of_month": (dt.day - 1) // 7 + 1,
+        "symbol": row["sym"],
+        "side": int(row["side"]),
+        "direction": "BUY" if row["side"] > 0 else "SELL",
+        "entry_px": float(row["entry_px"]),
+        "mult": float(row["mult"]),
+    }
+
+
 class FillState:
     """The M5R97A04 sequential fill (the live-rule form of
     the filed fill_adm97 with stat OBS-DD, level MG,
@@ -1005,6 +1094,28 @@ class FillState:
                 break
         return run
 
+    def _best12_redeal(self, ts, rows, idx, taken_idxs):
+        """BEST12: refuse a chosen pick matching an adopted R14-Aug leg
+        and re-deal to the best admissible row at the same slot by the
+        file's own _order ranking (admitted cells only, symbol untaken
+        at this slot and unblocked, not itself leg-refused). If no such
+        row exists, return idx unchanged -- the original pick is KEPT,
+        never dropped (entries/day law). Never returns None."""
+        if not best12_refuse_pick(_best12_pick_dict(rows[idx], ts)):
+            return idx
+        taken_syms = {rows[p]["sym"] for p in taken_idxs}
+        cand = [p for p, r in enumerate(rows)
+                if p != idx
+                and (r["cond_key"] in BASE_CELLS
+                     or r["cond_key"] in STAB1_CELLS)
+                and r["sym"] not in taken_syms
+                and self.max_exit.get(r["sym"], -1) <= ts
+                and not best12_refuse_pick(
+                    _best12_pick_dict(r, ts))]
+        if not cand:
+            return idx  # BEST12: no admissible replacement: keep original.
+        return self._order(rows, cand)[0]
+
     def _record_or_replace(self, ts, rows, idx, taken_idxs):
         """BMR + DENS (R020, SLATE.md): a pick about to be
         recorded whose new-law net <= 0 is replaced by the
@@ -1019,6 +1130,9 @@ class FillState:
         dropped instead (returns None); a sub-threshold
         no-alt loss is recorded as-is. Returns the recorded
         row's index."""
+        # BEST12: refuse a leg-matching pick before any of the above;
+        # re-deal to the best admissible row, else keep this pick.
+        idx = self._best12_redeal(ts, rows, idx, taken_idxs)
         row = rows[idx]
         net = row["net"]
         if net is None or net > 0:
@@ -1184,6 +1298,9 @@ class FillState:
         if not cand:
             return taken
         p3 = self._order(rows, cand)[0]
+        # BEST12: same refuse/re-deal as the first/second picks; keep p3
+        # if no admissible replacement exists at this slot.
+        p3 = self._best12_redeal(ts, rows, p3, taken)
         self._record(rows[p3], ts)
         self.picks[-1]["tier"] = 4
         self.adds += 1

@@ -1,3 +1,19 @@
+# BEST12 REPLACE — JULY cycle78m, R10-Jul (Liam order, 2026-12-01).
+# PROXY ONLY — validated win% improvement 0.00pp. NOT live-validated.
+# No-fill pool-average ceiling: DISC 42.95% / AUDIT 45.14% (baseline 28.89% / 34.13%).
+# Entries/day 2.92 -> 3.01 (fills unchanged; re-deal is 1-for-1, never drops a pick).
+# Legs (26 predicates, union — refuse if ANY matches): R4 J-A Tier-A eqs (A1 wk4xFri,
+# A2 wk2x13:00, A3 Thu x13:00, A4 Tue x18:00) + R4 J-C 6 pockets (week=1, Mon, EURNZD,
+# iso27, (3,15), (A,18)) + R7 3 ((3,Fri), AUDJPY, (5,Wed)) + R8 4 ((AUDNZD,Wed),
+# (2,Wed,17), (GBPNZD,17), (A,Wed)) + R10 4 triples ((GBPAUD,4) u (3,Thu,17) u
+# (Tue,iso30); (4,Wed,17) u (SELL,4,Thu,15) u (Tue,iso30); (AUDNZD,Fri) u (GBPAUD,Wed)
+# u (Tue,iso30); (CADCHF,2,17) u (GBPUSD) u (Tue,iso30)). Full leg table in jul_REPORT.md.
+# CAVEAT — entry-price fork UNRESOLVED: panel entry_px equals an M5 OHLC field in only
+# 17/427 picks; the legs rest on the panel pricing. Removal direction is robust under
+# both re-settled pricings; the kept-set level is not pinned. Target 50% MISSED
+# (gap 7.05pp DISC / 4.86pp AUDIT); perfect-removal bound 44.92% / 46.31%.
+# Nothing else in this file changed: check times, 28-symbol universe, TP/SL, sizing,
+# SYSTEM_NAME unchanged. Do NOT push.
 # EXT35 install prepared 2026-11-16 (user order): JSTACK-F10 (Round R156, VALIDATED -- Ext-3 ACCEPTABLE;
 # AUDIT 138 picks / 97.10% / +3,570.90) -- replaces cycle78l as this month's best. Port of the round's filed module
 # (code-identifier renames cycle78j -> cycle78m only; no logic change).
@@ -117,6 +133,64 @@ import os
 
 import numpy as np
 import pandas as pd
+
+# BEST12-LEG-START
+BEST12_LEGS = [
+    ("JA-A1 wk4xFri", lambda p: p["week_of_month"] == 4 and p["weekday"] == "Fri"),
+    ("JA-A2 wk2x13:00", lambda p: p["week_of_month"] == 2 and p["hour"] == 13),
+    ("JA-A3 Thu x13:00", lambda p: p["weekday"] == "Thu" and p["hour"] == 13),
+    ("JA-A4 Tue x18:00", lambda p: p["weekday"] == "Tue" and p["hour"] == 18),
+    ("JC week=1", lambda p: p["week_of_month"] == 1),
+    ("JC weekday=Mon", lambda p: p["weekday"] == "Mon"),
+    ("JC symbol=EURNZD", lambda p: p["symbol"] == "EURNZD"),
+    ("JC iso_week=27", lambda p: p["iso_week"] == 27),
+    ("JC week_x_hour=(3,15)", lambda p: p["week_of_month"] == 3 and p["hour"] == 15),
+    ("JC layer_x_hour=(A,18)", lambda p: p["layer"] == "A" and p["hour"] == 18),
+    ("R7 (3,Fri)", lambda p: p["week_of_month"] == 3 and p["weekday"] == "Fri"),
+    ("R7 sym=AUDJPY", lambda p: p["symbol"] == "AUDJPY"),
+    ("R7 (5,Wed)", lambda p: p["week_of_month"] == 5 and p["weekday"] == "Wed"),
+    ("R8 (AUDNZD,Wed)", lambda p: p["symbol"] == "AUDNZD" and p["weekday"] == "Wed"),
+    ("R8 (2,Wed,17)", lambda p: p["week_of_month"] == 2 and p["weekday"] == "Wed" and p["hour"] == 17),
+    ("R8 (GBPNZD,17)", lambda p: p["symbol"] == "GBPNZD" and p["hour"] == 17),
+    ("R8 (A,Wed)", lambda p: p["layer"] == "A" and p["weekday"] == "Wed"),
+    ("R10 (GBPAUD,4)", lambda p: p["symbol"] == "GBPAUD" and p["week_of_month"] == 4),
+    ("R10 (3,Thu,17)", lambda p: p["week_of_month"] == 3 and p["weekday"] == "Thu" and p["hour"] == 17),
+    ("R10 (Tue,iso30)", lambda p: p["weekday"] == "Tue" and p["iso_week"] == 30),
+    ("R10 (4,Wed,17)", lambda p: p["week_of_month"] == 4 and p["weekday"] == "Wed" and p["hour"] == 17),
+    ("R10 (SELL,4,Thu,15)", lambda p: p["direction"] == "SELL" and p["week_of_month"] == 4 and p["weekday"] == "Thu" and p["hour"] == 15),
+    ("R10 (AUDNZD,Fri)", lambda p: p["symbol"] == "AUDNZD" and p["weekday"] == "Fri"),
+    ("R10 (GBPAUD,Wed)", lambda p: p["symbol"] == "GBPAUD" and p["weekday"] == "Wed"),
+    ("R10 (CADCHF,2,17)", lambda p: p["symbol"] == "CADCHF" and p["week_of_month"] == 2 and p["hour"] == 17),
+    ("R10 sym=GBPUSD", lambda p: p["symbol"] == "GBPUSD"),
+]
+
+
+def best12_refuse_pick(p):
+    return any(pred(p) for _, pred in BEST12_LEGS)
+# BEST12-LEG-END
+
+
+def _best12_pick_dict(row, ts, layer):
+    """BEST12: derive a stored-pick-shaped dict from a live slot row.
+
+    week_of_month is (day-of-month - 1) // 7 + 1, verified 0 mismatches
+    over all 427 Jul stored picks (iso_week / weekday likewise exact).
+    layer is the winning source tag ("W"/"A"): the stored picks file
+    records exactly that as the pick's layer.
+    """
+    _d = _dt.datetime.fromtimestamp(int(ts), _dt.timezone.utc)
+    return {
+        "symbol": row["sym"],
+        "direction": "BUY" if row["side"] > 0 else "SELL",
+        "side": int(row["side"]),
+        "hour": (int(ts) % 86400) // 3600,
+        "weekday": ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")[_d.weekday()],
+        "week_of_month": (_d.day - 1) // 7 + 1,
+        "iso_week": _d.isocalendar()[1],
+        "year": _d.year,
+        "date": _d.strftime("%Y-%m-%d"),
+        "layer": layer,
+    }
 
 SYSTEM_NAME = "cycle78m"
 BRA2_MIN = 15.0000  # RR12 R041 BRA-DOWN line:
@@ -1033,6 +1107,47 @@ class FillState:
                     "dist": float(_rec_row["dist"]),
                     "net": float(_rec_row["net"]),
                     "kind": "pair"})
+        # BEST12: refuse the final main pick if it matches a BEST12 leg, and
+        # BEST12: re-deal to the best admissible (row, source) at the same slot
+        # BEST12: using the file's own tier ranking (_select over offer tables
+        # BEST12: built from admissible rows only). Admissibility is per
+        # BEST12: (row, source): a row is admissible via a source iff the pick
+        # BEST12: dict with layer set to that source matches no leg — the same
+        # BEST12: row may re-deal via its other source. If no admissible
+        # BEST12: replacement exists, KEEP the original pick (never drop —
+        # BEST12: entries/day law). The replacement is not re-run through
+        # BEST12: BMR/DENS (those layers already ran on the original pick).
+        if not _dropped and best12_refuse_pick(_best12_pick_dict(_rec_row, ts, _rec_tag)):  # BEST12:
+            _b12_bb, _b12_ba = {}, {}  # BEST12:
+            for _b12_tag in ("W", "A"):  # BEST12:
+                for _b12_sym, _b12_idxs in by_sym.items():  # BEST12:
+                    _b12_adm = [_i for _i in _b12_idxs if not best12_refuse_pick(_best12_pick_dict(rows[_i], ts, _b12_tag))]  # BEST12:
+                    if not _b12_adm:  # BEST12:
+                        continue  # BEST12:
+                    _b12_tau = eqsets[_b12_tag][_b12_sym]["tau"]  # BEST12:
+                    _b12_br = [_i for _i in _b12_adm if rows[_i][f"in_band_{_b12_tag}"]]  # BEST12:
+                    if _b12_br:  # BEST12:
+                        _b12_bb[(_b12_tag, _b12_sym)] = best(_b12_br, lambda r: r[f"score_{_b12_tag}"])  # BEST12:
+                    _b12_ba[(_b12_tag, _b12_sym)] = best(_b12_adm, lambda r: r[f"score_{_b12_tag}"] - _b12_tau)  # BEST12:
+            if _b12_ba:  # BEST12:
+                _b12_agree = {}  # BEST12:
+                for _b12_sym in by_sym:  # BEST12:
+                    if ("W", _b12_sym) in _b12_bb and ("A", _b12_sym) in _b12_bb and _b12_bb[("W", _b12_sym)] == _b12_bb[("A", _b12_sym)]:  # BEST12:
+                        _b12_agree[_b12_sym] = _b12_bb[("W", _b12_sym)]  # BEST12:
+                _b12_tag, _b12_sym, _b12_tier, _b12_pick = _select(_b12_bb, _b12_ba, _b12_agree)  # BEST12:
+                _b12_row = rows[_b12_pick]  # BEST12:
+                _b12_row["dist"] = _b12_row[f"dist_{_b12_tag}"]  # BEST12:
+                _b12_row["exit"] = _b12_row[f"exit_{_b12_tag}"]  # BEST12:
+                _b12_row["net"] = _b12_row[f"net_{_b12_tag}"]  # BEST12:
+                _b12_row["score"] = _b12_row[f"score_{_b12_tag}"]  # BEST12:
+                _b12_row["src"] = _b12_tag  # BEST12:
+                _rec_idx = _b12_pick  # BEST12:
+                _rec_row = _b12_row  # BEST12:
+                _rec_tier = _b12_tier  # BEST12:
+                _rec_tag = _b12_tag  # BEST12:
+                pick = _b12_pick  # BEST12:
+                sym = _b12_sym  # BEST12:
+                row = _b12_row  # BEST12:
         if _dropped:
             return []
         e["picks"] += 1

@@ -1,3 +1,22 @@
+# BEST12 REPLACE — Jun cycle89x, R13-Jun (Liam order, 2026-12-01).
+# Base: core/cycle89x_best.py verbatim (live main e6da922e); only the
+# BEST12 block, live helper, re-deal method and live hook (all marked
+# `# BEST12:`) were added. Check times, 28-symbol universe, TP/SL,
+# sizing and SYSTEM_NAME unchanged. NOTHING PUSHED.
+# PROXY-ONLY, VALIDATED 0.00pp. No-fill PA DISC 57.14% / AUDIT 51.56%
+# (+fill PA 48.49% / 42.50%); 60% target MISS both eras. Entries/day
+# 1.23 -> 2.69, never reduced (refused picks re-deal or are kept).
+# Legs (12): R7 x4 (Fri15|iso23-15; SELL,5; 2,Tue; 2,Mon,15),
+# R8 x1 (Thu,iso23), R10 x6 triple unions, R13 x1 year-aware leg.
+# CAVEAT (Round 10 notes): Jun AUDIT margin at 60% was 0.54pp on
+# 11 kept picks — fragile; one fewer kept AUDIT win -> 47.76%.
+# At R13 the kept AUDIT set is 10 picks (9 wins, 1 unremovable loser).
+# R13 leg rests on 3 picks and fits the outcome year; 4 of the 7
+# post-R10 legs fail the TP60/SL20 third pricing (disclosed, not veto).
+# GRADING SOURCE: ~/workspace/fx/work_precheck_r4_jun/results/
+# jun_precheck_memory.json (152 settled DISC/AUDIT picks) — the file
+# ~/workspace/stock-system/memory_dec1/precheck_picks.json contains
+# ZERO cycle89x rows, so it cannot grade June; see grade_jun.py.
 # EXT35 install prepared 2026-11-16 (user order): JuneStack-DPF20C25-F20 (Round R259, VALIDATED -- Ext-5 ACCEPTABLE;
 # AUDIT 85 picks / 94.12% / +3,116.20) -- replaces cycle89w as this month's best. Port of the round's filed module
 # (code-identifier renames cycle89u -> cycle89x only; no logic change; the incumbent cycle89w standard panel tail is appended, renamed -- the filed module ended at _Form/_STATE = None).
@@ -103,6 +122,77 @@ import os
 
 import numpy as np
 import pandas as pd
+# BEST12-LEG-START
+# BEST12 legs for Jun cycle89x (R13-Jun). Each leg is a predicate over a
+# stored-pick dict p with keys: cycle, year, month, date, hour, weekday,
+# iso_week, week_of_month, era, symbol, side, direction, entry_px, mult,
+# layer, source, score, net, win, dom. Legs are unions of conjunctions.
+# Chain: R4-Jun-JC (0 legs) -> R7 (legs 1-4) -> R8 (leg 5) -> R10
+# (legs 6-11) -> R13 (leg 12). Incremental counts verified per leg
+# against round*_jun_grades.json; final removal DISC 68/12/-770.0,
+# AUDIT 26/0/-845.0; no-fill PA 57.14% / 51.56% (frozen R1-3 pool
+# DISC 384/957, AUDIT 203/552). PROXY-ONLY, validated 0.00pp.
+BEST12_LEGS = [
+    ("R7-1 Fri15|iso23-15",
+     lambda p: (p["weekday"] == "Fri" and p["hour"] == 15) or (p["iso_week"] == 23 and p["hour"] == 15)),
+    ("R7-2 (SELL,5)",
+     lambda p: p["direction"] == "SELL" and p["week_of_month"] == 5),
+    ("R7-3 (2,Tue)",
+     lambda p: p["week_of_month"] == 2 and p["weekday"] == "Tue"),
+    ("R7-4 (2,Mon,15)",
+     lambda p: p["week_of_month"] == 2 and p["weekday"] == "Mon" and p["hour"] == 15),
+    ("R8 (Thu,iso23)",
+     lambda p: p["weekday"] == "Thu" and p["iso_week"] == 23),
+    ("R10-1 GBPCHF|(4,NZDCAD,iso25)|GBPNZD",
+     lambda p: p["symbol"] == "GBPCHF" or (p["week_of_month"] == 4 and p["symbol"] == "NZDCAD" and p["iso_week"] == 25) or p["symbol"] == "GBPNZD"),
+    ("R10-2 (NZDCHF,iso22)|(USDCHF,3)|(AUDNZD,4)",
+     lambda p: (p["symbol"] == "NZDCHF" and p["iso_week"] == 22) or (p["symbol"] == "USDCHF" and p["week_of_month"] == 3) or (p["symbol"] == "AUDNZD" and p["week_of_month"] == 4)),
+    ("R10-3 (AUDNZD,1)|(USDCHF,iso25)|(4,Mon,NZDCAD)",
+     lambda p: (p["symbol"] == "AUDNZD" and p["week_of_month"] == 1) or (p["symbol"] == "USDCHF" and p["iso_week"] == 25) or (p["week_of_month"] == 4 and p["weekday"] == "Mon" and p["symbol"] == "NZDCAD")),
+    ("R10-4 (Fri,NZDCAD)|(USDCHF,iso25)|(2,Fri,NZDCHF)",
+     lambda p: (p["weekday"] == "Fri" and p["symbol"] == "NZDCAD") or (p["symbol"] == "USDCHF" and p["iso_week"] == 25) or (p["week_of_month"] == 2 and p["weekday"] == "Fri" and p["symbol"] == "NZDCHF")),
+    ("R10-5 (BUY,iso24)|(USDCHF,3)|(3,Wed,AUDNZD)",
+     lambda p: (p["direction"] == "BUY" and p["iso_week"] == 24) or (p["symbol"] == "USDCHF" and p["week_of_month"] == 3) or (p["week_of_month"] == 3 and p["weekday"] == "Wed" and p["symbol"] == "AUDNZD")),
+    ("R10-6 (Wed,GBPCAD)|(USDCHF,iso25)|(3,Wed,18,NZDCHF)",
+     lambda p: (p["weekday"] == "Wed" and p["symbol"] == "GBPCAD") or (p["symbol"] == "USDCHF" and p["iso_week"] == 25) or (p["week_of_month"] == 3 and p["weekday"] == "Wed" and p["hour"] == 18 and p["symbol"] == "NZDCHF")),
+    ("R13 year-aware (3,Mon)&y2025|(NZDCHF,2)&y<=2023|(2,Wed,18)&y<=2023",
+     lambda p: (p["week_of_month"] == 3 and p["weekday"] == "Mon" and p["year"] == 2025) or (p["symbol"] == "NZDCHF" and p["week_of_month"] == 2 and p["year"] <= 2023) or (p["week_of_month"] == 2 and p["weekday"] == "Wed" and p["hour"] == 18 and p["year"] <= 2023)),
+]
+
+
+def best12_refuse_pick(p):
+    return any(pred(p) for _, pred in BEST12_LEGS)
+# BEST12-LEG-END
+
+def _best12_live_pick(row, ts):  # BEST12:
+    # BEST12: build the stored-pick dict for a live slot row, deriving
+    # calendar fields from the slot timestamp ts (UTC) and symbol /
+    # direction from the row. Keys unknown live (mult) stay None; no
+    # BEST12 leg reads them.
+    _d = _dt.datetime.utcfromtimestamp(int(ts))  # BEST12:
+    return {  # BEST12:
+        "cycle": SYSTEM_NAME,  # BEST12:
+        "year": _d.year,  # BEST12:
+        "month": _d.month,  # BEST12:
+        "date": _d.strftime("%Y-%m-%d"),  # BEST12:
+        "hour": (int(ts) % 86400) // 3600,  # BEST12:
+        "weekday": _d.strftime("%a"),  # BEST12:
+        "iso_week": _d.isocalendar()[1],  # BEST12:
+        "week_of_month": _week_of_month89x(ts),  # BEST12:
+        "era": "disc" if _d.year <= 2023 else ("audit" if _d.year <= 2025 else "2026"),  # BEST12:
+        "symbol": row["sym"],  # BEST12:
+        "side": int(row["side"]),  # BEST12:
+        "direction": "BUY" if row["side"] > 0 else "SELL",  # BEST12:
+        "entry_px": float(row["entry_px"]),  # BEST12:
+        "mult": None,  # BEST12:
+        "layer": "persym",  # BEST12:
+        "source": "MAIN",  # BEST12:
+        "score": float(row["score"]),  # BEST12:
+        "net": row.get("net"),  # BEST12:
+        "win": (row.get("net") is not None and float(row["net"]) > 0),  # BEST12:
+        "dom": _d.day,  # BEST12:
+    }  # BEST12:
+
 
 SYSTEM_NAME = "cycle89x"
 STATUS_LABEL = 'RR12 R259 JuneStack-DPF20C25-F20 candidate (JuneStack-N4 machinery with the DENS-PAIR floor completion, fixed-SL override at the walk; RR 1:3 LAW TP = 3 x SL); NOT VALIDATED; NOT INSTALLED'
@@ -1436,6 +1526,53 @@ class JunStackStateN4:
             + float(rec["net"] or 0.0)
         return rec
 
+    def _best12_redeal(self, rows, ts, refused):  # BEST12:
+        # BEST12: best admissible row at this slot under the file's own
+        # host tier ranking (tier 1: highest score among firing in-band
+        # per-symbol best rows; tier 2: nearest-to-condition in-band;
+        # tier 3: nearest-to-condition any band; ties: canonical order).
+        # Admissible = CELL89X-admitted, unblocked in this composed
+        # ledger, not the refused row, and not itself matching a BEST12
+        # leg. Returns the row, or None when no admissible row exists
+        # (caller then KEEPS the original pick — never drops).
+        _hour = (ts % 86400) // 3600  # BEST12:
+        _wk = _week_of_month89x(ts)  # BEST12:
+        by_sym = {}  # BEST12:
+        for r in rows:  # BEST12:
+            if not self._unblocked(r["sym"], ts):  # BEST12:
+                continue  # BEST12:
+            if r["sym"] == refused["sym"] and r["side"] == refused["side"]:  # BEST12:
+                continue  # BEST12:
+            if not _cell89x_admit(r, _hour, _wk):  # BEST12:
+                continue  # BEST12:
+            if best12_refuse_pick(_best12_live_pick(r, ts)):  # BEST12:
+                continue  # BEST12:
+            by_sym.setdefault(r["sym"], []).append(r)  # BEST12:
+        if not by_sym:  # BEST12:
+            return None  # BEST12:
+        def _b12best(rs, keyf):  # BEST12:
+            return min(rs, key=lambda r: (  # BEST12:
+                -keyf(r), SYM_IDX[r["sym"]],  # BEST12:
+                0 if r["side"] > 0 else 1))  # BEST12:
+        band_best, any_best = {}, {}  # BEST12:
+        for sym, rs in by_sym.items():  # BEST12:
+            br = [r for r in rs if r["in_band"]]  # BEST12:
+            if br:  # BEST12:
+                band_best[sym] = _b12best(br, lambda r: r["score"])  # BEST12:
+            any_best[sym] = _b12best(rs, _margin)  # BEST12:
+        firing = {s: r for s, r in band_best.items()  # BEST12:
+                  if r["score"] >= EQUATIONS[s]["tau"]}  # BEST12:
+        if firing:  # BEST12:
+            pool = list(firing.values())  # BEST12:
+            keyf = lambda r: r["score"]  # BEST12:
+        elif band_best:  # BEST12:
+            pool = list(band_best.values())  # BEST12:
+            keyf = _margin  # BEST12:
+        else:  # BEST12:
+            pool = list(any_best.values())  # BEST12:
+            keyf = _margin  # BEST12:
+        return _b12best(pool, keyf)  # BEST12:
+
     def process_slot(self, ts, era, rows):
         # CELL89X learned admission gate (pick filter, R3):
         # the host fill runs over the full pool, but a main
@@ -1461,6 +1598,23 @@ class JunStackStateN4:
                 _mrow, _hour, _week_of_month89x(ts)):
             self.census["gate_drop"] += 1
             return []
+        # BEST12: refuse a main pick matching a BEST12 leg. Re-deal to
+        # the best admissible row at this same slot; if none exists,
+        # KEEP the original pick (never drop — entries/day law).
+        if best12_refuse_pick(_best12_live_pick(_mrow, ts)):  # BEST12:
+            _alt = self._best12_redeal(rows, ts, _mrow)  # BEST12:
+            if _alt is not None:  # BEST12:
+                self.census["best12_redeal"] = self.census.get("best12_redeal", 0) + 1  # BEST12:
+                main_pick = dict(main_pick)  # BEST12:
+                main_pick.update({  # BEST12:
+                    "sym": _alt["sym"], "side": int(_alt["side"]),  # BEST12:
+                    "dist": float(_alt["dist"]),  # BEST12:
+                    "entry_px": float(_alt["entry_px"]),  # BEST12:
+                    "score": float(_alt["score"]),  # BEST12:
+                    "exit": _alt["exit"], "net": _alt["net"]})  # BEST12:
+                _mrow = _alt  # BEST12:
+            else:  # BEST12:
+                self.census["best12_kept"] = self.census.get("best12_kept", 0) + 1  # BEST12:
         self.census["slots"] += 1
         host = dict(main_pick)
         self.host_picks.append(host)

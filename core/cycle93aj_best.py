@@ -1,3 +1,28 @@
+# BEST12 REPLACE -- November cycle93aj, R9-Nov (2026-12-01, Liam order).
+# Base: core/cycle93aj_best.py verbatim (live main e6da922e); ONLY the
+# BEST12 block below and the BEST12 hook in NovStackState.process_slot
+# were added (every added line marked "# BEST12:"). Nothing else changed:
+# check hours (13, 15, 17 UTC), 28-symbol universe, TP/SL, sizing,
+# SYSTEM_NAME untouched.
+# PROXY ONLY -- validated win% improvement 0.00pp. No-fill pool-average
+# proxy: DISC 66.17% / AUDIT 60.23% (baseline 55.56% / 50.00%); +fill
+# proxy 44.20% / 40.75%. Entries/day 0.52 -> 2.89 (never reduced).
+# Legs (accumulated, Step 5 precheck lane; chain R4-Nov-NB -> R7-Nov ->
+# R8-Nov -> R9-Nov; Rounds 1-3 were pooled, per-month legs start R4):
+#   R7: Week 1 + mult-1.75 union -- week_of_month==1 OR mult==1.75
+#       (removal DISC 14/3/-163.0, AUDIT 8/2/-180.9)
+#   R9 leg 1: (BUY,4) U (source=LVD,day=Wed) -- (BUY and week 4) OR
+#       (source LVD and Wednesday) (incremental DISC 2/0/-65.0, AUDIT 2/0/-65.0)
+#   R9 leg 2: week=5 U (EURJPY,2) -- week 5 OR (EURJPY and week 2)
+#       (incremental DISC 1/0/-32.5, AUDIT 1/0/-32.5)
+#   Final removal DISC 17/3/-260.5, AUDIT 11/2/-278.4; kept DISC 19
+#   picks (17 wins), AUDIT 9 picks (8 wins).
+# THIN-LEG CAVEAT: R9's 2 new legs rest on only 6 picks total (2+2 and
+# 1+1), all losers under both re-settled pricings. Adopted under the
+# frozen rule (stored both-neg + h2h 8/8 + robustness PASS), not on
+# n>=10/era. The gain is PROXY/UNVALIDATED; entry-price-sensitive.
+# A refused pick is RE-DEALT to the best admissible row at the same
+# slot; if no admissible row exists the original pick is KEPT.
 # EXT10 install (2026-11-18, user order): NovStack-DFC-PARB-3TF-F30 (Ext-10 Round R451, ACCEPTABLE under the
 # Extension 10 standard -- 2026 read NOT taken; AUDIT 107 picks / 100.00% / +5,943.20) -- replaces cycle93ai as this
 # month's best. Port of the round's filed module mod451_v2.py (code-identifier renames cycle93af -> cycle93aj;
@@ -2452,6 +2477,98 @@ def _wed_wk123_fb_drop(rec, T):
     key, _hour = _cell93aj_key(rec, T)
     return CELL93AJ_N.get(key, 0) < 3
 
+# BEST12-LEG-START
+# BEST12 legs for November cycle93aj (R9-Nov). Each leg is a predicate
+# over a stored-pick dict p with keys: cycle, year, month, date
+# (YYYY-MM-DD), hour (UTC check hour), weekday (Mon..Sun), iso_week,
+# week_of_month, era, symbol, side (+1/-1), direction (BUY/SELL),
+# entry_px, mult, layer, source, score, net, win. Plain lambdas only;
+# no imports inside this block (grade_nov.py execs it in isolation).
+# Leg chain: R4-Nov-NB (baseline, no legs) -> R7-Nov (leg 1) ->
+# R8-Nov (no new legs) -> R9-Nov (legs 2-3).
+BEST12_LEGS = [
+    ("R7: Week 1 + mult-1.75 union",
+     lambda p: p["week_of_month"] == 1 or (p.get("mult") is not None and abs(p["mult"] - 1.75) < 1e-9)),
+    ("R9 leg 1: (BUY,4) U (source=LVD,day=Wed)",
+     lambda p: (p["direction"] == "BUY" and p["week_of_month"] == 4) or (p.get("source") == "LVD" and p["weekday"] == "Wed")),
+    ("R9 leg 2: week=5 U (EURJPY,2)",
+     lambda p: p["week_of_month"] == 5 or (p["symbol"] == "EURJPY" and p["week_of_month"] == 2)),
+]
+
+
+def best12_refuse_pick(p):
+    return any(pred(p) for _, pred in BEST12_LEGS)
+# BEST12-LEG-END
+
+
+# BEST12: live-hook helpers (outside the graded block: they use the
+# module's datetime import and the file's own gates/ranking).
+_BEST12_WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")  # BEST12:
+
+
+def _best12_pick_dict(rec, T, source=None):  # BEST12:
+    """BEST12: build a stored-pick-style dict from a live pick/row
+    record at slot epoch T (UTC), so best12_refuse_pick can judge it.
+    source: explicit PW/LVD for candidate rows (bi 0/1 of
+    _rows_union); for a dealt pick it is mapped from the arb source
+    tag -- LVD/LVDONLY/SECOND-LVD -> LVD, PW/PWONLY/SECOND-PW -> PW,
+    IDENT -> PW (the kept row is the PW book's)."""
+    d = _dt.datetime.fromtimestamp(int(T), _dt.timezone.utc)  # BEST12:
+    if source is None:  # BEST12:
+        _s = rec.get("source")  # BEST12:
+        if _s in ("LVD", "LVDONLY", "SECOND-LVD"):  # BEST12:
+            source = "LVD"  # BEST12:
+        elif _s in ("PW", "PWONLY", "SECOND-PW", "IDENT"):  # BEST12:
+            source = "PW"  # BEST12:
+        else:  # BEST12:
+            source = _s  # BEST12:
+    return {  # BEST12:
+        "symbol": rec["sym"],  # BEST12:
+        "direction": "BUY" if int(rec["side"]) > 0 else "SELL",  # BEST12:
+        "hour": (int(T) % 86400) // 3600,  # BEST12:
+        "weekday": _BEST12_WEEKDAYS[d.weekday()],  # BEST12:
+        "week_of_month": (d.day - 1) // 7 + 1,  # BEST12:
+        "iso_week": d.isocalendar()[1],  # BEST12:
+        "year": d.year,  # BEST12:
+        "date": d.strftime("%Y-%m-%d"),  # BEST12:
+        "dom": d.day,  # BEST12:
+        "mult": rec.get("mult"),  # BEST12:
+        "source": source,  # BEST12:
+        "score": rec.get("score"),  # BEST12:
+    }  # BEST12:
+
+
+def _best12_redeal93aj(rows, T, refused_sym, rec_exit):  # BEST12:
+    """BEST12: best admissible replacement row at slot T, or None.
+    rows is the _rows_union(T, bars) list of (bi, row) with bi 0 = PW
+    (_slot_rows), 1 = LVD (_slot_rows_lvd). A row qualifies iff it is
+    not the refused symbol, is not itself a BEST12 leg, passes the
+    file's own CELL gate and Wednesday-fallback prune (so the re-deal
+    lands instead of being dropped downstream), and is unblocked in
+    the recorded-pick ledger. Ranked by the file's own re-deal
+    ranking (_best_alt): score desc, then distance asc, then order.
+    No net filter: live rows are dealt unresolved (net None), the
+    same reason the R2 pattern omits it and _best_alt never fires
+    live."""
+    best, best_key = None, None  # BEST12:
+    for i, (bi, r) in enumerate(rows):  # BEST12:
+        if r.get("sym") == refused_sym:  # BEST12:
+            continue  # BEST12:
+        if rec_exit.get(r["sym"], -1) > T:  # BEST12:
+            continue  # BEST12:
+        if not _cell93aj_admit(r, T):  # BEST12:
+            continue  # BEST12:
+        if _wed_wk123_fb_drop(r, T):  # BEST12:
+            continue  # BEST12:
+        if best12_refuse_pick(_best12_pick_dict(  # BEST12:
+                r, T, source="LVD" if bi == 1 else "PW")):  # BEST12:
+            continue  # BEST12:
+        d = float(r["mult"]) * float(r["atr"])  # BEST12:
+        k = (-float(r["score"]), d, i)  # BEST12:
+        if best_key is None or k < best_key:  # BEST12:
+            best, best_key = (bi, r), k  # BEST12:
+    return best  # BEST12:
+
 class NovStackState:
     """The RR12 R023 NovStack-N book (NEW LAW, TP = 2 x
     SL): R496-PARB settled by ParbFillState, composed
@@ -2607,6 +2724,23 @@ class NovStackState:
         if not got:
             return []
         rec = self.parb.picks[-1]
+        # BEST12: refuse-and-redeal -- R9-Nov legs (see BEST12 block
+        # above). A refused pick is re-dealt to the best admissible
+        # row at this slot; if no admissible row exists the original
+        # pick is KEPT (never drop an entry).
+        if best12_refuse_pick(_best12_pick_dict(rec, T)):  # BEST12:
+            _b12_alt = _best12_redeal93aj(  # BEST12:
+                self._rows_union(T, bars), T, rec["sym"],  # BEST12:
+                self.rec_exit)  # BEST12:
+            if _b12_alt is not None:  # BEST12:
+                _b12_bi, _b12_row = _b12_alt  # BEST12:
+                self.stack_census["best12_redeal"] = self.stack_census.get("best12_redeal", 0) + 1  # BEST12:
+                rec = dict(_b12_row)  # BEST12:
+                rec["layer"] = "best12-redeal"  # BEST12:
+                rec["source"] = "LVD" if _b12_bi == 1 else "PW"  # BEST12:
+            else:  # BEST12:
+                self.stack_census["best12_no_alt"] = self.stack_census.get("best12_no_alt", 0) + 1  # BEST12:
+                # BEST12: keep the original pick: no entry reduction, ever
         # ---- self-learned CELL gate (see _cell93aj_admit) ----
         # A refused pick is never recorded in this book; the
         # parb book still dealt it, so its walk -- and every

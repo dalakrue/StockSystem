@@ -1,3 +1,30 @@
+# BEST12: REPLACE -- September cycle91z -- R10-Sep (2026-12-01)
+# Base: core/cycle91z_best.py verbatim (per brief, identical to live main
+# e6da922e); only the BEST12 block and the BEST12 live hook below were
+# added. Nothing else changed: check times (1, 11, 18 UTC), 28-symbol
+# universe, TP/SL (TP 3x SL 10, 48h cap, cost 2.5), sizing, SYSTEM_NAME.
+# R10-Sep (self-learning, DISC-only 60% target): no-fill PROXY PA 52.77%
+# DISC / 52.20% AUDIT (validated win% improvement 0.00pp -- all gains
+# proxy, unvalidated). Entries/day 2.32 -> 2.45 (never reduced; the hook
+# re-deals 1-for-1 or keeps the original pick). Sep stays under 2.5/day
+# because only 20 empty slots exist -- expected, not an error.
+# Legs (accumulated R4-Sep-SB + R7 + R8 + R9 + R10; 29 predicates):
+#  R4  A4 (Tue,18:00); B1 (week2,Thu); B2 (week4,13:00, no-op in Sep);
+#      B3 (Fri,18:00); B4 (week2,01:00)
+#  R7  ALL-WATCHLIST union (11): CADCHF, EURCHF, NZDCHF, USDCAD,
+#      (week2,18:00), (week1,Thu,11:00), (week2,Mon,18:00),
+#      (week3,Mon,18:00), (week1,Fri,01:00), (week1,Tue,01:00),
+#      (iso39,18:00)
+#  R8  (AUDCAD,Thu)
+#  R9  (EURUSD,11:00); (AUDNZD,iso38,Fri); (USDJPY,Mon)
+#  R10 9 triple-unions L1-L9 (see BEST12 block)
+# CAVEAT (carried, prominent): the R10 hit does NOT hold on the design
+# basis (Round 11 HOLDING test: kept win% on panel entry_px 47.54% /
+# 44.12%, on M5-close entry 29.51% / 26.47% -- the hit holds ONLY on the
+# stored basis). All gains proxy only, validated 0.00pp; the 9 R10 legs
+# were selected from 20,605 robust triples (heavy multiple-testing);
+# L6 and L9 pass DISC robustness by only -10.0. A live re-walk is the
+# only path to validation. Nothing pushed to GitHub. Sep only.
 # EXT35 install prepared 2026-11-16 (user order): SSTACK-F10 (Round R158, VALIDATED -- Ext-3 ACCEPTABLE;
 # AUDIT 131 picks / 74.81% / +2,220.80) -- replaces cycle91y as this month's best. Port of the round's filed module
 # (code-identifier renames cycle91w -> cycle91z only; no logic change).
@@ -244,6 +271,147 @@ def _exp91z(row):
 
 def _cell91z_row_ok(sym, side):
     return (sym, side) not in VETO91Z_CELLS
+
+# BEST12-LEG-START
+# BEST12: leg definitions for Sep cycle91z, R10-Sep -- refuse leg-matching
+# picks and re-deal. Each leg is a union of conjunctions over stored-pick
+# fields. Each lambda takes a pick dict p with keys: symbol, direction,
+# hour (UTC check hour), weekday (Mon..Sun), iso_week, week_of_month, year.
+# Chain (verified bit-exact against the round grades JSONs): R4-Sep-SB
+# (A4 + Tier-B) -> R7-Sep (ALL-WATCHLIST union, 11 legs) -> R8-Sep
+# (AUDCAD,Thu) -> R9-Sep (3 legs) -> R10-Sep (9 triple-union legs).
+BEST12_LEGS = [
+    # --- R4-Sep-SB (S-A = A4 + Tier-B; A1/A2/A3 NOT applied) ---
+    ("R4-Sep-SB A4 (Tue, 18:00)",
+     lambda p: p["weekday"] == "Tue" and p["hour"] == 18),
+    ("R4-Sep-SB B1 (week_of_month=2, Thu)",
+     lambda p: p["week_of_month"] == 2 and p["weekday"] == "Thu"),
+    ("R4-Sep-SB B2 (week_of_month=4, 13:00) [no-op in Sep]",
+     lambda p: p["week_of_month"] == 4 and p["hour"] == 13),
+    ("R4-Sep-SB B3 (Fri, 18:00)",
+     lambda p: p["weekday"] == "Fri" and p["hour"] == 18),
+    ("R4-Sep-SB B4 (week_of_month=2, 01:00)",
+     lambda p: p["week_of_month"] == 2 and p["hour"] == 1),
+    # --- R7-Sep: ALL-WATCHLIST union (11 legs) ---
+    ("R7-Sep WATCHLIST CADCHF",
+     lambda p: p["symbol"] == "CADCHF"),
+    ("R7-Sep WATCHLIST EURCHF",
+     lambda p: p["symbol"] == "EURCHF"),
+    ("R7-Sep WATCHLIST NZDCHF",
+     lambda p: p["symbol"] == "NZDCHF"),
+    ("R7-Sep WATCHLIST USDCAD",
+     lambda p: p["symbol"] == "USDCAD"),
+    ("R7-Sep WATCHLIST (week_of_month=2, 18:00)",
+     lambda p: p["week_of_month"] == 2 and p["hour"] == 18),
+    ("R7-Sep WATCHLIST (week_of_month=1, Thu, 11:00)",
+     lambda p: p["week_of_month"] == 1 and p["weekday"] == "Thu"
+     and p["hour"] == 11),
+    ("R7-Sep WATCHLIST (week_of_month=2, Mon, 18:00)",
+     lambda p: p["week_of_month"] == 2 and p["weekday"] == "Mon"
+     and p["hour"] == 18),
+    ("R7-Sep WATCHLIST (week_of_month=3, Mon, 18:00)",
+     lambda p: p["week_of_month"] == 3 and p["weekday"] == "Mon"
+     and p["hour"] == 18),
+    ("R7-Sep WATCHLIST (week_of_month=1, Fri, 01:00)",
+     lambda p: p["week_of_month"] == 1 and p["weekday"] == "Fri"
+     and p["hour"] == 1),
+    ("R7-Sep WATCHLIST (week_of_month=1, Tue, 01:00)",
+     lambda p: p["week_of_month"] == 1 and p["weekday"] == "Tue"
+     and p["hour"] == 1),
+    ("R7-Sep WATCHLIST (iso_week=39, 18:00)",
+     lambda p: p["iso_week"] == 39 and p["hour"] == 18),
+    # --- R8-Sep ---
+    ("R8-Sep (AUDCAD, Thu)",
+     lambda p: p["symbol"] == "AUDCAD" and p["weekday"] == "Thu"),
+    # --- R9-Sep (3 legs) ---
+    ("R9-Sep (EURUSD, 11:00)",
+     lambda p: p["symbol"] == "EURUSD" and p["hour"] == 11),
+    ("R9-Sep (AUDNZD, iso_week=38, Fri)",
+     lambda p: p["symbol"] == "AUDNZD" and p["iso_week"] == 38
+     and p["weekday"] == "Fri"),
+    ("R9-Sep (USDJPY, Mon)",
+     lambda p: p["symbol"] == "USDJPY" and p["weekday"] == "Mon"),
+    # --- R10-Sep (9 triple-union legs) ---
+    ("R10-Sep-L1 (AUDNZD,3) U (BUY,18) U (CHFJPY,4,Mon)",
+     lambda p: (p["symbol"] == "AUDNZD" and p["week_of_month"] == 3)
+     or (p["direction"] == "BUY" and p["hour"] == 18)
+     or (p["symbol"] == "CHFJPY" and p["week_of_month"] == 4
+         and p["weekday"] == "Mon")),
+    ("R10-Sep-L2 (AUDNZD,3) U (3,Tue,1) U (EURCAD,1,18)",
+     lambda p: (p["symbol"] == "AUDNZD" and p["week_of_month"] == 3)
+     or (p["week_of_month"] == 3 and p["weekday"] == "Tue"
+         and p["hour"] == 1)
+     or (p["symbol"] == "EURCAD" and p["week_of_month"] == 1
+         and p["hour"] == 18)),
+    ("R10-Sep-L3 (EURGBP,2) U (CHFJPY,iso38,Wed) U (BUY,Wed,18)",
+     lambda p: (p["symbol"] == "EURGBP" and p["week_of_month"] == 2)
+     or (p["symbol"] == "CHFJPY" and p["iso_week"] == 38
+         and p["weekday"] == "Wed")
+     or (p["direction"] == "BUY" and p["weekday"] == "Wed"
+         and p["hour"] == 18)),
+    ("R10-Sep-L4 (AUDCAD,4) U (GBPNZD,iso38,1) U (BUY,Wed,18)",
+     lambda p: (p["symbol"] == "AUDCAD" and p["week_of_month"] == 4)
+     or (p["symbol"] == "GBPNZD" and p["iso_week"] == 38
+         and p["hour"] == 1)
+     or (p["direction"] == "BUY" and p["weekday"] == "Wed"
+         and p["hour"] == 18)),
+    ("R10-Sep-L5 (BUY,4,Fri) U (BUY,Wed,18) U (SELL,4,Thu,11)",
+     lambda p: (p["direction"] == "BUY" and p["week_of_month"] == 4
+                and p["weekday"] == "Fri")
+     or (p["direction"] == "BUY" and p["weekday"] == "Wed"
+         and p["hour"] == 18)
+     or (p["direction"] == "SELL" and p["week_of_month"] == 4
+         and p["weekday"] == "Thu" and p["hour"] == 11)),
+    ("R10-Sep-L6 (CHFJPY,3,Mon) U (EURGBP,Thu) U (BUY,Wed,18)",
+     lambda p: (p["symbol"] == "CHFJPY" and p["week_of_month"] == 3
+                and p["weekday"] == "Mon")
+     or (p["symbol"] == "EURGBP" and p["weekday"] == "Thu")
+     or (p["direction"] == "BUY" and p["weekday"] == "Wed"
+         and p["hour"] == 18)),
+    ("R10-Sep-L7 (AUDNZD,2,Tue) U (CHFJPY,1,Fri) U (BUY,Wed,18)",
+     lambda p: (p["symbol"] == "AUDNZD" and p["week_of_month"] == 2
+                and p["weekday"] == "Tue")
+     or (p["symbol"] == "CHFJPY" and p["week_of_month"] == 1
+         and p["weekday"] == "Fri")
+     or (p["direction"] == "BUY" and p["weekday"] == "Wed"
+         and p["hour"] == 18)),
+    ("R10-Sep-L8 (NZDJPY,2) U (AUDCAD,Wed,11) U (BUY,Wed,18)",
+     lambda p: (p["symbol"] == "NZDJPY" and p["week_of_month"] == 2)
+     or (p["symbol"] == "AUDCAD" and p["weekday"] == "Wed"
+         and p["hour"] == 11)
+     or (p["direction"] == "BUY" and p["weekday"] == "Wed"
+         and p["hour"] == 18)),
+    ("R10-Sep-L9 (AUDNZD,18) U (CHFJPY,3,Tue) U (SELL,iso35,Wed)",
+     lambda p: (p["symbol"] == "AUDNZD" and p["hour"] == 18)
+     or (p["symbol"] == "CHFJPY" and p["week_of_month"] == 3
+         and p["weekday"] == "Tue")
+     or (p["direction"] == "SELL" and p["iso_week"] == 35
+         and p["weekday"] == "Wed")),
+]
+
+
+def best12_refuse_pick(p):
+    return any(pred(p) for _, pred in BEST12_LEGS)
+# BEST12-LEG-END
+
+
+def _best12_live_pick(row, ts):
+    # BEST12: build the stored-pick field dict for a live candidate row
+    # at slot timestamp ts (UTC): year/weekday/iso_week/week_of_month
+    # from ts, hour = UTC check hour, symbol/direction from the row.
+    # week_of_month = (dom-1)//7+1, verified identical to the stored
+    # picks file on all 280 settled Sep rows.
+    dt = _dt.datetime.utcfromtimestamp(int(ts))
+    return {
+        "symbol": row["sym"],
+        "direction": "BUY" if row["side"] > 0 else "SELL",
+        "hour": (int(ts) % 86400) // 3600,
+        "weekday": ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat",
+                    "Sun")[dt.weekday()],
+        "iso_week": dt.isocalendar()[1],
+        "week_of_month": (dt.day - 1) // 7 + 1,
+        "year": dt.year,
+    }
 
 def _pip_of(sym):
     return 0.01 if "JPY" in sym else 0.0001
@@ -846,6 +1014,28 @@ class _Form:
         import copy as _copy
         _trial = _copy.deepcopy(self.fill)
         _trial_picks = _trial.process_slot(T, era, rows)
+        # BEST12: if the plain fill's chosen pick matches a BEST12 leg,
+        # refuse it and re-deal over admissible rows only (same slot,
+        # the file's own ranking via process_slot). If no admissible row
+        # exists, or the re-deal would deliver fewer picks than the plain
+        # fill, keep the original rows (never drop a pick -- entries/day
+        # law). The trial is refreshed on the final rows so the PASS-4
+        # veto below is graded on the rows actually used.
+        _b12_hit = any(
+            best12_refuse_pick(_best12_live_pick(rows[p], T))
+            for p in _trial_picks)
+        if _b12_hit:
+            _b12_rows = [r for r in rows
+                         if not best12_refuse_pick(
+                             _best12_live_pick(r, T))]
+            if _b12_rows:
+                _b12_trial = _copy.deepcopy(self.fill)
+                _b12_picks = _b12_trial.process_slot(
+                    T, era, _b12_rows)
+                if len(_b12_picks) >= len(_trial_picks):
+                    rows = _b12_rows
+                    _trial = _copy.deepcopy(self.fill)
+                    _trial_picks = _trial.process_slot(T, era, rows)
         _veto_hit = any(
             not _cell91z_row_ok(rows[p]["sym"], rows[p]["side"])
             for p in _trial_picks)

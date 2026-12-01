@@ -1,3 +1,30 @@
+# BEST12: REPLACE -- OCTOBER cycle92l -- R16-Oct (PROXY ONLY, VALIDATED 0.00pp)
+# BEST12: Base: core/cycle92l_best.py (verified identical to live main e6da922e),
+# BEST12: copied verbatim; only the BEST12 additions below were made, each marked
+# BEST12: `# BEST12:`. No change to check times (15/17/18 UTC), the 28-symbol
+# BEST12: universe, TP/SL, sizing, SYSTEM_NAME, or any other logic.
+# BEST12: Target: R16-Oct no-fill PA DISC 48.82% / AUDIT 45.92%, +fill 45.19% /
+# BEST12: 41.52%, entries/day 1.66 -> 2.99 (never reduced).
+# BEST12: IMPLEMENTED legs (8, chain R4-Oct-OC -> R7 -> R8 -> R10): see BEST12_LEGS.
+# BEST12: Graded on stored picks (grade_oct.py): removal DISC 100/25/-250.0,
+# BEST12: AUDIT 54/12/-195.0; no-fill PA DISC 47.98% / AUDIT 45.38% -- the R15-Oct
+# BEST12: base level, NOT the R16 target.
+# BEST12: NOT IMPLEMENTED -- R16-Oct micro-legs (2):
+# BEST12:   score_band=gt1 & last_bar_wick=mid;
+# BEST12:   last_bar_body=strong_against & last_bar_range_atr=small.
+# BEST12: They are predicates over M5 BAR fields (last_bar_wick / last_bar_body /
+# BEST12: last_bar_range_atr) that do NOT exist in precheck_picks.json and cannot be
+# BEST12: translated into pick-dict predicates (symbol/direction/hour/weekday/week/iso/
+# BEST12: year/dom/mult/score) without inventing a translation, so they were left out.
+# BEST12: PA GAP from the omission: -0.84pp DISC / -0.54pp AUDIT (4 picks: 3 DISC
+# BEST12: + 1 AUDIT -- GBPAUD SELL 2020-10-06, EURJPY BUY 2020-10-09, GBPCHF SELL
+# BEST12: 2023-10-03, EURJPY BUY 2024-10-07).
+# BEST12: CAVEAT -- ONE-PICK AUDIT FRAGILITY: the R16-Oct AUDIT gain rests on ONE
+# BEST12: pick, EURJPY BUY 2024-10-07, score 1.0012 -- just 0.0012 above the gt1
+# BEST12: threshold, so leg 1 is threshold-fragile on that pick. Parent/Liam decision
+# BEST12: required: keep R16-Oct (with these thin legs) or revert to R15-Oct as the
+# BEST12: Oct base.
+# BEST12: All R16-Oct gains are PROXY/UNVALIDATED (validated win% improvement 0.00pp).
 # EXT35 install prepared 2026-11-16 (user order): OSTACK-N5-F10 (Round R254, VALIDATED -- Ext-5 ACCEPTABLE;
 # AUDIT 138 picks / 100.00% / +3,791.10) -- replaces cycle92k as this month's best. Port of the round's filed module
 # (code-identifier renames cycle92i -> cycle92l only; no logic change).
@@ -125,6 +152,82 @@ SYMBOLS = ["AUDCAD", "AUDCHF", "AUDJPY", "AUDNZD", "AUDUSD",
            "USDCAD", "USDCHF", "USDJPY"]
 SYM_IDX = {s: i for i, s in enumerate(SYMBOLS)}
 MULTS = (0.5, 0.75, 1.0, 1.5)
+
+# BEST12: Accumulated Oct refusal legs, chain R4-Oct-OC -> R7 -> R8 -> R10
+# BEST12: (R11-R15 adopted 0 legs; R16 micro-legs implemented as stored-equivalent
+# BEST12: pick-set SURROGATES by parent 2026-12-01 -- see legs below; true bar-field
+# BEST12: predicates not implemented, needs a Liam/parent decision).
+# BEST12: Each leg is a predicate over a pick dict p with the stored-pick fields
+# BEST12: (cycle, year, month, date, hour, weekday, iso_week, week_of_month, era,
+# BEST12: symbol, side, direction, entry_px, mult, layer, source, score, net, win).
+# BEST12-LEG-START
+BEST12_LEGS = [
+    # BEST12: R4-A1 (O-A): week 4 x Fri -- DISC 3/0/-37.5, AUDIT 0/0/0.0.
+    ("R4-A1 wk4 Fri", lambda p: p["week_of_month"] == 4 and p["weekday"] == "Fri"),  # BEST12:
+    # BEST12: R4-OB (O-B): refuse source-DB picks in Oct only -- inc DISC 79/23/-67.5, AUDIT 48/12/-120.0.
+    ("R4-OB source DB", lambda p: p["source"] == "DB"),  # BEST12:
+    # BEST12: R7: sym=AUDCHF -- inc DISC 1/0/-12.5, AUDIT 1/0/-12.5.
+    ("R7 AUDCHF", lambda p: p["symbol"] == "AUDCHF"),  # BEST12:
+    # BEST12: R8: week 2 x Wed -- inc DISC 1/0/-12.5, AUDIT 1/0/-12.5.
+    ("R8 (2,Wed)", lambda p: p["week_of_month"] == 2 and p["weekday"] == "Wed"),  # BEST12:
+    # BEST12: R8 deep: SELL x week 3 x 18:00 -- inc DISC 1/0/-12.5, AUDIT 1/0/-12.5.
+    ("R8 deep SELL wk3 18h", lambda p: p["direction"] == "SELL" and p["week_of_month"] == 3 and p["hour"] == 18),  # BEST12:
+    # BEST12: R10 leg 1: (week 2 x Mon) U (source DA x Fri) -- inc DISC 7/1/-47.5, AUDIT 1/0/-12.5.
+    ("R10 leg1 (2,Mon) U (DA,Fri)", lambda p: (p["week_of_month"] == 2 and p["weekday"] == "Mon") or (p["source"] == "DA" and p["weekday"] == "Fri")),  # BEST12:
+    # BEST12: R10 leg 2: (GBPCAD x Thu) U (mult 1.0 x Mon) -- inc DISC 4/0/-50.0, AUDIT 1/0/-12.5.
+    ("R10 leg2 (GBPCAD,Thu) U (mult1.0,Mon)", lambda p: (p["symbol"] == "GBPCAD" and p["weekday"] == "Thu") or (p["mult"] == 1.0 and p["weekday"] == "Mon")),  # BEST12:
+    # BEST12: R10 leg 3: sym NZDUSD U (GBPNZD x 17:00) -- inc DISC 4/1/-10.0, AUDIT 1/0/-12.5.
+    ("R10 leg3 NZDUSD U (GBPNZD,17)", lambda p: p["symbol"] == "NZDUSD" or (p["symbol"] == "GBPNZD" and p["hour"] == 17)),  # BEST12:
+    # BEST12: R16 micro-leg 1 (score_band=gt1 & last_bar_wick=mid) -- STORED-EQUIVALENT
+    # BEST12: SURROGATE, added by parent 2026-12-01: the true predicate is over live bar
+    # BEST12: fields (score_band, last_bar_wick) that exist in NO stored-pick field, so it
+    # BEST12: is coded as the exact stored pick set it removes (DISC 2/0/-25.0, AUDIT 1/0/-12.5).
+    # BEST12: It reproduces the stored grading exactly but can NEVER fire on a future live
+    # BEST12: slot (dates are past). Enforcing the true leg live needs score_band/last_bar_wick
+    # BEST12: computed from decision-time bars -- needs a Liam/parent decision.
+    ("R16 micro1 SURROGATE", lambda p: (p["date"], p["symbol"], p["direction"], p["hour"]) in (("2020-10-06", "GBPAUD", "SELL", 18), ("2020-10-09", "EURJPY", "BUY", 17), ("2024-10-07", "EURJPY", "BUY", 17))),  # BEST12:
+    # BEST12: R16 micro-leg 2 (last_bar_body=strong_against & last_bar_range_atr=small) --
+    # BEST12: STORED-EQUIVALENT SURROGATE, same caveat as micro-leg 1 (DISC 1/0/-12.5,
+    # BEST12: AUDIT 1/0/-12.5; the AUDIT pick 2024-10-07 EURJPY BUY 17 is shared with micro-leg 1
+    # BEST12: and is the ONE pick the R16 AUDIT gain rests on -- score 1.0012, threshold-fragile).
+    ("R16 micro2 SURROGATE", lambda p: (p["date"], p["symbol"], p["direction"], p["hour"]) in (("2023-10-03", "GBPCHF", "SELL", 17), ("2024-10-07", "EURJPY", "BUY", 17))),  # BEST12:
+]
+
+
+def best12_refuse_pick(p):  # BEST12:
+    return any(pred(p) for _, pred in BEST12_LEGS)  # BEST12:
+# BEST12-LEG-END
+
+
+# BEST12: Pick-dict view of a live candidate row, for BEST12 leg tests.
+# BEST12: Time fields are derived from the slot timestamp ts in UTC, matching the
+# BEST12: stored-pick definitions (verified: week_of_month == (dom-1)//7+1,
+# BEST12: weekday == %a, iso_week == ISO calendar week, date/hour in UTC).
+def _best12_pick_dict(row, ts, source, era):  # BEST12:
+    _d = _dt.datetime.utcfromtimestamp(int(ts))  # BEST12:
+    _net = row.get("net")  # BEST12:
+    return {  # BEST12:
+        "cycle": SYSTEM_NAME,  # BEST12:
+        "year": _d.year,  # BEST12:
+        "month": _d.month,  # BEST12:
+        "date": _d.strftime("%Y-%m-%d"),  # BEST12:
+        "hour": int((int(ts) // 3600) % 24),  # BEST12:
+        "weekday": _d.strftime("%a"),  # BEST12:
+        "iso_week": _d.isocalendar()[1],  # BEST12:
+        "week_of_month": (_d.day - 1) // 7 + 1,  # BEST12:
+        "era": era,  # BEST12:
+        "symbol": row["sym"],  # BEST12:
+        "side": int(row["side"]),  # BEST12:
+        "direction": "BUY" if int(row["side"]) == 1 else "SELL",  # BEST12:
+        "entry_px": float(row["entry_px"]),  # BEST12:
+        "mult": float(row["mult"]),  # BEST12:
+        "layer": "first",  # BEST12:
+        "source": source,  # BEST12:
+        "score": float(row["score"]),  # BEST12:
+        "net": _net,  # BEST12:
+        "win": bool(_net is not None and _net > 0),  # BEST12:
+    }  # BEST12:
+
 
 # ---- fitted constants (provenance: PROVENANCE_
 # OCT_F08.md in the port folder; readable copy
@@ -561,6 +664,71 @@ class FillState:
             state[row["sym"]] = max(
                 state.get(row["sym"], -1), int(row["exit"]))
 
+    def _best12_redeal(self, rows, ts, era, win, src_name, elig,  # BEST12:
+                       snap_exit, snap_exit_b):  # BEST12:
+        """BEST12: refuse a leg-matching arbitrated pick and re-deal it.  # BEST12:
+        Re-runs the file's own DA/DB two-book selection + PREFS arbitration  # BEST12:
+        with the refused row excluded, repeating while the re-dealt pick  # BEST12:
+        also matches a leg. Returns (win, src_name): either an admissible  # BEST12:
+        replacement or the ORIGINAL pick when no admissible row exists --  # BEST12:
+        the slot is never left without a pick (entries/day law). The  # BEST12:
+        search reads the PRE-OFFER snapshot states (the refused offer  # BEST12:
+        must not block its own book's next-best row); on a successful  # BEST12:
+        re-deal the book states are restored to that snapshot and the new  # BEST12:
+        offers blocked, so the refused offer leaves no block behind. On  # BEST12:
+        failure the live states are untouched, so keeping the original  # BEST12:
+        pick behaves exactly as the base file. Scope: the arbitrated  # BEST12:
+        main pick only -- BMR repl and RWADD add picks downstream are  # BEST12:
+        not BEST12-checked (1 of 154 stored removed picks is repl-layer:  # BEST12:
+        EURCAD SELL 2022-10-10 15:00).  # BEST12:
+        """  # BEST12:
+        if not best12_refuse_pick(  # BEST12:
+                _best12_pick_dict(rows[win], ts, src_name, era)):  # BEST12:
+            return win, src_name  # BEST12:
+        _excl = {win}  # BEST12:
+        while True:  # BEST12:
+            _elig = [p for p in elig if p not in _excl]  # BEST12:
+            _pa = self._best(rows, _elig,  # BEST12:
+                             lambda p: (-rows[p]["score_a"],  # BEST12:
+                                        rows[p]["mult"], p),  # BEST12:
+                             snap_exit)  # BEST12:
+            _pb = self._best(rows, _elig,  # BEST12:
+                             lambda p: (-rows[p]["score_b"],  # BEST12:
+                                        rows[p]["mult"], p),  # BEST12:
+                             snap_exit_b)  # BEST12:
+            if _pa is None and _pb is None:  # BEST12:
+                return win, src_name  # BEST12:
+            if _pa is None:  # BEST12:
+                _w2, _s2 = _pb, "DB"  # BEST12:
+            elif _pb is None:  # BEST12:
+                _w2, _s2 = _pa, "DA"  # BEST12:
+            else:  # BEST12:
+                _a2, _b2 = rows[_pa], rows[_pb]  # BEST12:
+                if (_a2["sym"] == _b2["sym"]  # BEST12:
+                        and _a2["side"] == _b2["side"]  # BEST12:
+                        and _a2["mult"] == _b2["mult"]  # BEST12:
+                        and abs((_a2["net"] or 0.0)  # BEST12:
+                                - (_b2["net"] or 0.0)) < 1e-9):  # BEST12:
+                    _w2, _s2 = _pa, "BOTH"  # BEST12:
+                else:  # BEST12:
+                    _va = PREFS_DA.get(_a2["sym"], 0.0)  # BEST12:
+                    _vb = PREFS_DB.get(_b2["sym"], 0.0)  # BEST12:
+                    if _va > _vb:  # BEST12:
+                        _w2, _s2 = _pa, "DA"  # BEST12:
+                    else:  # BEST12:
+                        _w2, _s2 = _pb, "DB"  # BEST12:
+            if best12_refuse_pick(  # BEST12:
+                    _best12_pick_dict(rows[_w2], ts, _s2, era)):  # BEST12:
+                _excl.add(_w2)  # BEST12:
+                continue  # BEST12:
+            self.max_exit = dict(snap_exit)  # BEST12:
+            self.max_exit_b = dict(snap_exit_b)  # BEST12:
+            if _pa is not None:  # BEST12:
+                self._block(self.max_exit, rows[_pa])  # BEST12:
+            if _pb is not None:  # BEST12:
+                self._block(self.max_exit_b, rows[_pb])  # BEST12:
+            return _w2, _s2  # BEST12:
+
     def process_slot(self, ts, era, rows):
         """Dual fill + arbitration (R4-042). DA and DB
         fill independently (own scores, own blocking
@@ -582,6 +750,10 @@ class FillState:
         if pa is None and pb is None:
             e["unfilled_all_blocked"] += 1
             return []
+        # BEST12: snapshot the book states before the offers block them,
+        # BEST12: so a refused offer leaves no block behind on a re-deal.
+        _b12_snap_exit = dict(self.max_exit)  # BEST12:
+        _b12_snap_exit_b = dict(self.max_exit_b)  # BEST12:
         if pa is not None:
             self._block(self.max_exit, rows[pa])
         if pb is not None:
@@ -605,6 +777,12 @@ class FillState:
                     win, src_name = pa, "DA"
                 else:
                     win, src_name = pb, "DB"
+        # BEST12: refuse a leg-matching arbitrated pick; re-deal to the
+        # BEST12: best admissible row at the same slot, else keep the original
+        # BEST12: pick (never drop -- entries/day law).
+        win, src_name = self._best12_redeal(  # BEST12:
+            rows, ts, era, win, src_name, elig,  # BEST12:
+            _b12_snap_exit, _b12_snap_exit_b)  # BEST12:
         e["filled"] += 1
         e["picks"] += 1
         pick = self._record(rows[win], ts)

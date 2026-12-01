@@ -1,3 +1,29 @@
+# BEST12 REPLACE — DECEMBER cycle94t, R8-Dec (2026-12-01). # BEST12:
+# Base: core/cycle94t_best.py verbatim (live main e6da922e); ONLY this # BEST12:
+# header, the BEST12-LEG block and the # BEST12: live hook below were # BEST12:
+# added. NOTHING else changed: check hours 11/13/14 UTC (5:30 PM / # BEST12:
+# 7:30 PM / 8:30 PM Yangon), 28-symbol universe, TP90/SL30 (TP 3.0 x # BEST12:
+# SL 30.0), sizing, SYSTEM_NAME = "cycle94t". # BEST12:
+# LEGS (R8-Dec, chain R4-Dec-DD -> R7-Dec ALL-WATCHLIST union 11 legs # BEST12:
+# -> BLOCK 9-cell minimal cover), predicates verbatim from # BEST12:
+# ~/workspace/fx/work_precheck_r25_dec/scripts/grade_round25_dec.py: # BEST12:
+#   R4-Dec-DD: Fri or iso_week == 52. # BEST12:
+#   UNION11-Dec: week5 | GBPAUD | (w3,Mon) | (w5,h11) | (w1,Thu,h14) | # BEST12:
+#     (w3,Wed,h13) | (EURAUD,w3) | (GBPAUD,w3) | (CADCHF,h13) | # BEST12:
+#     (SELL,w5) | (GBPAUD,SELL). # BEST12:
+#   BLOCK-Dec: GBPJPY | (USDJPY,3,11) | (AUDCAD,3,Thu) | (GBPCHF,3,14) | # BEST12:
+#     EURCHF | GBPNZD | (USDCAD,1) | (iso48,13) | (GBPCHF,Tue,11). # BEST12:
+# GRADED (stored basis, grade_dec.py): removal DISC 53/5/-1122.5, # BEST12:
+# AUDIT 29/3/-582.5; no-fill proxy PA DISC 50.92% / AUDIT 51.75%; # BEST12:
+# +fill PA 43.78% / 42.25%; entries/day 0.98 -> 2.81 (never reduced). # BEST12:
+# PROXY ONLY — validated win% improvement 0.00pp. NOT live-validated. # BEST12:
+# CAVEATS: (1) Dec's BLOCK passes alt-AUDIT robustness by only 10.0 pips # BEST12:
+# (thin, confirmed many times). (2) 70% DISC is mathematically impossible # BEST12:
+# on frozen TP90/SL30: no-fill ceiling 55.27%, oracle bound 58.88% # BEST12:
+# (perfect hindsight at pooled rates). The only 70% routes are rule # BEST12:
+# changes (TP15/SL90 diagnostic 97.26% DISC, trailing stop) — diagnostic # BEST12:
+# only, NOT adopted, NOT in this file. Dec's target is 70% DISC; this # BEST12:
+# file's R8-Dec stands at 50.92% DISC (MISS by 19.08pp). # BEST12:
 # EXT10 install (2026-11-19, user standing order 2026-11-18 22:02 MMT):
 # December BEST system -- the Ext-10 R452 V3 design, ACCEPTABLE under
 # the Extension 10 standard (2026 read NOT taken). Port of the filed
@@ -177,15 +203,30 @@ def _cell94t_admit(sym, hour, side, bucket):
 PASS3_REFUSE94T_SYMS = frozenset({"AUDUSD", "NZDJPY"})
 
 
+def _pass3_refuse94t_base(row):  # BEST12:
+    """True iff this candidate row is refused by the frozen pass-3 R1  # BEST12:
+    rule (AUDUSD / NZDJPY, 14:00 BUY). Split out verbatim from  # BEST12:
+    _pass3_refuse94t so the BEST12 hook can tell a BEST12-only  # BEST12:
+    refusal (keep original pick, never drop) from a frozen pass-3  # BEST12:
+    refusal (keeps its abstain behaviour). Derives hour from the  # BEST12:
+    row's slot epoch (entry_s, UTC)."""  # BEST12:
+    entry_s = int(row.get("entry_s", 0))  # BEST12:
+    hour = (entry_s % 86400) // 3600  # BEST12:
+    if row["sym"] in PASS3_REFUSE94T_SYMS:  # BEST12:
+        return True  # BEST12:
+    if hour == 14 and int(row["side"]) > 0:  # BEST12:
+        return True  # BEST12:
+    return False  # BEST12:
+
+
 def _pass3_refuse94t(row):
     """True iff this candidate row is refused by the pass-3 layer.
     Derives hour/day/week from the row's slot epoch (entry_s, UTC)."""
-    entry_s = int(row.get("entry_s", 0))
-    hour = (entry_s % 86400) // 3600
-    if row["sym"] in PASS3_REFUSE94T_SYMS:
-        return True
-    if hour == 14 and int(row["side"]) > 0:
-        return True
+    if _pass3_refuse94t_base(row):  # BEST12:
+        return True  # BEST12:
+    # BEST12: also refuse the R8-Dec legs (BEST12_LEGS, stored-pick form).
+    if best12_refuse_pick(_best12_pick_from_row(row)):  # BEST12:
+        return True  # BEST12:
     return False
 
 
@@ -211,6 +252,97 @@ def _pass3_redeal94t(rows, by_sym):
             if best_key is None or key < best_key:
                 best, best_key = i, key
     return best
+
+
+# BEST12-LEG-START
+# R8-Dec refusal legs for the BEST12 replace (Dec cycle94t). Predicates
+# are verbatim copies of R4_DEC / UNION11_DEC / BLOCK_CELLS from
+# ~/workspace/fx/work_precheck_r25_dec/scripts/grade_round25_dec.py
+# (R7_DEC = R4_DEC or UNION11_DEC; R8_REFUSE_DEC = R7_DEC or BLOCK_DEC).
+# Each leg is a plain lambda over a stored-pick dict p with keys: cycle,
+# year, month, date (YYYY-MM-DD), hour (UTC check hour), weekday
+# (Mon..Sun), iso_week, week_of_month, era, symbol, side (+1/-1),
+# direction (BUY/SELL), entry_px, mult, layer, source, score, net, win,
+# dom = int(date[-2:]). No imports inside this block. The union of the
+# 11 UNION11 sub-legs equals UNION11_DEC exactly, and the union of the
+# 9 BLOCK cells equals BLOCK_DEC exactly (grade_dec.py checks both).
+# Locked removal (stored basis): DISC 53/5/-1122.5 | AUDIT 29/3/-582.5.
+# Locked no-fill proxy PA: DISC 50.92% / AUDIT 51.75%.
+_R4_DEC = lambda p: p["weekday"] == "Fri" or p["iso_week"] == 52
+_UNION11_DEC = lambda p: p["week_of_month"] == 5 or p["symbol"] == "GBPAUD" or \
+    (p["week_of_month"] == 3 and p["weekday"] == "Mon") or \
+    (p["week_of_month"] == 5 and p["hour"] == 11) or \
+    (p["week_of_month"] == 1 and p["weekday"] == "Thu" and p["hour"] == 14) or \
+    (p["week_of_month"] == 3 and p["weekday"] == "Wed" and p["hour"] == 13) or \
+    (p["symbol"] == "EURAUD" and p["week_of_month"] == 3) or \
+    (p["symbol"] == "GBPAUD" and p["week_of_month"] == 3) or \
+    (p["symbol"] == "CADCHF" and p["hour"] == 13) or \
+    (p["direction"] == "SELL" and p["week_of_month"] == 5) or \
+    (p["symbol"] == "GBPAUD" and p["direction"] == "SELL")
+_BLOCK_CELLS_DEC = [
+    ("sym=GBPJPY", lambda p: p["symbol"] == "GBPJPY"),
+    ("(USDJPY,3,11)", lambda p: p["symbol"] == "USDJPY" and p["week_of_month"] == 3 and p["hour"] == 11),
+    ("(AUDCAD,3,Thu)", lambda p: p["symbol"] == "AUDCAD" and p["week_of_month"] == 3 and p["weekday"] == "Thu"),
+    ("(GBPCHF,3,14)", lambda p: p["symbol"] == "GBPCHF" and p["week_of_month"] == 3 and p["hour"] == 14),
+    ("sym=EURCHF", lambda p: p["symbol"] == "EURCHF"),
+    ("sym=GBPNZD", lambda p: p["symbol"] == "GBPNZD"),
+    ("(USDCAD,1)", lambda p: p["symbol"] == "USDCAD" and p["week_of_month"] == 1),
+    ("(iso48,13)", lambda p: p["iso_week"] == 48 and p["hour"] == 13),
+    ("(GBPCHF,Tue,11)", lambda p: p["symbol"] == "GBPCHF" and p["weekday"] == "Tue" and p["hour"] == 11),
+]
+_BLOCK_DEC = lambda p: any(fn(p) for _n, fn in _BLOCK_CELLS_DEC)
+BEST12_LEGS = [
+    ("R4-Dec-DD", _R4_DEC),
+    ("UNION11-Dec-01 week5", lambda p: p["week_of_month"] == 5),
+    ("UNION11-Dec-02 sym=GBPAUD", lambda p: p["symbol"] == "GBPAUD"),
+    ("UNION11-Dec-03 (w3,Mon)", lambda p: p["week_of_month"] == 3 and p["weekday"] == "Mon"),
+    ("UNION11-Dec-04 (w5,h11)", lambda p: p["week_of_month"] == 5 and p["hour"] == 11),
+    ("UNION11-Dec-05 (w1,Thu,h14)", lambda p: p["week_of_month"] == 1 and p["weekday"] == "Thu" and p["hour"] == 14),
+    ("UNION11-Dec-06 (w3,Wed,h13)", lambda p: p["week_of_month"] == 3 and p["weekday"] == "Wed" and p["hour"] == 13),
+    ("UNION11-Dec-07 (EURAUD,w3)", lambda p: p["symbol"] == "EURAUD" and p["week_of_month"] == 3),
+    ("UNION11-Dec-08 (GBPAUD,w3)", lambda p: p["symbol"] == "GBPAUD" and p["week_of_month"] == 3),
+    ("UNION11-Dec-09 (CADCHF,h13)", lambda p: p["symbol"] == "CADCHF" and p["hour"] == 13),
+    ("UNION11-Dec-10 (SELL,w5)", lambda p: p["direction"] == "SELL" and p["week_of_month"] == 5),
+    ("UNION11-Dec-11 (GBPAUD,SELL)", lambda p: p["symbol"] == "GBPAUD" and p["direction"] == "SELL"),
+    ("BLOCK-Dec-01 sym=GBPJPY", lambda p: p["symbol"] == "GBPJPY"),
+    ("BLOCK-Dec-02 (USDJPY,3,11)", lambda p: p["symbol"] == "USDJPY" and p["week_of_month"] == 3 and p["hour"] == 11),
+    ("BLOCK-Dec-03 (AUDCAD,3,Thu)", lambda p: p["symbol"] == "AUDCAD" and p["week_of_month"] == 3 and p["weekday"] == "Thu"),
+    ("BLOCK-Dec-04 (GBPCHF,3,14)", lambda p: p["symbol"] == "GBPCHF" and p["week_of_month"] == 3 and p["hour"] == 14),
+    ("BLOCK-Dec-05 sym=EURCHF", lambda p: p["symbol"] == "EURCHF"),
+    ("BLOCK-Dec-06 sym=GBPNZD", lambda p: p["symbol"] == "GBPNZD"),
+    ("BLOCK-Dec-07 (USDCAD,1)", lambda p: p["symbol"] == "USDCAD" and p["week_of_month"] == 1),
+    ("BLOCK-Dec-08 (iso48,13)", lambda p: p["iso_week"] == 48 and p["hour"] == 13),
+    ("BLOCK-Dec-09 (GBPCHF,Tue,11)", lambda p: p["symbol"] == "GBPCHF" and p["weekday"] == "Tue" and p["hour"] == 11),
+]
+
+
+def best12_refuse_pick(p):
+    return any(pred(p) for _, pred in BEST12_LEGS)
+# BEST12-LEG-END
+
+
+def _best12_pick_from_row(row):  # BEST12:
+    """Stored-pick-form dict for one live candidate row. Derives  # BEST12:
+    year/month/date/hour/weekday/iso_week/week_of_month/dom from the  # BEST12:
+    row's slot epoch (entry_s, UTC — _slot_rows sets entry_s = T, the  # BEST12:
+    slot timestamp); symbol/direction from the row. week_of_month  # BEST12:
+    is (dom-1)//7+1, verified 0 mismatches on all 121 stored Dec  # BEST12:
+    picks; weekday uses a fixed Mon..Sun tuple (locale-proof)."""  # BEST12:
+    dt = _dt.datetime.fromtimestamp(  # BEST12:
+        int(row.get("entry_s", 0)), tz=_dt.timezone.utc)  # BEST12:
+    return {  # BEST12:
+        "year": dt.year,  # BEST12:
+        "month": dt.month,  # BEST12:
+        "date": "%04d-%02d-%02d" % (dt.year, dt.month, dt.day),  # BEST12:
+        "hour": dt.hour,  # BEST12:
+        "weekday": ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")[dt.weekday()],  # BEST12:
+        "iso_week": dt.isocalendar()[1],  # BEST12:
+        "week_of_month": (dt.day - 1) // 7 + 1,  # BEST12:
+        "dom": dt.day,  # BEST12:
+        "symbol": row["sym"],  # BEST12:
+        "side": int(row["side"]),  # BEST12:
+        "direction": "BUY" if int(row["side"]) > 0 else "SELL",  # BEST12:
+    }  # BEST12:
 
 
 def _pip_of(sym):
@@ -649,12 +781,20 @@ class _Book:
             alt = _pass3_redeal94t(rows, by_sym) \
                 if self.gov_theta is None else None
             if alt is None:
-                # PASS 3 R3 (_pass3_r3): flag a refusal-caused abstain
-                # so the composed layer may fill this slot (only).
-                self.refused_abstain_ts = ts
-                return None
-            pick = alt
-            self.redeals += 1
+                # BEST12: a refusal caused ONLY by the BEST12 legs keeps
+                # the original pick when no admissible re-deal exists
+                # (entries/day law — never drop). The frozen pass-3
+                # refusal keeps its abstain behaviour below.
+                if not _pass3_refuse94t_base(rows[pick]):  # BEST12:
+                    pass  # BEST12: keep rows[pick], fall through to _record
+                else:
+                    # PASS 3 R3 (_pass3_r3): flag a refusal-caused abstain
+                    # so the composed layer may fill this slot (only).
+                    self.refused_abstain_ts = ts
+                    return None
+            else:
+                pick = alt
+                self.redeals += 1
         return self._record(rows[pick], ts, tier)
 
 

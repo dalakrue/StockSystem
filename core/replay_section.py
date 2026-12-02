@@ -1165,6 +1165,195 @@ def precheck_tpsl_display(pre_pick, slot, state=None,
 
 
 # ------------------------------------------------------------------
+# NEVER-AGAIN degradation ladder (FIX Dec 2, Liam: this kind of
+# error must never appear again, no matter what).
+#
+# Root cause of the Dec 2 7:30 PM live failure: the c3b72855 fix
+# was correct at the API level (proven live Dec 2: a stamp-space
+# end_date returns current bars, and replay_precheck on the real
+# saved 28-symbol M5 bars is OK), but the live app's Twelve fetch
+# returned NOTHING for all 28 symbols — its key pool had no usable
+# key after the redeploys wiped the pasted in-app keys — and every
+# path blamed the H1 sig bar instead of the fetch. So:
+#  (1) a failed load is diagnosed HONESTLY (no keys / fetch failed /
+#      stale bars) and never mislabelled as a missing bar;
+#  (2) symbols that cannot load are skipped BY NAME and the rest
+#      still evaluate — a partial check beats a dead check, and the
+#      second-best still shows;
+#  (3) when no symbol has the sig bar but H1 bars exist, the
+#      evaluation retries once at the previous completed slot and
+#      says so; only a total absence of bars is a DATA ERROR.
+# ------------------------------------------------------------------
+
+NO_TWELVE_KEYS_MESSAGE = (
+    "Twelve Data API keys are not configured in this app — no bars "
+    "could be loaded, so no signal can be calculated. Re-enter the "
+    "keys in Settings (keys in Streamlit Secrets survive a redeploy; "
+    "keys pasted in the app are wiped by every push/redeploy). The "
+    "app retries automatically once the keys are back.")
+
+
+def _twelve_key_count(pool) -> int:
+    """Configured keys in the pool (0 when the app has none)."""
+    try:
+        return int(pool.active_key_count())
+    except Exception:
+        pass
+    try:
+        return len(pool.keys())
+    except Exception:
+        return 0
+
+
+def _load_failure(errors, pool, basis, early=False,
+                  early_label=None):
+    """DATA ERROR dict for a TOTAL load failure, diagnosed
+    honestly: no keys / fetch failed / empty source — never
+    blamed on a missing bar (the Dec 2 7:30 PM misdiagnosis)."""
+    n_keys = _twelve_key_count(pool) if pool is not None else 0
+    first = str((errors or [""])[0]) if errors else ""
+    if n_keys == 0:
+        msg = NO_TWELVE_KEYS_MESSAGE
+        if first:
+            msg += f" First load note: {first}"
+        reason = "no_api_keys"
+    elif first:
+        msg = ("Twelve Data fetch failed — no bars were loaded for "
+               f"any symbol (first note: {first}). The H1 sig bar "
+               "cannot be checked until the fetch works. Check the "
+               "data connection and key limits; the app retries "
+               "automatically.")
+        reason = "fetch_failed"
+    else:
+        msg = ("No bars were loaded for any symbol and the fetch "
+               "reported no error — the data source returned empty. "
+               "Retrying automatically; if it persists, check the "
+               "data connection.")
+        reason = "no_bars"
+    out = {"status": "DATA ERROR", "missing": msg, "basis": basis,
+           "reason": reason}
+    if early:
+        out["early"] = True
+        if early_label:
+            out["early_label"] = early_label
+    return out
+
+
+def _eval_side_frames(mod, month, h1, m15_frames, m5_frames,
+                      symbols, slot, sig, ent, errors, pool,
+                      basis, early=False, early_label=None):
+    """Evaluate one side on already-loaded frames, with the
+    never-again ladder (see the header above). ``ent`` is the H1
+    entry bar (slot - 30 min) or None when the entry bar is
+    synthesized (early check / precheck). Returns the
+    _finish_side dict — with partial / late_slot / degraded_note
+    keys when degraded — or a DATA ERROR dict."""
+    slot = pd.Timestamp(slot)
+    sig = pd.Timestamp(sig)
+    ent = pd.Timestamp(ent) if ent is not None else None
+    attempts = [(slot, sig, ent, False),
+                (slot - pd.Timedelta(hours=1),
+                 sig - pd.Timedelta(hours=1),
+                 (ent - pd.Timedelta(hours=1)
+                  if ent is not None else None),
+                 True)]
+    last_stale = ""
+    for att_slot, att_sig, att_ent, is_retry in attempts:
+        slot_eval = att_slot.floor("h")
+        have = [s for s in symbols
+                if s in (h1 or {})
+                and att_sig in h1[s].index
+                and (att_ent is None or att_ent in h1[s].index)]
+        if not have:
+            if h1 and any(len(f) for f in h1.values()):
+                last = max(f.index.max() for f in h1.values()
+                           if len(f))
+                sig_any = any(att_sig in h1[s].index
+                              for s in symbols if s in h1)
+                ent_any = (att_ent is None or any(
+                    att_ent in h1[s].index
+                    for s in symbols if s in h1))
+                if not sig_any:
+                    last_stale = (
+                        f"loaded H1 bars end at {last} UTC — the "
+                        f"sig bar {att_sig} UTC is not in the "
+                        f"loaded bars")
+                elif not ent_any:
+                    last_stale = (
+                        f"loaded H1 bars end at {last} UTC — the "
+                        f"H1 entry bar {att_ent} UTC is not in "
+                        f"the loaded bars (the sig bar {att_sig} "
+                        f"UTC is present)")
+                else:
+                    last_stale = (
+                        "no single symbol has BOTH the sig bar "
+                        f"{att_sig} UTC and the entry bar "
+                        f"{att_ent} UTC in the loaded bars "
+                        f"(loaded H1 bars end at {last} UTC)")
+                continue  # retry once at the previous slot
+            return _load_failure(errors, pool, basis, early,
+                                 early_label)
+        missing = [s for s in symbols if s not in have]
+        h1_use = {s: h1[s] for s in have if s in h1}
+        m15_use = {s: m15_frames[s] for s in have
+                   if m15_frames and s in m15_frames}
+        m5_use = {s: m5_frames[s] for s in have
+                  if m5_frames and s in m5_frames}
+        bars_all = _m15_bars(mod, m15_use)
+        _ok, win_missing = _window_ok(bars_all, slot_eval)
+        bars = {s: b for s, b in bars_all.items()
+                if s not in win_missing}
+        skipped = sorted(set(missing) | set(win_missing))
+        if not bars:
+            if h1 and any(len(f) for f in h1.values()):
+                last_stale = (
+                    "no symbol has the full 32-bar M15 window "
+                    f"ending at the entry bar for slot {slot_eval}")
+                continue  # retry once at the previous slot
+            return _load_failure(errors, pool, basis, early,
+                                 early_label)
+        dealt = _stateless_entries(mod, month, h1_use, slot_eval,
+                                   m15_frames=m15_use,
+                                   m5_frames=m5_use)
+        out = _finish_side(mod, month, h1_use, bars, slot_eval,
+                           dealt)
+        out["basis"] = basis
+        if early:
+            out["early"] = True
+            if early_label:
+                out["early_label"] = early_label
+        if skipped:
+            out["partial"] = True
+            out["missing_symbols"] = skipped
+            out["degraded_note"] = (
+                f"Partial read — {len(skipped)} symbol(s) skipped "
+                f"(no H1 sig bar / no full M15 window): "
+                f"{', '.join(skipped)}. Signal is from the "
+                f"{len(bars)} loaded symbol(s); skipped symbols "
+                f"are retried on the next run.")
+        if is_retry:
+            out["late_slot"] = True
+            out["requested_slot"] = str(slot)
+            out["late_slot_note"] = (
+                f"Evaluated on the last closed slot {slot_eval} "
+                f"UTC because the requested slot's bars were not "
+                f"complete in the loaded data ({last_stale}). This "
+                f"is the previous hour's read, not the requested "
+                f"slot.")
+        return out
+    return {"status": "DATA ERROR",
+            "missing": (
+                f"H1 sig bar {sig} UTC (derived from Twelve M5) "
+                f"missing for all {len(symbols)} symbols: "
+                f"{last_stale}. The loaded data is stale — the "
+                f"fetch returned old bars, not current ones. "
+                f"Retrying automatically."),
+            "basis": basis, "reason": "stale_bars",
+            **({"early": True, "early_label": early_label}
+               if early and early_label else {})}
+
+
+# ------------------------------------------------------------------
 # CHECK side — raw calculation on Twelve Data candles for the slot
 # ------------------------------------------------------------------
 
@@ -1224,61 +1413,20 @@ def replay_check(month: int, slot, state=None,
         # cutoff frames. The H1 entry bar (slot - 30 min) has
         # not closed yet, so it is NOT required here; the sig
         # bar and the 32-bar M15 window ending at the
-        # synthesized entry bar are the gate.
+        # synthesized entry bar are the gate. FIX Dec 2
+        # (never-again): the gate degrades instead of dying —
+        # skipped symbols are named, a stale load retries the
+        # previous slot, a failed load says why.
         h1f, m15_frames, m5_frames, _sig_e = _cutoff_frames(
             pool, mod, symbols, slot, errors, progress_cb=_cb)
-        basis = "assembled"
-        h1_missing = [s for s in symbols
-                      if s not in h1f or sig not in h1f[s].index]
-        if h1_missing:
-            note = f"; {errors[0]}" if errors else ""
-            return {"status": "DATA ERROR",
-                    "missing": (f"H1 sig bar {sig} UTC (derived "
-                                f"from Twelve M5) missing for "
-                                f"{len(h1_missing)} symbols: "
-                                f"{', '.join(h1_missing)}{note}"),
-                    "basis": basis, "early": True,
-                    "early_label": EARLY_LABEL}
-        slot_eval = pd.Timestamp(slot).floor("h")
-        bars = _m15_bars(mod, m15_frames)
-        _ok, m15_missing = _window_ok(bars, slot_eval)
-        absent = [s for s in symbols if s not in bars]
-        bad = sorted(set(m15_missing) | set(absent))
-        if bad:
-            note = f"; {errors[0]}" if errors else ""
-            return {"status": "DATA ERROR",
-                    "missing": (f"M15 entry bar / 32-bar window "
-                                f"(derived from Twelve M5) for "
-                                f"{len(bad)} symbols: "
-                                f"{', '.join(bad)}{note}"),
-                    "basis": basis, "early": True,
-                    "early_label": EARLY_LABEL}
-        dealt = _stateless_entries(mod, month, h1f, slot_eval,
-                                   m15_frames=m15_frames,
-                                   m5_frames=m5_frames)
-        out = _finish_side(mod, month, h1f, bars, slot_eval,
-                           dealt)
-        out["basis"] = basis
-        out["early"] = True
-        out["early_label"] = EARLY_LABEL
-        return out
+        return _eval_side_frames(
+            mod, month, h1f, m15_frames, m5_frames, symbols,
+            slot, sig, None, errors, pool, "assembled",
+            early=True, early_label=EARLY_LABEL)
     m5_frames = _twelve_frames(pool, symbols, "M5", entry_bar,
                                errors, progress_cb=_cb)
     frames, m15_frames = _derive_frames(
         m5_frames, h1_end=ent, m15_end=entry_bar)
-    basis = "assembled"
-    h1_missing = [s for s in symbols
-                  if s not in frames or sig not in frames[s].index
-                  or ent not in frames[s].index]
-    if h1_missing:
-        note = f"; {errors[0]}" if errors else ""
-        return {"status": "DATA ERROR",
-                "missing": (f"H1 sig/entry candles (derived "
-                            f"from Twelve M5) for "
-                            f"{len(h1_missing)} symbols: "
-                            f"{', '.join(h1_missing)}{note}"),
-                "basis": basis}
-
     # FIX Dec 1 (replay slot-time split): the cycle form floors
     # the H:30 slot to H:00 for the dealt pick while the gate
     # and the candidate ranking used the H:30 stamp. Floor the
@@ -1286,27 +1434,11 @@ def replay_check(month: int, slot, state=None,
     # so pick, gate and candidates all evaluate the same H:00
     # slot. The data windows above stay derived from the H:30
     # stamp (flooring before the derivation would put sig/ent
-    # on non-hour bars and DATA ERROR every slot).
-    slot = pd.Timestamp(slot).floor("h")
-    bars = _m15_bars(mod, m15_frames)
-    _ok, m15_missing = _window_ok(bars, slot)
-    absent = [s for s in symbols if s not in bars]
-    bad = sorted(set(m15_missing) | set(absent))
-    if bad:
-        note = f"; {errors[0]}" if errors else ""
-        return {"status": "DATA ERROR",
-                "missing": (f"M15 entry bar / 32-bar window "
-                            f"(derived from Twelve M5) for "
-                            f"{len(bad)} symbols: "
-                            f"{', '.join(bad)}{note}"),
-                "basis": basis}
-
-    dealt = _stateless_entries(mod, month, frames, slot,
-                               m15_frames=m15_frames,
-                               m5_frames=m5_frames)
-    out = _finish_side(mod, month, frames, bars, slot, dealt)
-    out["basis"] = basis
-    return out
+    # on non-hour bars and DATA ERROR every slot). The floor
+    # itself happens inside _eval_side_frames.
+    return _eval_side_frames(
+        mod, month, frames, m15_frames, m5_frames, symbols,
+        slot, sig, ent, errors, pool, "assembled")
 
 
 # ------------------------------------------------------------------
@@ -1368,49 +1500,18 @@ def replay_precheck(month: int, slot, state=None,
     h1, m15_frames, m5_frames, _sig_p = _cutoff_frames(
         pool, mod, symbols, slot, errors,
         progress_cb=_cb_pre)
-    basis = "assembled"
-    h1_missing = [s for s in symbols
-                  if s not in h1 or sig not in h1[s].index]
-    if h1_missing:
-        note = f"; {errors[0]}" if errors else ""
-        return {"status": "DATA ERROR",
-                "missing": (
-                    f"H1 sig bar {sig} UTC (derived from "
-                    f"Twelve M5) missing for "
-                    f"{len(h1_missing)} symbols: "
-                    f"{', '.join(h1_missing)}{note}"),
-                "basis": basis}
-
     # The entry bar was already synthesized inside
     # _cutoff_frames (flat at the last completed M15 close).
     # FIX Dec 1 (replay slot-time split): same H:00 floor as the
     # CHECK side above -- pick, gate and candidates all evaluate
     # the same hour slot; the cutoff windows above stay derived
     # from the H:30 stamp, and the entry-bar synthesis above
-    # already ran on that stamp.
-    slot = pd.Timestamp(slot).floor("h")
-    bars = _m15_bars(mod, m15_frames)
-    _ok, m15_missing = _window_ok(bars, slot)
-    absent = [s for s in symbols if s not in bars]
-    bad = sorted(set(m15_missing) | set(absent))
-    if bad:
-        note = f"; {errors[0]}" if errors else ""
-        return {"status": "DATA ERROR",
-                "missing": (f"M15 entry bar / 32-bar window "
-                            f"(derived from Twelve M5) for "
-                            f"{len(bad)} symbols: "
-                            f"{', '.join(bad)}{note}"),
-                "basis": basis}
-
-    # Stateless panel evaluation on the cutoff frames, at
-    # the check slot — the same call the check side makes,
-    # with the entry candle synthesized, never waited for.
-    dealt = _stateless_entries(mod, month, h1, slot,
-                               m15_frames=m15_frames,
-                               m5_frames=m5_frames)
-    out = _finish_side(mod, month, h1, bars, slot, dealt)
-    out["basis"] = basis
-    return out
+    # already ran on that stamp. The floor itself happens inside
+    # _eval_side_frames. FIX Dec 2 (never-again): the gate
+    # degrades instead of dying — see _eval_side_frames.
+    return _eval_side_frames(
+        mod, month, h1, m15_frames, m5_frames, symbols,
+        slot, sig, None, errors, pool, "assembled")
 
 
 # ------------------------------------------------------------------

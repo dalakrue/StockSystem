@@ -4503,6 +4503,14 @@ def _render_clock_box(st, now=None):
                 _ts = _ts.replace(tzinfo=_dt.timezone.utc)
             _now = _ts.astimezone(_mmt)
         _txt = _now.strftime("%A \u00b7 %I:%M %p MMT")
+        try:
+            from core.app_build import BUILD_LABEL as _BUILD_LABEL
+        except Exception:
+            _BUILD_LABEL = ""
+        _build_line = (
+            f"<div style='font-size:11px;color:#64748b;margin-top:2px;'>"
+            f"app build: {_BUILD_LABEL}</div>"
+            if _BUILD_LABEL else "")
         st.markdown(
             "<div style='background:rgba(255,255,255,.55);"
             "border:1px solid rgba(255,255,255,.65);border-radius:12px;"
@@ -4511,7 +4519,7 @@ def _render_clock_box(st, now=None):
             "-webkit-backdrop-filter:blur(10px) saturate(150%);"
             "padding:8px 12px;margin:8px 0;text-align:center;'>"
             f"<span style='font-size:16px;font-weight:800;color:#0f172a;'>"
-            f"{_txt}</span></div>",
+            f"{_txt}</span>{_build_line}</div>",
             unsafe_allow_html=True)
     except Exception:
         return

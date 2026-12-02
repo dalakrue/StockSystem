@@ -270,14 +270,18 @@ class EarlyCalcTests(unittest.TestCase):
                         [str(c) for c in calls])
         self.assertIn(SLOT - pd.Timedelta(minutes=20), calls)
         # (c) the early read agrees with the precheck read on
-        # the same cutoff frames (Dec 1 proof: NO SIGNAL,
-        # second-best GBPCHF BUY on both sides).
+        # the same cutoff frames (Dec 1 proof: NO SIGNAL;
+        # Dec 2 fix: second-best is the ADMISSIBLE top, EURCAD
+        # SELL @ 1.55520 — the old unfiltered ranking showed
+        # cell-vetoed GBPCHF BUY here).
         self.assertEqual(early.get("status"), pre.get("status"))
         self.assertEqual(early.get("status"), "NO SIGNAL")
         self.assertEqual((early.get("second_best") or {}).get("symbol"),
                          (pre.get("second_best") or {}).get("symbol"))
         self.assertEqual((early.get("second_best") or {}).get("symbol"),
-                         "GBPCHF")
+                         "EURCAD")
+        self.assertEqual(
+            (early.get("second_best") or {}).get("direction"), "SELL")
 
     def test_full_check_after_slot_still_works(self):
         """Check-fix regression: the full check on the saved bars
@@ -295,8 +299,12 @@ class EarlyCalcTests(unittest.TestCase):
         self.assertEqual(out.get("status"), "NO SIGNAL")
         self.assertNotIn("early", out)
         self.assertEqual(pre.get("status"), "NO SIGNAL")
+        # Dec 2 fix: admissible second-best EURCAD SELL (was the
+        # cell-vetoed GBPCHF BUY under the old unfiltered rank).
         self.assertEqual((pre.get("second_best") or {}).get("symbol"),
-                         "GBPCHF")
+                         "EURCAD")
+        self.assertEqual((pre.get("second_best") or {}).get("direction"),
+                         "SELL")
 
     # ---- item 2: net of a past signal ----
     def test_signal_net_settled_tp(self):

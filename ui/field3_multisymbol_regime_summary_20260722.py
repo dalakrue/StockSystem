@@ -4687,14 +4687,10 @@ def _data_load_status_lines(summary):
     lines = []
     try:
         summary = summary or {}
-        for tf, syms in sorted((summary.get("volume_cannot_load")
-                                or {}).items()):
-            if syms:
-                lines.append(
-                    f"Volume ({tf}) could not be loaded for "
-                    f"{len(syms)} symbol(s): {_sym_list_text(syms)}. "
-                    f"Twelve Data does not provide usable volume \u2014 "
-                    f"nothing shown here uses real volume.")
+        # FIX Dec 2: volume is not applicable to FX (Twelve Data
+        # returns no usable volume; nothing in the app uses it) —
+        # never warn about it, even if an old state record still
+        # says cannot_load. Only candle failures are shown.
         for tf, syms in sorted((summary.get("candles_cannot_load")
                                 or {}).items()):
             if syms:
@@ -12083,7 +12079,7 @@ def _sb_display_dict(_sb):
             "bar_utc": _bar_txt}
 
 
-def _compute_second_best(month, frames, check_label):
+def _compute_second_best(month, frames, check_label, state=None):
     """CHECK-TIME FORCE-SHOW (user requirement, restated
     2026-11-16 19:52 MMT): for a window whose equation fired
     nothing, compute the second-best / nearest-met candidate
@@ -12092,18 +12088,85 @@ def _compute_second_best(month, frames, check_label):
     None (only when no candidate bar could be read at all).
     The panel's APP FILL rule (user order 2026-11-17) may
     promote this candidate to the window's filled entry; this
-    computation itself is unchanged."""
+    computation itself is unchanged.
+    FIX Dec 2: a month whose module exposes no
+    nearest_candidate (December) must not mean no second-best.
+    When the module has none (or it returns nothing), fall back
+    to the replay section's admissible runner-up — the top
+    in-band, cell-eligible, unrefused candidate row from the
+    real M15 panel (needs state for the M15 fetch; without
+    state, None is the honest answer)."""
     import importlib as _il_sb
     try:
         _row = _MONTH_PANEL_ORDER[int(month) - 1]
         _mod = _il_sb.import_module(f"core.cycle{_row[2]}_best")
         _fn = getattr(_mod, "nearest_candidate", None)
-        if _fn is None:
+        if _fn is not None:
+            _sb = _fn(frames, check_label)
+            if _sb:
+                return _sb_display_dict(_sb)
+    except Exception:
+        pass
+    return _admissible_second_best_display(
+        int(month), frames, check_label, state)
+
+
+def _admissible_second_best_display(month, frames, check_label,
+                                    state=None):
+    """Second-best display dict from the replay section's
+    admissible runner-up (FIX Dec 2): the top in-band,
+    cell-eligible, unrefused candidate row, ranked by the
+    books' own (-sMC, -score), built from the real M15 panel
+    with the entry bar synthesized flat at the last completed
+    M15 close (the precheck method). Shape matches
+    _sb_display_dict so _render_second_best and the APP FILL
+    rule read it unchanged. Never raises; None when no
+    admissible row exists or the M15 panel cannot be read."""
+    try:
+        import pandas as _pd
+        if not isinstance(state, dict):
             return None
-        _sb = _fn(frames, check_label)
+        import importlib as _il
+        _row = _MONTH_PANEL_ORDER[int(month) - 1]
+        _mod = _il.import_module(f"core.cycle{_row[2]}_best")
+        _slot = _pd.Timestamp(check_label)
+        _slot_eval = _slot.floor("h")
+        _entry_bar = _slot - _pd.Timedelta(minutes=15)
+        from core.check_candle_runtime import (
+            fetch_m15_frames as _fetch_m15)
+        _m15 = _fetch_m15(state, list(_mod.SYMBOLS),
+                          need_entry=_entry_bar)
+        if not _m15:
+            return None
+        from core import replay_section as _rs
+        _m15f = {}
+        for _s, _f in _m15.items():
+            try:
+                _filled, _ok = _rs._synthesise_entry_bar(_f, _slot)
+            except Exception:
+                _filled, _ok = _f, False
+            if _ok:
+                _m15f[_s] = _filled
+        if not _m15f:
+            return None
+        _bars = _rs._m15_bars(_mod, _m15f)
+        _sb = _rs._admissible_second_best(
+            _mod, frames, _bars, _slot_eval, set())
         if not _sb:
             return None
-        return _sb_display_dict(_sb)
+        from core.cycle12_best import pip_size as _sb_pip
+        _sym = str(_sb["symbol"]).upper()
+        _pip = float(_sb_pip(_sym))
+        return {"symbol": _sym,
+                "direction": str(_sb["direction"]),
+                "entry": float(_sb["entry_px"]),
+                "tp": float(_sb["tp_px"]),
+                "sl": float(_sb["sl_px"]),
+                "dec": 3 if _pip >= 0.01 else 5,
+                "near_pct": None,
+                "near_text": str(_sb.get("status") or ""),
+                "fallback": False,
+                "bar_utc": ""}
     except Exception:
         return None
 
@@ -12421,7 +12484,7 @@ def _evaluate_combined_window(state, month, hour_utc, day=None):
             # module then falls back to the last completed bar
             # and the line is labelled as from that bar.
             payload["second_best"] = _compute_second_best(
-                month, frames, check_label)
+                month, frames, check_label, state)
             # APP FILL (user order 2026-11-17 00:06 MMT): a
             # no-fire window with COMPLETE data takes its
             # second-best as a real FILLED ENTRY, stamped on the
@@ -13979,10 +14042,24 @@ def _compute_precheck_possible(month, state):
                     return hit.get("result")
         except Exception:
             fp = None
+        # FIX Dec 2 (POSSIBLE ranks from the real M5 panel):
+        # the precheck evaluation used to run with no M5, so its
+        # strength read neutral (the same defect the Dec 1 check
+        # fix removed from the CHECK path). Fetch the real M5
+        # panel once (repository-first, then Twelve) and thread
+        # it to the base + stress evaluations below; a failed
+        # fetch keeps the old neutral behaviour.
+        _m5_pc = None
+        try:
+            from core.check_candle_runtime import (
+                fetch_m5_frames as _fetch_m5_pc)
+            _m5_pc = _fetch_m5_pc(state, _CYCLE22_PANEL_SYMBOLS)
+        except Exception:
+            _m5_pc = None
         entries, _source = evaluate_combined_entries(
             int(month),
             _precheck_build_frames(frames, sig_stamp, ent_stamp, 0.0),
-            check_label, open_symbols=())
+            check_label, open_symbols=(), m5_frames=_m5_pc)
         top = _precheck_top(entries)
         if top is None:
             result = {"status": "none", "check_label": check_label}
@@ -13995,14 +14072,14 @@ def _compute_precheck_possible(month, state):
                 int(month),
                 _precheck_build_frames(frames, sig_stamp,
                                        ent_stamp, 0.0),
-                check_label)
+                check_label, state)
         else:
             same = 0
             for _d in (-0.5, -0.25, 0.25, 0.5):
                 _e2, _s2 = evaluate_combined_entries(
                     int(month),
                     _precheck_build_frames(frames, sig_stamp, ent_stamp, _d),
-                    check_label, open_symbols=())
+                    check_label, open_symbols=(), m5_frames=_m5_pc)
                 _t2 = _precheck_top(_e2)
                 if _t2 is not None and _t2[0] == top[0] and _t2[1] == top[1]:
                     same += 1

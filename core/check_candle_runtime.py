@@ -268,9 +268,15 @@ def _twelve_fetch(state, symbols, tf, *, end_ts, deadline=None,
                             pass
                     continue
                 # Bound the pool's per-request wait by the
-                # budget this route was given.
+                # budget this route was given — and by the
+                # per-symbol cap (FIX Dec 2, stall): one stuck
+                # symbol waits at most 20 s for a free key, so
+                # it can never eat the whole budget (GBPCAD
+                # held the Dec 2 5:30 PM precheck at 24/28 for
+                # 1m 38s). The symbol is skipped and retried
+                # next run instead of blocking the signal.
                 _rs._TWELVE_WAIT_LIMIT_S = max(
-                    5.0, min(prev_wait, remaining))
+                    5.0, min(20.0, remaining))
             try:
                 frame = _rs._twelve_frame(pool, sym, tf,
                                           utc_naive(end_ts),
@@ -366,14 +372,15 @@ def _record_load_status(state, tf, frames, requested=()):
     the data layer could and could not load, judged from the actual
     frames used, so the check/precheck views can SHOW a load failure
     instead of silently presenting a signal next to substituted
-    data. Fields tracked: "candles" ("cannot_load" for a requested
-    symbol that returned no frame) and "volume" ("cannot_load" when
-    the frame has no Volume column or every value is 0/NaN --
-    a provider that returns no volume for FX fills a missing
-    column with 0, so an all-zero column means volume did NOT
-    load; it is not real zero volume). A frame whose volume has
-    any positive value (e.g. a repository frame with real volume)
-    reports "loaded". Never raises; never changes any frame.
+    data. Only "candles" is tracked ("cannot_load" for a requested
+    symbol that returned no frame). FIX Dec 2: volume is NOT
+    tracked at all — FX has no volume (Twelve Data returns no
+    usable volume for any FX symbol; stored M5 has no Volume
+    column either) and nothing in the app uses volume, so
+    recording "cannot_load" for it warned on every check for a
+    field that can never load. A frame whose volume has any
+    positive value reports "loaded" (kept for compatibility).
+    Never raises; never changes any frame.
     """
     try:
         if not isinstance(state, dict):
@@ -389,15 +396,9 @@ def _record_load_status(state, tf, frames, requested=()):
         for sym, frame in frames.items():
             entry = dict(slot.get(sym) or {})
             entry["candles"] = "loaded"
-            vol = "cannot_load"
-            try:
-                if frame is not None and "Volume" in frame.columns:
-                    vals = pd.to_numeric(frame["Volume"], errors="coerce")
-                    if bool((vals.fillna(0) > 0).any()):
-                        vol = "loaded"
-            except Exception:
-                vol = "cannot_load"
-            entry["volume"] = vol
+            # FIX Dec 2: volume is not applicable to FX — see
+            # the docstring. Never record "cannot_load" for it.
+            entry["volume"] = "loaded"
             slot[sym] = entry
     except Exception:
         pass

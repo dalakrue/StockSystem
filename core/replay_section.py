@@ -146,6 +146,20 @@ _TWELVE_TF = {"H1": ("1h", 450, 60), "M15": ("15min", 400, 15),
               "M5": ("5min", 400, 5)}
 _TWELVE_CACHE: dict = {}
 _TWELVE_WAIT_LIMIT_S = 150.0
+# FIX Dec 2 (precheck DATA ERROR): Twelve wire stamps run
+# TWELVE_STAMP_SHIFT_HOURS ahead of true UTC (proven live Dec 2:
+# true 10:57 UTC, latest M5 bar stamped 21:55; end_date=11:00 true
+# UTC returned bars stamped 11:00 = true 00:00, 11 h stale).
+# _TWELVE_WAIT_LIMIT_S bounds a single call's total wait; the
+# per-symbol key wait is capped separately below so one stuck
+# symbol (GBPCAD stalled 24/28 for 1m 38s on Dec 2) can never eat
+# the whole load budget — it is skipped and retried next run.
+_TWELVE_KEY_WAIT_CAP_S = 20.0
+try:
+    from core.check_candle_runtime import (
+        TWELVE_STAMP_SHIFT_HOURS as _TWELVE_SHIFT_H)
+except Exception:
+    _TWELVE_SHIFT_H = 11
 
 # EARLY CALCULATE (Dec 1, Liam) — see the module docstring.
 # A Calculate from this many minutes before the check time
@@ -263,6 +277,17 @@ def _twelve_fetch_values(pool, sym, interval, bars, end_ts,
             if waited >= _TWELVE_WAIT_LIMIT_S:
                 return None, ("Twelve Data keys are at their "
                               "per-minute limit")
+            # FIX Dec 2 (stall): a single symbol waits at most
+            # _TWELVE_KEY_WAIT_CAP_S for a free key, even when
+            # the caller's budget is larger — one stuck symbol
+            # must never eat the whole load (GBPCAD held the
+            # Dec 2 5:30 PM precheck at 24/28 for 1m 38s). The
+            # symbol is skipped with a clear note and retried
+            # on the next run instead of blocking the signal.
+            if waited >= _TWELVE_KEY_WAIT_CAP_S:
+                return None, ("Twelve Data keys are at their "
+                              "per-minute limit (symbol skipped "
+                              "— retry next run)")
             time.sleep(5.0)
             waited += 5.0
             continue
@@ -276,7 +301,17 @@ def _twelve_fetch_values(pool, sym, interval, bars, end_ts,
             # One bar past the window end, so the bar AT the
             # end is included whichever way the API bounds it;
             # the caller truncates exactly.
+            # FIX Dec 2: end_date is sent in TWELVE'S STAMP
+            # SPACE (true UTC + TWELVE_STAMP_SHIFT_HOURS) --
+            # Twelve wire stamps run 11 h ahead of true UTC,
+            # so an end_date in true UTC returns 11-hour-old
+            # bars and every windowed check DATA ERRORs on a
+            # missing H1 sig bar (Dec 2 5:30 PM: 28/28). The
+            # returned stamps are shifted back once at ingest
+            # (normalize_ohlc, twelve_stamps=True), so the
+            # frame the caller truncates is true UTC again.
             "end_date": (end_ts + pd.Timedelta(
+                hours=_TWELVE_SHIFT_H,
                 minutes=step_minutes)).strftime(
                 "%Y-%m-%d %H:%M:%S"),
         }
@@ -662,6 +697,41 @@ def _near_miss_view(nm: dict, mod) -> dict:
                            f"· SL {sl:.5f} ({sl_pips:.0f} pips)")}
 
 
+def _admissible_second_best(mod, frames, bars, slot, dealt_keys):
+    """Top ADMISSIBLE runner-up row (FIX Dec 2): the first
+    candidate row in the existing (-sMC, -score) order that is
+    not dealt, in-band and cell-eligible, and not refused by the
+    module's pass-3 / BEST12 refusal rule when the module exposes
+    one. Rows carrying no in_band / eligible keys are treated as
+    admissible, so other months' modules keep the old behaviour.
+    Returns the _second_best_view dict or None — None means the
+    near-miss line is the honest display, never a cell-vetoed or
+    out-of-band row (Dec 1 replay showed GBPCHF BUY @ 1.10047,
+    sMC 0.9201, cell-vetoed and out of band, as second-best while
+    the admissible top was EURCAD SELL @ 1.55520). Never raises."""
+    try:
+        refuse = getattr(mod, "_pass3_refuse94t", None)
+        for _book, r in _candidate_rows(mod, frames, bars, slot):
+            _key = (r["sym"],
+                    "BUY" if r["side"] > 0 else "SELL")
+            if _key in (dealt_keys or set()):
+                continue
+            if r.get("in_band", True) is False:
+                continue
+            if r.get("eligible", True) is False:
+                continue
+            if refuse is not None:
+                try:
+                    if refuse(r):
+                        continue
+                except Exception:
+                    pass
+            return _second_best_view(r, mod, _book)
+    except Exception:
+        return None
+    return None
+
+
 def _finish_side(mod, month, frames, bars, slot, dealt):
     """Picks + second-best + near-miss for one side, from a
     stateless evaluation already run on that side's frames.
@@ -669,13 +739,8 @@ def _finish_side(mod, month, frames, bars, slot, dealt):
     display identically."""
     picks = [_pick_view(r) for r in dealt]
     dealt_keys = {(p["symbol"], p["direction"]) for p in picks}
-    second = None
-    for book, r in _candidate_rows(mod, frames, bars, slot):
-        key = (r["sym"], "BUY" if r["side"] > 0 else "SELL")
-        if key in dealt_keys:
-            continue
-        second = _second_best_view(r, mod, book)
-        break
+    second = _admissible_second_best(mod, frames, bars, slot,
+                                     dealt_keys)
     near = None
     if second is None:
         nm = _near_miss(mod, bars, slot, dealt_keys)

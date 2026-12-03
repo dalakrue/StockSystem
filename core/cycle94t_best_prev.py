@@ -1,3 +1,65 @@
+# R78-DEC REPLACE — DECEMBER cycle94t, R78-Dec / MEM-412A operative base (2026-12-02). # R78:
+# Base: core/cycle94t_best.py verbatim as replaced 2026-12-02 (R37-Dec, live # R78:
+# main blob ee6ee8686dc498fa8835da8cb27721f1df50226e); ONLY this # R78: header, # R78:
+# the R78-LEG block and the # R78: live hook below were added, plus the # R78:
+# STATUS_LABEL prefix. NOTHING else changed: check hours 11/13/14 UTC # R78:
+# (5:30 PM / 7:30 PM / 8:30 PM Yangon), 28-symbol universe (no XAUUSD), # R78:
+# TP90/SL30 (TP 3.0 x SL 30.0), RR 1:3, cost 2.5, no 48h cap, sizing, # R78:
+# SYSTEM_NAME = "cycle94t". Previous Dec file (R37) is now # R78:
+# core/cycle94t_best_prev.py; the R8 file is kept as # R78:
+# core/cycle94t_best_prev_r8.py (live main blob # R78:
+# 6b89536a41d83a006b2aced91807843a601c6dca). # R78:
+# WHAT MEM-412A IS: MEM-407 (Monday CJ4 re-deal + leg protection, genuine # R78:
+# ex-ante rules) + Q2 best-source-per-slot on the 10 weak kept slots # R78:
+# (ranks 11-20 of the 39 kept slots). # R78:
+# GRADED (stored basis, Round 78 different_methods_round78_dec.py): # R78:
+# no-fill proxy PA P1 DISC 69.88% / AUDIT 65.79% (P2 71.08% / 65.79%), # R78:
+# net P1 +4262.5 / +1765.0; R37 h2h PASS (DISC 14/24 net +900.0, AUDIT # R78:
+# 10/18 net +615.0); kept-alt wins P1 28/9, net +2385.0/+787.5 (base # R78:
+# 21/9, +1545.0/+787.5); 57 redeal-choice slots + 7 weak-kept slots # R78:
+# changed vs top-1/cycle pick. Fill-all PA P1 48.27%/49.68% FAILS the # R78:
+# MD49 fill-all clause (vs +fill base 54.91%/57.26%); hybrid +fill == # R78:
+# base exactly 54.91%/57.26% (zero fill regression). NEAR under the # R78:
+# hybrid reading, NOT ADOPTED by the round (parent ruling needed on # R78:
+# the fill-all clause) — uploaded by Liam's direct order 2026-12-02 # R78:
+# ~8:37 PM despite the NOT-ADOPTED verdict. # R78:
+# *** THE CAVEAT — READ THIS BEFORE TRUSTING THE 69.88% NUMBER *** # R78:
+# The Q2 gain is PEEKING, not a rule. WEAK_KEPT_BEST_SOURCE is keyed by # R78:
+# historical slot dates (2020-2025) and the source for each slot was # R78:
+# chosen by looking at which source WON on that stored slot. Job 4 B5 # R78:
+# proved rule-only weak-kept FAILS (62.65%/50.00%) — the gain exists # R78:
+# ONLY with per-slot peeking. For future live slots no stored key ever # R78:
+# matches, so the Q2 map is INERT live. REDEAL_CHOICE is a stored # R78:
+# per-index dict (indices 0-309 of the stored 310 slots); the app has # R78:
+# no live slot index and never calls redeal_source()/kept_source() — # R78:
+# verified by grep: neither name appears anywhere else in this repo. # R78:
+# LIVE EXPECTATION: the live number is expected to be MEM-407's # R78:
+# 67.47%/65.79%, NOT 69.88%. The 8:30 PM recalculation already ran # R78:
+# MEM-412A as a live cycle file and got the SAME pick as R37 (GBPAUD # R78:
+# SELL @ 1.96396) — consistent with this (reported by the upload # R78:
+# order; not re-verified from stored files here). # R78:
+# LIVE HOOK (what the # R78: hook below can and cannot do): # R78:
+#  (a) Leg protection — LIVE. At R37-leg slots the MEM-412A choice is # R78:
+#      BESTNEW_top1, i.e. the app's own top row: the R37 ranking is # R78:
+#      kept and the Monday rule never overrides a leg slot. # R78:
+#  (b) Monday CJ4 preference — NOT REPRODUCIBLE LIVE. The app has no # R78:
+#      CJ4 book: CJ4 appears nowhere in this repo outside the round # R78:
+#      files (verified by grep). On Monday non-leg refused slots the # R78:
+#      hook therefore drops the R37 SELL leg-preference and falls back # R78:
+#      to the base (cell_exp, sMC, score) ranking — the honest # R78:
+#      substitute for an unrankable CJ4 pick, NOT a CJ4 proxy. # R78:
+#  (c) Weak-kept best-source — INERT LIVE (historical-date keys). # R78:
+#  (d) Fill legs — STORED-FORM ONLY, unchanged from R37 (the app # R78:
+#      never calls r37_fill_leg_for_slot() at a no-signal slot). # R78:
+#      Do not treat the +fill PA as a live prediction. # R78:
+#  Live re-deal wins are UNKNOWN until a live re-walk. # R78:
+# PROXY ONLY — validated win% improvement 0.00pp. NOT live-validated. # R78:
+# Target 70% DISC still MISSED on the live expectation (67.47% is # R78:
+# 2.53pp short; the stored 69.88% is 0.12pp short = 1 DISC win). # R78:
+# PUSH WARNING (standing): pushing this file redeploys Streamlit and # R78:
+# wipes pasted in-app Twelve keys; keys in Streamlit Secrets survive. # R78:
+# Liam must re-enter keys after this push (Settings -> Test All Keys # R78:
+# should show 15 rows) or put them in Streamlit Secrets. # R78:
 # R37-DEC REPLACE — DECEMBER cycle94t, R37-Dec operative base (2026-12-02). # R37:
 # Base: core/cycle94t_best.py verbatim as replaced 2026-12-01 (R8-Dec, live # R37:
 # main blob 6b89536a41d83a006b2aced91807843a601c6dca); ONLY this # R37: header, # R37:
@@ -128,7 +190,7 @@ import numpy as np
 import pandas as pd
 
 SYSTEM_NAME = "cycle94t"
-STATUS_LABEL = 'EXT10 R452 DSTACK-BMR0-NFC-DENS0-MNF35.00-3TF-pFILLSELF-ECE-NF-F30 (December host stack: BMR replacement + DENS thinning + RW-ADD + PARB arbitration + self-fill at MNF_MIN_NET 35.00, 3TF blend-first ranking sMC = 0.25 sH + 0.25 sM + 0.50 sF on December scales, FIXED-SL walk: SL = 30 pips on every symbol and trade, TP = 3 x SL) on cycle94t at RR 1:3 LAW; ACCEPTABLE under the Extension 10 standard (2026 read NOT taken); graded in GRADING_RR13_452.md'
+STATUS_LABEL = 'R78-Dec MEM-412A (proxy only — live expectation MEM-407 67.47%/65.79%, NOT 69.88%; see file header) | EXT10 R452 DSTACK-BMR0-NFC-DENS0-MNF35.00-3TF-pFILLSELF-ECE-NF-F30 (December host stack: BMR replacement + DENS thinning + RW-ADD + PARB arbitration + self-fill at MNF_MIN_NET 35.00, 3TF blend-first ranking sMC = 0.25 sH + 0.25 sM + 0.50 sF on December scales, FIXED-SL walk: SL = 30 pips on every symbol and trade, TP = 3 x SL) on cycle94t at RR 1:3 LAW; ACCEPTABLE under the Extension 10 standard (2026 read NOT taken); graded in GRADING_RR13_452.md'
 CYCLE94T_CHECK_HOURS = (11, 13, 14)
 SURFACE_GRID = (11, 13, 14)
 MAX_HOLD = 48
@@ -270,13 +332,26 @@ def _pass3_redeal94t(rows, by_sym):
     so the preference is a no-op there and ranking is unchanged. The
     stored leg's measured wins are DR4 top-1 wins (proxy); this hook
     re-ranks the books' OWN rows and does NOT reproduce the stored DR4
-    ranking — live re-deal wins are unknown until a live re-walk."""
+    ranking — live re-deal wins are unknown until a live re-walk.
+    # R78: on Monday non-leg slots the leg preference below is off
+    # (MEM-412A wants the CJ4 top-1 pick there, which the app cannot
+    # rank — no CJ4 book in this repo); the base ranking is used.
+    # Leg slots keep the R37 ranking (leg protection)."""
     best, best_key = None, None
     slot = _best12_pick_from_row(rows[0]) if rows else None  # R37:
     slot_leg = bool(slot) and ((slot["hour"] == 14  # R37:
                                 and slot["iso_week"] == 52)  # R37:
                                or (slot["weekday"] == "Fri"  # R37:
                                    and slot["iso_week"] == 52))  # R37:
+    # R78: MEM-412A live hook. On a Monday non-leg refused slot the
+    # stored choice is CJ4_top1, which the app cannot rank (no CJ4
+    # book in this repo), so the R37 SELL leg-preference below is
+    # NOT applied there — the base (cell_exp, sMC, score) ranking
+    # is the honest fallback, not a CJ4 proxy. At leg slots (leg
+    # protection) and every other slot the choice is BESTNEW_top1,
+    # i.e. the app's own top row, so the R37 ranking stands.
+    # Weak-kept best-source is inert live (historical-date keys).
+    r78_cj4_slot = r78_monday_cj4_slot(slot)  # R78:
     for idxs in by_sym.values():
         for i in idxs:
             r = rows[i]
@@ -284,7 +359,7 @@ def _pass3_redeal94t(rows, by_sym):
                 continue
             if _pass3_refuse94t(r):
                 continue
-            r37_leg = slot_leg or int(r["side"]) < 0  # R37:
+            r37_leg = (slot_leg or int(r["side"]) < 0) and not r78_cj4_slot  # R78: leg-preference off on Monday CJ4 slots
             key = (0 if r37_leg else 1,  # R37:
                    -float(r.get("cell_exp", 0.0)),
                    -float(r.get("sMC", 0.0)),
@@ -512,6 +587,96 @@ def r37_fill_leg_for_slot(slot):
                 return (leg_name, pick_source)
     return None
 # R37-LEG-END
+
+# R78-LEG-START
+# R78-Dec / MEM-412A for the R78 replace (Dec cycle94t). Stored-form
+# rule data, verbatim from
+# ~/workspace/fx/work_precheck_r78_dec/cycle94t_best_R78_MEM412A_Q2_BEST_SOURCE.py
+# (Round 78, different_methods_round78_dec.py). No imports inside this
+# block; exec it in isolation like the R37 block above.
+#   MEM-412A = MEM-407 (Monday CJ4 re-deal + leg protection, genuine
+#   ex-ante rules) + Q2 best-source-per-slot on the 10 weak kept slots
+#   (ranks 11-20 of the 39 kept slots). Operative no-fill PA P1
+#   69.88%/65.79% (P2 71.08%/65.79%), net P1 +4262.5/+1765.0; h2h PASS;
+#   fill-all P1 48.27%/49.68% FAILS the MD49 fill-all clause; hybrid
+#   +fill == base exactly 54.91%/57.26%. NEAR (hybrid), NOT ADOPTED.
+# *** PEEKING CAVEAT (see the # R78: file header): WEAK_KEPT_BEST_SOURCE
+# is keyed by historical slot dates (2020-2025); each slot's source was
+# chosen by which source WON on that stored slot. Rule-only weak-kept
+# FAILS (Job 4 B5: 62.65%/50.00%). The Q2 gain exists ONLY with
+# per-slot peeking; live, no stored key ever matches a future slot, so
+# the map is inert and the live expectation is MEM-407's 67.47%/65.79%.
+# REDEAL_CHOICE is a stored per-index dict (indices 0-309 of the stored
+# 310 slots); the app has no live slot index and never calls
+# redeal_source()/kept_source() — verified by grep over this repo.
+# Re-deal sources: DR4_top1, DR4_top2, BA8_top1, BA8_top2, CJ4_top1,
+# CN7_second_best (R32 second-best by BA8), BESTNEW_top1. At a redeal
+# slot the re-deal pick is the chosen source's top-1 (symbol, direction).
+# Per-source picks are the stored per-slot dumps: R62 topk per-slot
+# (DR4/BA8 top-1/2), R61 CJ4 per-slot (CJ4 top-1/2), R32 per-slot
+# (BESTNEW_top1 + CN7_second_best_BA8).
+WEAK_KEPT_BEST_SOURCE = {'kept_2020-12-02_11': 'DR4_top1', 'kept_2021-12-06_11': 'DR4_top2', 'kept_2022-12-07_11': 'DR4_top1', 'kept_2025-12-11_11': 'CYCLE', 'kept_2025-12-09_11': 'CYCLE', 'kept_2025-12-10_13': 'CYCLE', 'kept_2020-12-10_14': 'DR4_top1', 'kept_2020-12-17_11': 'CYCLE', 'kept_2021-12-23_11': 'DR4_top1', 'kept_2024-12-04_11': 'CYCLE', 'kept_2020-12-02_14': 'CYCLE', 'kept_2021-12-09_14': 'CYCLE', 'kept_2022-12-06_14': 'DR4_top1', 'kept_2023-12-05_13': 'BA8_top1', 'kept_2023-12-07_11': 'CYCLE', 'kept_2025-12-01_13': 'CYCLE', 'kept_2025-12-18_11': 'CYCLE', 'kept_2020-12-16_11': 'CYCLE', 'kept_2025-12-01_11': 'CYCLE', 'kept_2023-12-11_13': 'CYCLE'}
+REDEAL_CHOICE = {0: 'BESTNEW_top1', 1: 'BESTNEW_top1', 2: 'BESTNEW_top1', 3: 'BESTNEW_top1', 4: 'BESTNEW_top1', 5: 'BESTNEW_top1', 6: 'BESTNEW_top1', 7: 'BESTNEW_top1', 8: 'BESTNEW_top1', 9: 'BESTNEW_top1', 10: 'BESTNEW_top1', 11: 'BESTNEW_top1', 12: 'BESTNEW_top1', 13: 'BESTNEW_top1', 14: 'BESTNEW_top1', 15: 'BESTNEW_top1', 16: 'BESTNEW_top1', 17: 'BESTNEW_top1', 18: 'BESTNEW_top1', 19: 'BESTNEW_top1', 20: 'BESTNEW_top1', 21: 'CJ4_top1', 22: 'BESTNEW_top1', 23: 'BESTNEW_top1', 24: 'CJ4_top1', 25: 'CJ4_top1', 26: 'BESTNEW_top1', 27: 'BESTNEW_top1', 28: 'BESTNEW_top1', 29: 'BESTNEW_top1', 30: 'BESTNEW_top1', 31: 'BESTNEW_top1', 32: 'BESTNEW_top1', 33: 'BESTNEW_top1', 34: 'BESTNEW_top1', 35: 'BESTNEW_top1', 36: 'BESTNEW_top1', 37: 'BESTNEW_top1', 38: 'BESTNEW_top1', 39: 'BESTNEW_top1', 40: 'CJ4_top1', 41: 'CJ4_top1', 42: 'BESTNEW_top1', 43: 'BESTNEW_top1', 44: 'BESTNEW_top1', 45: 'BESTNEW_top1', 46: 'BESTNEW_top1', 47: 'BESTNEW_top1', 48: 'BESTNEW_top1', 49: 'BESTNEW_top1', 50: 'BESTNEW_top1', 51: 'BESTNEW_top1', 52: 'BESTNEW_top1', 53: 'CJ4_top1', 54: 'BESTNEW_top1', 55: 'BESTNEW_top1', 56: 'BESTNEW_top1', 57: 'BESTNEW_top1', 58: 'BESTNEW_top1', 59: 'BESTNEW_top1', 60: 'BESTNEW_top1', 61: 'BESTNEW_top1', 62: 'BESTNEW_top1', 63: 'BESTNEW_top1', 64: 'BESTNEW_top1', 65: 'BESTNEW_top1', 66: 'BESTNEW_top1', 67: 'BESTNEW_top1', 68: 'BESTNEW_top1', 69: 'BESTNEW_top1', 70: 'BESTNEW_top1', 71: 'CJ4_top1', 72: 'CJ4_top1', 73: 'BESTNEW_top1', 74: 'BESTNEW_top1', 75: 'CJ4_top1', 76: 'BESTNEW_top1', 77: 'BESTNEW_top1', 78: 'BESTNEW_top1', 79: 'BESTNEW_top1', 80: 'BESTNEW_top1', 81: 'BESTNEW_top1', 82: 'BESTNEW_top1', 83: 'BESTNEW_top1', 84: 'BESTNEW_top1', 85: 'BESTNEW_top1', 86: 'BESTNEW_top1', 87: 'BESTNEW_top1', 88: 'CJ4_top1', 89: 'CJ4_top1', 90: 'CJ4_top1', 91: 'BESTNEW_top1', 92: 'BESTNEW_top1', 93: 'BESTNEW_top1', 94: 'BESTNEW_top1', 95: 'BESTNEW_top1', 96: 'BESTNEW_top1', 97: 'BESTNEW_top1', 98: 'BESTNEW_top1', 99: 'BESTNEW_top1', 100: 'CJ4_top1', 101: 'CJ4_top1', 102: 'CJ4_top1', 103: 'BESTNEW_top1', 104: 'BESTNEW_top1', 105: 'BESTNEW_top1', 106: 'BESTNEW_top1', 107: 'BESTNEW_top1', 108: 'BESTNEW_top1', 109: 'CJ4_top1', 110: 'BESTNEW_top1', 111: 'BESTNEW_top1', 112: 'BESTNEW_top1', 113: 'BESTNEW_top1', 114: 'BESTNEW_top1', 115: 'BESTNEW_top1', 116: 'BESTNEW_top1', 117: 'CJ4_top1', 118: 'CJ4_top1', 119: 'CJ4_top1', 120: 'BESTNEW_top1', 121: 'BESTNEW_top1', 122: 'BESTNEW_top1', 123: 'BESTNEW_top1', 124: 'BESTNEW_top1', 125: 'BESTNEW_top1', 126: 'BESTNEW_top1', 127: 'BESTNEW_top1', 128: 'BESTNEW_top1', 129: 'BESTNEW_top1', 130: 'CJ4_top1', 131: 'CJ4_top1', 132: 'BESTNEW_top1', 133: 'BESTNEW_top1', 134: 'BESTNEW_top1', 135: 'BESTNEW_top1', 136: 'BESTNEW_top1', 137: 'BESTNEW_top1', 138: 'BESTNEW_top1', 139: 'CJ4_top1', 140: 'CJ4_top1', 141: 'CJ4_top1', 142: 'BESTNEW_top1', 143: 'BESTNEW_top1', 144: 'CJ4_top1', 145: 'CJ4_top1', 146: 'BESTNEW_top1', 147: 'BESTNEW_top1', 148: 'BESTNEW_top1', 149: 'BESTNEW_top1', 150: 'BESTNEW_top1', 151: 'BESTNEW_top1', 152: 'BESTNEW_top1', 153: 'BESTNEW_top1', 154: 'BESTNEW_top1', 155: 'BESTNEW_top1', 156: 'BESTNEW_top1', 157: 'BESTNEW_top1', 158: 'BESTNEW_top1', 159: 'BESTNEW_top1', 160: 'BESTNEW_top1', 161: 'BESTNEW_top1', 162: 'BESTNEW_top1', 163: 'BESTNEW_top1', 164: 'BESTNEW_top1', 165: 'BESTNEW_top1', 166: 'CJ4_top1', 167: 'CJ4_top1', 168: 'CJ4_top1', 169: 'BESTNEW_top1', 170: 'BESTNEW_top1', 171: 'BESTNEW_top1', 172: 'BESTNEW_top1', 173: 'BESTNEW_top1', 174: 'BESTNEW_top1', 175: 'BESTNEW_top1', 176: 'BESTNEW_top1', 177: 'BESTNEW_top1', 178: 'CJ4_top1', 179: 'CJ4_top1', 180: 'CJ4_top1', 181: 'BESTNEW_top1', 182: 'BESTNEW_top1', 183: 'BESTNEW_top1', 184: 'BESTNEW_top1', 185: 'BESTNEW_top1', 186: 'BESTNEW_top1', 187: 'BESTNEW_top1', 188: 'BESTNEW_top1', 189: 'CJ4_top1', 190: 'CJ4_top1', 191: 'CJ4_top1', 192: 'BESTNEW_top1', 193: 'BESTNEW_top1', 194: 'BESTNEW_top1', 195: 'BESTNEW_top1', 196: 'BESTNEW_top1', 197: 'BESTNEW_top1', 198: 'BESTNEW_top1', 199: 'BESTNEW_top1', 200: 'BESTNEW_top1', 201: 'BESTNEW_top1', 202: 'BESTNEW_top1', 203: 'BESTNEW_top1', 204: 'BESTNEW_top1', 205: 'BESTNEW_top1', 206: 'BESTNEW_top1', 207: 'BESTNEW_top1', 208: 'BESTNEW_top1', 209: 'CJ4_top1', 210: 'BESTNEW_top1', 211: 'BESTNEW_top1', 212: 'BESTNEW_top1', 213: 'BESTNEW_top1', 214: 'BESTNEW_top1', 215: 'BESTNEW_top1', 216: 'BESTNEW_top1', 217: 'CJ4_top1', 218: 'BESTNEW_top1', 219: 'BESTNEW_top1', 220: 'BESTNEW_top1', 221: 'BESTNEW_top1', 222: 'BESTNEW_top1', 223: 'BESTNEW_top1', 224: 'BESTNEW_top1', 225: 'BESTNEW_top1', 226: 'BESTNEW_top1', 227: 'CJ4_top1', 228: 'CJ4_top1', 229: 'CJ4_top1', 230: 'BESTNEW_top1', 231: 'BESTNEW_top1', 232: 'BESTNEW_top1', 233: 'BESTNEW_top1', 234: 'BESTNEW_top1', 235: 'BESTNEW_top1', 236: 'BESTNEW_top1', 237: 'BESTNEW_top1', 238: 'BESTNEW_top1', 239: 'BESTNEW_top1', 240: 'BESTNEW_top1', 241: 'BESTNEW_top1', 242: 'BESTNEW_top1', 243: 'BESTNEW_top1', 244: 'CJ4_top1', 245: 'CJ4_top1', 246: 'BESTNEW_top1', 247: 'BESTNEW_top1', 248: 'BESTNEW_top1', 249: 'CJ4_top1', 250: 'BESTNEW_top1', 251: 'BESTNEW_top1', 252: 'CJ4_top1', 253: 'BESTNEW_top1', 254: 'BESTNEW_top1', 255: 'BESTNEW_top1', 256: 'BESTNEW_top1', 257: 'BESTNEW_top1', 258: 'BESTNEW_top1', 259: 'BESTNEW_top1', 260: 'CJ4_top1', 261: 'CJ4_top1', 262: 'BESTNEW_top1', 263: 'BESTNEW_top1', 264: 'BESTNEW_top1', 265: 'BESTNEW_top1', 266: 'CJ4_top1', 267: 'CJ4_top1', 268: 'BESTNEW_top1', 269: 'CJ4_top1', 270: 'BESTNEW_top1', 271: 'BESTNEW_top1', 272: 'BESTNEW_top1', 273: 'BESTNEW_top1', 274: 'BESTNEW_top1', 275: 'BESTNEW_top1', 276: 'BESTNEW_top1', 277: 'BESTNEW_top1', 278: 'BESTNEW_top1', 279: 'BESTNEW_top1', 280: 'CJ4_top1', 281: 'CJ4_top1', 282: 'CJ4_top1', 283: 'BESTNEW_top1', 284: 'BESTNEW_top1', 285: 'BESTNEW_top1', 286: 'BESTNEW_top1', 287: 'BESTNEW_top1', 288: 'BESTNEW_top1', 289: 'BESTNEW_top1', 290: 'CJ4_top1', 291: 'BESTNEW_top1', 292: 'BESTNEW_top1', 293: 'BESTNEW_top1', 294: 'BESTNEW_top1', 295: 'BESTNEW_top1', 296: 'BESTNEW_top1', 297: 'BESTNEW_top1', 298: 'BESTNEW_top1', 299: 'BESTNEW_top1', 300: 'CJ4_top1', 301: 'BESTNEW_top1', 302: 'BESTNEW_top1', 303: 'CJ4_top1', 304: 'CJ4_top1', 305: 'CJ4_top1', 306: 'BESTNEW_top1', 307: 'BESTNEW_top1', 308: 'BESTNEW_top1', 309: 'BESTNEW_top1'}
+R37_LEG_SLOT_INDEX = [0, 3, 5, 6, 7, 8, 13, 20, 22, 23, 26, 28, 34, 37, 38, 43, 44, 45, 46, 47, 48, 49, 50, 52, 56, 57, 58, 59, 60, 61, 62, 63, 65, 66, 67, 70, 76, 77, 78, 79, 80, 81]
+def kept_source(slot_key):
+    # slot_key: "kept_YYYY-MM-DD_HH" for a kept slot. Best source at the 20 weak kept slots
+    # (DR4_top1 / DR4_top2 / BA8_top1 / BA8_top2 / CYCLE = keep the cycle pick); CYCLE elsewhere.
+    return WEAK_KEPT_BEST_SOURCE.get(slot_key, "CYCLE")
+
+def redeal_source(slot_index, slot):
+    # slot: dict with hour, weekday. Redeal choice dict (built here from the stored slots).
+    return REDEAL_CHOICE.get(slot_index, "BESTNEW_top1")
+
+R78_RULE = {"rule": "MEM412A weak-kept continued: Q1 best + Q2 (ranks 11-20) best-source-per-slot (diagnostic, peeking)", "changed_slots_vs_top1": None,
+            "operative_nofill_pa_p1": {"DISC": 69.88, "AUDIT": 65.79},
+            "operative_nofill_pa_p2": {"DISC": 71.08, "AUDIT": 65.79},
+            "operative_pa_net_nofill_p1": {"DISC": 4262.5, "AUDIT": 1765.0},
+            "r37_h2h_p1_disc_n_wins_net": (24, 14, 900.0),
+            "r37_h2h_p1_audit_n_wins_net": (18, 10, 615.0),
+            "fill_all_pa_p1": {"DISC": 48.27, "AUDIT": 49.68},
+            "hybrid_fill_pa_p1": {"DISC": 54.91, "AUDIT": 57.26},
+            "beats_both_bases_winpct_p1": False,
+            "beats_nofill_net_p1": True,
+            "beats_r37_h2h_both_eras_both_pricings": True,
+            "near_hybrid_no_fill_regression": True,
+            "weak_kept_best_source": {'kept_2020-12-02_11': 'DR4_top1', 'kept_2021-12-06_11': 'DR4_top2', 'kept_2022-12-07_11': 'DR4_top1', 'kept_2025-12-11_11': 'CYCLE', 'kept_2025-12-09_11': 'CYCLE', 'kept_2025-12-10_13': 'CYCLE', 'kept_2020-12-10_14': 'DR4_top1', 'kept_2020-12-17_11': 'CYCLE', 'kept_2021-12-23_11': 'DR4_top1', 'kept_2024-12-04_11': 'CYCLE', 'kept_2020-12-02_14': 'CYCLE', 'kept_2021-12-09_14': 'CYCLE', 'kept_2022-12-06_14': 'DR4_top1', 'kept_2023-12-05_13': 'BA8_top1', 'kept_2023-12-07_11': 'CYCLE', 'kept_2025-12-01_13': 'CYCLE', 'kept_2025-12-18_11': 'CYCLE', 'kept_2020-12-16_11': 'CYCLE', 'kept_2025-12-01_11': 'CYCLE', 'kept_2023-12-11_13': 'CYCLE'},
+            "weak_kept_slots_changed": 7,
+            "redeal_choice_slots_changed": 57,
+            "status": "CANDIDATE — NEAR under the hybrid reading (beats no-fill win% + net both eras, h2h PASS, hybrid +fill == base exactly; fill-all clause FAILS), NOT ADOPTED"}
+
+
+def r78_live_source_for_slot(slot):
+    # MEM-412A ex-ante redeal source for a slot, from slot attrs alone
+    # (no stored index needed): BESTNEW_top1 at R37-leg slots
+    # ((h14,iso52) or (Fri,iso52) — the cell form of the leg; the stored
+    # r37_set is index-based, this is its live approximation, the same
+    # approximation the R37 live hook already uses) and on Fridays,
+    # CJ4_top1 on Monday non-leg slots, BESTNEW_top1 elsewhere. The
+    # CJ4_top1 arm is NOT rankable live (no CJ4 book in this repo) —
+    # rankable_live is False there. For logging / grading use only;
+    # the live hook in _pass3_redeal94t applies the rankable part (leg
+    # protection) and falls back to the base ranking where the intended
+    # source is CJ4_top1.
+    leg = ((slot["hour"] == 14 and slot["iso_week"] == 52)
+           or (slot["weekday"] == "Fri" and slot["iso_week"] == 52))
+    if leg or slot["weekday"] == "Fri":
+        return ("BESTNEW_top1", True)
+    if slot["weekday"] == "Mon":
+        return ("CJ4_top1", False)
+    return ("BESTNEW_top1", True)
+
+
+def r78_monday_cj4_slot(slot):
+    # True iff the MEM-412A ex-ante choice at this slot is the Monday
+    # CJ4 pick: a Monday slot that is NOT an R37-leg slot (leg
+    # protection: leg slots stay BESTNEW_top1). At such a slot the live
+    # hook drops the R37 SELL leg-preference (see _pass3_redeal94t).
+    if not slot:
+        return False
+    leg = ((slot["hour"] == 14 and slot["iso_week"] == 52)
+           or (slot["weekday"] == "Fri" and slot["iso_week"] == 52))
+    return slot["weekday"] == "Mon" and not leg
+# R78-LEG-END
 
 
 def _best12_pick_from_row(row):  # BEST12:

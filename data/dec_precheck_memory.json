@@ -1,0 +1,984 @@
+{
+ "source": "dec_precheck_memory.json (R4, cycle94t), compacted to the fields the books need",
+ "n_picks": 121,
+ "date_range": [
+  "2020-12-01",
+  "2025-12-26"
+ ],
+ "era_counts": {
+  "DISC": 83,
+  "AUDIT": 38
+ },
+ "wins": 38,
+ "net_sum": 627.5,
+ "picks": [
+  {
+   "date": "2020-12-01",
+   "symbol": "CADJPY",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-02",
+   "symbol": "EURAUD",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-02",
+   "symbol": "EURJPY",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-02",
+   "symbol": "EURUSD",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-03",
+   "symbol": "EURAUD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-04",
+   "symbol": "EURGBP",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-09",
+   "symbol": "GBPAUD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 50,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-10",
+   "symbol": "GBPCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 50,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-11",
+   "symbol": "NZDCAD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 50,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-15",
+   "symbol": "AUDCAD",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-16",
+   "symbol": "GBPCHF",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-17",
+   "symbol": "CADCHF",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-17",
+   "symbol": "GBPAUD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-18",
+   "symbol": "EURNZD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-18",
+   "symbol": "GBPCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-21",
+   "symbol": "GBPCHF",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-21",
+   "symbol": "GBPUSD",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-23",
+   "symbol": "AUDCAD",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 52,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-23",
+   "symbol": "EURAUD",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-30",
+   "symbol": "CADCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 53,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-30",
+   "symbol": "EURAUD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 53,
+   "era": "DISC"
+  },
+  {
+   "date": "2020-12-31",
+   "symbol": "GBPNZD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 53,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-01",
+   "symbol": "EURAUD",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 48,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-01",
+   "symbol": "NZDUSD",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 48,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-02",
+   "symbol": "EURAUD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 48,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-02",
+   "symbol": "EURGBP",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 48,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-02",
+   "symbol": "NZDCAD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 48,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-06",
+   "symbol": "EURNZD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-07",
+   "symbol": "AUDCAD",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-09",
+   "symbol": "EURAUD",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-09",
+   "symbol": "GBPNZD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-10",
+   "symbol": "GBPCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-10",
+   "symbol": "GBPUSD",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-14",
+   "symbol": "EURCHF",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 50,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-20",
+   "symbol": "CADCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-22",
+   "symbol": "USDCAD",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-23",
+   "symbol": "CADCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-24",
+   "symbol": "GBPAUD",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-24",
+   "symbol": "GBPCAD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-27",
+   "symbol": "AUDCAD",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-27",
+   "symbol": "NZDCAD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-27",
+   "symbol": "USDCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-30",
+   "symbol": "USDCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "DISC"
+  },
+  {
+   "date": "2021-12-31",
+   "symbol": "EURAUD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "DISC"
+  },
+  {
+   "date": "2022-12-02",
+   "symbol": "EURAUD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 48,
+   "era": "DISC"
+  },
+  {
+   "date": "2022-12-02",
+   "symbol": "GBPAUD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 48,
+   "era": "DISC"
+  },
+  {
+   "date": "2022-12-06",
+   "symbol": "EURAUD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2022-12-07",
+   "symbol": "USDCAD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2022-12-07",
+   "symbol": "USDJPY",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2022-12-13",
+   "symbol": "AUDCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 50,
+   "era": "DISC"
+  },
+  {
+   "date": "2022-12-15",
+   "symbol": "EURCAD",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 50,
+   "era": "DISC"
+  },
+  {
+   "date": "2022-12-20",
+   "symbol": "GBPNZD",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2022-12-20",
+   "symbol": "USDJPY",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2022-12-21",
+   "symbol": "GBPUSD",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2022-12-22",
+   "symbol": "EURCAD",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2022-12-23",
+   "symbol": "USDJPY",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2022-12-28",
+   "symbol": "GBPAUD",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "DISC"
+  },
+  {
+   "date": "2022-12-28",
+   "symbol": "GBPJPY",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "DISC"
+  },
+  {
+   "date": "2022-12-29",
+   "symbol": "EURCAD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "DISC"
+  },
+  {
+   "date": "2022-12-30",
+   "symbol": "EURAUD",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-01",
+   "symbol": "AUDCAD",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 48,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-04",
+   "symbol": "GBPAUD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-04",
+   "symbol": "USDCAD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-05",
+   "symbol": "AUDNZD",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-05",
+   "symbol": "GBPCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-06",
+   "symbol": "CADJPY",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-06",
+   "symbol": "EURGBP",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-07",
+   "symbol": "AUDNZD",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 49,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-11",
+   "symbol": "GBPAUD",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 50,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-11",
+   "symbol": "USDCHF",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 50,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-12",
+   "symbol": "GBPCHF",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 50,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-13",
+   "symbol": "EURCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 50,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-13",
+   "symbol": "NZDUSD",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 50,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-19",
+   "symbol": "AUDCHF",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-19",
+   "symbol": "USDCAD",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-20",
+   "symbol": "AUDCHF",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-20",
+   "symbol": "EURAUD",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-20",
+   "symbol": "EURCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-21",
+   "symbol": "AUDCAD",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-21",
+   "symbol": "GBPCHF",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-22",
+   "symbol": "EURGBP",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-26",
+   "symbol": "AUDNZD",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "DISC"
+  },
+  {
+   "date": "2023-12-29",
+   "symbol": "EURGBP",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "DISC"
+  },
+  {
+   "date": "2024-12-02",
+   "symbol": "GBPJPY",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 49,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2024-12-04",
+   "symbol": "CADCHF",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 49,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2024-12-04",
+   "symbol": "USDCHF",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 49,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2024-12-12",
+   "symbol": "GBPAUD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 50,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2024-12-13",
+   "symbol": "GBPCAD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 50,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2024-12-16",
+   "symbol": "CADCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2024-12-16",
+   "symbol": "EURAUD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2024-12-18",
+   "symbol": "GBPAUD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2024-12-18",
+   "symbol": "USDJPY",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2024-12-19",
+   "symbol": "AUDCAD",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2024-12-19",
+   "symbol": "GBPCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2024-12-20",
+   "symbol": "GBPJPY",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 51,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2024-12-23",
+   "symbol": "CADJPY",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2024-12-26",
+   "symbol": "AUDCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2024-12-26",
+   "symbol": "GBPJPY",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2024-12-27",
+   "symbol": "GBPNZD",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2024-12-30",
+   "symbol": "GBPJPY",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 1,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-01",
+   "symbol": "AUDNZD",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 49,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-01",
+   "symbol": "GBPCHF",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 49,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-04",
+   "symbol": "USDCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 49,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-05",
+   "symbol": "CADCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 49,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-09",
+   "symbol": "AUDCHF",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 50,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-09",
+   "symbol": "NZDCAD",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 50,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-10",
+   "symbol": "EURAUD",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 50,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-11",
+   "symbol": "USDJPY",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 50,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-12",
+   "symbol": "GBPCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 50,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-15",
+   "symbol": "EURAUD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-15",
+   "symbol": "EURCAD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-17",
+   "symbol": "GBPJPY",
+   "direction": "BUY",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-18",
+   "symbol": "AUDNZD",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 51,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-19",
+   "symbol": "GBPCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 51,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-22",
+   "symbol": "GBPCAD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-22",
+   "symbol": "USDJPY",
+   "direction": "SELL",
+   "net": 87.5,
+   "iso_week": 52,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-23",
+   "symbol": "AUDCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-24",
+   "symbol": "AUDNZD",
+   "direction": "BUY",
+   "net": 87.5,
+   "iso_week": 52,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-26",
+   "symbol": "GBPAUD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-26",
+   "symbol": "GBPCAD",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "AUDIT"
+  },
+  {
+   "date": "2025-12-26",
+   "symbol": "USDCHF",
+   "direction": "SELL",
+   "net": -32.5,
+   "iso_week": 52,
+   "era": "AUDIT"
+  }
+ ]
+}

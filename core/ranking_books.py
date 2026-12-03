@@ -49,6 +49,15 @@ sum < 1.0. Expectancy = decayed net / decayed weight, clipped to
 [-30, +30], mapped to (exp + 30) / 60. Both rounded to 4 decimals
 (Round 66 convention).
 
+PER-DIRECTION TERM (S25C, Round 109): dyn_dir_wr / dyn_dir_term pool
+the SAME all-12 pool by DIRECTION across all symbols (not by
+(symbol, direction)): decayed win-rate of that direction strictly
+before the slot date, hl = 75d, same decay primitives and the same
+< 1.0 weight fallback. dyn_dir_term = round(0.20 * (2 * wr - 1), 4),
+or 0.0 on fallback (S15B term, graded Round 99). This is the ONLY
+addition in this module versus the S3A version: the books, the dyn
+pair terms, the loaders and the settlement path are unchanged.
+
 DATA (stored files only — this module never calls any API):
   data/dec_precheck_memory.json — 121 Dec delivered picks, 2020-12-01
     to 2025-12-26 (DISC 83 / AUDIT 38), compacted from the R4 file.
@@ -593,3 +602,56 @@ def dyn_exp_norm(slot_date, sym, direction, pool, hl=HL):
     exp = wn / w
     exp_c = max(-EXP_CLIP, min(EXP_CLIP, exp))
     return round((exp_c + EXP_CLIP) / (2 * EXP_CLIP), 4)
+
+
+# ---------------------------------------------------------------------------
+# Per-direction dynamic term (S25C, Round 109) -- ONLY addition vs S3A
+# ---------------------------------------------------------------------------
+def _dyn_dir_sums(pool, slot_date, direction, hl=HL):
+    """(weight, wins_weighted, net_weighted) over pool picks of the given
+    DIRECTION (all symbols pooled), strictly before slot_date. Same
+    decay primitives as _dyn_sums (Round 99 dyn_dir_terms)."""
+    if direction not in DIRS:
+        raise ValueError(f"direction must be BUY or SELL, got {direction!r}")
+    sd = _as_date(slot_date)
+    w = ww = wn = 0.0
+    for p in pool:
+        if p["direction"] != direction:
+            continue
+        d = _pick_date(p)
+        days = (sd - d).days
+        if days <= 0:
+            continue
+        f = decay_weight(days, hl)
+        w += f
+        if float(p["net"]) > 0:
+            ww += f
+        wn += float(p["net"]) * f
+    return w, ww, wn
+
+
+def dyn_dir_wr(slot_date, direction, pool, hl=HL):
+    """Decayed win-rate pooled by DIRECTION across all symbols over the
+    all-12 pool, strictly before slot_date, hl = 75d (S15B term, graded
+    Round 99; used by the S25C score). Returns (wr, has_memory, weight):
+    wr rounded to 4 decimals (0.5 on fallback, same convention as
+    dyn_mem_wr), has_memory True iff decayed weight >= 1.0, weight
+    rounded to 4 decimals. The win-rate is computed from the ROUNDED
+    wr in dyn_dir_term, exactly as the Round 109 grading script did
+    (dir75 values are stored rounded to 4dp there)."""
+    w, ww, _wn = _dyn_dir_sums(pool, slot_date, direction, hl)
+    if w < DYN_FALLBACK_WEIGHT:
+        return 0.5, False, round(w, 4)
+    return round(ww / w, 4), True, round(w, 4)
+
+
+def dyn_dir_term(slot_date, direction, pool, hl=HL, weight=0.20):
+    """S15B per-direction strength term for the S25C score:
+    round(weight * (2 * dir_wr75 - 1), 4), or 0.0 when the direction's
+    decayed weight < 1.0 (fallback). Default weight 0.20 (Round 99
+    peak; the 0.10/0.30/0.40 ladder graded lower). dir_wr75 is the
+    4dp-rounded value from dyn_dir_wr, exactly as graded."""
+    wr, has_memory, _w = dyn_dir_wr(slot_date, direction, pool, hl)
+    if not has_memory:
+        return 0.0
+    return round(weight * (2.0 * wr - 1.0), 4)

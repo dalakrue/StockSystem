@@ -1,4 +1,4 @@
-# cycle94t_best.py -- DECEMBER SCORE ENGINE (S3A), LIVE.
+# cycle94t_best.py -- DECEMBER SCORE ENGINE (S25C), LIVE.
 #
 # SCORE SYSTEM LIVE (Liam order, 2026-12-03): the score engine is the CORE
 # engine for December cycle94t. There is NO threshold, NO entry-condition
@@ -7,10 +7,10 @@
 # produces exactly 1 pick by construction: score all 56 (symbol,
 # direction) candidates, best-scoring enters.
 #
-# FORMULA S3A (Round 66 diagnostic, deployed by Liam's order knowing it
-# scores lower than the threshold engine):
-#   score = 0.5 * strength + 0.3 * dyn_mem_wr_all12 + 0.2 * dyn_exp_norm_all12
-#   (half-life 75d)
+# FORMULA S25C (Round 109, ADOPTED, new operative base):
+#   base4 = round(0.5 * strength + 0.3 * dyn_mem_wr_all12
+#                 + 0.2 * dyn_exp_norm_all12, 4)   (half-life 75d)
+#   score = round(base4 + bonus, 6)
 #   strength = rank-position score from the live books
 #     (DR4 top-1 1.0 / top-2 0.66 / top-3 0.33; BA8 same;
 #      CJ4 top-1 1.0 / top-2 0.5; strength = (dr4 + ba8 + cj4) / 3)
@@ -18,21 +18,38 @@
 #     of that exact (symbol, direction) over ALL 12 months' delivered
 #     picks STRICTLY BEFORE the slot date, hl=75d, fallback 0.5 if the
 #     decayed weight sum < 1.0.
+#   bonus = SUM of all that apply:
+#     + dir_term[direction], where dir_term = round(0.20*(2*dir_wr75-1), 4)
+#       with dir_wr75 = decayed win-rate pooled by DIRECTION across all
+#       symbols over the all-12 pool strictly before the slot date,
+#       hl=75d, and dir_term = 0.0 when the direction's decayed weight
+#       < 1.0 (S15B term);
+#     + 0.10 to the BA8_top2 candidate at iso_week == 49 slots ONLY
+#       (MEM-465);
+#     + 0.10 on (AUDCAD, BUY) at every slot;
+#     + 0.10 on (EURGBP, BUY) at every slot;
+#     + 0.10 to AUD-base candidates (symbol starts with AUD, both
+#       directions) at Tuesday slots;
+#     + 0.20 to AUD-base candidates at Tuesday h14 slots (so Tue h14
+#       AUD-base candidates get +0.30 total from the two Tuesday terms).
+#   NOTE the 4dp intermediate rounding of base4: it is part of the graded
+#   formula (Round 109 _mk_terms) and DIFFERS from the S3A file's direct
+#   6dp rounding -- pick_winner_s25c reproduces the graded rounding
+#   exactly; pick_winner_s3a (dormant, kept below) keeps its own.
 #   Winner = argmax score among admissible candidates; ties by mom desc,
 #     then candidate order. mom is used ONLY as the tie-breaker.
 #   TP90/SL30 (RR 1:3 LAW: TP = 3 x SL). Entries/day 2.81 by construction
 #   (1 pick per slot, 349 stored slots).
 #
-# GRADED (proxy, Round 66): S3A 49.80% DISC / 33.65% AUDIT (P1, n=245/104,
-# net +6,677.5/+820.0); P2 49.80%/36.54%. TRADE-OFF (stated plainly):
-# score live ~49.80% DISC paper (AUDIT 33.65%) vs threshold live ~67.47%
-# (MEM-407 expectation for the MEM-412A file this replaces). Liam accepted
-# the lower score to kill the threshold/fill machinery. Live re-walk on
-# the stored 349 slots is in ~/workspace/score_live_dec3/cycle/
-# rewalk_score_dec.py -- the deployed variant stays S3A unless its live
-# re-walk fails outright.
+# GRADED (proxy, Round 109): S25C 57.55% DISC both pricings (141/245,
+# net +8,957.5) / AUDIT P1 35.58% (37/104, net +1,060.0) / P2 37.50%
+# (39/104, net +1,300.0). Still 12.45pp short of the 70% DISC HIT.
+# Supersedes S3A (49.80% DISC, the previous live file, now kept dormant
+# as pick_winner_s3a in this file and archived as
+# core/cycle94t_best_prev.py). The threshold best (MEM-488/489, 74.70%)
+# is SUPERSEDED -- it is NOT installed here. Proxy only, validated 0.00pp.
 #
-# BLOCK EXCLUSION -- READ BEFORE REMOVING ANYTHING: the graded S3A
+# BLOCK EXCLUSION -- READ BEFORE REMOVING ANYTHING: the graded S25C
 # excludes BLOCK-refused candidates (the 9 R8-Dec BLOCK cells, verbatim
 # below) from WINNING, with an unrestricted-argmax fallback when all 56
 # are refused. This is a CANDIDATE FILTER with a fallback, NOT a score
@@ -53,16 +70,16 @@
 # (_Book / FillState / DecStackFillState / redeal + fill legs / CELL
 # tables / EQUATIONS) is NOT in this file and is NOT called from it.
 #
-# BOOKS: strength comes from core/ranking_books.py (books worker) via
-# book_ranks() + strength_from_ranks(). Until that module lands, this
-# file falls back to core/ranking_books_stub.py (work dir only, backed
-# by the stored R65/R61 dumps -- NOT for push). Interface assumptions,
-# to confirm with the books worker: (1) slot_date passed to the book
-# functions is a DATETIME (date + hour -- the rankings are per
-# (date, hour) slot); (2) `mom` is passed as {(sym, direction): float};
-# (3) strength_from_ranks takes ONE candidate's rank dict
-# {'dr4': int|None, 'ba8': int|None, 'cj4': int|None} -> float.
-# The dyn terms take slot_date as a date or datetime (date part used).
+# BOOKS: strength comes from core/ranking_books.py via book_ranks() +
+# strength_from_ranks(); the dynamic pair terms via dyn_mem_wr() /
+# dyn_exp_norm(); the per-direction term via dyn_dir_term(). The live
+# path is score_slot() below, which calls pick_winner_s25c().
+#
+# S3A (dormant, kept for control/comparison -- NOT called by the live
+# path): pick_winner_s3a below, 0.5*strength + 0.3*dyn_mem_wr_all12 +
+# 0.2*dyn_exp_norm_all12 with direct 6dp rounding, graded Round 66
+# 49.80% DISC / 33.65% AUDIT P1. Do NOT delete it: the panel re-walk
+# runs it as the S3A control.
 #
 # MOM (tie-break only): ret12 = closes[idx-2] / closes[idx-14] - 1.0,
 # idx = searchsorted index of the entry time in the M5 frame, exactly
@@ -94,8 +111,8 @@ import pandas as pd
 # ---- books (real module first, local stub only while it is absent) ----
 try:
     from core.ranking_books import (  # type: ignore
-        book_ranks, dyn_exp_norm, dyn_mem_wr, load_all12_memory,
-        load_dec_memory, mom_for, strength_from_ranks)
+        book_ranks, dyn_dir_term, dyn_exp_norm, dyn_mem_wr,
+        load_all12_memory, load_dec_memory, mom_for, strength_from_ranks)
     _BOOKS_SOURCE = "core.ranking_books"
     _BOOKS_IMPORT_ERROR = None
 except ImportError as _e1:  # pragma: no cover - stub path (work dir only)
@@ -105,21 +122,22 @@ except ImportError as _e1:  # pragma: no cover - stub path (work dir only)
             load_dec_memory, mom_for, strength_from_ranks)
         _BOOKS_SOURCE = "core.ranking_books_stub (LOCAL STUB -- NOT FOR PUSH)"
         _BOOKS_IMPORT_ERROR = None
+        dyn_dir_term = None
     except ImportError as _e2:
-        book_ranks = dyn_exp_norm = dyn_mem_wr = None
+        book_ranks = dyn_dir_term = dyn_exp_norm = dyn_mem_wr = None
         load_all12_memory = load_dec_memory = None
         mom_for = strength_from_ranks = None
         _BOOKS_SOURCE = None
         _BOOKS_IMPORT_ERROR = f"{_e1} / {_e2}"
 
 SYSTEM_NAME = "cycle94t"
-STATUS_LABEL = ("SCORE S3A live 0.5*strength + 0.3*dyn_mem_wr_all12 + "
-                "0.2*dyn_exp_norm_all12 (hl=75d) -- NO threshold, NO "
+STATUS_LABEL = ("SCORE S25C live base4 + bonus -- NO threshold, NO "
                 "entry condition, NO fill; best-scoring of 56 enters at "
-                "every slot, TP90/SL30 RR 1:3. Graded proxy R66: 49.80% "
-                "DISC / 33.65% AUDIT P1 (2.81 entries/day). Trade-off vs "
-                "threshold live ~67.47% accepted by Liam Dec 3, 2026 to "
-                "kill the threshold/fill machinery.")
+                "every slot, TP90/SL30 RR 1:3. Graded proxy R109: 57.55% "
+                "DISC both pricings (141/245, net +8,957.5) / AUDIT P1 "
+                "35.58% (37/104) / P2 37.50% (39/104); 2.81 entries/day. "
+                "Still 12.45pp short of the 70% DISC HIT. Proxy only, "
+                "validated 0.00pp.")
 CYCLE94T_CHECK_HOURS = (11, 13, 14)
 SURFACE_GRID = (11, 13, 14)
 MAX_HOLD = 48
@@ -139,7 +157,7 @@ SYMBOLS = ["AUDCAD", "AUDCHF", "AUDJPY", "AUDNZD", "AUDUSD",
            "USDCAD", "USDCHF", "USDJPY"]
 SYM_IDX = {s: i for i, s in enumerate(SYMBOLS)}
 
-# S3A weights (Round 66, deployed variant).
+# S25C weights (Round 109; same 0.5/0.3/0.2 as S3A Round 66).
 W_STR, W_MEM, W_EXP = 0.5, 0.3, 0.2
 HL_DAYS = 75.0
 # B3BS1 weights (diagnostic only): 0.9 * strength_lin + 0.1 * rpos_trend.
@@ -266,6 +284,71 @@ def pick_winner_s3a(candidates, slot, strengths, mem_wr, exp_norm,
     return winner, scored, block_fallback
 
 
+def pick_winner_s25c(candidates, slot, strengths, mem_wr, exp_norm,
+                     dir_term, ba8_top2, weights=(W_STR, W_MEM, W_EXP)):
+    """S25C winner-selection, exactly as graded (Round 109 grading script).
+
+    candidates: [(symbol, direction, mom)] -- all 56, in dump order.
+    slot: dict with date/hour/weekday/iso_week/week_of_month.
+    strengths / mem_wr / exp_norm: dicts keyed (symbol, direction).
+    dir_term: dict keyed by direction ("BUY"/"SELL") -- the S15B
+      per-direction term for THIS slot, round(0.20*(2*dir_wr75-1), 4),
+      0.0 on fallback (from core.ranking_books.dyn_dir_term).
+    ba8_top2: (symbol, direction) of the BA8 rank-2 candidate at this
+      slot, or None if absent (from book_ranks: the candidate whose
+      ba8 rank == 2).
+    weights: (w_strength, w_mem, w_exp) = (0.5, 0.3, 0.2).
+    base4 = round(0.5*strength + 0.3*mem_wr + 0.2*exp_norm, 4) -- the
+    4dp intermediate rounding is part of the graded formula (Round 109
+    _mk_terms); score = round(base4 + bonus, 6), where bonus is the SUM
+    of all that apply: dir_term[direction]; +0.10 to ba8_top2 at
+    iso_week == 49 slots ONLY (MEM-465); +0.10 on (AUDCAD, BUY); +0.10
+    on (EURGBP, BUY); +0.10 to AUD-base candidates at Tuesday slots;
+    +0.20 to AUD-base candidates at Tuesday h14 slots (Tue h14 AUD-base
+    total +0.30 from the two Tuesday terms).
+    Returns (winner, scored, block_fallback): winner is a dict with
+    symbol/direction/score/base4/bonus/dir_term/strength/mem_wr/
+    exp_norm/mom/block_fallback; scored is the full 56-candidate list
+    (each with blocked flag). ALWAYS returns a winner -- no threshold,
+    no no-signal outcome."""
+    w_str, w_mem, w_exp = weights
+    is_tue = slot["weekday"] == "Tue"
+    is_tue_h14 = is_tue and slot["hour"] == 14
+    is_iso49 = slot["iso_week"] == 49
+    scored = []
+    for i, (sym, direction, mom) in enumerate(candidates):
+        strength = strengths.get((sym, direction), 0.0)
+        mwr = mem_wr.get((sym, direction), 0.5)
+        enorm = exp_norm.get((sym, direction), 0.5)
+        dterm = dir_term.get(direction, 0.0)
+        base4 = round(w_str * strength + w_mem * mwr + w_exp * enorm, 4)
+        bonus = dterm
+        if is_iso49 and ba8_top2 is not None and (sym, direction) == ba8_top2:
+            bonus += 0.10
+        if (sym, direction) == ("AUDCAD", "BUY"):
+            bonus += 0.10
+        if (sym, direction) == ("EURGBP", "BUY"):
+            bonus += 0.10
+        if is_tue and sym.startswith("AUD"):
+            bonus += 0.10
+        if is_tue_h14 and sym.startswith("AUD"):
+            bonus += 0.20
+        sc = round(base4 + bonus, 6)
+        scored.append({"idx": i, "symbol": sym, "direction": direction,
+                       "mom": mom, "strength": strength,
+                       "mem_wr": mwr, "exp_norm": enorm,
+                       "dir_term": dterm, "base4": base4,
+                       "bonus": bonus, "score": sc,
+                       "blocked": _blocked(slot, sym, direction)})
+    admissible = [x for x in scored if not x["blocked"]]
+    pool = admissible if admissible else scored
+    block_fallback = len(admissible) == 0
+    winner = _argmax(pool)
+    winner = dict(winner)
+    winner["block_fallback"] = block_fallback
+    return winner, scored, block_fallback
+
+
 def pick_winner_b3bs1(candidates, slot, strengths_lin, rpos_trend):
     """B3BS1 -- DIAGNOSTIC ONLY, graded alongside S3A, NOT deployed and
     NOT called by the live path. 0.9 * strength_lin + 0.1 * rpos_trend,
@@ -361,8 +444,13 @@ def score_slot(slot_dt, m15_bars, m5_closes):
         strengths[k] = strength_from_ranks(ranks[k])
         mem_wr[k] = dyn_mem_wr(slot_dt, sym, direction, pool, HL_DAYS)
         exp_norm[k] = dyn_exp_norm(slot_dt, sym, direction, pool, HL_DAYS)
-    winner, scored, block_fallback = pick_winner_s3a(
-        cands, slot, strengths, mem_wr, exp_norm)
+    # S25C-only terms: per-direction term (same slot for both directions)
+    # and the BA8 rank-2 candidate (MEM-465 source, None if absent).
+    dir_term = {d: dyn_dir_term(slot_dt, d, pool, HL_DAYS)
+                for d in ("BUY", "SELL")}
+    ba8_top2 = next((k for k, v in ranks.items() if v.get("ba8") == 2), None)
+    winner, scored, block_fallback = pick_winner_s25c(
+        cands, slot, strengths, mem_wr, exp_norm, dir_term, ba8_top2)
     i15, _i5 = idxs[winner["symbol"]]
     entry_px = float(m15_bars[winner["symbol"]][4][i15])
     detail = {"slot": slot, "winner": winner, "scored": scored,
@@ -499,7 +587,7 @@ class _Form:
               "exit_time": entry_candle
               + pd.Timedelta(hours=MAX_HOLD),
               "dist": float(FIXED_SL),
-              "layer": "score_s3a",
+              "layer": "score_s25c",
               "system": SYSTEM_NAME}
         self.delivered.append(dd)
         self.processed.append(str(chk))

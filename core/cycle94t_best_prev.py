@@ -1,29 +1,53 @@
-# BEST12 REPLACE — DECEMBER cycle94t, R8-Dec (2026-12-01). # BEST12:
-# Base: core/cycle94t_best.py verbatim (live main e6da922e); ONLY this # BEST12:
-# header, the BEST12-LEG block and the # BEST12: live hook below were # BEST12:
-# added. NOTHING else changed: check hours 11/13/14 UTC (5:30 PM / # BEST12:
-# 7:30 PM / 8:30 PM Yangon), 28-symbol universe, TP90/SL30 (TP 3.0 x # BEST12:
-# SL 30.0), sizing, SYSTEM_NAME = "cycle94t". # BEST12:
-# LEGS (R8-Dec, chain R4-Dec-DD -> R7-Dec ALL-WATCHLIST union 11 legs # BEST12:
-# -> BLOCK 9-cell minimal cover), predicates verbatim from # BEST12:
-# ~/workspace/fx/work_precheck_r25_dec/scripts/grade_round25_dec.py: # BEST12:
-#   R4-Dec-DD: Fri or iso_week == 52. # BEST12:
-#   UNION11-Dec: week5 | GBPAUD | (w3,Mon) | (w5,h11) | (w1,Thu,h14) | # BEST12:
-#     (w3,Wed,h13) | (EURAUD,w3) | (GBPAUD,w3) | (CADCHF,h13) | # BEST12:
-#     (SELL,w5) | (GBPAUD,SELL). # BEST12:
-#   BLOCK-Dec: GBPJPY | (USDJPY,3,11) | (AUDCAD,3,Thu) | (GBPCHF,3,14) | # BEST12:
-#     EURCHF | GBPNZD | (USDCAD,1) | (iso48,13) | (GBPCHF,Tue,11). # BEST12:
-# GRADED (stored basis, grade_dec.py): removal DISC 53/5/-1122.5, # BEST12:
-# AUDIT 29/3/-582.5; no-fill proxy PA DISC 50.92% / AUDIT 51.75%; # BEST12:
-# +fill PA 43.78% / 42.25%; entries/day 0.98 -> 2.81 (never reduced). # BEST12:
-# PROXY ONLY — validated win% improvement 0.00pp. NOT live-validated. # BEST12:
-# CAVEATS: (1) Dec's BLOCK passes alt-AUDIT robustness by only 10.0 pips # BEST12:
-# (thin, confirmed many times). (2) 70% DISC is mathematically impossible # BEST12:
-# on frozen TP90/SL30: no-fill ceiling 55.27%, oracle bound 58.88% # BEST12:
-# (perfect hindsight at pooled rates). The only 70% routes are rule # BEST12:
-# changes (TP15/SL90 diagnostic 97.26% DISC, trailing stop) — diagnostic # BEST12:
-# only, NOT adopted, NOT in this file. Dec's target is 70% DISC; this # BEST12:
-# file's R8-Dec stands at 50.92% DISC (MISS by 19.08pp). # BEST12:
+# R37-DEC REPLACE — DECEMBER cycle94t, R37-Dec operative base (2026-12-02). # R37:
+# Base: core/cycle94t_best.py verbatim as replaced 2026-12-01 (R8-Dec, live # R37:
+# main blob 6b89536a41d83a006b2aced91807843a601c6dca); ONLY this # R37: header, # R37:
+# the R37-LEG block and the # R37: live hook below were added. NOTHING else # R37:
+# changed: check hours 11/13/14 UTC (5:30 PM / 7:30 PM / 8:30 PM Yangon), # R37:
+# 28-symbol universe (no XAUUSD), TP90/SL30 (TP 3.0 x SL 30.0), RR 1:3, # R37:
+# cost 2.5, no 48h cap, sizing, SYSTEM_NAME = "cycle94t". # R37:
+# LEGS (5 adopted legs on top of the R8-Dec base, all proxy — see below): # R37:
+#   R32 fill: sym=AUDCAD promotes BESTNEW_top1 (DR4 top-1); 31 slots. # R37:
+#   R34 fill: week=5 U (AUDCHF,SELL) U (Tue,w1) U (Fri,iso51) U (SELL,w5); # R37:
+#     BESTNEW_top1 except (Tue,w1) which promotes the CN7 literal # R37:
+#     second-best; 47 NEW slots. # R37:
+#   R37 redeal: dir=SELL (of the re-deal top-1 pick, NOT the removed pick) # R37:
+#     U (h14,iso52) U (Fri,iso52), BESTNEW_top1; 42 slots. # R37:
+#   R62 fill: (h13,dom>=22,w4)[CJ4_top1] U (dom8-14,Thu,w2)[BESTNEW_top1] # R37:
+#     U (dom<=7,w1,SELL)[CJ4_top1] U (dom15-21,w3,BUY)[DR4_top2]; 46 NEW slots. # R37:
+#   R69 fill: 11-member hour-pair union (see R37-LEG block); 35 NEW slots. # R37:
+# GRADED (stored basis, grade_dec_r37.py): R8 removal DISC 53/5/-1122.5, # R37:
+# AUDIT 29/3/-582.5 (unchanged); no-fill proxy PA DISC 56.19% / AUDIT 60.65% # R37:
+# (was 50.92% / 51.75% at R8); +fill proxy PA DISC 54.91% / AUDIT 57.26% # R37:
+# (was 43.78% / 42.25% at R8). Entries/day 2.81 real-slot (349 picks / # R37:
+# 124 days, never reduced); the 3.19/day proxy count double-counts 47 # R37:
+# union-leg slots and is NOT the honest figure. # R37:
+# PROXY ONLY — validated win% improvement 0.00pp. NOT live-validated. # R37:
+# Target 70% DISC still MISSED (short 13.81pp no-fill, 15.09pp +fill). # R37:
+# Do NOT use MEM-365 (61.45%/65.79% — NEAR only, not adopted). No TP/SL # R37:
+# variant is in this file: TP90/SL30 only. # R37:
+# LIVE-VS-PROXY GAP (read before installing): (1) The R37 redeal leg's # R37:
+# measured wins are DR4 top-1 wins from stored per-slot dumps; the live # R37:
+# hook below re-ranks the books' OWN candidate rows (cell_exp, sMC, # R37:
+# score) with an R37 leg preference — it does NOT reproduce the stored # R37:
+# DR4 ranking, so live re-deal wins are unknown until a live re-walk. # R37:
+# (2) The four FILL legs are STORED-FORM ONLY: r37_fill_leg_for_slot() # R37:
+# names the promoted pick source per slot, but the app never calls it at # R37:
+# no-signal slots (both books abstain -> process returns None; only the # R37:
+# existing P3FILL abstain path exists). Firing fill legs live needs an # R37:
+# app-level fill call — an app change, OUT of scope for this file. Do not # R37:
+# treat the +fill PA as a live prediction. # R37:
+# (3) +fill PA follows the frozen R25 convention: kept wins + ALL removed # R37:
+# slots at the pool rate + measured fill wins + uncovered slots at the # R37:
+# pool rate. It does NOT add the R37 redeal leg's measured wins on top of # R37:
+# the pool credit (see grade_dec_r37.py); crediting them as well would # R37:
+# give +fill 56.70% / 60.51%, which is NOT the filed number. # R37:
+# CAVEATS (carried from R8): Dec's BLOCK passes alt-AUDIT robustness by # R37:
+# only 10.0 pips (thin). 70% DISC is impossible on frozen TP90/SL30 by # R37:
+# the R8 ceiling math (no-fill ceiling 55.27% at R8 rates); the R37 # R37:
+# 56.19% already exceeds that ceiling only because the redeal leg's # R37:
+# measured wins beat the pooled replacement rate. # R37:
+# PUSH WARNING (standing): pushing this file redeploys Streamlit and # R37:
+# wipes pasted in-app Twelve keys; keys in Streamlit Secrets survive. # R37:
 # EXT10 install (2026-11-19, user standing order 2026-11-18 22:02 MMT):
 # December BEST system -- the Ext-10 R452 V3 design, ACCEPTABLE under
 # the Extension 10 standard (2026 read NOT taken). Port of the filed
@@ -235,8 +259,24 @@ def _pass3_redeal94t(rows, by_sym):
     unblocked symbols' rows (the same by_sym pool select() used) that are
     eligible under the base gate and not refused by the pass-3 rule,
     ranked by learned cell expectancy desc, then sMC desc, then score
-    desc. Returns an index into the SAME rows list (no re-indexing)."""
+    desc. Returns an index into the SAME rows list (no re-indexing).
+    # R37: R37-Dec redeal leg preference. At a refused slot, a candidate
+    row matching the leg cells ranks before other candidates, keeping
+    the (cell_exp, sMC, score) tie-breaks inside each group. Leg match
+    for a candidate row r (slot attrs shared by all rows in the slot):
+    side == SELL (the re-deal pick's direction, NOT the removed pick's)
+    OR the slot is (hour == 14 and iso_week == 52) OR (weekday == Fri
+    and iso_week == 52). At a slot-cell slot every candidate matches,
+    so the preference is a no-op there and ranking is unchanged. The
+    stored leg's measured wins are DR4 top-1 wins (proxy); this hook
+    re-ranks the books' OWN rows and does NOT reproduce the stored DR4
+    ranking — live re-deal wins are unknown until a live re-walk."""
     best, best_key = None, None
+    slot = _best12_pick_from_row(rows[0]) if rows else None  # R37:
+    slot_leg = bool(slot) and ((slot["hour"] == 14  # R37:
+                                and slot["iso_week"] == 52)  # R37:
+                               or (slot["weekday"] == "Fri"  # R37:
+                                   and slot["iso_week"] == 52))  # R37:
     for idxs in by_sym.values():
         for i in idxs:
             r = rows[i]
@@ -244,7 +284,9 @@ def _pass3_redeal94t(rows, by_sym):
                 continue
             if _pass3_refuse94t(r):
                 continue
-            key = (-float(r.get("cell_exp", 0.0)),
+            r37_leg = slot_leg or int(r["side"]) < 0  # R37:
+            key = (0 if r37_leg else 1,  # R37:
+                   -float(r.get("cell_exp", 0.0)),
                    -float(r.get("sMC", 0.0)),
                    -float(r.get("score", 0.0)),
                    SYM_IDX[r["sym"]],
@@ -319,6 +361,157 @@ BEST12_LEGS = [
 def best12_refuse_pick(p):
     return any(pred(p) for _, pred in BEST12_LEGS)
 # BEST12-LEG-END
+
+# R37-LEG-START
+# R37-Dec legs for the R37 replace (Dec cycle94t). Stored-form predicates,
+# verbatim cell semantics from the round files (no imports inside this
+# block; exec it in isolation like the BEST12 block above).
+#   R37 redeal leg: cycle94t_best_R37_REDEAL_LEG.py REDEAL_LEG_DEC(slot, top1)
+#     dir=SELL (of the re-deal top-1 pick, NOT the removed pick) U (h14,iso52)
+#     U (Fri,iso52), BESTNEW_top1 (DR4 top-1). 42 slots (DISC 24, AUDIT 18),
+#     measured P1 wins DISC 14/24, AUDIT 10/18.
+#   R32 fill leg: secondbest_mining_round32_dec.json eqs_graded ADOPT
+#     (sym=AUDCAD, BESTNEW_top1). 31 slots (DISC 24/18, AUDIT 7/6 P1 wins).
+#   R34 fill leg: adopted_union_combined_round34_dec.json combined_adopt_unions
+#     (5 members, first-member pick rule). 52 slots total, 5 overlap R32,
+#     47 NEW (DISC 28/17, AUDIT 19/13 P1 wins — verified fresh from the
+#     per-slot dumps; see grade_dec_r37.py).
+#   R62 fill leg: fill_mining_round62_dec.json adopted (4 members, dom-band
+#     families, first-member pick rule). 68 slots total, 22 overlap, 46 NEW
+#     (DISC 30/20, AUDIT 16/9 P1 wins).
+#   R69 fill leg: fill_mining_round69_dec.json adopted (11 members, hour-pair
+#     families, first-member pick rule). 79 slots total, 44 overlap, 35 NEW
+#     (DISC 27/16, AUDIT 8/6 P1 wins).
+# A "slot" dict here has keys: hour, weekday (Mon..Sun), week_of_month,
+# iso_week, dom (day of month), era, plus one pick dict per source key
+# (BESTNEW_top1, CN7_second_best_BA8, CJ4_top1, DR4_top2, BA8_top2), each
+# None or {"symbol", "direction", "P1_outcome", "P1_net"}. Cell symbol /
+# direction always come from the pick source being tested (rounds' _sb).
+# FIRST-MEMBER RULE (rounds' union_pick_assignment): within one union leg,
+# the first member cell the slot belongs to decides the pick source; legs
+# are applied in adoption order (R32, then R34, then R62, then R69), so an
+# earlier leg wins an overlapping slot. r37_fill_leg_for_slot() returns
+# (leg_name, pick_source) or None.
+# STORED-FORM ONLY: this block grades stored slots. The app never calls
+# r37_fill_leg_for_slot() at a live no-signal slot (both books abstain ->
+# process returns None; only the existing P3FILL abstain path exists), so
+# the fill legs do NOT fire live until an app-level fill call is added —
+# an app change, OUT of scope for this file. Do not fake live firing.
+def _r37_dom_band(dom):
+    if dom <= 7:
+        return "<=7"
+    if dom <= 14:
+        return "8-14"
+    if dom <= 21:
+        return "15-21"
+    return ">=22"
+
+
+_R37_HOUR_NAMES = ["11", "13", "14"]
+
+
+def _r37_hour_pair(h):
+    # Hour-pair: (hour, next hour), cyclic over Dec hours [11, 13, 14]
+    # (fill_mining_round69_dec.py hour_pair). hp(11)=(11,13),
+    # hp(13)=(13,14), hp(14)=(14,11).
+    b = str(h)
+    i = _R37_HOUR_NAMES.index(b)
+    return "(%s,%s)" % (b, _R37_HOUR_NAMES[(i + 1) % len(_R37_HOUR_NAMES)])
+
+
+def _r37_cell_value(slot, pick, family):
+    h = slot["hour"]
+    wd = slot["weekday"]
+    w = slot["week_of_month"]
+    iso = slot["iso_week"]
+    db = _r37_dom_band(slot["dom"])
+    hp = _r37_hour_pair(h)
+    sym = pick.get("symbol") if pick else None
+    direction = pick.get("direction") if pick else None
+    if family == "symbol":
+        return "sym=%s" % sym
+    if family == "week":
+        return "week=%s" % w
+    if family == "symbol x direction":
+        return "(%s,%s)" % (sym, direction)
+    if family == "weekday x week":
+        return "(%s,w%s)" % (wd, w)
+    if family == "weekday x iso":
+        return "(%s,iso%s)" % (wd, iso)
+    if family == "direction x week":
+        return "(%s,w%s)" % (direction, w)
+    if family == "hour x dom-band x week":
+        return "(h%s,dom%s,w%s)" % (h, db, w)
+    if family == "dom-band x weekday x week":
+        return "(dom%s,%s,w%s)" % (db, wd, w)
+    if family == "dom-band x week x direction":
+        return "(dom%s,w%s,%s)" % (db, w, direction)
+    if family == "hour x hour-pair x weekday":
+        return "(h%s,hp%s,%s)" % (h, hp, wd)
+    if family == "hour-pair x weekday x direction":
+        return "(hp%s,%s,%s)" % (hp, wd, direction)
+    if family == "hour x hour-pair x dom-band":
+        return "(h%s,hp%s,dom%s)" % (h, hp, db)
+    if family == "dom-band x hour-pair x direction":
+        return "(dom%s,hp%s,%s)" % (db, hp, direction)
+    return None
+
+
+def r37_redeal_leg(slot, top1):
+    # REDEAL_LEG_DEC verbatim: top1 direction SELL, or slot (h14,iso52),
+    # or slot (Fri,iso52). slot: hour/weekday/iso_week; top1: direction.
+    return (top1["direction"] == "SELL"
+            or (slot["hour"] == 14 and slot["iso_week"] == 52)
+            or (slot["weekday"] == "Fri" and slot["iso_week"] == 52))
+
+
+R37_FILL_LEGS = [
+    ("R32-AUDCAD", [
+        ("symbol", "sym=AUDCAD", "BESTNEW_top1"),
+    ]),
+    ("R34-5CELL-UNION", [
+        ("week", "week=5", "BESTNEW_top1"),
+        ("symbol x direction", "(AUDCHF,SELL)", "BESTNEW_top1"),
+        ("weekday x week", "(Tue,w1)", "CN7_second_best_BA8"),
+        ("weekday x iso", "(Fri,iso51)", "BESTNEW_top1"),
+        ("direction x week", "(SELL,w5)", "BESTNEW_top1"),
+    ]),
+    ("R62-4WAY-UNION", [
+        ("hour x dom-band x week", "(h13,dom>=22,w4)", "CJ4_top1"),
+        ("dom-band x weekday x week", "(dom8-14,Thu,w2)", "BESTNEW_top1"),
+        ("dom-band x week x direction", "(dom<=7,w1,SELL)", "CJ4_top1"),
+        ("dom-band x week x direction", "(dom15-21,w3,BUY)", "DR4_top2"),
+    ]),
+    ("R69-POOLALL-UNION", [
+        ("hour x hour-pair x weekday", "(h14,hp(14,11),Wed)", "DR4_top2"),
+        ("hour-pair x weekday x direction", "(hp(11,13),Wed,BUY)", "DR4_top2"),
+        ("hour-pair x weekday x direction", "(hp(14,11),Tue,BUY)", "CN7_second_best_BA8"),
+        ("hour x hour-pair x dom-band", "(h14,hp(14,11),dom>=22)", "CJ4_top1"),
+        ("hour-pair x weekday x direction", "(hp(14,11),Tue,BUY)", "BA8_top2"),
+        ("dom-band x hour-pair x direction", "(dom15-21,hp(11,13),BUY)", "CJ4_top1"),
+        ("hour x hour-pair x weekday", "(h14,hp(14,11),Wed)", "BESTNEW_top1"),
+        ("dom-band x hour-pair x direction", "(dom<=7,hp(14,11),BUY)", "DR4_top2"),
+        ("hour-pair x weekday x direction", "(hp(14,11),Wed,BUY)", "DR4_top2"),
+        ("hour x hour-pair x weekday", "(h11,hp(11,13),Wed)", "DR4_top2"),
+        ("hour-pair x weekday x direction", "(hp(11,13),Tue,SELL)", "BESTNEW_top1"),
+    ]),
+]
+
+
+def r37_fill_leg_for_slot(slot):
+    # (leg_name, pick_source) for the first adopted fill leg (in adoption
+    # order) whose first matching member covers this slot, else None.
+    # The pick source names the stored pick to promote at a no-signal
+    # slot; it does NOT fire live (see STORED-FORM ONLY note above).
+    for leg_name, members in R37_FILL_LEGS:
+        for family, cell, pick_source in members:
+            pick = slot.get(pick_source)
+            if not pick:
+                continue
+            if _r37_cell_value(slot, pick, family) == cell:
+                return (leg_name, pick_source)
+    return None
+# R37-LEG-END
 
 
 def _best12_pick_from_row(row):  # BEST12:

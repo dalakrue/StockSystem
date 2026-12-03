@@ -510,7 +510,7 @@ def _compare(built_state, past):
 def _xlsx_bytes(month, year, cycle, built_state, compare,
                 past_name, skipped=(), note=None,
                 skip_reasons=None, healed=0, picks=None,
-                replay=None, mode="CHECK", exit_type="48h"):
+                replay=None, mode="CHECK", exit_type="tpsl"):
     buf = io.BytesIO()
     delivered = built_state.get("delivered", [])
     # The Picks sheet carries the run's recorded results:
@@ -623,7 +623,7 @@ def _xlsx_bytes(month, year, cycle, built_state, compare,
 
 def build_memory(month, year, state=None, progress=None,
                  resume=True, _interrupt_after_walked=None,
-                 check_type="CHECK", exit_type="48h"):
+                 check_type="CHECK", exit_type="tpsl"):
     """Download the month's candles from Twelve Data and walk
     its cycle over them. progress(frac, text) is called as work
     advances. Returns a result dict. Hardening (2026-11-28):
@@ -649,7 +649,11 @@ def build_memory(month, year, state=None, progress=None,
     check_type = str(check_type or "CHECK").upper()
     if check_type not in ("CHECK", "PRECHECK"):
         check_type = "CHECK"
-    exit_type = str(exit_type or "48h").lower()
+    # FIX Dec 2 (P1): the 48h exit was removed 2026-11-30 (user
+    # order) — trades run to TP/SL only. The builder default
+    # follows: "tpsl". An explicit "48h" is still honoured below
+    # for old callers that pass it on purpose.
+    exit_type = str(exit_type or "tpsl").lower()
     exit_type = "48h" if "48" in exit_type else "tpsl"
     def report(frac, text):
         if progress is not None:

@@ -368,6 +368,7 @@ def _twelve_frame(pool, sym, tf, end_ts, errors):
                                         bars, end_ts,
                                         step_minutes=step_minutes)
     frame = None
+    wire_note = ""
     if values:
         raw = pd.DataFrame(values)
         # FIX Dec 1 (Twelve +11h stamp shift): Twelve wire stamps
@@ -380,8 +381,32 @@ def _twelve_frame(pool, sym, tf, end_ts, errors):
             frame = frame.loc[:end_ts]
             if frame.empty:
                 frame = None
+            else:
+                # FIX Dec 2 (8:35 PM stale bars): record how stale
+                # the fetched window is under the +11h reading, so
+                # the next stale load is diagnosable from the screen
+                # instead of needing code archaeology. Judged
+                # against end_ts (the requested window end): a
+                # fresh window ends within ~1 h of it. Diagnostic
+                # only -- the frame itself is unchanged.
+                _short_h = (pd.Timestamp(end_ts)
+                            - frame.index.max()
+                            ).total_seconds() / 3600.0
+                if _short_h > 1.0:
+                    _wire_max = (frame.index.max()
+                                 + pd.Timedelta(
+                                     hours=_TWELVE_SHIFT_H))
+                    wire_note = (
+                        f"Twelve window ends "
+                        f"{_wire_max.strftime('%Y-%m-%d %H:%M')} wire "
+                        f"({frame.index.max().strftime('%Y-%m-%d %H:%M')} true) "
+                        f"— {_short_h:.1f}h short of window end "
+                        f"{pd.Timestamp(end_ts).strftime('%Y-%m-%d %H:%M')}; "
+                        f"end_date sent in Twelve stamp space (+11h)")
     if frame is None and note and len(errors) < 8:
         errors.append(f"{sym} {tf}: {note}")
+    if wire_note and len(errors) < 8:
+        errors.append(f"{sym} {tf}: {wire_note}")
     if frame is not None and tf in ("M15", "M5"):
         frame = frame.assign(Datetime=frame.index)
         frame.attrs["data_basis"] = "twelve"
@@ -1347,7 +1372,9 @@ def _eval_side_frames(mod, month, h1, m15_frames, m5_frames,
                 f"missing for all {len(symbols)} symbols: "
                 f"{last_stale}. The loaded data is stale — the "
                 f"fetch returned old bars, not current ones. "
-                f"Retrying automatically."),
+                f"Retrying automatically."
+                + (f" First load note: {errors[0]}"
+                   if errors else "")),
             "basis": basis, "reason": "stale_bars",
             **({"early": True, "early_label": early_label}
                if early and early_label else {})}

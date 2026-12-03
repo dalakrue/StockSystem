@@ -14157,12 +14157,19 @@ def _compute_precheck_possible(month, state):
                         _sb_log += f" \u00b7 nearly met {_pct_r:.0f}%"
                     elif _sb_r.get("near_text"):
                         _sb_log += f" \u00b7 {str(_sb_r['near_text'])}"
-            _record_pc(
-                int(month), _MS_PC[int(month)], _chk_mmt,
-                result.get("status"),
-                symbol=result.get("symbol"),
-                direction=result.get("direction"),
-                second_best=_sb_log)
+            # FIX Dec 2 (8:35 PM day-log mis-read): a 'no_data'
+            # precheck (frames could not load) must NOT be
+            # recorded -- record_precheck maps any non-pick status
+            # to "No entry", so recording it would log a failed
+            # load as a clean no-signal day. Only pick/none rows
+            # are real evaluations.
+            if result.get("status") in ("pick", "none"):
+                _record_pc(
+                    int(month), _MS_PC[int(month)], _chk_mmt,
+                    result.get("status"),
+                    symbol=result.get("symbol"),
+                    direction=result.get("direction"),
+                    second_best=_sb_log)
             # History save-back (user order 2026-11-27): the
             # precheck day log persists to GitHub like the
             # walk ledgers, so today's precheck signals

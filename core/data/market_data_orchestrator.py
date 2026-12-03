@@ -589,10 +589,31 @@ class MarketDataOrchestrator:
             return True
 
         base = _to_ohlc(cached_tf)
+        # LOAD FIX Dec 3 (10-30 min load): the warm H1/M15 path loaded the
+        # full 5000-row M5 store and re-derived the timeframe on EVERY
+        # symbol of EVERY pass, even when only 1-2 bars were missing from
+        # the tail. Bound the M5 load to the actual tail gap (gap bars x 12
+        # M5 bars + margin), floor 600 rows (50 H1 bars) so mid-window gaps
+        # still fill, cap 5000 (unchanged behaviour for a very stale cache).
+        # repository.load returns the NEWEST rows, so a bounded limit still
+        # covers the tail that _satisfies checks.
+        _tf_minutes = {"M15": 15, "H1": 60}.get(str(timeframe).upper(), 60)
+        _gap_bars = 0
+        try:
+            if base is not None and not base.empty:
+                _newest = base.index.max()
+                _exp = pd.Timestamp(expected)
+                if _exp.tzinfo is not None:
+                    _exp = _exp.tz_localize(None)
+                if pd.notna(_newest) and pd.notna(_exp):
+                    _gap_bars = max(0, int((_exp - _newest).total_seconds() // (_tf_minutes * 60)))
+        except Exception:
+            _gap_bars = 0
+        m5_limit = int(min(5000, max(600, (_gap_bars + 4) * 12)))
         for attempt in range(2):
             try:
                 m5 = self.repository.load(
-                    symbol, "M5", limit=5000, completed_only=True)
+                    symbol, "M5", limit=m5_limit, completed_only=True)
             except Exception:
                 m5 = None
             merged = None
@@ -1119,36 +1140,66 @@ class MarketDataOrchestrator:
                 metadata={"provider_key_alias":lease.alias,"actual_key_name":lease.alias,"request_sent":False,"cache_used":True}
                 break
         if raw is None:
-            lease=pool.reserve_alias(assigned_alias,symbol=symbol,timeframe=timeframe) if assigned_alias in {"TWELVE_KEY_1","TWELVE_KEY_2"} else pool.reserve_key(symbol=symbol,timeframe=timeframe)
-            if lease is None and assigned_alias in {"TWELVE_KEY_1","TWELVE_KEY_2"}:
-                # Parallel-load fix (user order 2026-11-26): a selector's
-                # assigned key carries only its own per-minute budget
-                # (8 credits). A 10-symbol selector run through the
-                # parallel scheduler exhausted that one key and failed
-                # the overflow symbols QUOTA_COOLDOWN on the first pass
-                # while the other configured keys sat idle. When the
-                # assigned key is configured but out of credits/cooling,
-                # lease from the shared pool (round-robin over every
-                # configured key, each key's own limit still enforced
-                # by the pool) before declaring the symbol blocked.
-                _snap_pre = pool.status_snapshot()
-                if _snap_pre.get(assigned_alias, {}).get("configured"):
-                    lease = pool.reserve_key(symbol=symbol, timeframe=timeframe)
+            # LOAD FIX Dec 3 (10-30 min load): a 401-invalid key (Keys 1 and 7)
+            # used to fail the symbol outright. The run-scoped circuit breaker
+            # then disabled TWELVE_DATA_KEY_POOL for the rest of the run and the
+            # persistent provider-wide AUTH_FAILED circuit poisoned every other
+            # symbol, so each selector paid 3 full scheduler passes (assigned
+            # key, recovery key, pool) instead of 1. Retry in place with the
+            # next healthy pool key (max 3 leases); the dead key is retired by
+            # mark_401 and never leased again this session. Try 0 keeps the
+            # selector-owned assignment; retries always use the shared pool
+            # (reserve_key skips invalid keys; reserve_alias does not).
+            lease = None
+            last_401_message = ""
+            for _key_try in range(3):
+                if _key_try == 0 and assigned_alias in {"TWELVE_KEY_1", "TWELVE_KEY_2"}:
+                    candidate = pool.reserve_alias(assigned_alias, symbol=symbol, timeframe=timeframe)
+                else:
+                    candidate = pool.reserve_key(symbol=symbol, timeframe=timeframe)
+                if candidate is None and _key_try == 0 and assigned_alias in {"TWELVE_KEY_1", "TWELVE_KEY_2"}:
+                    # Parallel-load fix (user order 2026-11-26): a selector's
+                    # assigned key carries only its own per-minute budget
+                    # (8 credits). A 10-symbol selector run through the
+                    # parallel scheduler exhausted that one key and failed
+                    # the overflow symbols QUOTA_COOLDOWN on the first pass
+                    # while the other configured keys sat idle. When the
+                    # assigned key is configured but out of credits/cooling,
+                    # lease from the shared pool (round-robin over every
+                    # configured key, each key's own limit still enforced
+                    # by the pool) before declaring the symbol blocked.
+                    _snap_pre = pool.status_snapshot()
+                    if _snap_pre.get(assigned_alias, {}).get("configured"):
+                        candidate = pool.reserve_key(symbol=symbol, timeframe=timeframe)
+                if candidate is None:
+                    break
+                lease = candidate
+                metadata = {"provider_key_alias": lease.alias, "actual_key_name": lease.alias, "masked_key": lease.masked_key,
+                            "remaining_before": lease.remaining_before, "remaining_after": lease.remaining_after,
+                            "selector_owned": bool(assigned_alias),
+                            "assigned_key_overflow": bool(assigned_alias in {"TWELVE_KEY_1", "TWELVE_KEY_2"} and lease.alias != assigned_alias),
+                            "request_sent": True}
+                raw = fetch_twelve(provider_symbol, lease.api_key, interval=interval, bars=source_rows)
+                _try_ok = bool(isinstance(raw, tuple) and len(raw) >= 2 and raw[1])
+                _try_msg = str(raw[2] if isinstance(raw, tuple) and len(raw) >= 3 else "")
+                _try_upper = _try_msg.upper()
+                if _try_ok or ("401" not in _try_upper and "INVALID API KEY" not in _try_upper and "UNAUTHORIZED" not in _try_upper):
+                    break
+                pool.mark_401(lease.alias, reason=_try_msg or "HTTP_401_INVALID_KEY")
+                last_401_message = _try_msg or "HTTP 401"
+                raw = None
+                lease = None
             if lease is None:
-                snapshot=pool.status_snapshot()
-                if assigned_alias in {"TWELVE_KEY_1","TWELVE_KEY_2"}:
-                    if snapshot.get(assigned_alias,{}).get("configured"):
+                if last_401_message:
+                    raise ProviderPermanentError(f"TWELVE_DATA_KEY_POOL_INVALID_KEY_401: {last_401_message}")
+                snapshot = pool.status_snapshot()
+                if assigned_alias in {"TWELVE_KEY_1", "TWELVE_KEY_2"}:
+                    if snapshot.get(assigned_alias, {}).get("configured"):
                         raise ProviderRateLimited(f"{assigned_alias}_QUOTA_COOLDOWN")
                     raise ProviderPermanentError(f"{assigned_alias}_NOT_CONFIGURED")
                 if any(info.get("configured") for info in snapshot.values()):
                     raise ProviderRateLimited("ALL_TWELVE_KEYS_LIMITED")
                 raise ProviderPermanentError("TWELVE_DATA_KEY_POOL_NOT_CONFIGURED")
-            metadata={"provider_key_alias":lease.alias,"actual_key_name":lease.alias,"masked_key":lease.masked_key,
-                      "remaining_before":lease.remaining_before,"remaining_after":lease.remaining_after,
-                      "selector_owned":bool(assigned_alias),
-                      "assigned_key_overflow":bool(assigned_alias in {"TWELVE_KEY_1","TWELVE_KEY_2"} and lease.alias != assigned_alias),
-                      "request_sent":True}
-            raw=fetch_twelve(provider_symbol,lease.api_key,interval=interval,bars=source_rows)
         ok = bool(isinstance(raw, tuple) and len(raw) >= 2 and raw[1])
         message = str(raw[2] if isinstance(raw, tuple) and len(raw) >= 3 else "")
         upper = message.upper()

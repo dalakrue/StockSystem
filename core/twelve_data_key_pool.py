@@ -391,6 +391,24 @@ class TwelveDataKeyPool:
             state["invalid_key"] = True
             state["connected"] = False
             state["failure_reason"] = "INVALID_KEY_401"
+        # LOAD FIX Dec 3 (10-30 min load): a 401 is key-specific, not
+        # provider-wide, but SymbolLevelProviderRegistry opens a persistent
+        # provider-wide AUTH_FAILED circuit on the first 401, which then
+        # makes every later symbol skip Twelve entirely (RUN_CIRCUIT_OPEN)
+        # until an explicit reload clears it. Retiring the key must also
+        # clear that circuit -- the other keys are healthy. Best effort;
+        # a failure here must never break the fetch itself.
+        try:
+            from core.data.symbol_level_provider_registry_20260708 import (
+                SymbolLevelProviderRegistry,
+            )
+            from core.data.deployment_migrations_20260705 import DEFAULT_DB_PATH
+
+            SymbolLevelProviderRegistry(DEFAULT_DB_PATH).reset_circuit(
+                provider="TWELVE_DATA_KEY_POOL"
+            )
+        except Exception:
+            pass
 
 
 def test_twelve_data_key(state: MutableMapping[str, Any] | Mapping[str, Any] | None = None, *, alias: str = "TWELVE_KEY_1") -> dict[str, Any]:

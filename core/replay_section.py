@@ -66,6 +66,19 @@ instead of a misleading missing-bars error. After the check
 time has passed, a calculated signal also carries its NET:
 settled net when TP/SL was hit, else floating net at the
 latest price (both net of the 2.5-pip cost).
+
+DECEMBER MIGRATION (2026-12-04, user order): December's
+registry cycle is cycle94u (s191_c10 score design, fitted
+tables, fixed TP 90 / SL 30) — this section resolves it
+through MONTH_SYSTEMS like every other month, so the
+migration is structural: the stateless form evaluation runs
+the score design, the runner-up is the second-highest score
+(not the old band near-miss, which is meaningless for a
+score design), the compare-to-past matches the ledger's
+floored-hour check stamps, the check-time labels name the
+true check hour (17:30 MMT = 11:00 UTC), and the picker
+offers all three December check times plus an "ALL 3 check
+times" option that runs CHECK + PRECHECK for the whole day.
 """
 from __future__ import annotations
 
@@ -103,9 +116,23 @@ def _check_hours(mod, system: str):
 
 def slots_for_date(d: _dt.date):
     """[(slot_ts_utc, label)] for one date; [] on weekends /
-    months without check hours. The label carries the user's
-    MMT check label (slot stamp + 6h, the feed's convention)
-    and the UTC stamp."""
+    months without check hours. The label names the check by
+    its MMT time and its UTC check hour (the floored hour the
+    cycle form evaluates — 17:30 MMT = 11:00 UTC, 19:30 =
+    13:00, 20:30 = 14:00; label fix 2026-12-04: the old label
+    printed the :30 slot stamp as the UTC time, 30 minutes
+    late). The slot stamp itself stays at H:30 — sig / entry
+    derivations and the evaluation floor depend on it.
+
+    December (cycle94u, install 2026-12-04): the cycle's own
+    live design has ONE check (17:30 MMT), but this
+    calculator offers all three December check times (user
+    order 2026-12-04) — the same fitted score design applied
+    to each slot's state, exactly what the section is for.
+    Score-design modules (they expose slot_scores) with a
+    single live check hour therefore get the December check
+    triple (11, 13, 14) here; the live panels keep the
+    module's own hours."""
     if d.weekday() >= 5:
         return []
     try:
@@ -113,11 +140,15 @@ def slots_for_date(d: _dt.date):
     except Exception:
         return []
     hours = _check_hours(mod, _system)
+    if len(hours) < 3 and hasattr(mod, "slot_scores"):
+        hours = (11, 13, 14)
     out = []
     for h in hours:
         ts = pd.Timestamp(_dt.datetime(d.year, d.month, d.day, h, 30))
-        label = (f"{(ts + pd.Timedelta(hours=6)):%H:%M} MMT check "
-                 f"· {ts:%H:%M} UTC")
+        floored = ts.floor("h")
+        mmt = floored + pd.Timedelta(hours=6, minutes=30)
+        label = (f"{mmt:%H:%M} MMT check "
+                 f"· {floored:%H:%M} UTC")
         out.append((ts, label))
     return out
 
@@ -206,9 +237,13 @@ def _not_yet_message(slot) -> str:
     opened yet (Dec 1): never a misleading missing-bars
     DATA ERROR for a future slot."""
     try:
-        mmt = (pd.Timestamp(slot) + pd.Timedelta(
+        # Label fix 2026-12-04: the check is named by its
+        # floored hour (the :30 stamp + 6:30 named a time 30
+        # minutes after the check). MMT = floored UTC + 6:30.
+        base = pd.Timestamp(slot).floor("h")
+        mmt = (base + pd.Timedelta(
             hours=6, minutes=30)).strftime("%H:%M")
-        opens = (pd.Timestamp(slot) - pd.Timedelta(
+        opens = (base - pd.Timedelta(
             minutes=EARLY_CALC_MINUTES) + pd.Timedelta(
             hours=6, minutes=30)).strftime("%H:%M")
     except Exception:
@@ -757,6 +792,48 @@ def _admissible_second_best(mod, frames, bars, slot, dealt_keys):
     return None
 
 
+def _score_runner_up(mod, bars, slot, dealt_keys):
+    """Runner-up for a SCORE-design module (cycle94u,
+    migrated 2026-12-04): the highest-scored candidate that
+    was not dealt, from the module's own slot_scores on the
+    same bars — the honest second place for a design whose
+    ranking is a blended score, not a band. The band
+    near-miss (_near_miss) is meaningless for such a design
+    and is never shown for it. Returns a second-best view
+    dict (TP/SL at the cycle's FIXED_SL, TP = 3 x SL) or
+    None when no undealt candidate exists. Never raises."""
+    try:
+        import numpy as _np
+        T = int(pd.Timestamp(slot).timestamp())
+        T -= T % 3600  # the form floors the slot to the hour
+        cands = mod.slot_scores(bars, T, locked=())
+        if not cands:
+            return None
+        cands = sorted(cands, key=lambda c: -float(c["score"]))
+        for c in cands:
+            direction = "BUY" if c["side"] > 0 else "SELL"
+            if (c["sym"], direction) in (dealt_keys or set()):
+                continue
+            entry = float(c["entry_px"])
+            tp, sl, tp_pips, sl_pips = _tp_sl_px(
+                c["sym"], direction, entry, mod)
+            score = float(c["score"])
+            return {"symbol": c["sym"], "direction": direction,
+                    "entry_px": entry, "book": "SCORE",
+                    "sMC": score, "score": score,
+                    "pos_adj": float(c.get("pos", 0.0) or 0.0),
+                    "tp_pips": tp_pips, "sl_pips": sl_pips,
+                    "tp_px": tp, "sl_px": sl,
+                    "status": "second-highest score in this "
+                              "read; not dealt (runner-up)",
+                    "tp_sl_line": (
+                        f"TP {tp:.5f} ({tp_pips:.0f} pips) "
+                        f"· SL {sl:.5f} ({sl_pips:.0f} pips)")}
+    except Exception:
+        return None
+    return None
+
+
 def _finish_side(mod, month, frames, bars, slot, dealt):
     """Picks + second-best + near-miss for one side, from a
     stateless evaluation already run on that side's frames.
@@ -766,8 +843,10 @@ def _finish_side(mod, month, frames, bars, slot, dealt):
     dealt_keys = {(p["symbol"], p["direction"]) for p in picks}
     second = _admissible_second_best(mod, frames, bars, slot,
                                      dealt_keys)
+    if second is None and hasattr(mod, "slot_scores"):
+        second = _score_runner_up(mod, bars, slot, dealt_keys)
     near = None
-    if second is None:
+    if second is None and not hasattr(mod, "slot_scores"):
         nm = _near_miss(mod, bars, slot, dealt_keys)
         if nm is not None:
             near = _near_miss_view(nm, mod)
@@ -1550,9 +1629,22 @@ def _past_from_lists(delivered, processed, slot):
     delivered / processed lists, or None when the ledger
     holds no record for the slot."""
     slot = pd.Timestamp(slot)
+    if slot.tzinfo is not None:
+        slot = slot.tz_convert("UTC").tz_localize(None)
+
+    def _naive(x):
+        # Ledger stamps may be tz-aware (cycle94u's form
+        # records UTC-aware checks) while this section's
+        # slots are naive UTC — normalize before comparing,
+        # or an aware stamp never equals a naive one.
+        t = pd.Timestamp(x)
+        if t.tzinfo is not None:
+            t = t.tz_convert("UTC").tz_localize(None)
+        return t
+
     for r in delivered or []:
         try:
-            if pd.Timestamp(r["check"]) == slot:
+            if _naive(r["check"]) == slot:
                 return {"kind": "pick",
                         "symbol": r["symbol"],
                         "direction": r["direction"],
@@ -1563,7 +1655,34 @@ def _past_from_lists(delivered, processed, slot):
             continue
     for p in processed or []:
         try:
-            if pd.Timestamp(p) == slot:
+            if _naive(p) == slot:
+                return {"kind": "no_signal"}
+        except Exception:
+            continue
+    # Floor-hour fallback (December fix 2026-12-04): forms
+    # that floor the check to the hour (cycle94u) record their
+    # checks at H:00 while this section's slot stamps are
+    # H:30 — the exact pass above can never match them, so
+    # December's recorded past always read "no recorded
+    # result". A record in the same floored hour is the same
+    # slot (a system delivers at most one check per hour);
+    # exact matches above always win, so other months are
+    # unaffected.
+    slot_h = slot.floor("h")
+    for r in delivered or []:
+        try:
+            if _naive(r["check"]).floor("h") == slot_h:
+                return {"kind": "pick",
+                        "symbol": r["symbol"],
+                        "direction": r["direction"],
+                        "entry_px": float(r["entry_px"]),
+                        "tp_pips": r.get("tp_pips"),
+                        "sl_pips": r.get("sl_pips")}
+        except Exception:
+            continue
+    for p in processed or []:
+        try:
+            if _naive(p).floor("h") == slot_h:
                 return {"kind": "no_signal"}
         except Exception:
             continue
@@ -1868,12 +1987,24 @@ def render_replay_section(st):
                    "(weekend, or no system for that month).")
         return
     labels = [lbl for _ts, lbl in slots]
+    # ALL check times (user order 2026-12-04): one extra
+    # option that calculates CHECK and PRECHECK for EVERY
+    # check time of the picked day (six results for a
+    # three-check day) instead of a single specific slot.
+    all_label = (f"ALL {len(slots)} check times"
+                 if len(slots) >= 2 else None)
+    options = labels + ([all_label] if all_label else [])
     # Dec 1: default to the next upcoming check time today
     # (not always the first slot of the day).
-    choice = st.selectbox("Check time", labels,
+    choice = st.selectbox("Check time", options,
                           index=_next_slot_index(slots),
                           key="replay_slot")
-    slot = dict((lbl, ts) for ts, lbl in slots)[choice]
+    all_mode = all_label is not None and choice == all_label
+    slot = dict((lbl, ts) for ts, lbl in slots).get(choice)
+    if all_mode:
+        st.caption("ALL mode: Calculate runs CHECK and "
+                   "PRECHECK for every check time of this "
+                   "day, one after another.")
     # Side to calculate (user order 2026-11-30): CHECK,
     # PRECHECK, or BOTH. Default CHECK. Only the chosen
     # side(s) are calculated on Calculate; the choice lives
@@ -1891,7 +2022,43 @@ def render_replay_section(st):
             _TWELVE_CACHE.clear()
         except Exception:
             pass
-        with st.spinner("Calculating — loading this slot's "
+        if all_mode:
+            # ALL check times (user order 2026-12-04): BOTH
+            # sides for every slot of the day. Not published
+            # to the shared signal bus — this is a calculator
+            # view over the whole day, not one live signal.
+            with st.spinner("Calculating — loading candles "
+                            "from Twelve Data and running "
+                            "CHECK + PRECHECK for every check "
+                            "time of this day…"):
+                all_res = []
+                for _ts, _lbl in slots:
+                    try:
+                        _r = replay_slot(
+                            d, _ts, state=st.session_state,
+                            mode="BOTH")
+                    except Exception as exc:
+                        _err = {"status": "DATA ERROR",
+                                "missing": (
+                                    f"calculation failed: "
+                                    f"{type(exc).__name__}: "
+                                    f"{exc}"),
+                                "picks": [],
+                                "second_best": None,
+                                "near_miss": None,
+                                "basis": ""}
+                        _r = {"date": str(d),
+                              "slot": str(_ts), "mode": "BOTH",
+                              "check": dict(_err),
+                              "precheck": dict(_err),
+                              "past": {"kind": "none"},
+                              "compare": ""}
+                    _r["slot_label"] = _lbl
+                    all_res.append(_r)
+                st.session_state["replay_result_all"] = {
+                    "date": str(d), "results": all_res}
+        else:
+          with st.spinner("Calculating — loading this slot's "
                         "candles from Twelve Data and running "
                         "the raw calculation…"):
             try:
@@ -1926,6 +2093,47 @@ def render_replay_section(st):
                                  "missing": "not run",
                                  "picks": [], "second_best": None,
                                  "near_miss": None, "basis": ""}}
+    if all_mode:
+        # ALL check times render (user order 2026-12-04):
+        # every slot of the day, CHECK then PRECHECK, each
+        # with its recorded-past compare.
+        all_res = st.session_state.get("replay_result_all")
+        if not all_res or all_res.get("date") != str(d):
+            return
+        for _r in all_res.get("results") or []:
+            _slot_ts = None
+            try:
+                _slot_ts = pd.Timestamp(_r.get("slot"))
+            except Exception:
+                pass
+            st.markdown(
+                f"### {_r.get('slot_label', _r.get('slot', ''))}")
+            _render_side(st, "CHECK", _r["check"],
+                         big_entry=True, slot=_slot_ts,
+                         kind="check")
+            _render_side(st, "PRECHECK (check − 15 min)",
+                         _r["precheck"], slot=_slot_ts,
+                         kind="precheck")
+            _past = _r.get("past") or {"kind": "none"}
+            if _past["kind"] == "pick":
+                st.markdown(
+                    f"Recorded at the time: **{_past['symbol']} "
+                    f"{_past['direction']} @ "
+                    f"{_past['entry_px']:.5f}**")
+            elif _past["kind"] == "no_signal":
+                st.markdown(
+                    "Recorded at the time: **NO SIGNAL**")
+            else:
+                st.markdown("Recorded at the time: — (no "
+                            "recorded result for this slot)")
+            if _r.get("compare"):
+                st.markdown(_r["compare"])
+            if _r.get("compare_precheck"):
+                st.markdown(
+                    f"PRECHECK: {_r['compare_precheck']}")
+            st.markdown("---")
+        return
+
     res = st.session_state.get("replay_result")
     if not res or res.get("slot") != str(slot) \
             or res.get("date") != str(d):

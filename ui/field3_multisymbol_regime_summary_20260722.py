@@ -2851,6 +2851,7 @@ def _render_cycle12_check_banner(st, candle_age_txt=None):
             "cycle92l": "October \u00b7 Cycle 92L (OSTACK-N5-F10)",
             "cycle93aj": "November \u00b7 Cycle 93AJ (NovStack-DFC-PARB-3TF-F30)",
             "cycle94t": "December \u00b7 Cycle 94T (DSTACK-BMR0-NFC-DENS0-MNF35.00-3TF-F30)",
+            "cycle94u": "December \u00b7 Cycle 94U (s191_c10 precheck score system, TP90/SL30)",
         }.get(active_system(), active_system())
 
         def _mmt(ts):
@@ -11940,10 +11941,10 @@ _COMBINED_CFG = {
     12: {
         "sysid": "cycle94combined",
         "month_name": "December",
-        "best_id": "cycle94t",
-        "best_label": "Cycle 94T (DSTACK-BMR0-NFC-DENS0-MNF35.00-3TF-F30, RR 1:3, EXT10)",
-        "hours_mod": "core.cycle94t_best",
-        "hours_attr": "CYCLE94T_CHECK_HOURS",
+        "best_id": "cycle94u",
+        "best_label": "Cycle 94U (s191_c10 precheck score system, TP90/SL30, RR 1:3, Twelve-Only programme series 3)",
+        "hours_mod": "core.cycle94u_best",
+        "hours_attr": "CYCLE94U_CHECK_HOURS",
         "state_key": "combined_dec_signals_latest_v1",
         "age_key": "combined_dec_candle_age_txt",
         "diag_key": "combined_dec_signals_diag_v1",
@@ -14572,7 +14573,7 @@ _MONTH_PANEL_ORDER = [
     ("September", "cycle91combined", "91z", "C91Z"),
     ("October", "cycle92combined", "92l", "C92L"),
     ("November", "cycle93pcombined", "93aj", "C93AJ"),
-    ("December", "cycle94combined", "94t", "C94T"),
+    ("December", "cycle94combined", "94u", "C94U"),
 ]
 
 _SIGNAL_PANELS = {
@@ -14623,7 +14624,7 @@ _SIGNAL_PANELS = {
                 "download": render_dec_combined_download_buttons,
                 "state_key": _COMBINED_CFG[12]["state_key"], "age_key": _COMBINED_CFG[12]["age_key"],
                 "diag_key": _COMBINED_CFG[12]["diag_key"], "fail_key": _COMBINED_CFG[12]["fail_key"],
-                "label": "Cycle 94R (DSTACK-BMR0-NFC-DENS0-MNF27.5-F40, RR 1:3, EXT7 A3) \u2014 December system (Best only)"},
+                "label": "Cycle 94U (s191_c10 precheck score system, TP90/SL30, RR 1:3) \u2014 December system (Best only)"},
     "cycle93pcombined": {"render": _render_nov_combined_signals_table,
                 "download": render_nov_combined_download_buttons,
                 "state_key": _COMBINED_CFG[11]["state_key"], "age_key": _COMBINED_CFG[11]["age_key"],
@@ -14654,7 +14655,7 @@ def render_multisymbol_regime_summary(
     panels evaluate the month's CURRENT registry best cycle
     (EXT35+EXT6+EXT7 set: Jan 60K, Feb 85S, Mar 86O, Apr 87P, May 88T,
     Jun 89X, Jul 78M, Aug 67W, Sep 91Z, Oct 92L, Nov 93AJ,
-    Dec 94T) through core.signal_mode (2026-11-16 migration;
+    Dec 94U) through core.signal_mode (2026-11-16 migration;
     February and July were legacy in-app renderers before it).
     Each system runs its winner equations at its
     own check hours with exactly 1 entry per check. Each entry window's

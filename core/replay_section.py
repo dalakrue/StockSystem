@@ -2020,7 +2020,7 @@ def _compare(check: dict, past: dict) -> str:
             return (f"MATCH — the Twelve Data calculation "
                     f"reproduces the recorded pick {recorded} "
                     f"(entry may differ by a few pips: Twelve "
-                    f"vs Dukascopy prices).")
+                    f"vs the recorded prices).")
         return (f"DIFFERENT — recorded {recorded}; the Twelve "
                 f"Data calculation gives {calc['symbol']} "
                 f"{calc['direction']} @ {calc['entry_px']:.5f}.")

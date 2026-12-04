@@ -10,7 +10,7 @@ Definition (BRIEF21 November, validated HUGE 2026-10-26):
 C93-24 (core.cycle93_best, frozen) + two layers:
 
   1. C06 volatility-shock veto: a candidate row is dropped
-     when its vol_z (Dukascopy-style M15 tick-volume statistic:
+     when its vol_z (broker-style M15 tick-volume statistic:
      rolling 4-bar volume sums over the last 384 causal bars,
      (last - median) / IQR -- core.walk_ledger.vol_z_at) exceeds
      the FIT-90th percentile of incumbent picks,

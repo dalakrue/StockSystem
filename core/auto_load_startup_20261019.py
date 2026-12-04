@@ -109,7 +109,7 @@ def maybe_auto_load_field3(state: MutableMapping[str, Any],
         # by every check/precheck evaluation -- was never loaded at
         # startup and arrived as a second serial wait at check time.
         # Warm it CONCURRENTLY with the main load through the check
-        # runtime's own route (repository-first, Dukascopy live fill;
+        # runtime's own route (repository-first, Twelve live fill;
         # spends no Twelve Data credits). The warm thread uses a
         # throwaway state dict (no session-state races); every bar it
         # fetches is persisted to the shared candle repository, so

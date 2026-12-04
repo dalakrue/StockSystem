@@ -2120,7 +2120,7 @@ def _cell(si, hour, side, tercile, mult):
 # cycle's own unblocked Twelve Data walk: the settled
 # CHECK picks of Jan 2021-2023 after the DatetimeIndex
 # fallback fix (185 picks, 75 wins, net +822.5; Twelve
-# Data OHLC only, no Dukascopy, no API). Key:
+# Data OHLC only, no other feed, no API). Key:
 # "symidx|hour|side|tercile|mult". LEARNED_WIN = the
 # cell's settled win rate; LEARNED_EXP = its settled
 # mean net (pips, 2.5 cost). The 9 cells with

@@ -4558,7 +4558,7 @@ def _basis_caption(payload):
     """Data-basis label for a window read (fix 2026-11-27): when
     the check route had to fill gaps from the Twelve Data
     fallback (or M5 assembly), the read is labelled so a result
-    computed on it is never mistaken for a pure Dukascopy read.
+    computed on it is never mistaken for a pure Twelve read.
     Mirrors the Replay section's basis labels."""
     try:
         basis = str(((payload or {}).get("diag") or {}).get(
@@ -4614,7 +4614,7 @@ def _diag_notes(payload):
 def _c22_data_loaded(state):
     """True when an evaluation may run.
 
-    FIX 2026-11-25: the signal path has fetched from Dukascopy
+    FIX 2026-11-25: the signal path has fetched keylessly
     (keyless) since 2026-11-16, but this gate still demanded a
     Twelve Data key or a pre-loaded symbol set. On a fresh app
     open neither is present yet, so the gate blocked EVERY

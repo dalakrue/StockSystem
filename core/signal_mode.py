@@ -47,7 +47,7 @@ cycle93n (cycle93b + Plan B-4 partner C16; second becomes
 cycle93b, replacing cycle93), October second cycle92e
 (Round-4 E07 standalone), August second cycle67p (Plan-B
 P07 standalone). February and April are HELD BY USER ORDER:
-their NEW8 layers use the Dukascopy dollar index, which the
+their NEW8 layers use the dollar index feed, which the
 user will fix himself -- February stays cycle85 best-only
 and April stays cycle87b/cycle87 exactly as shipped.
 

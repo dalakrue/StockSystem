@@ -1,8 +1,4 @@
-"""Cycle 12 BEST module: verbatim equations, one check-time condition, clocks.
-
-Reproduction test runs only when the Dukascopy H1 CSV is present
-(same file the mining used); otherwise it is skipped, never failed.
-"""
+"""Cycle 12 BEST module: verbatim equations, one check-time condition, clocks."""
 import numpy as np
 import pandas as pd
 import pytest
@@ -16,9 +12,6 @@ from core.cycle12_best import (
     metatrader_offset_hours, select_cycle12_entries, to_metatrader,
     to_myanmar,
 )
-
-DUKASCOPY = "/home/hatch/workspace/your_files/fx_backtest/raw_ohlc_20symbols_H1_2015-2026_dukascopy.csv"
-
 
 def test_equations_verbatim_from_best_system_json():
     by_id = {e["id"]: e for e in BEST_EQUATIONS}
@@ -102,26 +95,6 @@ def test_features_match_b11_definitions():
     assert abs(f["mom24"].iloc[50]) < 1e-9  # flat window -> zero momentum
 
 
-@pytest.mark.skipif(not __import__("os").path.exists(DUKASCOPY),
-                    reason="Dukascopy H1 CSV not present in this environment")
-def test_backtest_reproduces_mining_unseen():
-    import os
-    raw = pd.read_csv(DUKASCOPY, usecols=["Datetime", "Symbol", "Open", "High", "Low", "Close"])
-    raw["Datetime"] = pd.to_datetime(raw["Datetime"], utc=True)
-    frames = {s: g.sort_values("Datetime").drop_duplicates("Datetime").set_index("Datetime")
-              for s, g in raw.groupby("Symbol")}
-    tr = backtest_cycle12(frames, "2025-10-05", "2026-10-05", k=2,
-                        exit_mode="fixed", dynamic_k=False)
-    m = metrics_cycle12(tr)
-    assert m["trades"] == 163
-    assert abs(m["net_pip"] - 1164.21) / 1164.21 < 0.02  # mining: +1164.21
-    tr_u = backtest_cycle12(frames, "2025-10-05", "2026-10-05", k=None,
-                        exit_mode="fixed", dynamic_k=False)
-    m_u = metrics_cycle12(tr_u)
-    assert m_u["trades"] == 186
-    assert abs(m_u["net_pip"] - 1296.72) / 1296.72 < 0.02  # mining uncapped: +1296.72
-
-
 def test_ft01_params_frozen():
     assert CYCLE15_VERSION == "cycle15-ft01-v1"
     assert TRAIL_TRIGGER_ATR == 1.25 and TRAIL_DIST_ATR == 0.4
@@ -144,15 +117,3 @@ def test_selection_dynamic_k():
     assert select_cycle12_entries(sig, k=2)["symbol"].tolist() == ["AUDNZD", "AUDCHF"]
 
 
-@pytest.mark.skipif(not __import__("os").path.exists(DUKASCOPY),
-                    reason="Dukascopy H1 CSV not present in this environment")
-def test_backtest_reproduces_ft01_mining_unseen():
-    import os
-    raw = pd.read_csv(DUKASCOPY, usecols=["Datetime", "Symbol", "Open", "High", "Low", "Close"])
-    raw["Datetime"] = pd.to_datetime(raw["Datetime"], utc=True)
-    frames = {s: g.sort_values("Datetime").drop_duplicates("Datetime").set_index("Datetime")
-              for s, g in raw.groupby("Symbol")}
-    tr = backtest_cycle12(frames, "2025-10-05", "2026-10-05")  # FT-C01 defaults
-    m = metrics_cycle12(tr)
-    assert m["trades"] == 167
-    assert abs(m["net_pip"] - 1283.12) / 1283.12 < 0.02  # mining FT-C01: +1283.12

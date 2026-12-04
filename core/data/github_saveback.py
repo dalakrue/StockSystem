@@ -332,7 +332,7 @@ def _push_thread(repo_rel, raw, token):
 
 
 def saveback_walk_ledgers(root=None, token=None):
-    """RETIRED (user order 2026-11-30): the old Dukascopy live
+    """RETIRED (user order 2026-11-30): the old live
     ledgers (data/walk_ledgers_new8/) are DELETED from the repo
     and Twelve Data memory (data/twelve_memory/) is the live
     ledger now. This function is kept as a no-op so the

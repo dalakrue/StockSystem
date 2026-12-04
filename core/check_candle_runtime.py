@@ -22,7 +22,7 @@ SUCCESS_SECONDS = 60.0
 FETCH_BUDGET_SECONDS = 20.0
 # Twelve Data is the CORE data route (user order 2026-11-29,
 # made ONLY on 2026-11-30): Twelve Data ONLY for check /
-# precheck; no Dukascopy anywhere. A bar Twelve Data cannot
+# precheck; Twelve Data only. A bar Twelve Data cannot
 # serve stays missing and the 28/28 gate fires DATA ERROR.
 # TWELVE_FALLBACK_BUDGET_SECONDS is now the Twelve primary
 # budget (name kept so callers do not break).
@@ -172,8 +172,8 @@ def _bar_key(frame):
 
 def _primary_rows(raw):
     """Repository rows for the signal path: Twelve Data ONLY
-    (user order 2026-11-30: no Dukascopy anywhere — the old
-    Dukascopy fallback is removed. A bar with no Twelve Data
+    (user order 2026-11-30: Twelve Data only — the old
+    second-source fallback is removed. A bar with no Twelve Data
     row is MISSING, never filled from another provider; the
     caller keeps the honest DATA ERROR gate (28/28 or
     DATA ERROR).
@@ -202,9 +202,9 @@ def _primary_rows(raw):
     return out
 
 
-# The Dukascopy route is RETIRED (user order 2026-11-30:
-# no Dukascopy anywhere). _direct_fetch and the
-# _dukascopy_rows alias are deleted; nothing in this module
+# The old second-source route is RETIRED (user order 2026-11-30:
+# Twelve Data only). _direct_fetch and the
+# old rows alias are deleted; nothing in this module
 # (or anywhere else) imports them. The only provider route
 # left is Twelve Data via _twelve_fetch below. A symbol
 # Twelve Data cannot serve stays missing and the 28/28 gate
@@ -529,7 +529,7 @@ def fetch_check_frames(state, symbols, need_candles=None,
     # longer widens the target list.
     # Provider H1 ONLY for the symbols M5 derivation could not
     # serve: Twelve Data, via the fallback block below (the old
-    # Dukascopy provider step is retired, user order
+    # second-source provider step is retired, user order
     # 2026-11-30). A symbol Twelve Data cannot serve stays
     # missing and the 28/28 gate fires DATA ERROR.
     synth_targets = [s for s in symbols if need and s in frames
@@ -610,7 +610,7 @@ def _assembly_selfcheck(repo):
         for sym in ("EURUSD", "GBPUSD", "USDJPY", "AUDUSD",
                     "EURGBP", "AUDNZD"):
             # The comparison target is TWELVE DATA M15 bars
-            # (user order 2026-11-30: no Dukascopy anywhere).
+            # (user order 2026-11-30: Twelve Data only).
             # The M5-first derivation was verified exact
             # against Twelve Data: derived M15 matched real
             # M15 on 73,472 bars, 0 mismatches.
@@ -672,7 +672,7 @@ def _assembly_selfcheck_h1(repo):
                     "EURGBP", "AUDNZD"):
             # Same comparison target rule as the M15 check: the
             # target is TWELVE DATA H1 bars (user order
-            # 2026-11-30: no Dukascopy anywhere). Verified
+            # 2026-11-30: Twelve Data only). Verified
             # exact: derived H1 matched real H1 on 18,216
             # bars, 0 mismatches.
             raw1 = repo.load(sym, "H1", limit=200,
@@ -877,7 +877,7 @@ def fetch_m15_frames(state, symbols, *, deadline=None, need_entry=None, force=Fa
                     required=required, data_basis="assembled")
     # Provider M15 ONLY for the symbols still short after M5
     # derivation: Twelve Data, via the fallback block below
-    # (the old Dukascopy provider step is retired, user order
+    # (the old second-source provider step is retired, user order
     # 2026-11-30).
     # Twelve Data M15, gap fallback only: symbols whose M15
     # frame is still insufficient after the repository and M5

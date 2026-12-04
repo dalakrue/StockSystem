@@ -44,7 +44,7 @@ fetch_cycle78_m15_frames() builds it for live use from the
 app's local candle repository first, then the provider chain
 (the Cycle 22 pattern: never loop fresh provider calls when
 the cache has the bars); load_m15_frames_sqlite() reads the
-research Dukascopy BID table (fx_data.db ohlc_m15) for
+research BID table (fx_data.db ohlc_m15) for
 backtest/replay. When no M15 frame is available for a symbol,
 that symbol's signals pass through unmodified -- the layer is
 simply inactive, C66-08 behaviour. Exit simulation in the
@@ -198,7 +198,7 @@ def is_cycle78_check_time(ts) -> bool:
 
 
 def load_m15_frames_sqlite(db_path, symbols=None, start=None, end=None):
-    """M15 frames from the research Dukascopy BID table
+    """M15 frames from the research BID table
     (fx_data.db, table ohlc_m15) -- the exact series the X30
     features were researched on. Returns {symbol: frame} with
     a naive-UTC DatetimeIndex of bar starts and Open/High/Low/

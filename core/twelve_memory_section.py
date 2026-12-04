@@ -21,7 +21,7 @@ CONTINUES with the next slot in order — the same pattern as
 the market-closed skip. (The live check/precheck gates
 elsewhere in the app are unchanged; this applies only to
 this memory-building section.) Nothing here reads the
-Dukascopy store for the calculation; the stored past is read
+other store for the calculation; the stored past is read
 only AFTER the walk, for the comparison.
 
 Modes (user order 2026-11-28): the section takes FOUR choices
@@ -202,7 +202,7 @@ def _settle_picks(delivered, m15_data, exit_type):
     """Live-replay settlement of the build's picks on the
     section's OWN downloaded Twelve M15 frames only (healed /
     assembled bars in those frames are still the section's
-    Twelve data; nothing here reads Dukascopy or the local
+    Twelve data; nothing here reads any other source or the local
     store). Conventions (the proven settlement scripts):
     entry at check - 30 min at the pick's entry price; bars
     scanned in order from the entry stamp; first touch of

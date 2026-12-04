@@ -18,23 +18,24 @@ processed lists, read-only) is shown next to the fresh result
 with a MATCH / DIFFERENT verdict. The recorded result never
 feeds the calculation.
 
-Two results per slot (the user picks which to run — CHECK,
-PRECHECK, or BOTH — with a radio in the section, default
-CHECK; only the chosen side is calculated):
-- CHECK: the full signal (symbol, side, entry, TP, SL) the
-  equations produce for that slot, plus the runner-up /
-  closest near-miss from the same read.
-- PRECHECK (check - 15 min): the same raw calculation on the
+One result per slot — PRECHECK only (user order
+2026-12-04: the CHECK section and every check-related
+option were deleted from this calculator; Sections 1/2
+keep their own live check/precheck panels, untouched):
+- PRECHECK (check - 15 min): the raw calculation on the
   data as it stood 15 minutes before the check — H1/M15/M5
   all loaded from Twelve ending at the cutoff, the 32-bar
   M15 window ending at the entry bar, the same 28/28 gate,
   the same stateless panel evaluation, and the same
-  second-best / near-miss ranking as CHECK. A precheck never
+  second-best / near-miss ranking. A precheck never
   waits for the entry candle (user rule 2026-11-26): it is
   judged on the H1 sig bar (completed by check - 30) and the
   history before it, with the entry candle synthesized flat
   at the last completed M15 close — the same method as the
-  proven true-precheck walk.
+  proven true-precheck walk. Every calculated pick and
+  second-best carries its HOLDING NET: settled net when
+  TP / SL / the 48h cap was hit, else the floating net at
+  the latest price (after the 2.5-pip cost).
 Every displayed pick, second-best and near-miss carries TP
 and SL (price + pips): dealt picks use their own tp/sl pips;
 second-best / near-miss use the cycle's FIXED_SL (default
@@ -78,7 +79,7 @@ score design), the compare-to-past matches the ledger's
 floored-hour check stamps, the check-time labels name the
 true check hour (17:30 MMT = 11:00 UTC), and the picker
 offers all three December check times plus an "ALL 3 check
-times" option that runs CHECK + PRECHECK for the whole day.
+times" option that runs the PRECHECK for the whole day.
 
 DECEMBER COMBINED (2026-12-04, user order 19:11 MMT):
 December's registry cycle is now cycle94v — ONE main cycle
@@ -91,7 +92,27 @@ check hours itself, its panel evaluation routes each slot
 to the owning sub-cycle, slot_scores routes the same way
 for the runner-up, and the compare-to-past reads the
 combined form's merged ledgers. The picker still offers
-all three check times plus the "ALL 3 check times" option.
+all three check times plus the "ALL 3 check times" option
+(which now runs the three PRECHECKs).
+
+STAMP-MODE PROBE (2026-12-04, user order): the alignment
+guard below could not separate the two stamp readings for
+a PAST window: Twelve caps a true-stamped response at the
+stamp-space end_date, so BOTH readings "cover" the window
+(the shifted one's bar stamped at the window end is really
+the bar from 11 h later) and the tie kept the shifted
+reading — REPLAY 2026-12-03 17:30 still gave the evening
+CADJPY BUY @ 112.75546 instead of EURCHF SELL @ 0.91943.
+Stamp readings cannot be separated from a windowed
+response alone; they CAN be separated at "now", where the
+true time is known: _twelve_stamp_mode probes the API's
+latest bar once per 10 minutes — a latest stamp more than
+an hour in the future means the API is wire-stamping
+(+11 h, shifted reading); a latest stamp at true now
+means true stamps (unshifted reading). The probe's mode
+decides every frame of the batch; the per-response guard
+remains the fallback when the probe is inconclusive, and
+a future-bar veto still overrides an impossible reading.
 """
 from __future__ import annotations
 
@@ -186,8 +207,19 @@ def slots_for_date(d: _dt.date):
 # ------------------------------------------------------------------
 
 _TWELVE_URL = "https://api.twelvedata.com/time_series"
+# M5 outputsize 5000 (fix 2026-12-04): the old 400-bar M5
+# load (~33 h) starved the cycles' longer feature windows
+# (a 500-bar M15 trailing rank = 1500 M5 bars; volume
+# z-scores trail 672 M15 bars = 2016 M5 bars), so a raw
+# replay could score a slot differently from the walked
+# programme — REPLAY 2026-12-03 20:30 gave AUDCAD BUY on
+# 400 bars where the full-history walk gives USDJPY BUY @
+# 160.43137 (proven locally: the pick flips to USDJPY once
+# the window reaches the features' lookback). Still one
+# request per symbol; the extra history also gives
+# signal_net a ~17-day reach for settled/holding nets.
 _TWELVE_TF = {"H1": ("1h", 450, 60), "M15": ("15min", 400, 15),
-              "M5": ("5min", 400, 5)}
+              "M5": ("5min", 5000, 5)}
 _TWELVE_CACHE: dict = {}
 _TWELVE_WAIT_LIMIT_S = 150.0
 # FIX Dec 2 (precheck DATA ERROR): Twelve wire stamps run
@@ -464,6 +496,55 @@ def _choose_twelve_alignment(shifted, unshifted, end_ts,
     return shifted, "shifted"
 
 
+# STAMP-MODE PROBE (2026-12-04) — see the module docstring.
+# One tiny request per TTL window decides the stamp mode of
+# the whole batch: the API's LATEST bar must sit at true
+# "now" in true time, so a latest stamp in the future is
+# only possible under the +11 h wire reading.
+_TWELVE_MODE_CACHE: dict = {"mode": None, "at": 0.0}
+_TWELVE_MODE_TTL_S = 600.0
+
+
+def _twelve_stamp_mode(pool):
+    """\"wire\" / \"true\" / None (inconclusive). Wire means
+    the API's stamps run +11 h ahead of true UTC (the
+    shifted reading is correct); true means the stamps are
+    already true UTC (the unshifted reading is correct).
+    Cached for _TWELVE_MODE_TTL_S seconds; never raises."""
+    try:
+        now_mono = time.monotonic()
+        if (_TWELVE_MODE_CACHE.get("mode") is not None
+                and now_mono - float(
+                    _TWELVE_MODE_CACHE.get("at") or 0.0)
+                < _TWELVE_MODE_TTL_S):
+            return _TWELVE_MODE_CACHE["mode"]
+        now = _now_utc_naive()
+        values, _note = _twelve_fetch_values(
+            pool, "EURUSD", "5min", 5,
+            now + pd.Timedelta(days=2), step_minutes=5)
+        mode = None
+        if values:
+            stamps = pd.to_datetime(
+                [v.get("datetime") for v in values],
+                utc=True, errors="coerce")
+            stamps = stamps.dropna()
+            if len(stamps):
+                latest = stamps.max()
+                if latest.tzinfo is not None:
+                    latest = latest.tz_convert(
+                        "UTC").tz_localize(None)
+                age_h = (latest - now).total_seconds() / 3600.0
+                if age_h > 1.0:
+                    mode = "wire"
+                elif age_h >= -3.0:
+                    mode = "true"
+        _TWELVE_MODE_CACHE.update(
+            {"mode": mode, "at": now_mono})
+        return mode
+    except Exception:
+        return None
+
+
 def _twelve_frame(pool, sym, tf, end_ts, errors):
     """Normalized Twelve frame for one symbol/timeframe,
     truncated to bars starting at or before end_ts. M15/M5
@@ -492,8 +573,34 @@ def _twelve_frame(pool, sym, tf, end_ts, errors):
         # those back 11 h loses the whole window.
         _shifted = normalize_ohlc(raw, 1, twelve_stamps=True)
         _unshifted = normalize_ohlc(raw, 1, twelve_stamps=False)
-        frame, _mode = _choose_twelve_alignment(
-            _shifted, _unshifted, end_ts, step_minutes)
+        # STAMP-MODE PROBE Dec 4: the batch probe decides the
+        # reading — for a past window both readings "cover"
+        # and the guard's tie kept the shifted (evening) bars
+        # on a true-stamped response. The guard remains the
+        # fallback when the probe is inconclusive, and the
+        # future veto below still overrides an impossible
+        # reading either way.
+        _probe_mode = _twelve_stamp_mode(pool)
+        if _probe_mode == "wire":
+            frame, _mode = _shifted, "shifted"
+        elif _probe_mode == "true":
+            frame, _mode = _unshifted, "unshifted"
+        else:
+            frame, _mode = _choose_twelve_alignment(
+                _shifted, _unshifted, end_ts, step_minutes)
+        if frame is not None and len(frame):
+            _now_v = _now_utc_naive()
+            _tol_v = pd.Timedelta(
+                minutes=2 * step_minutes + 5)
+            if frame.index.max() > _now_v + _tol_v:
+                _other = (_unshifted if _mode == "shifted"
+                          else _shifted)
+                if (_other is not None and len(_other)
+                        and _other.index.max()
+                        <= _now_v + _tol_v):
+                    frame = _other
+                    _mode = ("unshifted" if _mode == "shifted"
+                             else "shifted")
         if frame is not None:
             frame = frame.loc[:end_ts]
             if frame.empty:
@@ -529,17 +636,24 @@ def _twelve_frame(pool, sym, tf, end_ts, errors):
                             f"{pd.Timestamp(end_ts).strftime('%Y-%m-%d %H:%M')}; "
                             f"stamps read as true UTC (alignment guard)")
                 elif _mode == "unshifted":
-                    # The guard switched this response to the
-                    # true-time reading: leave the evidence in
-                    # the load notes so the switch is visible
-                    # on screen, not silent.
+                    # This response is read in true time:
+                    # leave the evidence in the load notes so
+                    # the reading is visible on screen, not
+                    # silent.
                     _s_short = _window_end_shortfall(
                         _shifted, end_ts)
+                    _how = ("stamp-mode probe: the API's "
+                            "latest bar is stamped at true "
+                            "time, not +11h wire time"
+                            if _probe_mode == "true" else
+                            "alignment guard: the +11h wire "
+                            "reading ends "
+                            f"{_s_short:.1f}h short of window "
+                            "end "
+                            f"{pd.Timestamp(end_ts).strftime('%Y-%m-%d %H:%M')}")
                     wire_note = (
                         f"Twelve stamps read as true UTC "
-                        f"(alignment guard: the +11h wire reading "
-                        f"ends {_s_short:.1f}h short of window end "
-                        f"{pd.Timestamp(end_ts).strftime('%Y-%m-%d %H:%M')})")
+                        f"({_how})")
     if frame is None and note and len(errors) < 8:
         errors.append(f"{sym} {tf}: {note}")
     if wire_note and len(errors) < 8:
@@ -1108,15 +1222,19 @@ def signal_net(symbol, direction, entry_px, tp_px, sl_px,
     the first bar whose range touches TP settles a win, the
     first touching SL settles a loss; a bar touching BOTH in
     the same 5 minutes settles at SL (conservative — the
-    adverse level is assumed hit first). No touch yet means
-    floating at the latest close. Net is always after the
+    adverse level is assumed hit first). No touch within
+    48 h of entry settles at the 48h cap (the close of the
+    last bar at or before entry + 48h) once the loaded bars
+    reach the cap; before that it is floating at the latest
+    close. Net is always after the
     2.5-pip cost: win +tp_pips - 2.5, loss -(sl_pips + 2.5),
     floating moved_pips - 2.5. Returns {status, net_pips,
     text, latest_px, note}; status is settled_tp /
-    settled_sl / floating / no_price. Never raises; when the
-    M5 window does not reach back to the entry (older than
-    the ~33 h a 400-bar load covers) settlement is NOT
-    guessed — the result is floating with a note."""
+    settled_sl / settled_cap / floating / no_price. Never
+    raises; when the M5 window does not reach back to the
+    entry (older than the ~17 days a 5000-bar load covers)
+    settlement is NOT guessed — the result is floating with
+    a note."""
     out = {"status": "no_price", "net_pips": None,
            "text": "", "latest_px": None, "note": ""}
     try:
@@ -1153,8 +1271,17 @@ def signal_net(symbol, direction, entry_px, tp_px, sl_px,
         if frame is not None and len(frame):
             frame = frame.sort_index()
             if pd.Timestamp(frame.index.min()) <= entry_ts:
+                # 48h cap (trade design): a trade that touches
+                # neither TP nor SL within 48 h of entry exits
+                # at the cap — touches after the cap never
+                # settle it, and once the loaded bars pass the
+                # cap the net is the settled cap net, not a
+                # floating one.
+                cap_ts = entry_ts + pd.Timedelta(hours=48)
                 post = frame.loc[entry_ts:]
                 for _ts, _row in post.iterrows():
+                    if _ts > cap_ts:
+                        break
                     try:
                         hi = float(_row["High"])
                         lo = float(_row["Low"])
@@ -1202,6 +1329,22 @@ def signal_net(symbol, direction, entry_px, tp_px, sl_px,
                                 f"pips — SL hit (settled, after "
                                 f"2.5 cost)")})
                         return out
+                if len(post) and pd.Timestamp(
+                        post.index.max()) >= cap_ts:
+                    cap_close = float(
+                        frame.loc[:cap_ts]["Close"].iloc[-1])
+                    moved = (cap_close - entry) * sgn / pip
+                    out.update({
+                        "status": "settled_cap",
+                        "net_pips": round(
+                            moved - TRADE_COST_PIPS, 1),
+                        "latest_px": cap_close,
+                        "text": (
+                            f"Net: "
+                            f"{moved - TRADE_COST_PIPS:+.1f} "
+                            f"pips — 48h cap exit (settled, "
+                            f"after 2.5 cost)")})
+                    return out
                 latest = float(frame["Close"].iloc[-1])
                 moved = (latest - entry) * sgn / pip
                 out.update({
@@ -1890,54 +2033,29 @@ def _compare(check: dict, past: dict) -> str:
             f"{calc['direction']} @ {calc['entry_px']:.5f}.")
 
 
-def _not_run() -> dict:
-    """Placeholder for a side the user did not choose to run."""
-    return {"status": "NOT RUN", "picks": [],
-            "second_best": None, "near_miss": None,
-            "basis": ""}
-
-
-def replay_slot(d: _dt.date, slot, state=None,
-                mode: str = "CHECK") -> dict:
-    """Run only the side(s) the user chose: CHECK, PRECHECK,
-    or BOTH (default CHECK). The unchosen side is NOT RUN —
-    no Twelve calls are made for it. Compare-to-past uses
-    the chosen side (CHECK for CHECK/BOTH, PRECHECK for
-    PRECHECK); BOTH also carries the precheck comparison."""
-    mode = str(mode or "CHECK").upper()
-    if mode not in ("CHECK", "PRECHECK", "BOTH"):
-        mode = "CHECK"
-    check = (replay_check(d.month, slot, state=state)
-             if mode in ("CHECK", "BOTH") else _not_run())
-    precheck = (replay_precheck(d.month, slot, state=state)
-                if mode in ("PRECHECK", "BOTH") else _not_run())
-    # NET (Dec 1): once the slot has passed, attach each
-    # side's settled/floating net to its pick + second-best.
-    # Precheck TP/SL display (Dec 1 entry rule: entered at
-    # check time, TP/SL from the check-time price).
-    if mode in ("CHECK", "BOTH"):
-        attach_signal_nets(check, slot, state=state)
-    if mode in ("PRECHECK", "BOTH"):
-        attach_signal_nets(precheck, slot, state=state)
-        _pp = (precheck.get("picks") or [None])[0]
-        if _pp is not None:
-            precheck["precheck_tpsl"] = precheck_tpsl_display(
-                _pp, slot, state=state)
+def replay_slot(d: _dt.date, slot, state=None) -> dict:
+    """Run the slot's PRECHECK — the only side this
+    calculator has (user order 2026-12-04: the CHECK side
+    and the CHECK / PRECHECK / BOTH selector were deleted
+    from the replay calculator; the live check calculation
+    itself is untouched and still serves Sections 1/2).
+    Once the slot has passed, the pick and the second-best
+    carry their holding net (settled at TP / SL / the 48h
+    cap, else floating at the latest price). The pick keeps
+    its own TP/SL — the check-time-price TP/SL recalculation
+    display went with the CHECK side. Compare-to-past is
+    against the precheck."""
+    precheck = replay_precheck(d.month, slot, state=state)
+    attach_signal_nets(precheck, slot, state=state)
     _system, mod = _month_module(d.month)
     past = _recorded_past(mod, slot)
-    primary = check if mode in ("CHECK", "BOTH") else precheck
-    out = {"date": str(d), "slot": str(slot),
-           "month": int(d.month), "mode": mode,
-           "recorded_at_utc": _dt.datetime.now(
-               _dt.timezone.utc).isoformat(),
-           "check": check, "precheck": precheck,
-           "past": past,
-           "compare_side": ("CHECK" if mode in ("CHECK", "BOTH")
-                            else "PRECHECK"),
-           "compare": _compare(primary, past)}
-    if mode == "BOTH":
-        out["compare_precheck"] = _compare(precheck, past)
-    return out
+    return {"date": str(d), "slot": str(slot),
+            "month": int(d.month), "mode": "PRECHECK",
+            "recorded_at_utc": _dt.datetime.now(
+                _dt.timezone.utc).isoformat(),
+            "precheck": precheck,
+            "past": past,
+            "compare": _compare(precheck, past)}
 
 
 # ------------------------------------------------------------------
@@ -1980,8 +2098,8 @@ def _render_side(st, title: str, side: dict,
     """Display one replay side: picks, second-best and
     near-miss — every one of them with TP and SL, and (Dec 1)
     with its net: settled/floating net per pick, floating net
-    per second-best / near-miss, the early label for an early
-    calculation, and the precheck TP/SL rule line."""
+    per second-best / near-miss, and the early label for an
+    early calculation."""
     st.markdown(f"**{title}**")
     if side.get("status") == "NOT RUN":
         return
@@ -2022,28 +2140,6 @@ def _render_side(st, title: str, side: dict,
             _nl = _net_line_rp(p)
             if _nl:
                 st.markdown(f"**{_nl}**")
-    # Precheck TP/SL rule (Dec 1 entry rule: entered at check
-    # time, TP/SL from the check-time price). Before the check
-    # the label alone rides here; at/after the check the
-    # re-calculated TP/SL ride with it.
-    if kind == "precheck":
-        _pt = side.get("precheck_tpsl")
-        if isinstance(_pt, dict) and _pt.get("label"):
-            try:
-                _before = (slot is not None
-                           and _now_utc_naive()
-                           < pd.Timestamp(slot))
-            except Exception:
-                _before = False
-            if _before or _pt.get("basis") == "precheck_price":
-                st.caption(f"⏰ Entry at check time — "
-                           f"{_pt['label']}.")
-            else:
-                st.markdown(
-                    f"**Entry at check time — TP "
-                    f"{float(_pt['tp_px']):.5f} · SL "
-                    f"{float(_pt['sl_px']):.5f}** · "
-                    f"{_pt['label']}")
     if side.get("second_best"):
         s = side["second_best"]
         _sb_net = _net_line_rp(s)
@@ -2076,11 +2172,13 @@ def render_replay_section(st):
         "<div style='border-top:8px solid #7c3aed;margin:22px 0 8px 0;'></div>"
         "<div style='background:#7c3aed;color:#fff;border-radius:10px;"
         "padding:10px 14px;font-size:20px;font-weight:800;'>"
-        "🟣 REPLAY — past check calculator</div>"
+        "🟣 REPLAY — past precheck calculator</div>"
         "<div style='font-size:14px;margin:6px 2px;'>"
         "Calculated from Twelve Data candles loaded for the "
-        "picked time — no memory used. After calculating, the "
-        "result is compared with the recorded past result.</div>",
+        "picked time — no memory used. PRECHECK only: the "
+        "state as of check − 15 min, with the pick's holding "
+        "net. After calculating, the result is compared with "
+        "the recorded past result.</div>",
         unsafe_allow_html=True)
 
     d = st.date_input("Date", value=_default_replay_date(),
@@ -2092,9 +2190,9 @@ def render_replay_section(st):
         return
     labels = [lbl for _ts, lbl in slots]
     # ALL check times (user order 2026-12-04): one extra
-    # option that calculates CHECK and PRECHECK for EVERY
-    # check time of the picked day (six results for a
-    # three-check day) instead of a single specific slot.
+    # option that calculates the PRECHECK for EVERY check
+    # time of the picked day (three results for a three-check
+    # day) instead of a single specific slot.
     all_label = (f"ALL {len(slots)} check times"
                  if len(slots) >= 2 else None)
     options = labels + ([all_label] if all_label else [])
@@ -2106,17 +2204,12 @@ def render_replay_section(st):
     all_mode = all_label is not None and choice == all_label
     slot = dict((lbl, ts) for ts, lbl in slots).get(choice)
     if all_mode:
-        st.caption("ALL mode: Calculate runs CHECK and "
-                   "PRECHECK for every check time of this "
-                   "day, one after another.")
-    # Side to calculate (user order 2026-11-30): CHECK,
-    # PRECHECK, or BOTH. Default CHECK. Only the chosen
-    # side(s) are calculated on Calculate; the choice lives
-    # in session state via the widget key.
-    side_choice = st.radio(
-        "Side to calculate",
-        ["CHECK", "PRECHECK", "BOTH"],
-        index=0, key="replay_side", horizontal=True)
+        st.caption("ALL mode: Calculate runs PRECHECK for "
+                   "every check time of this day, one after "
+                   "another.")
+    # No side selector: this calculator is PRECHECK-only
+    # (user order 2026-12-04 — the CHECK section and all
+    # check-related options were deleted from it).
 
     if st.button("Calculate", key="replay_calc"):
         # FIX Dec 1: Calculate reloads LATEST data first —
@@ -2127,20 +2220,19 @@ def render_replay_section(st):
         except Exception:
             pass
         if all_mode:
-            # ALL check times (user order 2026-12-04): BOTH
-            # sides for every slot of the day. Not published
+            # ALL check times (user order 2026-12-04): the
+            # PRECHECK for every slot of the day. Not published
             # to the shared signal bus — this is a calculator
             # view over the whole day, not one live signal.
             with st.spinner("Calculating — loading candles "
                             "from Twelve Data and running "
-                            "CHECK + PRECHECK for every check "
-                            "time of this day…"):
+                            "PRECHECK for every check time of "
+                            "this day…"):
                 all_res = []
                 for _ts, _lbl in slots:
                     try:
                         _r = replay_slot(
-                            d, _ts, state=st.session_state,
-                            mode="BOTH")
+                            d, _ts, state=st.session_state)
                     except Exception as exc:
                         _err = {"status": "DATA ERROR",
                                 "missing": (
@@ -2152,8 +2244,8 @@ def render_replay_section(st):
                                 "near_miss": None,
                                 "basis": ""}
                         _r = {"date": str(d),
-                              "slot": str(_ts), "mode": "BOTH",
-                              "check": dict(_err),
+                              "slot": str(_ts),
+                              "mode": "PRECHECK",
                               "precheck": dict(_err),
                               "past": {"kind": "none"},
                               "compare": ""}
@@ -2167,40 +2259,32 @@ def render_replay_section(st):
                         "the raw calculation…"):
             try:
                 st.session_state["replay_result"] = replay_slot(
-                    d, slot, state=st.session_state,
-                    mode=side_choice)
+                    d, slot, state=st.session_state)
                 # FIX Dec 1: publish to the ONE shared signal
                 # bus so Sections 1/2 show the same signal.
                 try:
                     from core.shared_signal_20261201 import (
                         publish_signal as _pub)
                     _res = st.session_state["replay_result"]
-                    _side = ("CHECK" if side_choice == "CHECK"
-                             else "PRECHECK")
-                    _pub(st.session_state, _side.lower(),
-                         _res.get("check" if _side == "CHECK"
-                                  else "precheck"),
+                    _pub(st.session_state, "precheck",
+                         _res.get("precheck"),
                          slot, d, "replay")
                 except Exception:
                     pass
             except Exception as exc:
                 st.session_state["replay_result"] = {
                     "date": str(d), "slot": str(slot),
-                    "mode": side_choice,
-                    "check": {"status": "DATA ERROR",
-                              "missing": f"calculation failed: "
-                                         f"{type(exc).__name__}: "
-                                         f"{exc}",
-                              "picks": [], "second_best": None,
-                              "near_miss": None, "basis": ""},
+                    "mode": "PRECHECK",
                     "precheck": {"status": "DATA ERROR",
-                                 "missing": "not run",
+                                 "missing": f"calculation failed: "
+                                            f"{type(exc).__name__}: "
+                                            f"{exc}",
                                  "picks": [], "second_best": None,
                                  "near_miss": None, "basis": ""}}
     if all_mode:
         # ALL check times render (user order 2026-12-04):
-        # every slot of the day, CHECK then PRECHECK, each
-        # with its recorded-past compare.
+        # every slot of the day, its PRECHECK, each with its
+        # recorded-past compare.
         all_res = st.session_state.get("replay_result_all")
         if not all_res or all_res.get("date") != str(d):
             return
@@ -2212,12 +2296,9 @@ def render_replay_section(st):
                 pass
             st.markdown(
                 f"### {_r.get('slot_label', _r.get('slot', ''))}")
-            _render_side(st, "CHECK", _r["check"],
-                         big_entry=True, slot=_slot_ts,
-                         kind="check")
             _render_side(st, "PRECHECK (check − 15 min)",
-                         _r["precheck"], slot=_slot_ts,
-                         kind="precheck")
+                         _r["precheck"], big_entry=True,
+                         slot=_slot_ts, kind="precheck")
             _past = _r.get("past") or {"kind": "none"}
             if _past["kind"] == "pick":
                 st.markdown(
@@ -2232,9 +2313,6 @@ def render_replay_section(st):
                             "recorded result for this slot)")
             if _r.get("compare"):
                 st.markdown(_r["compare"])
-            if _r.get("compare_precheck"):
-                st.markdown(
-                    f"PRECHECK: {_r['compare_precheck']}")
             st.markdown("---")
         return
 
@@ -2242,23 +2320,14 @@ def render_replay_section(st):
     if not res or res.get("slot") != str(slot) \
             or res.get("date") != str(d):
         return
-    if res.get("mode") and res["mode"] != side_choice:
-        st.caption(f"Side changed to {side_choice} — press "
-                   f"Calculate to run it.")
-        return
 
-    if side_choice in ("CHECK", "BOTH"):
-        _render_side(st, "CHECK", res["check"],
-                     big_entry=True, slot=slot, kind="check")
-    if side_choice in ("PRECHECK", "BOTH"):
-        _render_side(st, "PRECHECK (check − 15 min)",
-                     res["precheck"], slot=slot, kind="precheck")
+    _render_side(st, "PRECHECK (check − 15 min)",
+                 res["precheck"], big_entry=True, slot=slot,
+                 kind="precheck")
 
     past = res.get("past") or {"kind": "none"}
-    compare_side = res.get("compare_side", "CHECK")
-    primary = (res["check"] if compare_side == "CHECK"
-               else res["precheck"])
-    st.markdown(f"**COMPARE TO PAST ({compare_side})**")
+    primary = res["precheck"]
+    st.markdown("**COMPARE TO PAST (PRECHECK)**")
     _hist_note = (" (from the historical archive)"
                   if past.get("source") == "hist" else "")
     if past["kind"] == "pick":
@@ -2371,10 +2440,3 @@ def render_replay_section(st):
                          _settled), unsafe_allow_html=True)
     except Exception:
         pass
-
-    # BOTH: the precheck comparison too (the CHECK one is
-    # shown above, under COMPARE TO PAST (CHECK)).
-    if res.get("mode") == "BOTH" and res.get(
-            "compare_precheck"):
-        st.markdown("**COMPARE TO PAST (PRECHECK)**")
-        st.markdown(res["compare_precheck"])

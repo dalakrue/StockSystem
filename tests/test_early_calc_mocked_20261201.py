@@ -496,7 +496,11 @@ class EarlyCalcTests(unittest.TestCase):
             self.assertIn("early — last closed bars", txt)
             self.assertIn("Net: +87.5 pips", txt)
             self.assertIn("floating net: +7.5 pips", txt)
-            # Precheck side: the TP/SL rule label rides.
+            # Precheck side: since the 2026-12-04 CHECK
+            # deletion the replay render no longer carries
+            # the check-time TP/SL rule label (the pick keeps
+            # its own TP/SL); precheck_tpsl_display itself
+            # still serves Sections 1/2 (tests above).
             st2 = _FakeSt()
             pre = {"status": "OK",
                    "picks": [{"symbol": "EURUSD",
@@ -518,8 +522,8 @@ class EarlyCalcTests(unittest.TestCase):
             rs._render_side(st2, "PRECHECK (check − 15 min)", pre,
                             slot=future_slot, kind="precheck")
             txt2 = st2.text()
-            self.assertIn(rs.PRECHECK_TPSL_LABEL, txt2)
-            self.assertIn("Entry at check time", txt2)
+            self.assertNotIn(rs.PRECHECK_TPSL_LABEL, txt2)
+            self.assertNotIn("Entry at check time", txt2)
             self.assertIn("floating net: +7.5 pips", txt2)
         finally:
             mp.moved_pips, mp.moved_text = orig_mp, orig_mt

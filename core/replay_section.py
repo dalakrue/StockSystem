@@ -389,6 +389,68 @@ def _twelve_fetch_values(pool, sym, interval, bars, end_ts,
         return None, last_note
 
 
+def _window_end_shortfall(frame, end_ts):
+    """Hours by which a frame's last bar at or before end_ts
+    falls short of the requested window end (inf when the
+    frame has no bar at or before end_ts)."""
+    if frame is None or len(frame) == 0:
+        return float("inf")
+    sub = frame.loc[:pd.Timestamp(end_ts)]
+    if len(sub) == 0:
+        return float("inf")
+    return (pd.Timestamp(end_ts)
+            - sub.index.max()).total_seconds() / 3600.0
+
+
+def _choose_twelve_alignment(shifted, unshifted, end_ts,
+                             step_minutes):
+    """ALIGNMENT GUARD (2026-12-04, user order): Twelve wire
+    stamps USUALLY run +11 h ahead of true UTC (proven live
+    Dec 1/2), but some responses arrive stamped in true time
+    (proven Dec 3 by price fingerprint and Dec 4 live: the
+    blanket -11 h shift then pushed every bar 11 h back, the
+    loaded window ended ~11 h before the requested end, and
+    the replay DATA ERRORed on a missing H1 sig bar). The
+    shift arithmetic itself is unchanged; this guard only
+    CHOOSES, per response, which reading of the stamps the
+    bars get:
+
+    - an alignment is IMPOSSIBLE when its latest bar lands
+      in the future (beyond a small tolerance) -- the wire
+      reading of a true-stamped response is the only one
+      that can do that, and vice versa;
+    - of the possible alignments, the one whose bars
+      actually COVER the requested window wins (its last
+      bar at or before end_ts reaches the window end,
+      within the same 1 h freshness bound the stale-bar
+      diagnostic uses);
+    - a tie, both-cover, or neither-cover keeps the
+      SHIFTED reading -- the live-proven default -- so a
+      genuinely stale window still surfaces the honest
+      DATA ERROR downstream, never a guessed alignment.
+
+    Returns (frame, mode) with the UNTRUNCATED normalized
+    frame in the chosen alignment; the caller truncates."""
+    now = _now_utc_naive()
+    future_tol = pd.Timedelta(minutes=2 * step_minutes + 5)
+
+    def _possible(f):
+        return (f is not None and len(f) > 0
+                and f.index.max() <= now + future_tol)
+
+    def _covers(f):
+        return _window_end_shortfall(f, end_ts) <= 1.0
+
+    s_ok, u_ok = _possible(shifted), _possible(unshifted)
+    if s_ok and not u_ok:
+        return shifted, "shifted"
+    if u_ok and not s_ok:
+        return unshifted, "unshifted"
+    if _covers(unshifted) and not _covers(shifted):
+        return unshifted, "unshifted"
+    return shifted, "shifted"
+
+
 def _twelve_frame(pool, sym, tf, end_ts, errors):
     """Normalized Twelve frame for one symbol/timeframe,
     truncated to bars starting at or before end_ts. M15/M5
@@ -411,33 +473,60 @@ def _twelve_frame(pool, sym, tf, end_ts, errors):
         # stamped Dec 2 00:05, fetched 13:05 UTC). Corrected
         # once at ingest here -- the single Twelve ingest point
         # shared by the check, precheck and replay routes.
-        frame = normalize_ohlc(raw, 1, twelve_stamps=True)
+        # ALIGNMENT GUARD Dec 4: the correction is now chosen
+        # per response (see _choose_twelve_alignment) -- some
+        # responses arrive stamped in true time, and shifting
+        # those back 11 h loses the whole window.
+        _shifted = normalize_ohlc(raw, 1, twelve_stamps=True)
+        _unshifted = normalize_ohlc(raw, 1, twelve_stamps=False)
+        frame, _mode = _choose_twelve_alignment(
+            _shifted, _unshifted, end_ts, step_minutes)
         if frame is not None:
             frame = frame.loc[:end_ts]
             if frame.empty:
                 frame = None
             else:
                 # FIX Dec 2 (8:35 PM stale bars): record how stale
-                # the fetched window is under the +11h reading, so
-                # the next stale load is diagnosable from the screen
-                # instead of needing code archaeology. Judged
-                # against end_ts (the requested window end): a
-                # fresh window ends within ~1 h of it. Diagnostic
-                # only -- the frame itself is unchanged.
+                # the fetched window is under the chosen reading,
+                # so the next stale load is diagnosable from the
+                # screen instead of needing code archaeology.
+                # Judged against end_ts (the requested window
+                # end): a fresh window ends within ~1 h of it.
+                # Diagnostic only -- the frame itself is unchanged.
                 _short_h = (pd.Timestamp(end_ts)
                             - frame.index.max()
                             ).total_seconds() / 3600.0
                 if _short_h > 1.0:
-                    _wire_max = (frame.index.max()
-                                 + pd.Timedelta(
-                                     hours=_TWELVE_SHIFT_H))
+                    if _mode == "shifted":
+                        _wire_max = (frame.index.max()
+                                     + pd.Timedelta(
+                                         hours=_TWELVE_SHIFT_H))
+                        wire_note = (
+                            f"Twelve window ends "
+                            f"{_wire_max.strftime('%Y-%m-%d %H:%M')} wire "
+                            f"({frame.index.max().strftime('%Y-%m-%d %H:%M')} true) "
+                            f"— {_short_h:.1f}h short of window end "
+                            f"{pd.Timestamp(end_ts).strftime('%Y-%m-%d %H:%M')}; "
+                            f"end_date sent in Twelve stamp space (+11h)")
+                    else:
+                        wire_note = (
+                            f"Twelve window ends "
+                            f"{frame.index.max().strftime('%Y-%m-%d %H:%M')} true "
+                            f"— {_short_h:.1f}h short of window end "
+                            f"{pd.Timestamp(end_ts).strftime('%Y-%m-%d %H:%M')}; "
+                            f"stamps read as true UTC (alignment guard)")
+                elif _mode == "unshifted":
+                    # The guard switched this response to the
+                    # true-time reading: leave the evidence in
+                    # the load notes so the switch is visible
+                    # on screen, not silent.
+                    _s_short = _window_end_shortfall(
+                        _shifted, end_ts)
                     wire_note = (
-                        f"Twelve window ends "
-                        f"{_wire_max.strftime('%Y-%m-%d %H:%M')} wire "
-                        f"({frame.index.max().strftime('%Y-%m-%d %H:%M')} true) "
-                        f"— {_short_h:.1f}h short of window end "
-                        f"{pd.Timestamp(end_ts).strftime('%Y-%m-%d %H:%M')}; "
-                        f"end_date sent in Twelve stamp space (+11h)")
+                        f"Twelve stamps read as true UTC "
+                        f"(alignment guard: the +11h wire reading "
+                        f"ends {_s_short:.1f}h short of window end "
+                        f"{pd.Timestamp(end_ts).strftime('%Y-%m-%d %H:%M')})")
     if frame is None and note and len(errors) < 8:
         errors.append(f"{sym} {tf}: {note}")
     if wire_note and len(errors) < 8:

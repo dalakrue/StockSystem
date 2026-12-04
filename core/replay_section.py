@@ -79,6 +79,19 @@ floored-hour check stamps, the check-time labels name the
 true check hour (17:30 MMT = 11:00 UTC), and the picker
 offers all three December check times plus an "ALL 3 check
 times" option that runs CHECK + PRECHECK for the whole day.
+
+DECEMBER COMBINED (2026-12-04, user order 19:11 MMT):
+December's registry cycle is now cycle94v — ONE main cycle
+holding THREE sub-cycles, one per check time, NOT mixed
+(17:30 -> cycle94u / s191_c10, 19:30 -> cycle94w / u39_c11,
+20:30 -> cycle94x / v39_c02; each with its own fitted
+tables, walk ledger and open-trade lock). The resolution
+stays structural: the combined module carries all three
+check hours itself, its panel evaluation routes each slot
+to the owning sub-cycle, slot_scores routes the same way
+for the runner-up, and the compare-to-past reads the
+combined form's merged ledgers. The picker still offers
+all three check times plus the "ALL 3 check times" option.
 """
 from __future__ import annotations
 
@@ -124,15 +137,15 @@ def slots_for_date(d: _dt.date):
     late). The slot stamp itself stays at H:30 — sig / entry
     derivations and the evaluation floor depend on it.
 
-    December (cycle94u, install 2026-12-04): the cycle's own
-    live design has ONE check (17:30 MMT), but this
-    calculator offers all three December check times (user
-    order 2026-12-04) — the same fitted score design applied
-    to each slot's state, exactly what the section is for.
-    Score-design modules (they expose slot_scores) with a
-    single live check hour therefore get the December check
-    triple (11, 13, 14) here; the live panels keep the
-    module's own hours."""
+    December (cycle94v combined, install 2026-12-04): the
+    main cycle itself carries all three check times — each
+    slot is served by its own sub-cycle (17:30 -> 94u,
+    19:30 -> 94w, 20:30 -> 94x), so the three slots offered
+    here are the module's own hours, no extension needed.
+    (Under the earlier 94u-only main the triple came from
+    the extension below: a score-design module with a single
+    live check hour got the December check triple applied
+    raw to each slot's state.)"""
     if d.weekday() >= 5:
         return []
     try:
@@ -883,7 +896,8 @@ def _admissible_second_best(mod, frames, bars, slot, dealt_keys):
 
 def _score_runner_up(mod, bars, slot, dealt_keys):
     """Runner-up for a SCORE-design module (cycle94u,
-    migrated 2026-12-04): the highest-scored candidate that
+    migrated 2026-12-04; the cycle94v sub-cycles since the
+    combined install): the highest-scored candidate that
     was not dealt, from the module's own slot_scores on the
     same bars — the honest second place for a design whose
     ranking is a blended score, not a band. The band
@@ -1722,8 +1736,8 @@ def _past_from_lists(delivered, processed, slot):
         slot = slot.tz_convert("UTC").tz_localize(None)
 
     def _naive(x):
-        # Ledger stamps may be tz-aware (cycle94u's form
-        # records UTC-aware checks) while this section's
+        # Ledger stamps may be tz-aware (the December
+        # sub-cycle forms record UTC-aware checks) while this section's
         # slots are naive UTC — normalize before comparing,
         # or an aware stamp never equals a naive one.
         t = pd.Timestamp(x)
@@ -1749,7 +1763,8 @@ def _past_from_lists(delivered, processed, slot):
         except Exception:
             continue
     # Floor-hour fallback (December fix 2026-12-04): forms
-    # that floor the check to the hour (cycle94u) record their
+    # that floor the check to the hour (the December
+    # sub-cycle forms) record their
     # checks at H:00 while this section's slot stamps are
     # H:30 — the exact pass above can never match them, so
     # December's recorded past always read "no recorded

@@ -2841,6 +2841,7 @@ def _render_cycle12_check_banner(st, candle_age_txt=None):
         sys_name = {
             "cycle60k": "January \u00b7 Cycle 60K (JSTACK-WPC-B0W40-{NDC,BMRNB,NF}-NR-MRP15-3TF-ECE-F30)",
             "cycle85s": "February \u00b7 Cycle 85S (FSTACK-BMRNB0.00-3TF-NF15-ECE-F30)",
+            "cycle85v": "February \u00b7 Cycle 85V (combined: 85V_11 17:30 + 85V_13 19:30 + 85V_16 22:30, TP90/SL30)",
             "cycle86o": "March \u00b7 Cycle 86O (CELLEXC-F30)",
             "cycle87p": "April \u00b7 Cycle 87P (ASTACK-F18)",
             "cycle88t": "May \u00b7 Cycle 88T (MSTACK-F10)",
@@ -12011,12 +12012,12 @@ _COMBINED_CFG = {
         "sheet": "OctCombined",
     },
     2: {
-        "sysid": "cycle85pcombined",
+        "sysid": "cycle85vcombined",
         "month_name": "February",
-        "best_id": "cycle85s",
-        "best_label": "Cycle 85S (FSTACK-BMRNB0.00-3TF-NF15-ECE-F30, RR 1:3, EXT9)",
-        "hours_mod": "core.cycle85s_best",
-        "hours_attr": "CYCLE85S_CHECK_HOURS",
+        "best_id": "cycle85v",
+        "best_label": "Cycle 85V (combined: 85V_11 r4c08 17:30 + 85V_13 r11c00 19:30 + 85V_16 r22c00 22:30, TP90/SL30, RR 1:3, Twelve-Only programmes)",
+        "hours_mod": "core.cycle85v_best",
+        "hours_attr": "CYCLE85V_CHECK_HOURS",
         "state_key": "combined_feb_signals_latest_v1",
         "age_key": "combined_feb_candle_age_txt",
         "diag_key": "combined_feb_signals_diag_v1",
@@ -14565,7 +14566,7 @@ _MONTH_PANEL_ORDER = [
     # the RR 1:3 registry cycles; February and July moved from their
     # legacy in-app panels to combined panels.
     ("January", "cycle60vcombined", "60v", "C60V"),
-    ("February", "cycle85pcombined", "85s", "C85S"),
+    ("February", "cycle85vcombined", "85v", "C85V"),
     ("March", "cycle86bcombined", "86o", "C86O"),
     ("April", "cycle87bcombined", "87p", "C87P"),
     ("May", "cycle88ncombined", "88t", "C88T"),
@@ -14582,11 +14583,11 @@ _SIGNAL_PANELS = {
     # 2026-11-16 migration (user order): labels name the CURRENT RR 1:3
     # registry cycle of each month; February and July are combined
     # panels now (their legacy renderers are no longer wired here).
-    "cycle85pcombined": {"render": _render_feb_combined_signals_table,
+    "cycle85vcombined": {"render": _render_feb_combined_signals_table,
                 "download": render_feb_combined_download_buttons,
                 "state_key": _COMBINED_CFG[2]["state_key"], "age_key": _COMBINED_CFG[2]["age_key"],
                 "diag_key": _COMBINED_CFG[2]["diag_key"], "fail_key": _COMBINED_CFG[2]["fail_key"],
-                "label": "Cycle 85S (FSTACK-BMRNB0.00-3TF-NF15-ECE-F30, RR 1:3, EXT9) \u2014 February system (Best only)"},
+                "label": "Cycle 85V (combined: 85V_11 17:30 + 85V_13 19:30 + 85V_16 22:30, TP90/SL30, RR 1:3) \u2014 February system (Best only)"},
     "cycle86bcombined": {"render": _render_mar_combined_signals_table,
                 "download": render_mar_combined_download_buttons,
                 "state_key": _COMBINED_CFG[3]["state_key"], "age_key": _COMBINED_CFG[3]["age_key"],

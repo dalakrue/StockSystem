@@ -30,7 +30,7 @@ from core import pc_score as _engine
 
 # ---- header block: change per sub-cycle (everything below delegates) ----
 SYSTEM_NAME = "cycle60v_17"
-CYCLE60V_17_CHECK_HOURS = (11,)
+CYCLE60V_17_CHECK_HOURS = (17,)
 CHECK_HOUR_UTC = 17
 SPEC = {'name': 'r36c06_child',
  'compA': {'kind': 'board', 'K': 20.480000000000004, 'levels': ['side', 'ss', 'ss_wday']},

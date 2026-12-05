@@ -2852,6 +2852,7 @@ def _render_cycle12_check_banner(st, candle_age_txt=None):
             "cycle93aj": "November \u00b7 Cycle 93AJ (NovStack-DFC-PARB-3TF-F30)",
             "cycle94t": "December \u00b7 Cycle 94T (DSTACK-BMR0-NFC-DENS0-MNF35.00-3TF-F30)",
             "cycle94u": "December \u00b7 Cycle 94U (s191_c10 precheck score system, TP90/SL30)",
+            "cycle60v": "January \u00b7 Cycle 60V (combined: 60V_11 17:30 + 60V_13 19:30 + 60V_17 23:30, TP90/SL30)",
             "cycle94v": "December \u00b7 Cycle 94V (combined: 94U 17:30 + 94W 19:30 + 94X 20:30, TP90/SL30)",
         }.get(active_system(), active_system())
 
@@ -11870,12 +11871,12 @@ def _auto_refresh_field3(st: Any, interval_ms: int = 60_000) -> None:
 
 _COMBINED_CFG = {
     1: {
-        "sysid": "cycle60bcombined",
+        "sysid": "cycle60vcombined",
         "month_name": "January",
-        "best_id": "cycle60k",
-        "best_label": "Cycle 60K (JSTACK-WPC-B0W40-{NDC,BMRNB,NF}-NR-MRP15-3TF-ECE-F30, RR 1:3, EXT9)",
-        "hours_mod": "core.cycle60k_best",
-        "hours_attr": "CYCLE60K_CHECK_HOURS",
+        "best_id": "cycle60v",
+        "best_label": "Cycle 60V (combined: 60V_11 r89c09 17:30 + 60V_13 r23c00 19:30 + 60V_17 r36c06 23:30, TP90/SL30, RR 1:3, Twelve-Only programmes)",
+        "hours_mod": "core.cycle60v_best",
+        "hours_attr": "CYCLE60V_CHECK_HOURS",
         "state_key": "combined_jan_signals_latest_v1",
         "age_key": "combined_jan_candle_age_txt",
         "diag_key": "combined_jan_signals_diag_v1",
@@ -14563,7 +14564,7 @@ _MONTH_PANEL_ORDER = [
     # 2026-11-16 migration (user order): module codes re-pointed at
     # the RR 1:3 registry cycles; February and July moved from their
     # legacy in-app panels to combined panels.
-    ("January", "cycle60bcombined", "60k", "C60K"),
+    ("January", "cycle60vcombined", "60v", "C60V"),
     ("February", "cycle85pcombined", "85s", "C85S"),
     ("March", "cycle86bcombined", "86o", "C86O"),
     ("April", "cycle87bcombined", "87p", "C87P"),
@@ -14631,11 +14632,11 @@ _SIGNAL_PANELS = {
                 "state_key": _COMBINED_CFG[11]["state_key"], "age_key": _COMBINED_CFG[11]["age_key"],
                 "diag_key": _COMBINED_CFG[11]["diag_key"], "fail_key": _COMBINED_CFG[11]["fail_key"],
                 "label": "Cycle 93AJ (NovStack-DFC-PARB-3TF-F30, RR 1:3, EXT10) \u2014 November system (Best only)"},
-    "cycle60bcombined": {"render": _render_jan_combined_signals_table,
+    "cycle60vcombined": {"render": _render_jan_combined_signals_table,
                 "download": render_jan_combined_download_buttons,
                 "state_key": _COMBINED_CFG[1]["state_key"], "age_key": _COMBINED_CFG[1]["age_key"],
                 "diag_key": _COMBINED_CFG[1]["diag_key"], "fail_key": _COMBINED_CFG[1]["fail_key"],
-                "label": "Cycle 60K (JSTACK-WPC-B0W40-{NDC,BMRNB,NF}-NR-MRP15-3TF-ECE-F30, RR 1:3, EXT9) \u2014 January system (Best only)"},
+                "label": "Cycle 60V (combined: 60V_11 17:30 + 60V_13 19:30 + 60V_17 23:30, TP90/SL30, RR 1:3) \u2014 January system (Best only)"},
     "cycle87bcombined": {"render": _render_apr_combined_signals_table,
                 "download": render_apr_combined_download_buttons,
                 "state_key": _COMBINED_CFG[4]["state_key"], "age_key": _COMBINED_CFG[4]["age_key"],

@@ -6,7 +6,7 @@
 # design. They share only the calendar.
 #
 #   17:30 MMT (11:00 UTC) -> cycle94u (s191_c10, series-3 best;
-#       tab board_tr K5 EV blended 0.5 with ssp10 K15 pwin;
+#       dp8_r9c08 board K12 blended 0.5 with ssp K1.5, rule ninth_flip dir_dommod7 [1,3];
 #       ledger data/walk_ledgers_new8/cycle94u.json, carried over
 #       unchanged from the 2026-12-04 94u install)
 #   19:30 MMT (13:00 UTC) -> cycle94w (u39_c11, dedicated 19:30

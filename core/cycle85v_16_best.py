@@ -1,22 +1,17 @@
-# February install (combined main cycle85v, sub-cycle 16:00 UTC):
-# February BEST 16:00 programme rounds_feb16 r22c00_child (round 22,
-# compB.K 3.2399999999999998->4.31; DISC 80.0000% / +1312.6, UNSEEN 57.3770% / +788.2 filed),
-# replacing the old February main for the 16:00 slot.
-#
-# Thin module: SPEC verbatim + tables path; everything else
-# delegates to core.pc_score (see CONVERSION_SPEC §4).
-# Fixed TP 90 / SL 30 (RR 1:3), exits TP/SL/48h only.
-# HARD STEP (Liam's permanent step): if the argmax pick equals
-# the immediately preceding processed slot's pick and a second
-# candidate exists, the second-best is delivered instead
-# (swapped=True). Tracked as prev_pick, persisted in the ledger.
-# LIVE re-walk (pc_lib.walk on current on-disk master):
-#   DISC 80.0000% / +1312.6 (n=40, wins=32, swaps=4);
-#   UNSEEN 57.3770% / +788.2 (n=61, wins=35, swaps=8).
-# WARNING: step() has NO hour guard -- a direct call at a
-# non-own hour returns off-design picks that must NOT be
-# delivered. Only the combined router (core/cycle85v_best.py)
-# may step this form, and only at this module's check hour.
+# February install (engine-rules job, Liam's option-B order Dec 6, 2026):
+# February feb16 BEST by UNSEEN -- 12d_r5c07_D12_K-B1.5 (filed DISC 82.50% /
+# UNSEEN 60.66%), replacing cycle85v_16 (rounds_feb16 r22c00).
+# Rule: streak_loss flip on family
+# sym_dir cells []
+# (streak scope global, n=2
+# for streak_loss rules). Engine: core.pc_score (rule support added
+# Dec 6, 2026 -- blends, veto2, cell/streak_loss/cell_w2 rules).
+# Fixed TP 90 / SL 30 (RR 1:3), TP/SL/48h exits only, hard 2-day step
+# ON (rule applied AFTER the hard step, as in the programme walk).
+# WARNING: step() has NO hour guard -- a direct call at a non-own hour
+# returns off-design picks that must NOT be delivered. Only the
+# combined router may step this form, and only at this module's
+# check hour.
 """Cycle cycle85v_16 -- February 16:00 UTC sub-cycle (Twelve)."""
 
 from __future__ import annotations
@@ -30,14 +25,44 @@ from core import pc_score as _engine
 
 # ---- header block: change per sub-cycle (everything below delegates) ----
 SYSTEM_NAME = "cycle85v_16"
-CYCLE85V_16_CHECK_HOURS = (16,)
+CYCLECYCLE85V_16_CHECK_HOURS = (16,)
 CHECK_HOUR_UTC = 16
-SPEC = {'name': 'r22c00_child',
- 'compA': {'kind': 'board', 'K': 2.16, 'levels': ['side', 'ss', 'ss_trq']},
- 'compB': {'kind': 'ssp', 'K': 4.3092, 'levels': ['side', 'ss', 'ss_week']},
- 'wA': 0.5,
- 'third': {'kind': 'mom', 'weight': 0.15},
- 'mutation': 'compB.K 3.2399999999999998->4.31'}
+SPEC = {
+    "compA": {
+        "K": 1.5,
+        "kind": "board",
+        "levels": [
+            "side",
+            "ss",
+            "ss_trq"
+        ]
+    },
+    "compB": {
+        "K": 1.5,
+        "kind": "ssp",
+        "levels": [
+            "side",
+            "ss",
+            "ss_week"
+        ]
+    },
+    "mutation": "D12:K-B1.5 from 12c_r9c01_D12_K-A1.5",
+    "name": "12d_r5c07_D12_K-B1.5",
+    "third": {
+        "kind": "mom",
+        "weight": 0.15
+    },
+    "wA": 0.5,
+    "rule": {
+        "action": "flip",
+        "cells": [],
+        "family": "sym_dir",
+        "mode": "streak_loss",
+        "name": "12d_D5_global-flip-n2",
+        "scope": "global",
+        "streak_n": 2
+    }
+}
 _TABLES_FILE = "cycle85v_16_tables.json"
 # ---- end header block ----
 
@@ -89,7 +114,7 @@ def slot_scores(m15_bars, T, locked=(), m5_bars=None):
 class _Form(_engine.PcForm):
     """The walked slot stream for cycle85v_16 (see core.pc_score.PcForm).
     WARNING: no hour guard -- only the combined router may step this
-    form, and only at 16:00 UTC."""
+    form, and only at 11:00 UTC."""
 
     def __init__(self, path=None):
         super().__init__(SYSTEM_NAME, SPEC, _tables_path(),
@@ -114,7 +139,7 @@ def load_state_form(path=None):
 
 def is_cycle85v_16_check_time(ts) -> bool:
     t = pd.Timestamp(ts)
-    return t.hour in CYCLE85V_16_CHECK_HOURS and t.minute == 0
+    return t.hour in CYCLECYCLE85V_16_CHECK_HOURS and t.minute == 0
 
 
 def panel_entries(frames: dict, check_time_utc,

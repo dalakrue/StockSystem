@@ -22,8 +22,11 @@ Semantics are the programmes' pc_lib.py, verbatim:
     pw = (w[key] + K*pw) / (n[key] + K).
   * Component values: kind board* -> pw*TP - (1-pw)*SL (EV at TP90/SL30);
     kind ssp* -> pw.
-  * Combine (arith only): base = wA*rank(valA) + (1-wA)*rank(valB);
-    single comp -> rank of that comp; no comps -> rank of third (or 0).
+  * Combine: pc_lib._combine, verbatim -- 'arith' is the live
+    default (base = wA*rank(valA) + (1-wA)*rank(valB)); 'min' /
+    'max' / 'geo' / 'prod' rank-blend; 'pwprod' / 'evpw' / 'pwsum'
+    rank the pw products/sums. Single comp -> rank of that comp;
+    no comps -> rank of third (or 0).
     _rank(v) = argsort(argsort(v)) / (len-1), SAME argsort semantics as
     pc_lib._rank (default kind -- do NOT make it stable).
   * Third: mom -> signed RET16; pos -> adj POS (pos BUY, 1-pos SELL);
@@ -31,7 +34,8 @@ Semantics are the programmes' pc_lib.py, verbatim:
     score = (1-wT)*base + wT*rank(third) when wT > 0.
   * Veto: level fitted on DISC with K=5 board EV; mode veto -> score -inf
     where EV < thr, only if at least one candidate keeps; mode boost ->
-    +delta where EV > thr.
+    +delta where EV > thr. A second level ('veto2') is applied the
+    same way, after 'veto'.
   * Admission gate (Batch-E G2, `spec['_gate']`): an admission filter
     over candidate rows, applied AFTER the open-trade lock and BEFORE
     scoring and the hard step -- exactly `walk_gated` in the Batch-E
@@ -77,11 +81,20 @@ Semantics are the programmes' pc_lib.py, verbatim:
 
 Geometry is FIXED: SL 30 / TP 90, RR 1:3, cost 2.5. Exits TP/SL/48h only.
 
+Rules (Dec 6, 2026 — Liam's option-B order): a spec may carry
+`spec['rule']` (mode 'cell' / 'streak_loss' / 'cell_w2'; actions
+'flip' / 'redeal' / 'redeal3' / 'ninth_flip'), applied in PcForm.step
+AFTER the hard 2-day step, exactly as the phase walks do. Blends
+('arith','geo','prod','max','min','pwprod','evpw','pwsum') and a
+second veto level ('veto2') are supported. Streak rules keep realised-
+pick streak state, updated when picks settle and persisted under
+`fill.streak`. Specs without a rule walk exactly as before.
+
 Specs the engine REFUSES (fail loudly, never fudge): kind 'net'/'tpsl'
-comps, 'hl' recency-weighted tables, 'veto2', any blend other than
-arith/None, third kinds settle_*/tpsl*, levels ss_epxr/ss_epxd (their
-keys need rolling history, not static edges). None of the 33 filed
-specs uses any of these.
+comps, 'hl' recency-weighted tables, third kinds settle_*/tpsl*,
+levels ss_epxr/ss_epxd (their keys need rolling history, not static
+edges), rule modes/actions/families outside the supported sets above.
+None of the 33 filed Dec-5 specs uses any of these.
 """
 
 from __future__ import annotations
@@ -124,6 +137,42 @@ _THIRD_KINDS = ('none', 'pos', 'mom', 'pos10', 'pos20', 'mom10', 'mom20')
 _THIRD_NEEDS_EXTRA = ('pos10', 'pos20', 'mom10', 'mom20')
 _FAR_FUTURE = 2 ** 40  # lock sentinel for an unresolved pick
 
+# ------------------------------------------------------------------- rules
+# Rule support (Dec 6, 2026 — Liam's option-B order): the phase 12c/12d/
+# 12e + Dec-push rule specs whose filed win rates depend on a rule
+# (flip / re-deal on a loss-cluster cell, streak-loss flip / re-deal,
+# ninth_flip). Ported verbatim from rules12c._apply_rule /
+# rules12d._apply_rule2 / rules_dp8._apply_rule2 for the modes and
+# actions below; anything else FAILS LOUDLY (never silently ignored).
+#   * modes: 'cell' (top pick's cell in the set), 'streak_loss'
+#     (top pick's pair / any pair on a realised-loss streak >= n),
+#     'cell_w2' (plain cell match; new actions redeal15/ninth_flip).
+#   * actions: 'flip' (same symbol, opposite side; falls back to
+#     re-deal), 'redeal' (next-ranked candidate), 'redeal3' (3rd
+#     ranked), 'ninth_flip' (flip the 9th-ranked pick's direction).
+#   * blends: pc_lib._combine, verbatim ('arith','geo','prod','max',
+#     'min','pwprod','evpw','pwsum'); 'veto2' is a second veto level,
+#     applied after 'veto' with identical semantics.
+# Streak state is realised-pick state: it is updated only when a pick
+# SETTLES (see PcForm.step). In replay the full bar series settles
+# each pick by the next slot, matching the programme walk's immediate
+# outcome knowledge; live, a still-open pick leaves the streak
+# lagging until it settles -- an inherent property of streak rules,
+# not a bug.
+_RULE_MODES = ('cell', 'streak_loss', 'cell_w2')
+_RULE_ACTIONS = ('flip', 'redeal', 'redeal3', 'ninth_flip')
+_BLENDS = ('arith', 'geo', 'prod', 'max', 'min', 'pwprod', 'evpw',
+           'pwsum')
+_CELL_FACTORS = {
+    'dir_epxq_wday': ('dir', 'epxq', 'wday'),
+    'sym_dir_wday_isoband': ('sym', 'dir', 'wday', 'isoband'),
+    'dir_posq_wday': ('dir', 'posq', 'wday'),
+    'dir_trq': ('dir', 'trq'),
+    'dir_trq_week': ('dir', 'trq', 'week'),
+    'dir_dommod7': ('dir', 'dommod7'),
+}
+_RULE_NEEDS_EPXQ = ('dir_epxq_wday',)
+
 
 # ---------------------------------------------------------------- tables
 def load_tables(path):
@@ -144,11 +193,17 @@ def _validate_spec(spec):
         raise ValueError("spec uses 'hl' recency-weighted tables: "
                          "not convertible by this engine")
     if spec.get('veto2') is not None:
-        raise ValueError("spec uses 'veto2': not convertible by this engine")
+        v2 = spec['veto2']
+        if v2.get('level') not in NKEYS:
+            raise ValueError(f"veto2 level {v2.get('level')!r} unknown")
+        if v2.get('level') in ('ss_epxr', 'ss_epxd'):
+            raise ValueError("veto2 level needs rolling history: "
+                             "not convertible")
     blend = spec.get('blend')
-    if blend is not None and blend != 'arith':
-        raise ValueError(f"spec uses blend {blend!r}: only 'arith' "
-                         "is convertible by this engine")
+    if blend is not None and blend not in _BLENDS:
+        raise ValueError(f"spec uses blend {blend!r}: only "
+                         f"{', '.join(_BLENDS)} are convertible by this "
+                         "engine")
     for comp_name in ('compA', 'compB'):
         comp = spec.get(comp_name)
         if not comp:
@@ -172,6 +227,37 @@ def _validate_spec(spec):
         raise ValueError(f"veto level {veto.get('level')!r} unknown")
     if veto and veto.get('level') in ('ss_epxr', 'ss_epxd'):
         raise ValueError("veto level needs rolling history: not convertible")
+    rule = spec.get('rule')
+    if rule is not None:
+        if not isinstance(rule, dict):
+            raise ValueError("spec['rule'] must be a dict")
+        mode = rule.get('mode', 'cell')
+        if mode not in _RULE_MODES:
+            raise ValueError(f"rule mode {mode!r}: only "
+                             f"{', '.join(_RULE_MODES)} are supported by "
+                             "this engine")
+        action = rule.get('action', 'redeal')
+        if action not in _RULE_ACTIONS:
+            raise ValueError(f"rule action {action!r}: only "
+                             f"{', '.join(_RULE_ACTIONS)} are supported "
+                             "by this engine")
+        if mode in ('cell', 'cell_w2'):
+            fam = rule.get('family')
+            if fam not in _CELL_FACTORS:
+                raise ValueError(f"rule family {fam!r}: not supported "
+                                 "by this engine")
+            for c in rule.get('cells', []):
+                if len(c) != len(_CELL_FACTORS[fam]):
+                    raise ValueError(f"rule cell {c!r} does not match "
+                                     f"family {fam!r}")
+        if mode == 'streak_loss':
+            if rule.get('scope', 'pair') not in ('pair', 'global'):
+                raise ValueError("streak_loss scope must be 'pair' or "
+                                 "'global'")
+            try:
+                int(rule.get('streak_n', 2))
+            except (TypeError, ValueError):
+                raise ValueError("streak_loss needs an integer streak_n")
     gate = spec.get('_gate')
     if gate is not None:
         if not isinstance(gate, dict):
@@ -429,6 +515,42 @@ def _comp_value(comp, groups, pw0, row):
     return pw
 
 
+def _comp_pw(comp, groups, pw0, row):
+    """Shrunk win probability for one candidate row (pc_lib.comp_pw_all)."""
+    return _shrink(groups, pw0, comp['levels'], comp['K'], row)
+
+
+def _combine_vals(valsA, valsB, pwA, pwB, wA, blend):
+    """pc_lib._combine, verbatim: combine two component value arrays
+    into one base score (ranks via _rank)."""
+    rA = _rank(valsA) if valsA is not None else None
+    rB = _rank(valsB) if valsB is not None else None
+    if rA is not None and rB is not None:
+        b = blend or 'arith'
+        if b == 'arith':
+            return wA * rA + (1.0 - wA) * rB
+        if b == 'geo':
+            return np.sqrt(np.maximum(rA * rB, 0.0))
+        if b == 'prod':
+            return rA * rB
+        if b == 'max':
+            return np.maximum(rA, rB)
+        if b == 'min':
+            return np.minimum(rA, rB)
+        if b == 'pwprod':
+            return _rank(pwA * pwB)
+        if b == 'evpw':
+            return _rank(valsA * pwB)
+        if b == 'pwsum':
+            return _rank(pwA + pwB)
+        raise ValueError(f"unknown blend {b!r}")
+    if rA is not None:
+        return rA
+    if rB is not None:
+        return rB
+    return None
+
+
 def _third_value(kind, row):
     """Third-leg value for one candidate row (signed/adjusted)."""
     s01 = row['side01']
@@ -468,12 +590,15 @@ def score_rows(rows, spec, tables):
     if n == 0:
         return np.zeros(0, dtype=float)
     vals = {}
+    pws = {}
     for comp_name in ('A', 'B'):
         comp = spec.get('comp' + comp_name)
         if not comp:
             continue
         vals[comp_name] = np.array(
             [_comp_value(comp, groups, pw0, r) for r in rows], dtype=float)
+        pws[comp_name] = np.array(
+            [_comp_pw(comp, groups, pw0, r) for r in rows], dtype=float)
     third = spec.get('third') or {'kind': 'none', 'weight': 0.0}
     valT = None
     if third.get('kind') not in (None, 'none'):
@@ -481,22 +606,18 @@ def score_rows(rows, spec, tables):
                         dtype=float)
     wA = spec.get('wA', 0.5)
     wT = third.get('weight', 0.0)
-    if 'A' in vals and 'B' in vals:
-        base = wA * _rank(vals['A']) + (1.0 - wA) * _rank(vals['B'])
-    elif 'A' in vals:
-        base = _rank(vals['A'])
-    elif 'B' in vals:
-        base = _rank(vals['B'])
-    elif valT is not None:
-        base = _rank(valT)
-    else:
-        base = np.zeros(n, dtype=float)
+    base = _combine_vals(vals.get('A'), vals.get('B'),
+                         pws.get('A'), pws.get('B'), wA,
+                         spec.get('blend'))
+    if base is None:
+        base = _rank(valT) if valT is not None else np.zeros(n, dtype=float)
     if valT is not None and wT > 0.0:
         score = (1.0 - wT) * base + wT * _rank(valT)
     else:
         score = base
-    veto = spec.get('veto')
-    if veto:
+    for veto in (spec.get('veto'), spec.get('veto2')):
+        if not veto:
+            continue
         veto_vals = np.array(
             [_shrink(groups, pw0, [veto['level']], 5.0, r) for r in rows],
             dtype=float)
@@ -562,6 +683,177 @@ def apply_gate(rows, spec, tables):
     return [], True
 
 
+# ------------------------------------------------------------ rule support
+class StreakState:
+    """Per-walk realised-pick streak state (rules12d._Streak, verbatim).
+    A pair's streak counts consecutive realised picks OF THAT PAIR
+    (other pairs' picks do not reset it); global_loss counts
+    consecutive realised losses on any pair; broke = pairs whose >=2
+    win streak was just broken by a loss (cleared when the pair is
+    picked again or the break rule fires). Pairs are (symbol, side01).
+    Only global_loss resets on a no-pick slot (reset_none)."""
+
+    def __init__(self):
+        self.loss = {}
+        self.win = {}
+        self.global_loss = 0
+        self.broke = set()
+
+    def update(self, pair, win):
+        if win:
+            self.win[pair] = self.win.get(pair, 0) + 1
+            self.loss[pair] = 0
+            self.global_loss = 0
+            self.broke.discard(pair)
+        else:
+            if self.win.get(pair, 0) >= 2:
+                self.broke.add(pair)
+            self.loss[pair] = self.loss.get(pair, 0) + 1
+            self.win[pair] = 0
+            self.global_loss += 1
+
+    def reset_none(self):
+        self.global_loss = 0
+
+    def to_dict(self):
+        return {"loss": {f"{s},{d}": n
+                         for (s, d), n in self.loss.items()},
+                "win": {f"{s},{d}": n
+                        for (s, d), n in self.win.items()},
+                "global_loss": int(self.global_loss),
+                "broke": [[s, d] for (s, d) in sorted(self.broke)]}
+
+    @classmethod
+    def from_dict(cls, d):
+        st = cls()
+        if not d:
+            return st
+        for k, v in (d.get("loss") or {}).items():
+            s, dd = k.rsplit(",", 1)
+            st.loss[(s, int(dd))] = int(v)
+        for k, v in (d.get("win") or {}).items():
+            s, dd = k.rsplit(",", 1)
+            st.win[(s, int(dd))] = int(v)
+        st.global_loss = int(d.get("global_loss", 0))
+        st.broke = {(s, int(dd)) for s, dd in (d.get("broke") or [])}
+        return st
+
+
+def _norm_rule(rule):
+    """Normalise a rule dict (rules12c._norm_rule, verbatim)."""
+    if rule is None:
+        return None
+    r = dict(rule)
+    r['cell_set'] = {tuple(c) for c in r.get('cells', [])}
+    r['mode'] = r.get('mode', 'cell')
+    return r
+
+
+def _rule_needs_streak(spec):
+    """True when the spec's rule needs realised-pick streak state."""
+    rule = (spec or {}).get('rule')
+    return bool(rule) and rule.get('mode') == 'streak_loss'
+
+
+def _slot_factors(T):
+    """Calendar factors for slot epoch T (UTC date): ISO week/band and
+    day-of-month mod 7 (rules12c._factors / fam_W3 cell_key_r)."""
+    day = pd.Timestamp(T, unit="s", tz="UTC")
+    iso = int(day.isocalendar()[1])
+    return {'isoweek': iso, 'isoband': (iso - 1) // 13,
+            'dommod7': int(day.day) % 7}
+
+
+def _cell_key(row, T, family, factors=None):
+    """Cell key for one candidate row at slot T (rules12c.cell_key,
+    verbatim for the supported families). row carries the app row
+    features (side01/symi/wday/week/trq/posq/epxq); isoband/dommod7
+    come from the slot date."""
+    if family not in _CELL_FACTORS:
+        raise ValueError(f"unknown rule family {family!r}")
+    if factors is None:
+        factors = _slot_factors(T)
+    vals = {
+        'dir': row['side01'],
+        'sym': row['symi'],
+        'wday': row['wday'],
+        'week': row['week'],
+        'trq': row['trq'],
+        'posq': row['posq'],
+        'epxq': row['epxq'],
+        'isoband': factors['isoband'],
+        'dommod7': factors['dommod7'],
+        'base': CURR.index(row['sym'][:3]),
+        'quote': CURR.index(row['sym'][3:]),
+    }
+    return tuple(vals[f] for f in _CELL_FACTORS[family])
+
+
+def _redeal_target(rows_idx, order, best_i, prev, skip=0):
+    """Next-ranked candidate (in `order`) other than best_i and prev;
+    skip=N takes the (N+1)-th such candidate (rules12d._redeal_target,
+    verbatim). rows_idx: [(sym, side01)] in walk order."""
+    cands = [int(i) for i in order
+             if int(i) != best_i and rows_idx[int(i)] != prev]
+    if not cands:
+        return best_i
+    return cands[skip] if len(cands) > skip else cands[0]
+
+
+def apply_rule(rows, order, best_i, prev, rule, streak, T):
+    """Rule step after the hard 2-day step (rules12c._apply_rule /
+    rules12d._apply_rule2 / rules_dp8._apply_rule2, for the supported
+    modes/actions only). rows: candidate dicts in walk order; order:
+    ranked indices (best first); best_i: post-hard-step pick index;
+    prev: (sym, side01) of the previous slot's pick or None; streak:
+    StreakState or None (required for streak_loss); T: slot epoch.
+    Returns the ruled pick index (may equal best_i)."""
+    if rule is None:
+        return best_i
+    mode = rule.get('mode', 'cell')
+    if mode not in _RULE_MODES:
+        raise ValueError(f"rule mode {mode!r}: not supported by this "
+                         "engine")
+    action = rule.get('action', 'redeal')
+    if action not in _RULE_ACTIONS:
+        raise ValueError(f"rule action {action!r}: not supported by "
+                         "this engine")
+    rows_idx = [(r['sym'], r['side01']) for r in rows]
+    top = rows_idx[best_i]
+    fire = False
+    if mode == 'cell':
+        fire = _cell_key(rows[best_i], T,
+                         rule['family']) in rule['cell_set']
+    elif mode == 'streak_loss':
+        if streak is None:
+            raise ValueError("streak_loss rule needs streak state")
+        n = int(rule.get('streak_n', 2))
+        if rule.get('scope', 'pair') == 'global':
+            fire = streak.global_loss >= n
+        else:
+            fire = streak.loss.get(top, 0) >= n
+    elif mode == 'cell_w2':
+        fire = _cell_key(rows[best_i], T,
+                         rule['family']) in rule['cell_set']
+    if not fire:
+        return best_i
+    if mode == 'cell_w2' and action == 'ninth_flip':
+        # W4: flip the NINTH-best pick's direction and enter it.
+        if len(order) > 8:
+            si0, s01_0 = rows_idx[int(order[8])]
+            alt = (si0, 1 - s01_0)
+            if alt in rows_idx and alt != prev:
+                return rows_idx.index(alt)
+        return best_i
+    if action == 'flip':
+        alt = (top[0], 1 - top[1])
+        if alt in rows_idx and alt != prev:
+            return rows_idx.index(alt)
+    elif action == 'redeal3':
+        return _redeal_target(rows_idx, order, best_i, prev, skip=1)
+    return _redeal_target(rows_idx, order, best_i, prev, skip=0)
+
+
 # ------------------------------------------------------------ bar features
 def _slot_rows(m15_bars, T, spec, tables, extra=None):
     """Candidate rows for slot T (epoch, floored check hour) from M15
@@ -576,7 +868,13 @@ def _slot_rows(m15_bars, T, spec, tables, extra=None):
     veto = spec.get('veto')
     if veto:
         levels_used.add(veto['level'])
+    veto2 = spec.get('veto2')
+    if veto2:
+        levels_used.add(veto2['level'])
     need_epxq = 'ss_epxq' in levels_used
+    rule = spec.get('rule')
+    if rule and rule.get('family') in _RULE_NEEDS_EPXQ:
+        need_epxq = True
     if need_epxq and 'epxq_edges' not in tables:
         raise ValueError("spec needs ss_epxq but tables have no "
                          "epxq_edges")
@@ -662,9 +960,13 @@ def slot_scores(m15_bars, T, spec, tables, locked=(), extra=None,
     scores = score_rows(rows, spec, tables)
     out = []
     for r, sc in zip(rows, scores):
-        out.append({"sym": r["sym"], "symi": r["symi"],
-                    "side": r["side"], "side01": r["side01"],
-                    "entry_px": r["entry_px"], "score": float(sc)})
+        # Full feature rows (not slim): the rule step in PcForm.step
+        # needs the cell factors (wday/trq/posq/epxq/...) and the
+        # replay section reads pos. Extra keys are inert for existing
+        # readers (they index by key).
+        d = dict(r)
+        d["score"] = float(sc)
+        out.append(d)
     return out
 
 
@@ -688,6 +990,9 @@ class PcForm:
       {"system": ..., "fill": {"open_until": {...},
        "processed_T": [...], "prev_pick": [sym, side01] | null},
        "delivered": [...], "processed": [...]}.
+    Rule specs additionally persist `streak` under `fill`
+    (StreakState.to_dict); specs without a streak rule carry no
+    `streak` key and walk exactly as before.
     """
 
     def __init__(self, system_name, spec, tables_path, check_hour,
@@ -704,6 +1009,9 @@ class PcForm:
         self.processed_T = []
         self.prev_pick = None
         self._agg_cache = {}
+        self._rule = _norm_rule(spec.get('rule'))
+        self._streak = (StreakState() if _rule_needs_streak(spec)
+                        else None)
         self._load()
 
     @property
@@ -727,6 +1035,8 @@ class PcForm:
         self.processed_T = [int(x) for x in fill.get("processed_T", [])]
         pp = fill.get("prev_pick")
         self.prev_pick = (pp[0], int(pp[1])) if pp else None
+        if self._streak is not None and fill.get("streak") is not None:
+            self._streak = StreakState.from_dict(fill["streak"])
         out = []
         for r in d.get("delivered", []):
             r = dict(r)
@@ -754,11 +1064,14 @@ class PcForm:
                 out.append(dd)
             return out
         with open(self.path, "w") as fh:
+            fill = {"open_until": self.open_until,
+                    "processed_T": self.processed_T,
+                    "prev_pick": (list(self.prev_pick)
+                                  if self.prev_pick else None)}
+            if self._streak is not None:
+                fill["streak"] = self._streak.to_dict()
             json.dump({"system": self.system_name,
-                       "fill": {"open_until": self.open_until,
-                                "processed_T": self.processed_T,
-                                "prev_pick": (list(self.prev_pick)
-                                              if self.prev_pick else None)},
+                       "fill": fill,
                        "delivered": ser(self.delivered),
                        "processed": self.processed}, fh)
 
@@ -824,7 +1137,24 @@ class PcForm:
                 b = fr if isinstance(fr, tuple) else _bars_from_frame(fr)
                 if b is not None:
                     m5_bars[sym] = b
+        # Snapshot unsettled picks BEFORE _settle, so the streak state
+        # can be updated with exactly the newly settled ones below.
+        _unsettled = [r for r in self.delivered
+                      if r.get("net_pips") is None]
         self._settle(m15_bars)
+        if self._streak is not None:
+            # Newly settled picks update the streak state (delivery
+            # order) BEFORE this slot is scored. In replay the full
+            # bar series settles each pick by the next slot, matching
+            # the programme walk's immediate outcome knowledge; live,
+            # a still-open pick leaves the streak lagging until it
+            # settles. win = 1 iff net_pips > 0 (master WIN, verbatim).
+            for r in _unsettled:
+                if r.get("net_pips") is not None:
+                    _side01 = 1 if r["direction"] == "BUY" else 0
+                    self._streak.update(
+                        (r["symbol"], _side01),
+                        1 if float(r["net_pips"]) > 0 else 0)
         locked = {s for s, ex in self.open_until.items() if ex > T}
         locked |= set(open_symbols or ())
         extra = None
@@ -847,6 +1177,12 @@ class PcForm:
                          cands[best_i]["side01"]) == self.prev_pick):
                 best_i = int(order[1])
                 swapped = True
+            if self._rule is not None:
+                # Rule step AFTER the hard 2-day step (programme walk
+                # order). The delivered pick's score is the RULED
+                # pick's score, as in the programme walk.
+                best_i = apply_rule(cands, order, best_i, self.prev_pick,
+                                    self._rule, self._streak, T)
             best = cands[best_i]
             entry_candle = pd.Timestamp(
                 _dt.datetime.utcfromtimestamp(T))
@@ -872,6 +1208,10 @@ class PcForm:
             out.append(dd)
         else:
             self.prev_pick = None
+            if self._streak is not None:
+                # Programme walk: a no-pick slot resets only the
+                # global loss streak; pair/win streaks persist.
+                self._streak.reset_none()
         self.processed.append(str(chk))
         self.processed_T.append(T)
         self.save()

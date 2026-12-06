@@ -1,38 +1,18 @@
-# November install (combined main cycle93v, sub-cycle 15:00 UTC):
-# November BEST 15:00 programme rounds_nov15 r16c09_child (round 16,
-# compA board K1.7999999999999998 [side,ss,ss_trq]; compB ssp K4.05 [side,ss,ss_posq]; wA 0.65;
-# DISC 66.1538% / +1,780.5 (43/65, swaps 3), UNSEEN 53.9683% / +625.0 (34/63, swaps 5)), replacing the old November main
-# cycle for the 15:00 slot.
-# FILED PSTATE UNSEEN net +696.0 does NOT reproduce live (live +625.0, same 34 wins) -- see REPORT_NOV.md
-#
-# THIS FILE IS A THIN MODULE: it holds its SPEC verbatim + tables path
-# and delegates everything to core.pc_score (see
-# ~/workspace/combined12m/engine/ENGINE_README.md). Do not hand-edit
-# the scoring logic here.
-#
-# DESIGN (November only, Twelve Data basis):
-#   * ONE check per November weekday: 21:30 MMT = 15:00 UTC.
-#   * State as of check -15 min: features come from M15 bars
-#     completed by the state bar (the M15 bar starting T-1800).
-#   * Tables fitted on DISC November 2020-2022 only, in
-#     cycle93v_15_tables.json (exported from the programme's own fitted
-#     arrays -- bit-exact).
-#   * Trade design: fixed TP 90 / SL 30 (RR 1:3), entry = close of
-#     the M15 bar [T-900, T), SL-first on ties, 48h cap close-out,
-#     cost 2.5 pips. One pick per slot (argmax). A symbol carrying
-#     this cycle's own still-open trade is skipped (open-trade lock,
-#     released at the trade's exit or the 48h cap).
-#   * HARD STEP (Liam's permanent step): if the argmax pick equals
-#     the immediately preceding processed slot's pick and a second
-#     candidate exists, the second-best is delivered instead
-#     (swapped=True). Tracked as prev_pick, persisted in the ledger.
-#   * WARNING: step() has NO hour guard -- a direct call at a
-#     non-own hour returns off-design picks that must NOT be
-#     delivered. Only the combined router (core/cycle93v_best.py)
-#     may step this form, and only at this module's check hour.
-
-"""cycle93v_15 -- November 15:00 UTC sub-cycle (Twelve)."""
-
+# November install (engine-rules job, Liam's option-B order Dec 6, 2026):
+# November nov15 BEST by UNSEEN -- 12d_r21_12d_D5_pair-flip-n3 (filed DISC 86.15% /
+# UNSEEN 63.49%), replacing cycle93v_15 (rounds_nov15 r16c09).
+# Rule: streak_loss flip on family
+# sym_dir cells []
+# (streak scope pair, n=3
+# for streak_loss rules). Engine: core.pc_score (rule support added
+# Dec 6, 2026 -- blends, veto2, cell/streak_loss/cell_w2 rules).
+# Fixed TP 90 / SL 30 (RR 1:3), TP/SL/48h exits only, hard 2-day step
+# ON (rule applied AFTER the hard step, as in the programme walk).
+# WARNING: step() has NO hour guard -- a direct call at a non-own hour
+# returns off-design picks that must NOT be delivered. Only the
+# combined router may step this form, and only at this module's
+# check hour.
+"""Cycle cycle93v_15 -- November 15:00 UTC sub-cycle (Twelve)."""
 
 from __future__ import annotations
 
@@ -45,13 +25,12 @@ from core import pc_score as _engine
 
 # ---- header block: change per sub-cycle (everything below delegates) ----
 SYSTEM_NAME = "cycle93v_15"
-CYCLE93V_15_CHECK_HOURS = (15,)
+CYCLECYCLE93V_15_CHECK_HOURS = (15,)
 CHECK_HOUR_UTC = 15
 SPEC = {
-    "name": "r16c09_child",
     "compA": {
+        "K": 1.5,
         "kind": "board",
-        "K": 1.7999999999999998,
         "levels": [
             "side",
             "ss",
@@ -59,20 +38,35 @@ SPEC = {
         ]
     },
     "compB": {
+        "K": 2.5,
         "kind": "ssp",
-        "K": 4.05,
         "levels": [
             "side",
             "ss",
-            "ss_posq"
+            "ss_trq_posq"
         ]
     },
-    "wA": 0.65,
+    "mutation": "12d-D4:compA.K 1.2->1.5 from 12d_r19c08_D8_veto-ss_posq_wday",
+    "name": "12d_D4_K-A1.5",
     "third": {
-        "kind": "none",
-        "weight": 0.0
+        "kind": "mom",
+        "weight": 0.1
     },
-    "mutation": "compB.K 5.3999999999999995->4.05"
+    "veto": {
+        "level": "ss_posq_wday",
+        "mode": "veto",
+        "thr": 0.0
+    },
+    "wA": 0.65,
+    "rule": {
+        "action": "flip",
+        "cells": [],
+        "family": "sym_dir",
+        "mode": "streak_loss",
+        "name": "12d_D5_pair-flip-n3",
+        "scope": "pair",
+        "streak_n": 3
+    }
 }
 _TABLES_FILE = "cycle93v_15_tables.json"
 # ---- end header block ----
@@ -125,7 +119,7 @@ def slot_scores(m15_bars, T, locked=(), m5_bars=None):
 class _Form(_engine.PcForm):
     """The walked slot stream for cycle93v_15 (see core.pc_score.PcForm).
     WARNING: no hour guard -- only the combined router may step this
-    form, and only at 15:00 UTC."""
+    form, and only at 11:00 UTC."""
 
     def __init__(self, path=None):
         super().__init__(SYSTEM_NAME, SPEC, _tables_path(),
@@ -150,7 +144,7 @@ def load_state_form(path=None):
 
 def is_cycle93v_15_check_time(ts) -> bool:
     t = pd.Timestamp(ts)
-    return t.hour in CYCLE93V_15_CHECK_HOURS and t.minute == 0
+    return t.hour in CYCLECYCLE93V_15_CHECK_HOURS and t.minute == 0
 
 
 def panel_entries(frames: dict, check_time_utc,

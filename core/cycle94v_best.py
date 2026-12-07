@@ -5,15 +5,21 @@
 # fitted memory (tables), its own walk ledger and its own trade
 # design. They share only the calendar.
 #
-#   17:30 MMT (11:00 UTC) -> cycle94u (s191_c10, series-3 best;
-#       dp8_r9c08 board K12 blended 0.5 with ssp K1.5, rule ninth_flip dir_dommod7 [1,3];
-#       ledger data/walk_ledgers_new8/cycle94u.json, carried over
-#       unchanged from the 2026-12-04 94u install)
+#   17:30 MMT (11:00 UTC) -> cycle94u (bj3_94u_union-fullclean_flip-
+#       u7-r7, phase-19 filed best, installed as-is Dec 7, 2026;
+#       base dp12j_r5c11_AE1_K-Ax0.984375, rule cell4u union-flip
+#       5 groups; APP-LAW live DISC 55/68 net +2006.5 / UNSEEN 43/63
+#       net +1655.7; ledger data/walk_ledgers_new8/cycle94u.json,
+#       carried over unchanged from the 2026-12-04 94u install)
 #   19:30 MMT (13:00 UTC) -> cycle94w (u39_c11, dedicated 19:30
 #       programme rounds5_1930 best; tab ssp_phase K3 pwin;
 #       ledger data/walk_ledgers_new8/cycle94w.json)
-#   20:30 MMT (14:00 UTC) -> cycle94x (v39_c02, dedicated 20:30
-#       programme rounds6_2030 best; tab shape_patx K15 pwin;
+#   20:30 MMT (14:00 UTC) -> cycle94x (dp17_AJ6_94x_H1_C3S107,
+#       phase-19 filed best, installed as-is Dec 7, 2026; tab spec
+#       dp13_r3_U1-94x_K8.1633, rule cell_prevquote_0 flip on family
+#       aj6_dir_h1ret4q_halfmonth (TRUE flip, all 9 interventions
+#       same-symbol BUY->SELL); APP-LAW live DISC 57/68 net +2145.5 /
+#       UNSEEN 40/63 net +1069.1;
 #       ledger data/walk_ledgers_new8/cycle94x.json)
 #
 # All three sub-cycles: December only, Twelve Data basis, fixed

@@ -17,6 +17,9 @@ Semantics are the programmes' pc_lib.py, verbatim:
     ss_week_year -> ((si*2+s01)*5+(week-1))*6+year;
     ss_epxq -> (si*2+s01)*5+epxq; ss_epxr -> (si*2+s01)*5+epxr;
     ss_epxd -> (si*2+s01)*10+epxd;
+    ss_patx -> (si*2+s01)*24+pat8*3+comp3 (94x tab; pat8 = sign
+    pattern of side-adjusted ret32/ret8/ret2, comp3 = tercile of
+    rng_ratio on tables['comp3_edges']);
     base -> CURR.index(base_ccy)*2+s01; quote -> CURR.index(quote_ccy)*2+s01.
   * Hierarchical shrinkage: pw = pw0; for lv in levels (coarsest->finest):
     pw = (w[key] + K*pw) / (n[key] + K).
@@ -82,13 +85,32 @@ Semantics are the programmes' pc_lib.py, verbatim:
 Geometry is FIXED: SL 30 / TP 90, RR 1:3, cost 2.5. Exits TP/SL/48h only.
 
 Rules (Dec 6, 2026 — Liam's option-B order): a spec may carry
-`spec['rule']` (mode 'cell' / 'streak_loss' / 'cell_w2'; actions
-'flip' / 'redeal' / 'redeal3' / 'ninth_flip'), applied in PcForm.step
-AFTER the hard 2-day step, exactly as the phase walks do. Blends
-('arith','geo','prod','max','min','pwprod','evpw','pwsum') and a
-second veto level ('veto2') are supported. Streak rules keep realised-
-pick streak state, updated when picks settle and persisted under
-`fill.streak`. Specs without a rule walk exactly as before.
+`spec['rule']` (modes 'cell' / 'streak_loss' / 'cell_w2' /
+'cell_prevquote_0' / 'cell4u'; actions 'flip' / 'redeal' / 'redeal3' /
+'ninth_flip'), applied in PcForm.step AFTER the hard 2-day step,
+exactly as the phase walks do. Blends ('arith','geo','prod','max',
+'min','pwprod','evpw','pwsum') and a second veto level ('veto2') are
+supported. Streak rules keep realised-pick streak state, updated
+when picks settle and persisted under `fill.streak`. Mode
+'cell_prevquote_0' (Dec 94x install, AJ6 matrix_rule._mode_fire
+'prevquote_0'): the cell must hit AND the top pick's quote currency
+must differ from the previous slot's pick quote currency (never fires
+with no previous pick); 'flip' is a TRUE flip — same symbol, opposite
+side (side01 0/1, so 1-s01 is the opposite side) — verified pick-for-
+pick against the AJ6 walk. The AJ6 H1 factor 'h1ret4q' is the
+side-adjusted tercile of the 4-H1-bar return as of signal time, built
+from M5 bars (H1 = 12xM5, bar [T-7200,T-3600)); a rule family needing
+H1/M5 factors requires m5_bars (fail loudly without them). 'cell4u'
+(Dec 6, 2026 — phase-19 94u install) is a multi-family union flip:
+groups=[{family, factors, cells}, ...]; it fires when the top pick's
+context matches ANY group's cell. Its factors are ported verbatim from
+rules_AJ3.factor_value / tf_AJ3.compute_raw (calendar + row +
+realised-pick ctx + M5/H1 tercile bins as of signal time T-600, cuts
+from tables['tf_cuts']); PcForm threads the realised-pick ctx
+(prev/prev2/prev3 + wins) from its delivered ledger and builds the TF
+bins from the M5 bars passed to step() -- a cell4u rule with no M5 bars
+FAILS LOUDLY, never walks rule-less. Specs without a rule walk exactly
+as before.
 
 Specs the engine REFUSES (fail loudly, never fudge): kind 'net'/'tpsl'
 comps, 'hl' recency-weighted tables, third kinds settle_*/tpsl*,
@@ -131,7 +153,7 @@ NKEYS = {'side': 2, 'ss': 56, 'ss_trq': 280, 'ss_posq': 560,
          'ss_wday': 280, 'ss_week': 280, 'ss_trq_posq': 2800,
          'ss_posq_wday': 2800, 'ss_year': 336, 'ss_wday_week': 1400,
          'ss_week_year': 1680, 'ss_epxq': 280, 'ss_epxr': 280,
-         'ss_epxd': 560, 'base': 16, 'quote': 16}
+         'ss_epxd': 560, 'ss_patx': 1344, 'base': 16, 'quote': 16}
 
 _THIRD_KINDS = ('none', 'pos', 'mom', 'pos10', 'pos20', 'mom10', 'mom20')
 _THIRD_NEEDS_EXTRA = ('pos10', 'pos20', 'mom10', 'mom20')
@@ -146,7 +168,12 @@ _FAR_FUTURE = 2 ** 40  # lock sentinel for an unresolved pick
 # actions below; anything else FAILS LOUDLY (never silently ignored).
 #   * modes: 'cell' (top pick's cell in the set), 'streak_loss'
 #     (top pick's pair / any pair on a realised-loss streak >= n),
-#     'cell_w2' (plain cell match; new actions redeal15/ninth_flip).
+#     'cell_w2' (plain cell match; new actions redeal15/ninth_flip),
+#     'cell_prevquote_0' (cell match AND top pick's quote currency
+#     differs from the previous slot's pick quote currency;
+#     matrix_rule._mode_fire 'prevquote_0', verbatim).
+#     'cell4u' (multi-family union: top pick matches ANY group's
+#     cell; see _CELL4U_FAMILIES and the cell4u section below).
 #   * actions: 'flip' (same symbol, opposite side; falls back to
 #     re-deal), 'redeal' (next-ranked candidate), 'redeal3' (3rd
 #     ranked), 'ninth_flip' (flip the 9th-ranked pick's direction).
@@ -158,8 +185,10 @@ _FAR_FUTURE = 2 ** 40  # lock sentinel for an unresolved pick
 # each pick by the next slot, matching the programme walk's immediate
 # outcome knowledge; live, a still-open pick leaves the streak
 # lagging until it settles -- an inherent property of streak rules,
-# not a bug.
-_RULE_MODES = ('cell', 'streak_loss', 'cell_w2')
+# not a bug. The cell4u ctx (prev/prev2/prev3 + wins) is the same
+# realised-pick state, threaded from the delivered ledger instead.
+_RULE_MODES = ('cell', 'streak_loss', 'cell_w2', 'cell_prevquote_0',
+               'cell4u')
 _RULE_ACTIONS = ('flip', 'redeal', 'redeal3', 'ninth_flip')
 _BLENDS = ('arith', 'geo', 'prod', 'max', 'min', 'pwprod', 'evpw',
            'pwsum')
@@ -170,8 +199,78 @@ _CELL_FACTORS = {
     'dir_trq': ('dir', 'trq'),
     'dir_trq_week': ('dir', 'trq', 'week'),
     'dir_dommod7': ('dir', 'dommod7'),
+    'aj6_dir_h1ret4q_halfmonth': ('dir', 'h1ret4q', 'halfmonth'),
 }
 _RULE_NEEDS_EPXQ = ('dir_epxq_wday',)
+# Rule families whose factors need M5 bars at slot time (H1/M5
+# timeframe factors, built from stored M5 only, never live API).
+_RULE_NEEDS_M5 = ('aj6_dir_h1ret4q_halfmonth',)
+
+# ------------------------------------------------------- cell4u (Dec 6)
+# Multi-family union rules (phase-17 AJ3 / phase-18 BJ3, ported
+# verbatim from rules_AJ3.py): one rule carries groups=[{family,
+# factors, cells}, ...]; it fires when the top pick matches ANY
+# group's cell. The family name encodes its ordered factor tuple --
+# _validate_spec rejects any group whose factors differ from it.
+_CELL4U_FAMILIES = {
+    'bj3_dir_dommod3_dommod5_prevdir':
+        ('dir', 'dommod3', 'dommod5', 'prevdir'),
+    'bj3_base_m15_ret16_m5_pos96_prevwin2':
+        ('base', 'm15_ret16', 'm5_pos96', 'prevwin2'),
+    'bj3_base_isoparity_prevdir_prevquote2':
+        ('base', 'isoparity', 'prevdir', 'prevquote2'),
+    'bj3_h1_ret4_m5_pos32_m5_ret48_samesym3':
+        ('h1_ret4', 'm5_pos32', 'm5_ret48', 'samesym3'),
+    'bj3_h1_trq_prevbase_prevwin2_wday':
+        ('h1_trq', 'prevbase', 'prevwin2', 'wday'),
+    # The phase-17 AJ3 u8 base families (aj3_94u_union-fullclean_
+    # flip-u8-r8, superseded by the phase-19 install): registered so
+    # the engine still reproduces the superseded base walk exactly;
+    # not for new installs.
+    'aj3_dir_h1_trq_m15_ret16_m5_pos96':
+        ('dir', 'h1_trq', 'm15_ret16', 'm5_pos96'),
+    'aj3_h1_ret8_isoband_m15_trq_m5_pos32':
+        ('h1_ret8', 'isoband', 'm15_trq', 'm5_pos32'),
+    'aj3_h1_ret4_isoband_m5_ret12_wday':
+        ('h1_ret4', 'isoband', 'm5_ret12', 'wday'),
+    'aj3_dommod13_isoparity_jpy_m15_ret16':
+        ('dommod13', 'isoparity', 'jpy', 'm15_ret16'),
+    'aj3_dommod13_h1_trq_isoband_m15_pos':
+        ('dommod13', 'h1_trq', 'isoband', 'm15_pos'),
+    'aj3_jpy_m15_ret16_m5_ret48_wday':
+        ('jpy', 'm15_ret16', 'm5_ret48', 'wday'),
+    'aj3_h1_trq_isoparity_jpy_wday':
+        ('h1_trq', 'isoparity', 'jpy', 'wday'),
+    'aj3_dommod7_h1_ret8_isoband_m5_ret48':
+        ('dommod7', 'h1_ret8', 'isoband', 'm5_ret48'),
+}
+# Timeframe tercile-bin factors (tf_AJ3.py): 2D [slot, symbol] bins,
+# h1_posq is 3D [slot, symbol, side], h1_trq is per-slot.
+_TF_BIN_2D = {'m5_ret12', 'm5_ret48', 'm5_ret96', 'm5_pos32', 'm5_pos96',
+              'h1_ret4', 'h1_ret8', 'h1_pos8', 'h1_pos16',
+              'm15_pos', 'm15_ret16', 'm15_pos32'}
+_TF_BIN_3D = {'h1_posq'}
+# Realised-pick ctx factors the engine threads in PcForm.step
+# (rules_dp16._ctx_margin_disagree semantics). 'disagree' is NOT
+# threaded (it needs per-component argmaxes the engine does not
+# expose) and 'margin_bin'/'score_bin' have no cuts inside a cell4u
+# group (rules_AJ3 excludes score_bin cells from every union) --
+# groups using any of those three FAIL validation, loudly.
+_CELL4U_CTX_FACTORS = {
+    'prevdir', 'prevjpy', 'prevwin', 'prevbase', 'prevquote',
+    'samesym', 'prevlosssym', 'prevdir2', 'prevjpy2', 'prevwin2',
+    'prevbase2', 'prevquote2', 'prevdir3', 'prevjpy3', 'prevwin3',
+    'prevbase3', 'prevquote3', 'samesym3', 'streak2', 'streak3',
+    'streak4', 'streak5', 'swapped',
+}
+_CELL4U_MODS = (3, 5, 7, 11, 13, 17, 19, 23, 29, 31)
+_CELL4U_FACTORS = (
+    {'dir', 'sym', 'base', 'quote', 'jpy', 'wday', 'week', 'iso',
+     'isoband', 'domband', 'isoparity', 'trq', 'posq', 'epxq',
+     'm15_trq', 'm15_posq'}
+    | _TF_BIN_2D | _TF_BIN_3D | {'h1_trq'} | _CELL4U_CTX_FACTORS
+    | {f'dommod{n}' for n in _CELL4U_MODS}
+    | {f'isomod{n}' for n in _CELL4U_MODS})
 
 
 # ---------------------------------------------------------------- tables
@@ -241,7 +340,7 @@ def _validate_spec(spec):
             raise ValueError(f"rule action {action!r}: only "
                              f"{', '.join(_RULE_ACTIONS)} are supported "
                              "by this engine")
-        if mode in ('cell', 'cell_w2'):
+        if mode in ('cell', 'cell_w2', 'cell_prevquote_0'):
             fam = rule.get('family')
             if fam not in _CELL_FACTORS:
                 raise ValueError(f"rule family {fam!r}: not supported "
@@ -250,6 +349,38 @@ def _validate_spec(spec):
                 if len(c) != len(_CELL_FACTORS[fam]):
                     raise ValueError(f"rule cell {c!r} does not match "
                                      f"family {fam!r}")
+        if mode == 'cell4u':
+            groups = rule.get('groups')
+            if not isinstance(groups, list) or not groups:
+                raise ValueError("cell4u rule needs a non-empty "
+                                 "'groups' list")
+            for g in groups:
+                if not isinstance(g, dict):
+                    raise ValueError("cell4u group must be a dict")
+                fam = g.get('family')
+                if fam not in _CELL4U_FAMILIES:
+                    raise ValueError(f"cell4u family {fam!r}: not "
+                                     "supported by this engine")
+                if tuple(g.get('factors', [])) != _CELL4U_FAMILIES[fam]:
+                    raise ValueError(f"cell4u family {fam!r} factors "
+                                     f"{g.get('factors')!r} do not match "
+                                     f"{_CELL4U_FAMILIES[fam]!r}")
+                for f in g['factors']:
+                    if f not in _CELL4U_FACTORS:
+                        raise ValueError(f"cell4u factor {f!r}: not "
+                                         "supported by this engine")
+                cells = g.get('cells')
+                if not isinstance(cells, list) or not cells:
+                    raise ValueError(f"cell4u family {fam!r} needs a "
+                                     "non-empty 'cells' list")
+                for c in cells:
+                    if len(c) != len(g['factors']):
+                        raise ValueError(f"rule cell {c!r} does not match "
+                                         f"family {fam!r}")
+                    for v in c:
+                        if not isinstance(v, str):
+                            raise ValueError(f"rule cell {c!r}: cell "
+                                             "values must be strings")
         if mode == 'streak_loss':
             if rule.get('scope', 'pair') not in ('pair', 'global'):
                 raise ValueError("streak_loss scope must be 'pair' or "
@@ -491,6 +622,8 @@ def _key(level, row):
         return base * 5 + row['epxr']
     if level == 'ss_epxd':
         return base * 10 + row['epxd']
+    if level == 'ss_patx':
+        return base * 24 + row['pat8'] * 3 + row['comp3']
     if level == 'base':
         return CURR.index(row['sym'][:3]) * 2 + s01
     if level == 'quote':
@@ -746,6 +879,9 @@ def _norm_rule(rule):
     r = dict(rule)
     r['cell_set'] = {tuple(c) for c in r.get('cells', [])}
     r['mode'] = r.get('mode', 'cell')
+    if r['mode'] == 'cell4u':
+        r['group_sets'] = [{tuple(c) for c in g.get('cells', [])}
+                           for g in r.get('groups', [])]
     return r
 
 
@@ -755,13 +891,25 @@ def _rule_needs_streak(spec):
     return bool(rule) and rule.get('mode') == 'streak_loss'
 
 
+def _rule_needs_m5(spec):
+    """True when the spec's rule needs M5 bars at slot time: mode
+    'cell4u' (M5/H1 tercile bins from M5 bars at signal time) or a
+    rule family in _RULE_NEEDS_M5 (H1/M5 timeframe factors, e.g.
+    aj6_dir_h1ret4q_halfmonth)."""
+    rule = (spec or {}).get('rule')
+    if not rule:
+        return False
+    return (rule.get('mode') == 'cell4u'
+            or rule.get('family') in _RULE_NEEDS_M5)
 def _slot_factors(T):
     """Calendar factors for slot epoch T (UTC date): ISO week/band and
-    day-of-month mod 7 (rules12c._factors / fam_W3 cell_key_r)."""
+    day-of-month mod 7 (rules12c._factors / fam_W3 cell_key_r), plus
+    halfmonth (0 if day <= 15 else 1; AJ6 date_parts, verbatim)."""
     day = pd.Timestamp(T, unit="s", tz="UTC")
     iso = int(day.isocalendar()[1])
     return {'isoweek': iso, 'isoband': (iso - 1) // 13,
-            'dommod7': int(day.day) % 7}
+            'dommod7': int(day.day) % 7,
+            'halfmonth': 0 if int(day.day) <= 15 else 1}
 
 
 def _cell_key(row, T, family, factors=None):
@@ -783,6 +931,8 @@ def _cell_key(row, T, family, factors=None):
         'epxq': row['epxq'],
         'isoband': factors['isoband'],
         'dommod7': factors['dommod7'],
+        'halfmonth': factors['halfmonth'],
+        'h1ret4q': row['h1ret4q'],
         'base': CURR.index(row['sym'][:3]),
         'quote': CURR.index(row['sym'][3:]),
     }
@@ -800,14 +950,238 @@ def _redeal_target(rows_idx, order, best_i, prev, skip=0):
     return cands[skip] if len(cands) > skip else cands[0]
 
 
-def apply_rule(rows, order, best_i, prev, rule, streak, T):
+# ------------------------------------------------------- cell4u support
+def _tf_bin(v, cuts):
+    """Tercile bin of a raw TF value ('0'/'1'/'2'); None when the
+    value is missing or no cuts exist (tf_AJ3.bin_array, scalar)."""
+    if v is None or cuts is None:
+        return None
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        return None
+    if not np.isfinite(v):
+        return None
+    t1, t2 = float(cuts[0]), float(cuts[1])
+    return '0' if v <= t1 else ('1' if v <= t2 else '2')
+
+
+def _tf_ip_closed(ts, t_sig, width):
+    """Index of the last bar that CLOSED at or before signal time
+    t_sig (tf_AJ3._ip_closed, verbatim). -1 when no such bar exists."""
+    return int(np.searchsorted(ts, t_sig - width, side='right')) - 1
+
+
+def _tf_ret(ts, c, t_sig, width, n, pip):
+    """(close of last bar closing at/before t_sig - close n bars
+    earlier) / pip (tf_AJ3._ret, verbatim); NaN when unavailable."""
+    ip = _tf_ip_closed(ts, t_sig, width)
+    if ip < n:
+        return float('nan')
+    return float((c[ip] - c[ip - n]) / pip)
+
+
+def _tf_pos(h, l, c, ts, t_sig, width, n):
+    """Position of the last closed bar's close inside the high/low
+    range of the last n bars (tf_AJ3._pos, verbatim); NaN when
+    unavailable."""
+    ip = _tf_ip_closed(ts, t_sig, width)
+    if ip < n - 1:
+        return float('nan')
+    hh = float(np.max(h[ip - n + 1:ip + 1]))
+    ll = float(np.min(l[ip - n + 1:ip + 1]))
+    if hh <= ll:
+        return float('nan')
+    return float((c[ip] - ll) / (hh - ll))
+
+
+# TF symbol universe, verbatim from tf_AJ3.py SYMBOLS (Dec-push
+# phase-17 batch AJ3). The filed walk's TF arrays cover ONLY these
+# 25 symbols: USDCAD, USDCHF and USDJPY are absent, so their M5/H1
+# factors are unavailable (-1) on every slot and h1_trq is the
+# cross-symbol mean over these 25 only. See _tf_bins_for_slot.
+_TF_SYMBOLS = ("AUDCAD", "AUDCHF", "AUDJPY", "AUDNZD", "AUDUSD",
+               "CADCHF", "CADJPY", "CHFJPY", "EURAUD", "EURCAD",
+               "EURCHF", "EURGBP", "EURJPY", "EURNZD", "EURUSD",
+               "GBPAUD", "GBPCAD", "GBPCHF", "GBPJPY", "GBPNZD",
+               "GBPUSD", "NZDCAD", "NZDCHF", "NZDJPY", "NZDUSD")
+
+
+def _tf_bins_for_slot(m5_bars, T, cuts, cache=None):
+    """Tercile bins of the M5/H1 timeframe features for slot T
+    (tf_AJ3.compute_raw, per-slot slice, verbatim conventions).
+    m5_bars: {sym: (ts, o, h, l, c)} M5 tuples; T: slot epoch;
+    cuts: {factor: [t1, t2]} from tables['tf_cuts']; cache: optional
+    dict the caller keeps across slots, {sym: (id(m5 tuple), H1 bars
+    tuple)} -- the H1 aggregation (12xM5, same partial-bucket
+    convention as _aggregate_m5) is built once per symbol.
+    Returns {'bins': {factor: {sym: str|None}}, 'h1_trq': str|None,
+    'h1_posq': {(sym, s01): str|None}, 'cuts': cuts}. M15 master
+    factors (m15_ret16/m15_pos) are NOT computed here -- they come
+    from the candidate row (ret16/pos) at factor time. A missing
+    factor (no bars, no cuts, NaN raw) bins to None and never matches
+    a cell, exactly as the programme walk's -1 bins.
+
+    TF SYMBOL UNIVERSE (verbatim tf_AJ3.SYMBOLS): the filed walk's
+    TF arrays cover ONLY these 25 symbols. tf_AJ3.py's SYMBOLS list
+    omits USDCAD, USDCHF, USDJPY, so TF_AJ3_94u.npz has -1 (factor
+    unavailable) for those three pairs on EVERY slot, and h1_trq is
+    the nanmean of h1_ret8 over these 25 only. The engine reproduces
+    that universe exactly: the three USD-quoted pairs get NO M5/H1
+    bins here (their cell4u keys are None, exactly as in the filed
+    walk) and are excluded from the h1_ret8 mean. This is a port of
+    the ground-truth computation as filed, NOT a data fix: re-grading
+    with a 28-symbol TF build is a separate grading decision (it
+    would change the filed walk's numbers). See
+    ENGINE_PATCH_cell4u.md §TF-universe.
+    """
+    t_sig = int(T) - 600  # SIGNAL time = check-10 min
+    bins = {f: {} for f in ('m5_ret12', 'm5_ret48', 'm5_ret96',
+                            'm5_pos32', 'm5_pos96', 'h1_ret4',
+                            'h1_ret8', 'h1_pos8', 'h1_pos16')}
+    h1_posq = {}
+    ret8 = {}
+    for sym in _TF_SYMBOLS:
+        m5 = (m5_bars or {}).get(sym)
+        if m5 is None:
+            continue
+        ts, o, h, l, c = m5
+        if cache is not None:
+            ent = cache.get(sym)
+            if ent is not None and ent[0] == id(m5):
+                h1 = ent[1]
+            else:
+                h1 = _aggregate_m5(ts, o, h, l, c, 3600)
+                cache[sym] = (id(m5), h1)
+        else:
+            h1 = _aggregate_m5(ts, o, h, l, c, 3600)
+        hts, _ho, hh, hl, hc = h1
+        pip = _pip_of(sym)
+        raw = {
+            'm5_ret12': _tf_ret(ts, c, t_sig, 300, 12, pip),
+            'm5_ret48': _tf_ret(ts, c, t_sig, 300, 48, pip),
+            'm5_ret96': _tf_ret(ts, c, t_sig, 300, 96, pip),
+            'm5_pos32': _tf_pos(h, l, c, ts, t_sig, 300, 32),
+            'm5_pos96': _tf_pos(h, l, c, ts, t_sig, 300, 96),
+            'h1_ret4': _tf_ret(hts, hc, t_sig, 3600, 4, pip),
+            'h1_ret8': _tf_ret(hts, hc, t_sig, 3600, 8, pip),
+            'h1_pos8': _tf_pos(hh, hl, hc, hts, t_sig, 3600, 8),
+            'h1_pos16': _tf_pos(hh, hl, hc, hts, t_sig, 3600, 16),
+        }
+        ret8[sym] = raw['h1_ret8']
+        for f, v in raw.items():
+            bins[f][sym] = _tf_bin(v, (cuts or {}).get(f))
+        pos16 = raw['h1_pos16']
+        for s01 in (0, 1):
+            adj = pos16 if s01 == 1 else 1.0 - pos16
+            h1_posq[(sym, s01)] = _tf_bin(adj, (cuts or {}).get('h1_posq'))
+    # h1_trq: tercile bin of the cross-symbol mean h1_ret8
+    # (tf_AJ3.compute_raw: nanmean over symbols).
+    finite = [v for v in ret8.values() if np.isfinite(v)]
+    mean_ret8 = float(np.mean(finite)) if finite else float('nan')
+    return {'bins': bins,
+            'h1_trq': _tf_bin(mean_ret8, (cuts or {}).get('h1_trq')),
+            'h1_posq': h1_posq, 'cuts': cuts or {}}
+
+
+def _cell4u_factor_value(name, row, T, ctx, tf):
+    """Canonical STRING value of one cell4u factor for the top pick
+    (rules_AJ3.factor_value, verbatim, for the factors the engine
+    supports). Returns None when the factor is unavailable at this
+    slot -- a None factor never matches a cell."""
+    ctx = ctx or {}
+    tf = tf or {}
+    cuts = tf.get('cuts') or {}
+    bins = tf.get('bins') or {}
+    sym = row['sym']
+    si = row['symi']
+    s01 = row['side01']
+    if name == 'dir':
+        return 'BUY' if s01 == 1 else 'SELL'
+    if name == 'sym':
+        return sym
+    if name == 'base':
+        return sym[:3]
+    if name == 'quote':
+        return sym[3:]
+    if name == 'jpy':
+        return '1' if 'JPY' in sym else '0'
+    day = pd.Timestamp(T, unit='s', tz='UTC')
+    if name == 'wday':
+        return str(int(row['wday']))
+    if name == 'week':
+        return str(int(row['week']))
+    if name in ('iso', 'isoband', 'isoparity') or name.startswith('isomod'):
+        iso = int(day.isocalendar()[1])
+        if name == 'iso':
+            return str(iso)
+        if name == 'isoband':
+            return str((iso - 1) // 13)
+        if name == 'isoparity':
+            return str(iso % 2)
+        return str(iso % int(name[len('isomod'):]))
+    if name == 'domband':
+        return str((int(day.day) - 1) // 10)
+    if name.startswith('dommod'):
+        return str(int(day.day) % int(name[len('dommod'):]))
+    if name == 'trq':
+        return str(int(row['trq']))
+    if name == 'posq':
+        return str(int(row['posq']))
+    if name == 'epxq':
+        return None if row.get('epxq') is None else str(int(row['epxq']))
+    # M15 master features (as-is bins / row values).
+    if name == 'm15_trq':
+        return str(int(row['trq']))
+    if name == 'm15_posq':
+        return str(int(row['posq']))
+    if name == 'm15_ret16':
+        return _tf_bin(row['ret16'], cuts.get('m15_ret16'))
+    if name == 'm15_pos':
+        return _tf_bin(row['pos'], cuts.get('m15_pos'))
+    if name == 'm15_pos32':
+        # No m15_pos32 cuts exist in the filed TF cuts (and no
+        # bin_m15_pos32 array in TF_AJ3_94u.npz): unavailable, exactly
+        # as in the programme walk (TFBIN_M15_POS32 never attached).
+        return None
+    # Timeframe tercile bins (built by _tf_bins_for_slot; a missing
+    # symbol/factor bins to None and never matches).
+    if name in _TF_BIN_2D:
+        return bins.get(name, {}).get(sym)
+    if name == 'h1_trq':
+        return tf.get('h1_trq')
+    if name in _TF_BIN_3D:
+        return (tf.get('h1_posq') or {}).get((sym, s01))
+    if name in _CELL4U_CTX_FACTORS:
+        v = ctx.get(name)
+        return None if v is None else str(int(v))
+    raise ValueError(f'unknown cell4u factor {name!r}')
+
+
+def _cell4u_key(row, T, factors, ctx, tf):
+    """Factor-key tuple (strings) for the top pick, or None if any
+    factor is unavailable (rules_AJ3.cell4_key, verbatim)."""
+    vals = []
+    for f in factors:
+        v = _cell4u_factor_value(f, row, T, ctx, tf)
+        if v is None:
+            return None
+        vals.append(v)
+    return tuple(vals)
+
+
+def apply_rule(rows, order, best_i, prev, rule, streak, T, ctx=None,
+               tf=None):
     """Rule step after the hard 2-day step (rules12c._apply_rule /
     rules12d._apply_rule2 / rules_dp8._apply_rule2, for the supported
     modes/actions only). rows: candidate dicts in walk order; order:
     ranked indices (best first); best_i: post-hard-step pick index;
     prev: (sym, side01) of the previous slot's pick or None; streak:
     StreakState or None (required for streak_loss); T: slot epoch.
-    Returns the ruled pick index (may equal best_i)."""
+    ctx: realised-pick ctx dict (required for cell4u; see
+    PcForm._rule_ctx). tf: TF-bin dict from _tf_bins_for_slot
+    (required for cell4u). Returns the ruled pick index (may equal
+    best_i)."""
     if rule is None:
         return best_i
     mode = rule.get('mode', 'cell')
@@ -821,7 +1195,20 @@ def apply_rule(rows, order, best_i, prev, rule, streak, T):
     rows_idx = [(r['sym'], r['side01']) for r in rows]
     top = rows_idx[best_i]
     fire = False
-    if mode == 'cell':
+    if mode == 'cell4u':
+        # Multi-family union (rules_AJ3._apply_rule_aj3, verbatim):
+        # fires when the top pick matches ANY group's cell. One rule
+        # intervention total (single-step); the union IS the rule.
+        if ctx is None or tf is None:
+            raise ValueError("cell4u rule needs realised-pick ctx and "
+                             "TF bins: pass ctx= and tf=")
+        for g, gset in zip(rule.get('groups', []),
+                           rule.get('group_sets', [])):
+            key = _cell4u_key(rows[best_i], T, g['factors'], ctx, tf)
+            if key is not None and key in gset:
+                fire = True
+                break
+    elif mode == 'cell':
         fire = _cell_key(rows[best_i], T,
                          rule['family']) in rule['cell_set']
     elif mode == 'streak_loss':
@@ -835,6 +1222,19 @@ def apply_rule(rows, order, best_i, prev, rule, streak, T):
     elif mode == 'cell_w2':
         fire = _cell_key(rows[best_i], T,
                          rule['family']) in rule['cell_set']
+    elif mode == 'cell_prevquote_0':
+        # AJ6 joint mode (matrix_rule._mode_fire 'prevquote_0',
+        # verbatim): the cell must hit AND the top pick's quote
+        # currency must differ from the previous slot's pick quote
+        # currency (Hist.ctx prevquote == 0; None with no previous
+        # pick never fires).
+        if prev is None:
+            fire = False
+        else:
+            fire = (_cell_key(rows[best_i], T, rule['family'])
+                    in rule['cell_set']
+                    and CURR.index(rows[best_i]['sym'][3:])
+                    != CURR.index(prev[0][3:]))
     if not fire:
         return best_i
     if mode == 'cell_w2' and action == 'ninth_flip':
@@ -855,7 +1255,57 @@ def apply_rule(rows, order, best_i, prev, rule, streak, T):
 
 
 # ------------------------------------------------------------ bar features
-def _slot_rows(m15_bars, T, spec, tables, extra=None):
+def _build_h1(ts, o, h, l, c):
+    """H1 bars from M5 (12xM5), pandas-resample convention (partial
+    buckets allowed: a bucket with >=1 M5 bar yields a bar with
+    o=first, h=max, l=min, c=last available bar) -- verbatim
+    build_tf_features.build_h1."""
+    b = ts - (ts % 3600)
+    ub, start = np.unique(b, return_index=True)
+    cnt = np.searchsorted(b, ub, side='right') - start
+    mo = o[start]
+    mh = np.array([h[s:s + n].max() for s, n in zip(start, cnt)],
+                  dtype=np.float64)
+    ml = np.array([l[s:s + n].min() for s, n in zip(start, cnt)],
+                  dtype=np.float64)
+    mc = c[start + cnt - 1]
+    return ub.astype(np.int64), mo, mh, ml, mc
+
+
+def _tf_features_from_m5(m5_bars, T, tables, h1_cache=None):
+    """AJ6 timeframe factors for slot T from M5 bar tuples
+    {sym: (ts, o, h, l, c)}: {sym: {'h1ret4': float | None}} where
+    h1ret4 is the (unadjusted) 4-H1-bar return in pips at the H1 bar
+    [T-7200,T-3600) (last H1 bar closed at or before signal time
+    T-600), float32, None = missing / short window (verbatim
+    build_tf_features.py: j1 >= 16). The side adjustment and
+    tercile digitisation happen per row in _slot_rows. h1_cache
+    (optional dict) keeps per-symbol H1 aggregations across slots."""
+    out = {}
+    if 'h1ret4q_edges' not in tables:
+        raise ValueError("rule family needs H1 factors but tables "
+                         "have no h1ret4q_edges")
+    for sym, bars in (m5_bars or {}).items():
+        if bars is None:
+            continue
+        if h1_cache is not None and sym in h1_cache:
+            ub, _mo, _mh, _ml, mc = h1_cache[sym]
+        else:
+            ts, o, h, l, c = bars
+            ub, _mo, _mh, _ml, mc = _build_h1(ts, o, h, l, c)
+            if h1_cache is not None:
+                h1_cache[sym] = (ub, _mo, _mh, _ml, mc)
+        pip = _pip_of(sym)
+        j1 = int(np.searchsorted(ub, T - 7200))
+        ret4 = None
+        if j1 < len(ub) and ub[j1] == T - 7200 and j1 >= 16:
+            ret4 = float(np.float32((float(mc[j1]) - float(mc[j1 - 4]))
+                                    / pip))
+        out[sym] = {'h1ret4': ret4}
+    return out
+
+
+def _slot_rows(m15_bars, T, spec, tables, extra=None, tf=None):
     """Candidate rows for slot T (epoch, floored check hour) from M15
     bar tuples {sym: (ts, o, h, l, c)}: per symbol present with a usable
     -15 state and an entry bar. Order = SYMBOLS order, BUY before SELL
@@ -875,9 +1325,41 @@ def _slot_rows(m15_bars, T, spec, tables, extra=None):
     rule = spec.get('rule')
     if rule and rule.get('family') in _RULE_NEEDS_EPXQ:
         need_epxq = True
+    if rule and rule.get('mode') == 'cell4u':
+        if any('epxq' in g.get('factors', [])
+               for g in rule.get('groups', [])):
+            need_epxq = True
     if need_epxq and 'epxq_edges' not in tables:
         raise ValueError("spec needs ss_epxq but tables have no "
                          "epxq_edges")
+    # ss_patx (94x tab): pat8 from side-adjusted ret32/ret8/ret2 and
+    # comp3 = tercile of rng_ratio on tables['comp3_edges'] (verbatim
+    # cycle94x_best._slot_rows / rounds_94x pc_lib.state_features).
+    need_patx = 'ss_patx' in levels_used
+    if need_patx and 'comp3_edges' not in tables:
+        raise ValueError("spec needs ss_patx but tables have no "
+                         "comp3_edges")
+    # trq/posq are computed lazily: only specs whose levels or rule
+    # family use them need the edges (a 94x-style tables file has
+    # neither; previously _slot_rows KeyErrored on any such tables).
+    rule_factors = (_CELL_FACTORS.get(rule.get('family'), ())
+                    if rule else ())
+    need_trq = (any(lv in ('ss_trq', 'ss_trq_posq')
+                    for lv in levels_used)
+                or 'trq' in rule_factors)
+    need_posq = (any(lv in ('ss_posq', 'ss_trq_posq', 'ss_posq_wday')
+                     for lv in levels_used)
+                 or 'posq' in rule_factors)
+    if need_trq and 'trq_edges' not in tables:
+        raise ValueError("spec needs trq but tables have no trq_edges")
+    if need_posq and 'posq10_edges' not in tables:
+        raise ValueError("spec needs posq but tables have no "
+                         "posq10_edges")
+    need_h1 = bool(rule) and rule.get('family') in _RULE_NEEDS_M5
+    if need_h1 and tf is None:
+        raise ValueError("rule family "
+                         f"{rule.get('family')!r} needs H1 factors "
+                         "from M5 bars: pass m5_bars=")
     if spec_needs_extra(spec) and extra is None:
         raise ValueError("spec third kind "
                          f"{(spec.get('third') or {}).get('kind')!r} needs "
@@ -898,17 +1380,31 @@ def _slot_rows(m15_bars, T, spec, tables, extra=None):
         if ie >= len(ts) or ts[ie] != T - 900:
             continue
         ret16 = 0.0
+        ret2 = ret8 = ret32 = 0.0
+        rng_ratio = 0.0
         if ip >= 96:
-            ret16 = float(np.float32((c[ip] - c[ip - 16])
-                                     / _pip_of(sym)))
+            pip = _pip_of(sym)
+            ret16 = float(np.float32((c[ip] - c[ip - 16]) / pip))
+            if need_patx:
+                ret2 = float(np.float32((c[ip] - c[ip - 2]) / pip))
+                ret8 = float(np.float32((c[ip] - c[ip - 8]) / pip))
+                ret32 = float(np.float32((c[ip] - c[ip - 32]) / pip))
+                rng8 = float(np.mean(h[ip - 7:ip + 1]
+                                     - l[ip - 7:ip + 1])) / pip
+                rng32 = float(np.mean(h[ip - 31:ip + 1]
+                                      - l[ip - 31:ip + 1])) / pip
+                rng_ratio = float(np.float32(
+                    rng8 / rng32 if rng32 > 0 else 1.0))
         per_sym[sym] = {"sym": sym, "symi": SYM_IDX[sym],
                         "pos": round(float(pos), 4), "ret16": ret16,
+                        "ret2": ret2, "ret8": ret8, "ret32": ret32,
+                        "rng_ratio": rng_ratio,
                         "entry_px": float(c[ie])}
     present = [s for s in SYMBOLS if s in per_sym]
     if not present:
         return []
     bmom = float(np.mean([per_sym[s]["ret16"] for s in present]))
-    trq = int(np.digitize(bmom, tables["trq_edges"]))
+    trq = int(np.digitize(bmom, tables["trq_edges"])) if need_trq else 0
     day = pd.Timestamp(T, unit="s", tz="UTC")
     wday = int(day.weekday())
     week = (int(day.day) - 1) // 7 + 1
@@ -920,10 +1416,31 @@ def _slot_rows(m15_bars, T, spec, tables, extra=None):
         if need_epxq:
             epxq = int(np.digitize(r["entry_px"],
                                   tables["epxq_edges"][sym]))
+        comp3 = None
+        if need_patx:
+            comp3 = int(np.digitize(r["rng_ratio"],
+                                    tables["comp3_edges"]))
+        tf_sym = (tf or {}).get(sym) or {}
+        h1ret4 = tf_sym.get('h1ret4')
         ex = (extra or {}).get(sym) or {}
         for side01 in (1, 0):
             adj = r["pos"] if side01 == 1 else 1.0 - r["pos"]
-            posq = int(np.digitize(adj, tables["posq10_edges"]))
+            posq = (int(np.digitize(adj, tables["posq10_edges"]))
+                    if need_posq else 0)
+            # pat8: sign pattern of side-adjusted ret32/ret8/ret2
+            # (verbatim rounds_94x build_master.py).
+            sgn = 1 if side01 == 1 else -1
+            pat8 = (((sgn * r["ret32"]) > 0) * 4
+                    + ((sgn * r["ret8"]) > 0) * 2
+                    + ((sgn * r["ret2"]) > 0)) if need_patx else 0
+            # h1ret4q: side-adjusted tercile of the 4-H1-bar return
+            # (verbatim build_tf_features.digitize_adj); -1 = missing.
+            if h1ret4 is None:
+                h1ret4q = -1
+            else:
+                adj4 = h1ret4 if side01 == 1 else -h1ret4
+                h1ret4q = int(np.digitize(
+                    adj4, tables["h1ret4q_edges"]))
             row = {"sym": sym, "symi": r["symi"], "side01": side01,
                    "side": 1 if side01 == 1 else -1,
                    "pos": r["pos"], "ret16": r["ret16"],
@@ -933,24 +1450,40 @@ def _slot_rows(m15_bars, T, spec, tables, extra=None):
                    "pos20": ex.get("pos20", 0.5),
                    "trq": trq, "posq": posq, "wday": wday,
                    "week": week, "year": year, "epxq": epxq,
+                   "pat8": int(pat8), "comp3": comp3,
+                   "h1ret4q": h1ret4q,
                    "entry_px": r["entry_px"]}
             rows.append(row)
     return rows
 
 
 def slot_scores(m15_bars, T, spec, tables, locked=(), extra=None,
-                m5_bars=None):
+                m5_bars=None, h1_cache=None):
     """Scored candidate rows for slot T: list of dicts in walk order
     (symbol order, BUY before SELL per symbol) with the blended score;
     symbols in `locked` are excluded (open-trade lock / account-open
     symbols). m15_bars: {sym: (ts, o, h, l, c)}. extra: optional
     {sym: {ret10, ret20, pos10, pos20}}; m5_bars: optional M5 bar
     tuples from which extra is computed (needed when the spec's third
-    kind is pos10/pos20/mom10/mom20)."""
+    kind is pos10/pos20/mom10/mom20) and from which AJ6 H1 timeframe
+    factors are computed (needed when the spec's rule family is in
+    _RULE_NEEDS_M5). h1_cache: optional dict keeping per-symbol H1
+    aggregations across slots."""
     _validate_spec(spec)
     if spec_needs_extra(spec) and extra is None and m5_bars is not None:
         extra = extra_features_from_m5(m5_bars, int(T))
-    rows = _slot_rows(m15_bars, T, spec, tables, extra=extra)
+    tf = None
+    # Family-only check (NOT the merged _rule_needs_m5): a cell4u
+    # spec's TF bins are built in PcForm.step via _tf_bins_for_slot;
+    # only an AJ6-family rule needs the H1 factors computed here.
+    if (spec.get('rule') or {}).get('family') in _RULE_NEEDS_M5:
+        if m5_bars is None:
+            raise ValueError("rule family "
+                             f"{spec['rule'].get('family')!r} needs H1 "
+                             "factors from M5 bars: pass m5_bars=")
+        tf = _tf_features_from_m5(m5_bars, int(T), tables,
+                                  h1_cache=h1_cache)
+    rows = _slot_rows(m15_bars, T, spec, tables, extra=extra, tf=tf)
     rows = [r for r in rows if r["sym"] not in set(locked)]
     # Admission gate (Batch-E G2): AFTER the lock, BEFORE scoring --
     # exactly walk_gated. Inactive for specs without _gate.
@@ -971,10 +1504,10 @@ def slot_scores(m15_bars, T, spec, tables, locked=(), extra=None,
 
 
 def score_slot_from_bars(m15_bars, T, spec, tables, locked=(),
-                         extra=None, m5_bars=None):
+                         extra=None, m5_bars=None, h1_cache=None):
     """Alias of slot_scores (same signature)."""
     return slot_scores(m15_bars, T, spec, tables, locked=locked,
-                       extra=extra, m5_bars=m5_bars)
+                       extra=extra, m5_bars=m5_bars, h1_cache=h1_cache)
 
 
 # ------------------------------------------------------------------- form
@@ -993,6 +1526,10 @@ class PcForm:
     Rule specs additionally persist `streak` under `fill`
     (StreakState.to_dict); specs without a streak rule carry no
     `streak` key and walk exactly as before.
+    Cell4u rule specs additionally thread realised-pick ctx history
+    (the last 5 delivered picks + the most recent losing symbol),
+    rebuilt from the ledger on load; the TF bins are computed per
+    slot from the M5 bars passed to step() and are not persisted.
     """
 
     def __init__(self, system_name, spec, tables_path, check_hour,
@@ -1009,9 +1546,13 @@ class PcForm:
         self.processed_T = []
         self.prev_pick = None
         self._agg_cache = {}
+        self._h1_cache = {}
         self._rule = _norm_rule(spec.get('rule'))
         self._streak = (StreakState() if _rule_needs_streak(spec)
                         else None)
+        self._ctx_hist = []  # cell4u: last <=5 delivered row dicts
+        self._ctx_loss_sym = None  # cell4u: most recent losing symbol
+        self._tf_cache = {}  # cell4u: {sym: (id(m5 tuple), H1 bars)}
         self._load()
 
     @property
@@ -1046,6 +1587,133 @@ class PcForm:
                     r[k] = pd.Timestamp(r[k])
             out.append(r)
         self.delivered = out
+        self._rebuild_ctx_hist()
+
+    def _rebuild_ctx_hist(self):
+        """Rebuild the cell4u realised-pick ctx history from the
+        persisted ledger: the last <=5 delivered picks of the trailing
+        run of processed slots that each delivered a pick (a processed
+        slot with no pick resets the history, as the programme walk
+        resets prev/prev2/prev3 on a no-pick slot), plus the symbol of
+        the most recent realised losing pick in that run. Entries are
+        the delivered row dicts themselves, so a later _settle fills
+        in their net_pips in place."""
+        self._ctx_hist = []
+        self._ctx_loss_sym = None
+        by_epoch = {}
+        for r in self.delivered:
+            try:
+                ep = int(pd.Timestamp(r["entry_time"]).timestamp())
+            except Exception:
+                continue
+            by_epoch[ep] = r
+        for T in sorted(self.processed_T):
+            r = by_epoch.get(T)
+            if r is None:
+                self._ctx_hist = []
+                self._ctx_loss_sym = None
+                continue
+            self._ctx_hist.append(r)
+            self._ctx_hist = self._ctx_hist[-5:]
+            net = r.get("net_pips")
+            if net is not None and float(net) <= 0:
+                self._ctx_loss_sym = r["symbol"]
+
+    def _rule_ctx(self, top_row, T, swapped, best_i, order, cands):
+        """Realised-pick ctx for a cell4u rule at slot T
+        (rules_dp16._ctx_margin_disagree semantics, restricted to
+        what the engine threads). prev/prev2/prev3 are the last three
+        delivered picks (None until enough exist); a pick's win is 1
+        iff its settled net is > 0, None while unsettled; base/quote
+        comparisons are against the top pick's currencies; streak2..5
+        are the prev-2..5 outcome codes (first element = oldest);
+        margin/score come from this slot's ranked scores; disagree is
+        None (the engine does not expose per-component argmaxes --
+        groups using 'disagree' fail validation)."""
+        hist = list(getattr(self, '_ctx_hist', []))
+
+        def _win(r):
+            net = r.get("net_pips")
+            return None if net is None else (1 if float(net) > 0 else 0)
+
+        def _side01(r):
+            return 1 if r["direction"] == "BUY" else 0
+
+        prev = prev2 = prev3 = None
+        prev_win = prev2_win = prev3_win = prev4_win = prev5_win = None
+        if len(hist) >= 1:
+            prev = (hist[-1]["symbol"], _side01(hist[-1]))
+            prev_win = _win(hist[-1])
+        if len(hist) >= 2:
+            prev2 = (hist[-2]["symbol"], _side01(hist[-2]))
+            prev2_win = _win(hist[-2])
+        if len(hist) >= 3:
+            prev3 = (hist[-3]["symbol"], _side01(hist[-3]))
+            prev3_win = _win(hist[-3])
+        if len(hist) >= 4:
+            prev4_win = _win(hist[-4])
+        if len(hist) >= 5:
+            prev5_win = _win(hist[-5])
+        top_sym = top_row["sym"]
+        ctx = {'prev_win': prev_win, 'prev_pair': prev}
+        ctx['streak2'] = (None if prev2_win is None or prev_win is None
+                          else 2 * int(prev2_win) + int(prev_win))
+        ctx['streak3'] = (None if (prev3_win is None or prev2_win is None
+                                   or prev_win is None)
+                          else 4 * int(prev3_win) + 2 * int(prev2_win)
+                          + int(prev_win))
+        ctx['streak4'] = (None if (prev4_win is None or prev3_win is None
+                                   or prev2_win is None
+                                   or prev_win is None)
+                          else 8 * int(prev4_win) + 4 * int(prev3_win)
+                          + 2 * int(prev2_win) + int(prev_win))
+        ctx['streak5'] = (None if (prev5_win is None or prev4_win is None
+                                   or prev3_win is None
+                                   or prev2_win is None
+                                   or prev_win is None)
+                          else 16 * int(prev5_win) + 8 * int(prev4_win)
+                          + 4 * int(prev3_win) + 2 * int(prev2_win)
+                          + int(prev_win))
+        ctx['prevlosssym'] = (None if self._ctx_loss_sym is None
+                              else (1 if top_sym == self._ctx_loss_sym
+                                    else 0))
+        ctx['samesym'] = (None if prev is None
+                          else (1 if top_sym == prev[0] else 0))
+        ctx['prevdir'] = None if prev is None else int(prev[1])
+        ctx['prevbase'] = (None if prev is None
+                           else (1 if top_sym[:3] == prev[0][:3] else 0))
+        ctx['prevquote'] = (None if prev is None
+                            else (1 if top_sym[3:] == prev[0][3:] else 0))
+        ctx['prevjpy'] = (None if prev is None
+                          else (1 if 'JPY' in prev[0] else 0))
+        ctx['prevquote2'] = (None if prev2 is None
+                             else (1 if top_sym[3:] == prev2[0][3:]
+                                   else 0))
+        ctx['prevbase2'] = (None if prev2 is None
+                            else (1 if top_sym[:3] == prev2[0][:3] else 0))
+        ctx['prevdir2'] = None if prev2 is None else int(prev2[1])
+        ctx['prevjpy2'] = (None if prev2 is None
+                           else (1 if 'JPY' in prev2[0] else 0))
+        ctx['prevwin2'] = None if prev2_win is None else int(prev2_win)
+        ctx['prevdir3'] = None if prev3 is None else int(prev3[1])
+        ctx['prevjpy3'] = (None if prev3 is None
+                           else (1 if 'JPY' in prev3[0] else 0))
+        ctx['prevwin3'] = None if prev3_win is None else int(prev3_win)
+        ctx['prevbase3'] = (None if prev3 is None
+                            else (1 if top_sym[:3] == prev3[0][:3] else 0))
+        ctx['prevquote3'] = (None if prev3 is None
+                             else (1 if top_sym[3:] == prev3[0][3:]
+                                   else 0))
+        ctx['samesym3'] = (None if prev3 is None
+                           else (1 if top_sym == prev3[0] else 0))
+        ctx['disagree'] = None
+        ctx['swapped'] = bool(swapped)
+        sc = np.array([c["score"] for c in cands], dtype=float)
+        fin = np.sort(sc[np.isfinite(sc)])[::-1]
+        ctx['margin'] = (float(fin[0] - fin[1]) if len(fin) > 1
+                         else float('inf'))
+        ctx['score'] = float(sc[best_i]) if len(sc) else 0.0
+        return ctx
 
     def save(self):
         if not self.path:
@@ -1127,8 +1795,12 @@ class PcForm:
             b = fr if isinstance(fr, tuple) else _bars_from_frame(fr)
             if b is not None:
                 m15_bars[sym] = b
+        if _rule_needs_m5(self.spec) and m5_frames is None:
+            raise ValueError("spec rule needs M5 bars for its TF "
+                             "factors: pass m5_frames=")
         m5_bars = None
-        if m5_frames is not None and spec_needs_extra(self.spec):
+        if m5_frames is not None and (spec_needs_extra(self.spec)
+                                      or _rule_needs_m5(self.spec)):
             m5_bars = {}
             for sym in SYMBOLS:
                 fr = m5_frames.get(sym) if m5_frames else None
@@ -1155,14 +1827,22 @@ class PcForm:
                     self._streak.update(
                         (r["symbol"], _side01),
                         1 if float(r["net_pips"]) > 0 else 0)
+        if self._rule is not None and self._rule.get('mode') == 'cell4u':
+            # Newly settled picks refresh the most-recent-loser
+            # symbol (delivery order), same settle timing as streak.
+            for r in _unsettled:
+                if (r.get("net_pips") is not None
+                        and float(r["net_pips"]) <= 0):
+                    self._ctx_loss_sym = r["symbol"]
         locked = {s for s, ex in self.open_until.items() if ex > T}
         locked |= set(open_symbols or ())
         extra = None
-        if m5_bars is not None:
+        if m5_bars is not None and spec_needs_extra(self.spec):
             extra = extra_features_from_m5(m5_bars, T,
                                            agg_cache=self._agg_cache)
         cands = slot_scores(m15_bars, T, self.spec, self.tables,
-                            locked=locked, extra=extra)
+                            locked=locked, extra=extra, m5_bars=m5_bars,
+                            h1_cache=self._h1_cache)
         out = []
         if cands:
             # pc_lib.walk order: descending score, stable (walk order
@@ -1180,9 +1860,24 @@ class PcForm:
             if self._rule is not None:
                 # Rule step AFTER the hard 2-day step (programme walk
                 # order). The delivered pick's score is the RULED
-                # pick's score, as in the programme walk.
+                # pick's score, as in the programme walk. cell4u
+                # rules additionally need the realised-pick ctx and
+                # the TF bins for this slot (built here, from the
+                # delivered ledger and the M5 bars).
+                ctx = None
+                tf = None
+                if self._rule.get('mode') == 'cell4u':
+                    if self.tables.get('tf_cuts') is None:
+                        raise ValueError("cell4u rule needs 'tf_cuts' "
+                                         "in the tables JSON")
+                    ctx = self._rule_ctx(cands[best_i], T, swapped,
+                                         best_i, order, cands)
+                    tf = _tf_bins_for_slot(m5_bars, T,
+                                           self.tables.get('tf_cuts'),
+                                           cache=self._tf_cache)
                 best_i = apply_rule(cands, order, best_i, self.prev_pick,
-                                    self._rule, self._streak, T)
+                                    self._rule, self._streak, T,
+                                    ctx=ctx, tf=tf)
             best = cands[best_i]
             entry_candle = pd.Timestamp(
                 _dt.datetime.utcfromtimestamp(T))
@@ -1205,9 +1900,13 @@ class PcForm:
             self.delivered.append(dd)
             self.open_until[best["sym"]] = T + MAX_HOLD * 3600
             self.prev_pick = (best["sym"], int(best["side01"]))
+            self._ctx_hist.append(dd)
+            self._ctx_hist = self._ctx_hist[-5:]
             out.append(dd)
         else:
             self.prev_pick = None
+            self._ctx_hist = []
+            self._ctx_loss_sym = None
             if self._streak is not None:
                 # Programme walk: a no-pick slot resets only the
                 # global loss streak; pair/win streaks persist.

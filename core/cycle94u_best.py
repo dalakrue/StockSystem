@@ -1,11 +1,23 @@
-# December install (engine-rules job, Liam's option-B order Dec 6, 2026):
-# December 94u BEST by UNSEEN -- dp8_r9c08_D12_K-B1.5 (filed DISC 70.59% /
-# UNSEEN 65.08%), replacing cycle94u bespoke (s191_c10 board_tr K5 + ssp10 K15).
-# Rule: cell_w2 ninth_flip on family
-# dir_dommod7 cells [[1, 3]]
-# (streak scope None, n=None
-# for streak_loss rules). Engine: core.pc_score (rule support added
-# Dec 6, 2026 -- blends, veto2, cell/streak_loss/cell_w2 rules).
+# December install (phase-19 filed best, Liam's order Dec 6, 2026):
+# December 94u BEST by UNSEEN -- bj3_94u_union-fullclean_flip-u7-r7
+# (filed DISC 85.29% / UNSEEN 69.84%), replacing cycle94u dp8_r9c08.
+# LIVE (app law, merged-engine replay Dec 7, 2026): DISC 55/68 net
+# +2006.5 / UNSEEN 43/63 net +1655.7 -- the M15-clock 48h cap law and
+# the master's artificial USDCHF gap Dec 1-15, 2021 cost 3 DISC + 1
+# UNSEEN win vs the filed programme-law numbers above. Still beats
+# the live dp8 cycle (DISC 48/68 / UNSEEN 41/63).
+# Base spec dp12j_r5c11_AE1_K-Ax0.984375: compA board K11.2939
+# [side, ss, ss_posq] blended 0.49375 with compB ssp K1.3183
+# [side, ss, ss_trq], third none.
+# Rule: cell4u union-flip on 5 groups (1 cell each):
+#   bj3_dir_dommod3_dommod5_prevdir [BUY, 2, 2, 0]
+#   bj3_base_m15_ret16_m5_pos96_prevwin2 [AUD, 1, 0, 1]
+#   bj3_base_isoparity_prevdir_prevquote2 [USD, 0, 1, 0]
+#   bj3_h1_ret4_m5_pos32_m5_ret48_samesym3 [1, 1, 0, 0]
+#   bj3_h1_trq_prevbase_prevwin2_wday [1, 0, 1, 3]
+# (fires when the top pick's context matches ANY group cell; flip =
+# same symbol, opposite side). Engine: core.pc_score (cell4u rule
+# support added Dec 6, 2026 -- TF tercile bins + realised-pick ctx).
 # Fixed TP 90 / SL 30 (RR 1:3), TP/SL/48h exits only, hard 2-day step
 # ON (rule applied AFTER the hard step, as in the programme walk).
 # WARNING: step() has NO hour guard -- a direct call at a non-own hour
@@ -25,11 +37,12 @@ from core import pc_score as _engine
 
 # ---- header block: change per sub-cycle (everything below delegates) ----
 SYSTEM_NAME = "cycle94u"
-CYCLECYCLE94U_CHECK_HOURS = (11,)
+CYCLE94U_CHECK_HOURS = (11,)
 CHECK_HOUR_UTC = 11
 SPEC = {
+    "name": "dp12j_r5c11_AE1_K-Ax0.984375",
     "compA": {
-        "K": 12.0,
+        "K": 11.2939,
         "kind": "board",
         "levels": [
             "side",
@@ -38,7 +51,7 @@ SPEC = {
         ]
     },
     "compB": {
-        "K": 1.5,
+        "K": 1.3183,
         "kind": "ssp",
         "levels": [
             "side",
@@ -46,23 +59,102 @@ SPEC = {
             "ss_trq"
         ]
     },
-    "mutation": "D12:K-B1.5 from dp8_r7c05_D12_K-B20",
-    "name": "dp8_r9c08_D12_K-B1.5",
+    "wA": 0.49375,
     "third": {
         "kind": "none",
         "weight": 0.0
     },
-    "wA": 0.5,
+    "mutation": "AE1:K-Ax0.984375 from dp12j_r3c04_AE1_K-Ax1.01667",
     "rule": {
-        "action": "ninth_flip",
-        "cells": [
-            [
-                1,
-                3
-            ]
-        ],
-        "family": "dir_dommod7",
-        "mode": "cell_w2"
+        "mode": "cell4u",
+        "action": "flip",
+        "groups": [
+            {
+                "family": "bj3_dir_dommod3_dommod5_prevdir",
+                "factors": [
+                    "dir",
+                    "dommod3",
+                    "dommod5",
+                    "prevdir"
+                ],
+                "cells": [
+                    [
+                        "BUY",
+                        "2",
+                        "2",
+                        "0"
+                    ]
+                ]
+            },
+            {
+                "family": "bj3_base_m15_ret16_m5_pos96_prevwin2",
+                "factors": [
+                    "base",
+                    "m15_ret16",
+                    "m5_pos96",
+                    "prevwin2"
+                ],
+                "cells": [
+                    [
+                        "AUD",
+                        "1",
+                        "0",
+                        "1"
+                    ]
+                ]
+            },
+            {
+                "family": "bj3_base_isoparity_prevdir_prevquote2",
+                "factors": [
+                    "base",
+                    "isoparity",
+                    "prevdir",
+                    "prevquote2"
+                ],
+                "cells": [
+                    [
+                        "USD",
+                        "0",
+                        "1",
+                        "0"
+                    ]
+                ]
+            },
+            {
+                "family": "bj3_h1_ret4_m5_pos32_m5_ret48_samesym3",
+                "factors": [
+                    "h1_ret4",
+                    "m5_pos32",
+                    "m5_ret48",
+                    "samesym3"
+                ],
+                "cells": [
+                    [
+                        "1",
+                        "1",
+                        "0",
+                        "0"
+                    ]
+                ]
+            },
+            {
+                "family": "bj3_h1_trq_prevbase_prevwin2_wday",
+                "factors": [
+                    "h1_trq",
+                    "prevbase",
+                    "prevwin2",
+                    "wday"
+                ],
+                "cells": [
+                    [
+                        "1",
+                        "0",
+                        "1",
+                        "3"
+                    ]
+                ]
+            }
+        ]
     }
 }
 _TABLES_FILE = "cycle94u_tables.json"
@@ -141,7 +233,7 @@ def load_state_form(path=None):
 
 def is_cycle94u_check_time(ts) -> bool:
     t = pd.Timestamp(ts)
-    return t.hour in CYCLECYCLE94U_CHECK_HOURS and t.minute == 0
+    return t.hour in CYCLE94U_CHECK_HOURS and t.minute == 0
 
 
 def panel_entries(frames: dict, check_time_utc,

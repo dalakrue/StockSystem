@@ -153,7 +153,10 @@ NKEYS = {'side': 2, 'ss': 56, 'ss_trq': 280, 'ss_posq': 560,
          'ss_wday': 280, 'ss_week': 280, 'ss_trq_posq': 2800,
          'ss_posq_wday': 2800, 'ss_year': 336, 'ss_wday_week': 1400,
          'ss_week_year': 1680, 'ss_epxq': 280, 'ss_epxr': 280,
-         'ss_epxd': 560, 'ss_patx': 1344, 'base': 16, 'quote': 16}
+         'ss_epxd': 560, 'ss_patx': 1344, 'base': 16, 'quote': 16,
+         # 94w (Dec 7, 2026): 'posq_phase' = posq*3 + phase (posq 0..4,
+         # phase 0..2, 15 cells), verbatim rounds_94w walk._build_codes.
+         'posq_phase': 15}
 
 _THIRD_KINDS = ('none', 'pos', 'mom', 'pos10', 'pos20', 'mom10', 'mom20')
 _THIRD_NEEDS_EXTRA = ('pos10', 'pos20', 'mom10', 'mom20')
@@ -191,7 +194,14 @@ _RULE_MODES = ('cell', 'streak_loss', 'cell_w2', 'cell_prevquote_0',
                'cell4u')
 _RULE_ACTIONS = ('flip', 'redeal', 'redeal3', 'ninth_flip')
 _BLENDS = ('arith', 'geo', 'prod', 'max', 'min', 'pwprod', 'evpw',
-           'pwsum')
+           'pwsum',
+           # 94w (Dec 7, 2026): 'arith_raw' = wA*valsA + (1-wA)*valsB on
+           # the RAW component values (no ranking) -- verbatim
+           # rounds_94w walk._score_all for a blend spec. The
+           # programme scores the blend on raw pw; the engine's
+           # 'arith' ranks each component first, which can pick a
+           # different top candidate. No existing spec uses it.
+           'arith_raw')
 _CELL_FACTORS = {
     'dir_epxq_wday': ('dir', 'epxq', 'wday'),
     'sym_dir_wday_isoband': ('sym', 'dir', 'wday', 'isoband'),
@@ -200,11 +210,18 @@ _CELL_FACTORS = {
     'dir_trq_week': ('dir', 'trq', 'week'),
     'dir_dommod7': ('dir', 'dommod7'),
     'aj6_dir_h1ret4q_halfmonth': ('dir', 'h1ret4q', 'halfmonth'),
+    # 94w (Dec 7, 2026): cj1_domband4_h1ret48q5 -- domband4 = (day-1)//4
+    # of the slot date; h1ret48q5 = quintile bin (0..4, -1 missing) of
+    # the RAW 48-H1-bar return in pips at the H1 bar closing at/before
+    # signal time T-600 (feat_CJ.Provider._cj_bin, verbatim; NOT
+    # side-adjusted, unlike the AJ6 h1ret4q). Cells [[7,1],[0,0],[4,4]].
+    'cj1_domband4_h1ret48q5': ('domband4', 'h1ret48q5'),
 }
 _RULE_NEEDS_EPXQ = ('dir_epxq_wday',)
 # Rule families whose factors need M5 bars at slot time (H1/M5
 # timeframe factors, built from stored M5 only, never live API).
-_RULE_NEEDS_M5 = ('aj6_dir_h1ret4q_halfmonth',)
+_RULE_NEEDS_M5 = ('aj6_dir_h1ret4q_halfmonth',
+                  'cj1_domband4_h1ret48q5')
 
 # ------------------------------------------------------- cell4u (Dec 6)
 # Multi-family union rules (phase-17 AJ3 / phase-18 BJ3, ported
@@ -624,6 +641,9 @@ def _key(level, row):
         return base * 10 + row['epxd']
     if level == 'ss_patx':
         return base * 24 + row['pat8'] * 3 + row['comp3']
+    if level == 'posq_phase':
+        # 94w (Dec 7, 2026): verbatim rounds_94w walk._build_codes.
+        return row['posq'] * 3 + row['phase']
     if level == 'base':
         return CURR.index(row['sym'][:3]) * 2 + s01
     if level == 'quote':
@@ -662,6 +682,11 @@ def _combine_vals(valsA, valsB, pwA, pwB, wA, blend):
         b = blend or 'arith'
         if b == 'arith':
             return wA * rA + (1.0 - wA) * rB
+        if b == 'arith_raw':
+            # 94w: raw-value weighted mean (no ranking), verbatim
+            # rounds_94w walk._score_all. valsA/valsB are the
+            # component values (pw for ssp comps).
+            return wA * valsA + (1.0 - wA) * valsB
         if b == 'geo':
             return np.sqrt(np.maximum(rA * rB, 0.0))
         if b == 'prod':
@@ -904,12 +929,14 @@ def _rule_needs_m5(spec):
 def _slot_factors(T):
     """Calendar factors for slot epoch T (UTC date): ISO week/band and
     day-of-month mod 7 (rules12c._factors / fam_W3 cell_key_r), plus
-    halfmonth (0 if day <= 15 else 1; AJ6 date_parts, verbatim)."""
+    halfmonth (0 if day <= 15 else 1; AJ6 date_parts, verbatim), plus
+    domband4 = (day-1)//4 (CJ calendar, feat_CJ._cal: 0..7)."""
     day = pd.Timestamp(T, unit="s", tz="UTC")
     iso = int(day.isocalendar()[1])
     return {'isoweek': iso, 'isoband': (iso - 1) // 13,
             'dommod7': int(day.day) % 7,
-            'halfmonth': 0 if int(day.day) <= 15 else 1}
+            'halfmonth': 0 if int(day.day) <= 15 else 1,
+            'domband4': (int(day.day) - 1) // 4}
 
 
 def _cell_key(row, T, family, factors=None):
@@ -931,8 +958,10 @@ def _cell_key(row, T, family, factors=None):
         'epxq': row['epxq'],
         'isoband': factors['isoband'],
         'dommod7': factors['dommod7'],
+        'domband4': factors['domband4'],
         'halfmonth': factors['halfmonth'],
         'h1ret4q': row['h1ret4q'],
+        'h1ret48q5': row['h1ret48q5'],
         'base': CURR.index(row['sym'][:3]),
         'quote': CURR.index(row['sym'][3:]),
     }
@@ -1273,18 +1302,27 @@ def _build_h1(ts, o, h, l, c):
 
 
 def _tf_features_from_m5(m5_bars, T, tables, h1_cache=None):
-    """AJ6 timeframe factors for slot T from M5 bar tuples
-    {sym: (ts, o, h, l, c)}: {sym: {'h1ret4': float | None}} where
-    h1ret4 is the (unadjusted) 4-H1-bar return in pips at the H1 bar
-    [T-7200,T-3600) (last H1 bar closed at or before signal time
-    T-600), float32, None = missing / short window (verbatim
-    build_tf_features.py: j1 >= 16). The side adjustment and
-    tercile digitisation happen per row in _slot_rows. h1_cache
-    (optional dict) keeps per-symbol H1 aggregations across slots."""
+    """AJ6/CJ timeframe factors for slot T from M5 bar tuples
+    {sym: (ts, o, h, l, c)}: {sym: {'h1ret4': float | None,
+    'h1ret48': float | None}} where h1ret4 is the (unadjusted)
+    4-H1-bar return in pips at the H1 bar [T-7200,T-3600) (last H1 bar
+    closed at or before signal time T-600), float32, None = missing /
+    short window (verbatim build_tf_features.py: j1 >= 16); and
+    h1ret48 is the (unadjusted) 48-H1-bar return in pips at the last
+    H1 bar closing at or before signal time T-600 (verbatim
+    tf_CJ._ret: ip = last bar starting at or before T-4200, ip >= 48,
+    NO float32 cast), None = missing / short window. The side
+    adjustment and tercile/quintile digitisation happen per row in
+    _slot_rows. h1_cache (optional dict) keeps per-symbol H1
+    aggregations across slots. Each factor is computed only when its
+    edges are in the tables (h1ret4q_edges / h1ret48q5_edges); a rule
+    family needing H1 factors with NEITHER edges key raises."""
     out = {}
-    if 'h1ret4q_edges' not in tables:
+    need4 = 'h1ret4q_edges' in tables
+    need48 = 'h1ret48q5_edges' in tables
+    if not need4 and not need48:
         raise ValueError("rule family needs H1 factors but tables "
-                         "have no h1ret4q_edges")
+                         "have neither h1ret4q_edges nor h1ret48q5_edges")
     for sym, bars in (m5_bars or {}).items():
         if bars is None:
             continue
@@ -1296,12 +1334,18 @@ def _tf_features_from_m5(m5_bars, T, tables, h1_cache=None):
             if h1_cache is not None:
                 h1_cache[sym] = (ub, _mo, _mh, _ml, mc)
         pip = _pip_of(sym)
-        j1 = int(np.searchsorted(ub, T - 7200))
         ret4 = None
-        if j1 < len(ub) and ub[j1] == T - 7200 and j1 >= 16:
-            ret4 = float(np.float32((float(mc[j1]) - float(mc[j1 - 4]))
-                                    / pip))
-        out[sym] = {'h1ret4': ret4}
+        if need4:
+            j1 = int(np.searchsorted(ub, T - 7200))
+            if j1 < len(ub) and ub[j1] == T - 7200 and j1 >= 16:
+                ret4 = float(np.float32((float(mc[j1])
+                                         - float(mc[j1 - 4])) / pip))
+        ret48 = None
+        if need48:
+            ip = int(np.searchsorted(ub, T - 4200, side='right')) - 1
+            if ip >= 48:
+                ret48 = float((float(mc[ip]) - float(mc[ip - 48])) / pip)
+        out[sym] = {'h1ret4': ret4, 'h1ret48': ret48}
     return out
 
 
@@ -1396,7 +1440,15 @@ def _slot_rows(m15_bars, T, spec, tables, extra=None, tf=None):
                 rng_ratio = float(np.float32(
                     rng8 / rng32 if rng32 > 0 else 1.0))
         per_sym[sym] = {"sym": sym, "symi": SYM_IDX[sym],
-                        "pos": round(float(pos), 4), "ret16": ret16,
+                        "pos": round(float(pos), 4),
+                        # Raw (unrounded) pos: the 94w programme
+                        # digitises posq from the UNROUNDED pos, while
+                        # the 12c/d + 94u programmes round pos to 4dp
+                        # first. Specs that set "posq_unrounded" use
+                        # pos_raw for the posq digitise below; all
+                        # other specs keep the rounded pos (unchanged).
+                        "pos_raw": float(pos),
+                        "ret16": ret16,
                         "ret2": ret2, "ret8": ret8, "ret32": ret32,
                         "rng_ratio": rng_ratio,
                         "entry_px": float(c[ie])}
@@ -1409,6 +1461,9 @@ def _slot_rows(m15_bars, T, spec, tables, extra=None, tf=None):
     wday = int(day.weekday())
     week = (int(day.day) - 1) // 7 + 1
     year = int(day.year) - 2020
+    # month-phase (verbatim rounds_94w build_master.phase_of):
+    # day <= 10 -> 0, <= 20 -> 1, else 2.
+    phase = 0 if int(day.day) <= 10 else (1 if int(day.day) <= 20 else 2)
     rows = []
     for sym in present:
         r = per_sym[sym]
@@ -1422,9 +1477,19 @@ def _slot_rows(m15_bars, T, spec, tables, extra=None, tf=None):
                                     tables["comp3_edges"]))
         tf_sym = (tf or {}).get(sym) or {}
         h1ret4 = tf_sym.get('h1ret4')
+        h1ret48 = tf_sym.get('h1ret48')
         ex = (extra or {}).get(sym) or {}
         for side01 in (1, 0):
             adj = r["pos"] if side01 == 1 else 1.0 - r["pos"]
+            if spec.get("posq_unrounded"):
+                # 94w (Dec 7, 2026): digitise posq from the UNROUNDED
+                # pos, verbatim rounds_94w build_master.py (its master
+                # stores pos unrounded). The rounded pos flips posq on
+                # rows whose adj pos sits within rounding distance of
+                # a 0.2/0.4/0.6/0.8 edge (28 rows on 27 slots; the
+                # first replay showed 22 score mismatches from this).
+                adj = (r["pos_raw"] if side01 == 1
+                       else 1.0 - r["pos_raw"])
             posq = (int(np.digitize(adj, tables["posq10_edges"]))
                     if need_posq else 0)
             # pat8: sign pattern of side-adjusted ret32/ret8/ret2
@@ -1441,6 +1506,15 @@ def _slot_rows(m15_bars, T, spec, tables, extra=None, tf=None):
                 adj4 = h1ret4 if side01 == 1 else -h1ret4
                 h1ret4q = int(np.digitize(
                     adj4, tables["h1ret4q_edges"]))
+            # h1ret48q5 (94w): RAW quintile of the 48-H1-bar return
+            # (verbatim feat_CJ._cj_bin: bin of the unadjusted return
+            # on the CJ quintile edges); NOT side-adjusted; -1 = missing
+            # or tables without h1ret48q5_edges.
+            if h1ret48 is None or "h1ret48q5_edges" not in tables:
+                h1ret48q5 = -1
+            else:
+                h1ret48q5 = int(np.digitize(
+                    h1ret48, tables["h1ret48q5_edges"]))
             row = {"sym": sym, "symi": r["symi"], "side01": side01,
                    "side": 1 if side01 == 1 else -1,
                    "pos": r["pos"], "ret16": r["ret16"],
@@ -1451,7 +1525,8 @@ def _slot_rows(m15_bars, T, spec, tables, extra=None, tf=None):
                    "trq": trq, "posq": posq, "wday": wday,
                    "week": week, "year": year, "epxq": epxq,
                    "pat8": int(pat8), "comp3": comp3,
-                   "h1ret4q": h1ret4q,
+                   "h1ret4q": h1ret4q, "h1ret48q5": h1ret48q5,
+                   "phase": phase,
                    "entry_px": r["entry_px"]}
             rows.append(row)
     return rows

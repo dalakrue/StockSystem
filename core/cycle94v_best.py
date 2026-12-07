@@ -11,8 +11,12 @@
 #       5 groups; APP-LAW live DISC 55/68 net +2006.5 / UNSEEN 43/63
 #       net +1655.7; ledger data/walk_ledgers_new8/cycle94u.json,
 #       carried over unchanged from the 2026-12-04 94u install)
-#   19:30 MMT (13:00 UTC) -> cycle94w (u39_c11, dedicated 19:30
-#       programme rounds5_1930 best; tab ssp_phase K3 pwin;
+#   19:30 MMT (13:00 UTC) -> cycle94w (cj1_94w_cj1-domband4-
+#       h1ret48q5_flip-u3, phase-19 filed best, installed as-is
+#       Dec 7, 2026; blend spec r139_c01_bl_C13_C3_w50_K20, rule
+#       cell flip on family cj1_domband4_h1ret48q5 (14 TRUE flips +
+#       2 re-deals in the filed walk); APP-LAW live DISC 45/68 net
+#       +1090.0 / UNSEEN 40/63 net +947.2;
 #       ledger data/walk_ledgers_new8/cycle94w.json)
 #   20:30 MMT (14:00 UTC) -> cycle94x (dp17_AJ6_94x_H1_C3S107,
 #       phase-19 filed best, installed as-is Dec 7, 2026; tab spec

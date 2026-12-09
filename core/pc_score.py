@@ -216,6 +216,10 @@ _CELL_FACTORS = {
     # signal time T-600 (feat_CJ.Provider._cj_bin, verbatim; NOT
     # side-adjusted, unlike the AJ6 h1ret4q). Cells [[7,1],[0,0],[4,4]].
     'cj1_domband4_h1ret48q5': ('domband4', 'h1ret48q5'),
+    # mar16 install (Dec 9, 2026, minimal patch): dir_domband =
+    # (dir, domband), domband = (day-1)//10 of the slot date
+    # (rules12c._FAM_FACTORS L92, verbatim).
+    'dir_domband': ('dir', 'domband'),
 }
 _RULE_NEEDS_EPXQ = ('dir_epxq_wday',)
 # Rule families whose factors need M5 bars at slot time (H1/M5
@@ -936,7 +940,10 @@ def _slot_factors(T):
     return {'isoweek': iso, 'isoband': (iso - 1) // 13,
             'dommod7': int(day.day) % 7,
             'halfmonth': 0 if int(day.day) <= 15 else 1,
-            'domband4': (int(day.day) - 1) // 4}
+            'domband4': (int(day.day) - 1) // 4,
+            # mar16 install (Dec 9, 2026, minimal patch): domband =
+            # (day-1)//10 (rules12c._factors, verbatim).
+            'domband': (int(day.day) - 1) // 10}
 
 
 def _cell_key(row, T, family, factors=None):
@@ -959,6 +966,7 @@ def _cell_key(row, T, family, factors=None):
         'isoband': factors['isoband'],
         'dommod7': factors['dommod7'],
         'domband4': factors['domband4'],
+        'domband': factors['domband'],
         'halfmonth': factors['halfmonth'],
         'h1ret4q': row['h1ret4q'],
         'h1ret48q5': row['h1ret48q5'],

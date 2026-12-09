@@ -1,22 +1,17 @@
-# March install (combined main cycle86v, sub-cycle 16:00 UTC):
-# March BEST 16:00 programme rounds_mar16 r4c02_child (round 4,
-# compB.K 15.0->11.25; DISC 61.8182% / +1660.0, UNSEEN 43.0769% / +488.0 filed),
-# replacing the old March main for the 16:00 slot.
-#
-# Thin module: SPEC verbatim + tables path; everything else
-# delegates to core.pc_score (see CONVERSION_SPEC §4).
-# Fixed TP 90 / SL 30 (RR 1:3), exits TP/SL/48h only.
-# HARD STEP (Liam's permanent step): if the argmax pick equals
-# the immediately preceding processed slot's pick and a second
-# candidate exists, the second-best is delivered instead
-# (swapped=True). Tracked as prev_pick, persisted in the ledger.
-# LIVE re-walk (pc_lib.walk on current on-disk master):
-#   DISC 61.8182% / +1660.0 (n=55, wins=34, swaps=15);
-#   UNSEEN 43.0769% / +488.0 (n=65, wins=28, swaps=24).
-# WARNING: step() has NO hour guard -- a direct call at a
-# non-own hour returns off-design picks that must NOT be
-# delivered. Only the combined router (core/cycle86v_best.py)
-# may step this form, and only at this module's check hour.
+# Mar Best-U 48h-cap install (Liam's "Do 48 hour" order, Dec 9, 2026):
+# Mar mar16 BEST by UNSEEN -- 12e_r1c09_D12_K-A2.5 (filed DISC 58.1818% /
+# UNSEEN 55.3846%), replacing cycle86v_16_best.py (r4c02).
+# Spec: 12e_r1c09_D12_K-A2.5. Rule: cell dir_domband flip cells [[1, 0]].
+# Source: /home/hatch/workspace/dec_twelve/precheck70/phase12e/mar/mar16/PHASE12E_R1.json.
+# Engine: core.pc_score (rule support added Dec 6, 2026 -- blends, veto2,
+# cell/streak_loss/cell_w2 rules).
+# Fixed TP 90 / SL 30 (RR 1:3), TP/SL/48h exits only, hard 2-day step
+# ON (rule applied AFTER the hard step, as in the programme walk).
+# STAGING ONLY -- built Dec 9, 2026, NOT installed, NOT pushed.
+# WARNING: step() has NO hour guard -- a direct call at a non-own hour
+# returns off-design picks that must NOT be delivered. Only the
+# combined router may step this form, and only at this module's
+# check hour.
 """Cycle cycle86v_16 -- March 16:00 UTC sub-cycle (Twelve)."""
 
 from __future__ import annotations
@@ -32,12 +27,43 @@ from core import pc_score as _engine
 SYSTEM_NAME = "cycle86v_16"
 CYCLE86V_16_CHECK_HOURS = (16,)
 CHECK_HOUR_UTC = 16
-SPEC = {'name': 'r4c02_child',
- 'compA': {'kind': 'board', 'K': 5.0, 'levels': ['side', 'ss', 'ss_trq']},
- 'compB': {'kind': 'ssp', 'K': 11.25, 'levels': ['side', 'ss', 'ss_week']},
- 'wA': 0.5,
- 'third': {'kind': 'none', 'weight': 0.0},
- 'mutation': 'compB.K 15.0->11.25'}
+SPEC = {
+    "compA": {
+        "K": 2.5,
+        "kind": "board",
+        "levels": [
+            "side",
+            "ss",
+            "ss_trq"
+        ]
+    },
+    "compB": {
+        "K": 11.25,
+        "kind": "ssp",
+        "levels": [
+            "side",
+            "ss",
+            "ss_week"
+        ]
+    },
+    "mutation": "D12:K-A2.5 from r4c02_child",
+    "name": "12e_r1c09_D12_K-A2.5",
+    "third": {
+        "kind": "none",
+        "weight": 0.0
+    },
+    "wA": 0.5,
+    "rule": {
+        "action": "flip",
+        "cells": [
+            [
+                1,
+                0
+            ]
+        ],
+        "family": "dir_domband"
+    }
+}
 _TABLES_FILE = "cycle86v_16_tables.json"
 # ---- end header block ----
 

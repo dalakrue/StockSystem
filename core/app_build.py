@@ -6,5 +6,5 @@ is visible on every page. Update this label in the same push as
 any app fix — it is the only thing that proves which build is
 live. Never raises; never touches data or keys."""
 
-BUILD_LABEL = "2026-12-02 refix — keys pre-flight + graceful degradation"
-BUILD_DATE = "2026-12-02"
+BUILD_LABEL = "2026-12-10 94x labels — R7/SL52"
+BUILD_DATE = "2026-12-10"

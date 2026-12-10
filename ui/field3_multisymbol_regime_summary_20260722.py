@@ -2851,8 +2851,8 @@ def _render_cycle12_check_banner(st, candle_age_txt=None):
             "cycle92l": "October \u00b7 Cycle 92L (OSTACK-N5-F10)",
             "cycle93aj": "November \u00b7 Cycle 93AJ (NovStack-DFC-PARB-3TF-F30)",
             "cycle94t": "December \u00b7 Cycle 94T (DSTACK-BMR0-NFC-DENS0-MNF35.00-3TF-F30)",
-            "cycle94u": "December \u00b7 Cycle 94U (s191_c10 precheck score system, TP90/SL30)",
-            "cycle94v": "December \u00b7 Cycle 94V (combined: 94U 17:30 + 94W 19:30 + 94X 20:30, TP90/SL30)",
+            "cycle94u": "December \u00b7 Cycle 94U (bj3 precheck score system, TP90/SL30)",
+            "cycle94v": "December \u00b7 Cycle 94V (combined: 94U 17:30 + 94W 19:30 + 94X 20:30, RR 1:3)",
         }.get(active_system(), active_system())
 
         def _mmt(ts):
@@ -11943,7 +11943,7 @@ _COMBINED_CFG = {
         "sysid": "cycle94combined",
         "month_name": "December",
         "best_id": "cycle94v",
-        "best_label": "Cycle 94V (combined: 94U s191_c10 17:30 + 94W u39_c11 19:30 + 94X v39_c02 20:30, TP90/SL30, RR 1:3, Twelve-Only programmes)",
+        "best_label": "Cycle 94V (combined: 94U bj3 17:30 + 94W cj1 19:30 + 94X R7 20:30, RR 1:3, Twelve-Only programmes)",
         "hours_mod": "core.cycle94v_best",
         "hours_attr": "CYCLE94V_CHECK_HOURS",
         "state_key": "combined_dec_signals_latest_v1",
@@ -14625,7 +14625,7 @@ _SIGNAL_PANELS = {
                 "download": render_dec_combined_download_buttons,
                 "state_key": _COMBINED_CFG[12]["state_key"], "age_key": _COMBINED_CFG[12]["age_key"],
                 "diag_key": _COMBINED_CFG[12]["diag_key"], "fail_key": _COMBINED_CFG[12]["fail_key"],
-                "label": "Cycle 94V (combined: 94U 17:30 + 94W 19:30 + 94X 20:30, TP90/SL30, RR 1:3) \u2014 December system (Best only)"},
+                "label": "Cycle 94V (combined: 94U 17:30 + 94W 19:30 + 94X 20:30, RR 1:3) \u2014 December system (Best only)"},
     "cycle93pcombined": {"render": _render_nov_combined_signals_table,
                 "download": render_nov_combined_download_buttons,
                 "state_key": _COMBINED_CFG[11]["state_key"], "age_key": _COMBINED_CFG[11]["age_key"],

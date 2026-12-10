@@ -220,7 +220,20 @@ _CELL_FACTORS = {
     # (dir, domband), domband = (day-1)//10 of the slot date
     # (rules12c._FAM_FACTORS L92, verbatim).
     'dir_domband': ('dir', 'domband'),
+    # 94x install (Dec 10, 2026): jd27/jd31 loss-cell families.
+    # m5sign12 = sign of the M5 12-bar return at signal time T
+    # (overlays_r2.M5Features._ret, verbatim); h1sign3 = sign of the
+    # H1 3-bar return at signal time T (H1FromM5._ret over H1 bars
+    # built 12xM5, verbatim). Factor values live on the candidate row
+    # (see _sign_features_from_m5); 0 = missing / zero return.
+    'sym_dir_m5sign12': ('sym', 'dir', 'm5sign12'),
+    'sym_h1sign3_wday': ('sym', 'h1sign3', 'wday'),
+    'sym_dir_h1sign3_wday': ('sym', 'dir', 'h1sign3', 'wday'),
 }
+# Rule families whose factors are M5/H1 sign features (built from
+# stored M5 bars at slot time, never live API).
+_SIGN_FAMILIES = ('sym_dir_m5sign12', 'sym_h1sign3_wday',
+                  'sym_dir_h1sign3_wday')
 _RULE_NEEDS_EPXQ = ('dir_epxq_wday',)
 # Rule families whose factors need M5 bars at slot time (H1/M5
 # timeframe factors, built from stored M5 only, never live API).
@@ -347,10 +360,27 @@ def _validate_spec(spec):
         raise ValueError(f"veto level {veto.get('level')!r} unknown")
     if veto and veto.get('level') in ('ss_epxr', 'ss_epxd'):
         raise ValueError("veto level needs rolling history: not convertible")
-    rule = spec.get('rule')
-    if rule is not None:
+    # Per-spec SL (94x install): RR 1:3 is enforced by the caller --
+    # TP is always 3xSL -- but the engine must at least refuse a
+    # non-positive or non-numeric SL rather than silently walking 30.
+    if spec.get('sl_pips') is not None:
+        try:
+            _sl = float(spec['sl_pips'])
+        except (TypeError, ValueError):
+            raise ValueError("spec['sl_pips'] must be a number")
+        if _sl <= 0:
+            raise ValueError("spec['sl_pips'] must be > 0")
+    if spec.get('dup_days') is not None:
+        if (not isinstance(spec['dup_days'], int)
+                or isinstance(spec['dup_days'], bool)
+                or spec['dup_days'] < 0):
+            raise ValueError("spec['dup_days'] must be an int >= 0")
+    if spec.get('rules') is not None and not isinstance(
+            spec['rules'], list):
+        raise ValueError("spec['rules'] must be a list of rule dicts")
+    for rule in _all_rules(spec):
         if not isinstance(rule, dict):
-            raise ValueError("spec['rule'] must be a dict")
+            raise ValueError("spec rule must be a dict")
         mode = rule.get('mode', 'cell')
         if mode not in _RULE_MODES:
             raise ValueError(f"rule mode {mode!r}: only "
@@ -914,22 +944,34 @@ def _norm_rule(rule):
     return r
 
 
+def _all_rules(spec):
+    """Every rule dict on a spec, in application order: spec['rules']
+    (a sequential chain -- 94x install, Dec 10, 2026: each rule sees
+    the pick left by the previous one, programme ChainOverlay) or
+    the single spec['rule'] when no list is present."""
+    rules = (spec or {}).get('rules')
+    if rules:
+        return list(rules)
+    rule = (spec or {}).get('rule')
+    return [rule] if rule else []
+
+
 def _rule_needs_streak(spec):
     """True when the spec's rule needs realised-pick streak state."""
-    rule = (spec or {}).get('rule')
-    return bool(rule) and rule.get('mode') == 'streak_loss'
+    return any(r.get('mode') == 'streak_loss'
+               for r in _all_rules(spec))
 
 
 def _rule_needs_m5(spec):
     """True when the spec's rule needs M5 bars at slot time: mode
-    'cell4u' (M5/H1 tercile bins from M5 bars at signal time) or a
+    'cell4u' (M5/H1 tercile bins from M5 bars at signal time), a
     rule family in _RULE_NEEDS_M5 (H1/M5 timeframe factors, e.g.
-    aj6_dir_h1ret4q_halfmonth)."""
-    rule = (spec or {}).get('rule')
-    if not rule:
-        return False
-    return (rule.get('mode') == 'cell4u'
-            or rule.get('family') in _RULE_NEEDS_M5)
+    aj6_dir_h1ret4q_halfmonth), or a sign family in _SIGN_FAMILIES
+    (m5sign12 / h1sign3, 94x install)."""
+    return any(r.get('mode') == 'cell4u'
+               or r.get('family') in _RULE_NEEDS_M5
+               or r.get('family') in _SIGN_FAMILIES
+               for r in _all_rules(spec))
 def _slot_factors(T):
     """Calendar factors for slot epoch T (UTC date): ISO week/band and
     day-of-month mod 7 (rules12c._factors / fam_W3 cell_key_r), plus
@@ -970,6 +1012,10 @@ def _cell_key(row, T, family, factors=None):
         'halfmonth': factors['halfmonth'],
         'h1ret4q': row['h1ret4q'],
         'h1ret48q5': row['h1ret48q5'],
+        # 94x install: M5/H1 sign factors, carried on the row by
+        # _slot_rows from _sign_features_from_m5 (0 when unavailable).
+        'm5sign12': row.get('m5sign12', 0),
+        'h1sign3': row.get('h1sign3', 0),
         'base': CURR.index(row['sym'][:3]),
         'quote': CURR.index(row['sym'][3:]),
     }
@@ -1357,7 +1403,47 @@ def _tf_features_from_m5(m5_bars, T, tables, h1_cache=None):
     return out
 
 
-def _slot_rows(m15_bars, T, spec, tables, extra=None, tf=None):
+def _sign_features_from_m5(m5_bars, T, h1_cache=None):
+    """Per-symbol M5/H1 sign factors for slot T (94x install, Dec 10,
+    2026), verbatim from the job walker:
+    - m5sign12: sign of close[last closed M5 bar, ts <= T] minus
+      close[12 bars earlier] (overlays_r2.M5Features._ret /
+      m5sign12); 0 when fewer than 12 bars or the return is 0.
+    - h1sign3: sign of the H1 3-bar return at signal time T: H1 bars
+      built 12xM5 (ENG._build_h1, the twin of the job's
+      fast_build_h1), last H1 bar with ts <= T-3600 minus close 3
+      H1 bars earlier (H1FromM5._ret / h1sign3); 0 when fewer than
+      3 bars or the return is 0.
+    Returns {sym: {'m5sign12': -1/0/1, 'h1sign3': -1/0/1}}."""
+    out = {}
+    for sym, bars in (m5_bars or {}).items():
+        if bars is None:
+            continue
+        ts, _o, _h, _l, c = bars
+        ip = int(np.searchsorted(ts, T, side='right')) - 1
+        if ip < 12:
+            m5sign12 = 0
+        else:
+            r = float(c[ip] - c[ip - 12])
+            m5sign12 = 0 if r == 0 else (1 if r > 0 else -1)
+        if h1_cache is not None and sym in h1_cache:
+            hts, _ho, _hh, _hl, hc = h1_cache[sym]
+        else:
+            hts, _ho, _hh, _hl, hc = _build_h1(ts, _o, _h, _l, c)
+            if h1_cache is not None:
+                h1_cache[sym] = (hts, _ho, _hh, _hl, hc)
+        jp = int(np.searchsorted(hts, T - 3600, side='right')) - 1
+        if jp < 3:
+            h1sign3 = 0
+        else:
+            r = float(hc[jp] - hc[jp - 3])
+            h1sign3 = 0 if r == 0 else (1 if r > 0 else -1)
+        out[sym] = {'m5sign12': m5sign12, 'h1sign3': h1sign3}
+    return out
+
+
+def _slot_rows(m15_bars, T, spec, tables, extra=None, tf=None,
+               signs=None):
     """Candidate rows for slot T (epoch, floored check hour) from M15
     bar tuples {sym: (ts, o, h, l, c)}: per symbol present with a usable
     -15 state and an entry bar. Order = SYMBOLS order, BUY before SELL
@@ -1374,13 +1460,13 @@ def _slot_rows(m15_bars, T, spec, tables, extra=None, tf=None):
     if veto2:
         levels_used.add(veto2['level'])
     need_epxq = 'ss_epxq' in levels_used
-    rule = spec.get('rule')
-    if rule and rule.get('family') in _RULE_NEEDS_EPXQ:
-        need_epxq = True
-    if rule and rule.get('mode') == 'cell4u':
-        if any('epxq' in g.get('factors', [])
-               for g in rule.get('groups', [])):
+    for rule in _all_rules(spec):
+        if rule.get('family') in _RULE_NEEDS_EPXQ:
             need_epxq = True
+        if rule.get('mode') == 'cell4u':
+            if any('epxq' in g.get('factors', [])
+                   for g in rule.get('groups', [])):
+                need_epxq = True
     if need_epxq and 'epxq_edges' not in tables:
         raise ValueError("spec needs ss_epxq but tables have no "
                          "epxq_edges")
@@ -1394,8 +1480,9 @@ def _slot_rows(m15_bars, T, spec, tables, extra=None, tf=None):
     # trq/posq are computed lazily: only specs whose levels or rule
     # family use them need the edges (a 94x-style tables file has
     # neither; previously _slot_rows KeyErrored on any such tables).
-    rule_factors = (_CELL_FACTORS.get(rule.get('family'), ())
-                    if rule else ())
+    rule_factors = set()
+    for rule in _all_rules(spec):
+        rule_factors |= set(_CELL_FACTORS.get(rule.get('family'), ()))
     need_trq = (any(lv in ('ss_trq', 'ss_trq_posq')
                     for lv in levels_used)
                 or 'trq' in rule_factors)
@@ -1407,10 +1494,16 @@ def _slot_rows(m15_bars, T, spec, tables, extra=None, tf=None):
     if need_posq and 'posq10_edges' not in tables:
         raise ValueError("spec needs posq but tables have no "
                          "posq10_edges")
-    need_h1 = bool(rule) and rule.get('family') in _RULE_NEEDS_M5
+    need_h1 = any(r.get('family') in _RULE_NEEDS_M5
+                  for r in _all_rules(spec))
     if need_h1 and tf is None:
         raise ValueError("rule family "
-                         f"{rule.get('family')!r} needs H1 factors "
+                         "needs H1 factors "
+                         "from M5 bars: pass m5_bars=")
+    need_signs = any(r.get('family') in _SIGN_FAMILIES
+                     for r in _all_rules(spec))
+    if need_signs and signs is None:
+        raise ValueError("rule family needs M5/H1 sign factors "
                          "from M5 bars: pass m5_bars=")
     if spec_needs_extra(spec) and extra is None:
         raise ValueError("spec third kind "
@@ -1484,6 +1577,7 @@ def _slot_rows(m15_bars, T, spec, tables, extra=None, tf=None):
             comp3 = int(np.digitize(r["rng_ratio"],
                                     tables["comp3_edges"]))
         tf_sym = (tf or {}).get(sym) or {}
+        sign_sym = (signs or {}).get(sym) or {}
         h1ret4 = tf_sym.get('h1ret4')
         h1ret48 = tf_sym.get('h1ret48')
         ex = (extra or {}).get(sym) or {}
@@ -1534,6 +1628,8 @@ def _slot_rows(m15_bars, T, spec, tables, extra=None, tf=None):
                    "week": week, "year": year, "epxq": epxq,
                    "pat8": int(pat8), "comp3": comp3,
                    "h1ret4q": h1ret4q, "h1ret48q5": h1ret48q5,
+                   "m5sign12": sign_sym.get('m5sign12', 0),
+                   "h1sign3": sign_sym.get('h1sign3', 0),
                    "phase": phase,
                    "entry_px": r["entry_px"]}
             rows.append(row)
@@ -1559,14 +1655,24 @@ def slot_scores(m15_bars, T, spec, tables, locked=(), extra=None,
     # Family-only check (NOT the merged _rule_needs_m5): a cell4u
     # spec's TF bins are built in PcForm.step via _tf_bins_for_slot;
     # only an AJ6-family rule needs the H1 factors computed here.
-    if (spec.get('rule') or {}).get('family') in _RULE_NEEDS_M5:
+    if any(r.get('family') in _RULE_NEEDS_M5
+           for r in _all_rules(spec)):
         if m5_bars is None:
-            raise ValueError("rule family "
-                             f"{spec['rule'].get('family')!r} needs H1 "
+            raise ValueError("rule family needs H1 "
                              "factors from M5 bars: pass m5_bars=")
         tf = _tf_features_from_m5(m5_bars, int(T), tables,
                                   h1_cache=h1_cache)
-    rows = _slot_rows(m15_bars, T, spec, tables, extra=extra, tf=tf)
+    signs = None
+    # 94x install: sign families need M5/H1 sign factors from M5.
+    if any(r.get('family') in _SIGN_FAMILIES
+           for r in _all_rules(spec)):
+        if m5_bars is None:
+            raise ValueError("rule family needs M5/H1 sign factors "
+                             "from M5 bars: pass m5_bars=")
+        signs = _sign_features_from_m5(m5_bars, int(T),
+                                       h1_cache=h1_cache)
+    rows = _slot_rows(m15_bars, T, spec, tables, extra=extra, tf=tf,
+                      signs=signs)
     rows = [r for r in rows if r["sym"] not in set(locked)]
     # Admission gate (Batch-E G2): AFTER the lock, BEFORE scoring --
     # exactly walk_gated. Inactive for specs without _gate.
@@ -1631,6 +1737,13 @@ class PcForm:
         self._agg_cache = {}
         self._h1_cache = {}
         self._rule = _norm_rule(spec.get('rule'))
+        # 94x install: sequential rule chain (spec['rules']) or the
+        # single rule, normalised; per-spec SL (TP = 3xSL) and the
+        # dup-days delivered-pick gate (programme DupWalker).
+        self._rules_all = [_norm_rule(r) for r in _all_rules(spec)]
+        self._sl_pips = float(spec.get('sl_pips', FIXED_SL))
+        self._tp_pips = TP_FRAC * self._sl_pips
+        self._dup_days = int(spec.get('dup_days', 0))
         self._streak = (StreakState() if _rule_needs_streak(spec)
                         else None)
         self._ctx_hist = []  # cell4u: last <=5 delivered row dicts
@@ -1840,7 +1953,8 @@ class PcForm:
                 continue
             entry_s = int(pd.Timestamp(r["entry_time"]).timestamp())
             side = 1 if r["direction"] == "BUY" else -1
-            ex, net = _trade_outcome(bars, r["symbol"], entry_s, side)
+            ex, net = _trade_outcome(bars, r["symbol"], entry_s, side,
+                                     dist_pips=self._sl_pips)
             if ex is None:
                 continue
             r["net_pips"] = float(net)
@@ -1910,7 +2024,7 @@ class PcForm:
                     self._streak.update(
                         (r["symbol"], _side01),
                         1 if float(r["net_pips"]) > 0 else 0)
-        if self._rule is not None and self._rule.get('mode') == 'cell4u':
+        if any(r.get('mode') == 'cell4u' for r in self._rules_all):
             # Newly settled picks refresh the most-recent-loser
             # symbol (delivery order), same settle timing as streak.
             for r in _unsettled:
@@ -1940,16 +2054,20 @@ class PcForm:
                          cands[best_i]["side01"]) == self.prev_pick):
                 best_i = int(order[1])
                 swapped = True
-            if self._rule is not None:
-                # Rule step AFTER the hard 2-day step (programme walk
-                # order). The delivered pick's score is the RULED
-                # pick's score, as in the programme walk. cell4u
-                # rules additionally need the realised-pick ctx and
-                # the TF bins for this slot (built here, from the
-                # delivered ledger and the M5 bars).
+            if self._rules_all:
+                # Rule step(s) AFTER the hard 2-day step (programme
+                # walk order). A chain (spec['rules']) applies each
+                # rule in order, each seeing the pick left by the
+                # previous one (programme ChainOverlay). The
+                # delivered pick's score is the RULED pick's score,
+                # as in the programme walk. cell4u rules additionally
+                # need the realised-pick ctx and the TF bins for this
+                # slot (built here, from the delivered ledger and the
+                # M5 bars).
                 ctx = None
                 tf = None
-                if self._rule.get('mode') == 'cell4u':
+                if any(r.get('mode') == 'cell4u'
+                       for r in self._rules_all):
                     if self.tables.get('tf_cuts') is None:
                         raise ValueError("cell4u rule needs 'tf_cuts' "
                                          "in the tables JSON")
@@ -1958,9 +2076,27 @@ class PcForm:
                     tf = _tf_bins_for_slot(m5_bars, T,
                                            self.tables.get('tf_cuts'),
                                            cache=self._tf_cache)
-                best_i = apply_rule(cands, order, best_i, self.prev_pick,
-                                    self._rule, self._streak, T,
-                                    ctx=ctx, tf=tf)
+                for _r in self._rules_all:
+                    best_i = apply_rule(cands, order, best_i,
+                                        self.prev_pick, _r, self._streak,
+                                        T, ctx=ctx, tf=tf)
+            if self._dup_days:
+                # Dup gate AFTER the rules (programme DupWalker): if
+                # the ruled pick repeats any of the last N delivered
+                # picks, take the next-ranked candidate not in the
+                # last N; if none exists, keep the ruled pick.
+                lastn = {(r["symbol"],
+                          1 if r["direction"] == "BUY" else 0)
+                         for r in self.delivered[-self._dup_days:]}
+                _pick = (cands[best_i]["sym"],
+                         cands[best_i]["side01"])
+                if _pick in lastn:
+                    for _idx in order:
+                        _ci = int(_idx)
+                        if (cands[_ci]["sym"],
+                                cands[_ci]["side01"]) not in lastn:
+                            best_i = _ci
+                            break
             best = cands[best_i]
             entry_candle = pd.Timestamp(
                 _dt.datetime.utcfromtimestamp(T))
@@ -1969,11 +2105,11 @@ class PcForm:
                   "entry_candle": entry_candle,
                   "entry_time": entry_candle,
                   "entry_px": float(best["entry_px"]),
-                  "tp_pips": float(FIXED_TP),
-                  "sl_pips": float(FIXED_SL),
+                  "tp_pips": float(self._tp_pips),
+                  "sl_pips": float(self._sl_pips),
                   "exit_time": entry_candle
                   + pd.Timedelta(hours=MAX_HOLD),
-                  "dist": float(FIXED_SL),
+                  "dist": float(self._sl_pips),
                   "layer": "score:%s" % self.spec.get("name",
                                                       self.system_name),
                   "system": self.system_name,

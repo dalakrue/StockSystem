@@ -482,8 +482,21 @@
    "sl_px": 160.672,
    "tp_pips": 156.0,
    "sl_pips": 52.0
+  },
+  {
+   "date": "2026-12-11",
+   "check_mmt": "5:30 PM",
+   "slot_utc": "2026-12-11 11:30:00",
+   "cycle": "94u R23 jd48_sym_dir_m5sign510:flip1",
+   "symbol": "USDCHF",
+   "direction": "SELL",
+   "entry_px": 0.85702,
+   "tp_px": 0.83902,
+   "sl_px": 0.86302,
+   "tp_pips": 180.0,
+   "sl_pips": 60.0
   }
  ],
- "best_prechecks_generated_at_mmt": "2026-12-11 16:44",
+ "best_prechecks_generated_at_mmt": "2026-12-11 17:43",
  "best_prechecks_source": "best-cycle precheck publisher (cron signal JSONs; dashboard replay seed for Dec 8-10 transition slots)"
 }

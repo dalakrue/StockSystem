@@ -3,7 +3,7 @@
  "month": 11,
  "system": "cycle93aj",
  "sl_pips": 30,
- "source": "FULL WAY canonical \u2014 chain machine full-sync walk (canonical_frames, stepped from month start); the app displays these numbers, it does not recompute them.",
+ "source": "FULL WAY canonical — chain machine full-sync walk (canonical_frames, stepped from month start); the app displays these numbers, it does not recompute them.",
  "check": {
   "total": 149.18,
   "rows": [
@@ -364,5 +364,126 @@
   "entry": "SELL EURUSD @1.09803 (fired)",
   "exit": "OPEN",
   "net": 1.16
- }
+ },
+ "best_prechecks": [
+  {
+   "date": "2026-12-08",
+   "check_mmt": "5:30 PM",
+   "slot_utc": "2026-12-08 11:30:00",
+   "cycle": "94u R23 jd48 SL60 (dashboard replay)",
+   "symbol": "CADCHF",
+   "direction": "SELL",
+   "entry_px": 0.59933,
+   "tp_px": 0.58133,
+   "sl_px": 0.60533,
+   "tp_pips": 180.0,
+   "sl_pips": 60.0
+  },
+  {
+   "date": "2026-12-08",
+   "check_mmt": "7:30 PM",
+   "slot_utc": "2026-12-08 13:30:00",
+   "cycle": "94w R23 jd48 SL60 (dashboard replay)",
+   "symbol": "AUDJPY",
+   "direction": "BUY",
+   "entry_px": 105.63633,
+   "tp_px": 107.436,
+   "sl_px": 105.036,
+   "tp_pips": 180.0,
+   "sl_pips": 60.0
+  },
+  {
+   "date": "2026-12-08",
+   "check_mmt": "8:30 PM",
+   "slot_utc": "2026-12-08 14:30:00",
+   "cycle": "94x R7 SL52 (dashboard replay)",
+   "symbol": "USDCHF",
+   "direction": "SELL",
+   "entry_px": 0.85506,
+   "tp_px": 0.83946,
+   "sl_px": 0.86026,
+   "tp_pips": 156.0,
+   "sl_pips": 52.0
+  },
+  {
+   "date": "2026-12-09",
+   "check_mmt": "5:30 PM",
+   "slot_utc": "2026-12-09 11:30:00",
+   "cycle": "94u R23 jd48 SL60 (dashboard replay)",
+   "symbol": "GBPJPY",
+   "direction": "BUY",
+   "entry_px": 210.05634,
+   "tp_px": 211.856,
+   "sl_px": 209.456,
+   "tp_pips": 180.0,
+   "sl_pips": 60.0
+  },
+  {
+   "date": "2026-12-09",
+   "check_mmt": "7:30 PM",
+   "slot_utc": "2026-12-09 13:30:00",
+   "cycle": "94w R23 jd48 SL60 (dashboard replay)",
+   "symbol": "NZDJPY",
+   "direction": "BUY",
+   "entry_px": 87.5385,
+   "tp_px": 89.338,
+   "sl_px": 86.939,
+   "tp_pips": 179.9,
+   "sl_pips": 60.0
+  },
+  {
+   "date": "2026-12-09",
+   "check_mmt": "8:30 PM",
+   "slot_utc": "2026-12-09 14:30:00",
+   "cycle": "94x R7 SL52 (dashboard replay)",
+   "symbol": "AUDUSD",
+   "direction": "BUY",
+   "entry_px": 0.65963,
+   "tp_px": 0.67523,
+   "sl_px": 0.65443,
+   "tp_pips": 156.0,
+   "sl_pips": 52.0
+  },
+  {
+   "date": "2026-12-10",
+   "check_mmt": "5:30 PM",
+   "slot_utc": "2026-12-10 11:30:00",
+   "cycle": "94u R23 jd48 SL60 (dashboard replay)",
+   "symbol": "GBPCHF",
+   "direction": "SELL",
+   "entry_px": 1.11899,
+   "tp_px": 1.10099,
+   "sl_px": 1.12499,
+   "tp_pips": 180.0,
+   "sl_pips": 60.0
+  },
+  {
+   "date": "2026-12-10",
+   "check_mmt": "7:30 PM",
+   "slot_utc": "2026-12-10 13:30:00",
+   "cycle": "94w R23 jd48_sym_dir_m5sign510:flip1",
+   "symbol": "AUDJPY",
+   "direction": "SELL",
+   "entry_px": 106.16719,
+   "tp_px": 104.367,
+   "sl_px": 106.767,
+   "tp_pips": 180.0,
+   "sl_pips": 60.0
+  },
+  {
+   "date": "2026-12-10",
+   "check_mmt": "8:30 PM",
+   "slot_utc": "2026-12-10 14:30:00",
+   "cycle": "94x R7 pick (jd32_tp_dyn7 variant 52)",
+   "symbol": "USDJPY",
+   "direction": "BUY",
+   "entry_px": 161.19232,
+   "tp_px": 162.752,
+   "sl_px": 160.672,
+   "tp_pips": 156.0,
+   "sl_pips": 52.0
+  }
+ ],
+ "best_prechecks_generated_at_mmt": "2026-12-11 16:44",
+ "best_prechecks_source": "best-cycle precheck publisher (cron signal JSONs; dashboard replay seed for Dec 8-10 transition slots)"
 }

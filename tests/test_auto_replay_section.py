@@ -13,6 +13,7 @@ import pandas as _pd
 import pytest
 
 import core.auto_replay_section as _ars
+import core.canonical_feed as _cf
 
 pytestmark = pytest.mark.filterwarnings(
     "ignore::DeprecationWarning")
@@ -158,7 +159,11 @@ def test_collect_rows_states_charts_and_errors(monkeypatch):
         "core.replay_section.replay_slot", _fixture_replay_slot)
     monkeypatch.setattr(
         "core.replay_section.slots_for_date", _fake_slots_for_date)
+    # GAP 2: no feed in this test — the installed path runs.
+    monkeypatch.setattr(
+        "core.canonical_feed.load_best_prechecks", lambda: [])
     fetch_calls: list = []
+    warm_calls: list = []
 
     def fake_pool(state):
         return object()
@@ -169,11 +174,20 @@ def test_collect_rows_states_charts_and_errors(monkeypatch):
                           "2026-12-10 15:00", close0=1.10000)
         return {symbols[0]: frame}
 
+    def fake_frame(pool, sym, tf, end_ts, errors):
+        # GAP 1 warm: one shared M5 fetch per symbol.
+        warm_calls.append((sym, tf, str(end_ts)))
+        return _m5_frame(sym, "2026-12-08 00:00",
+                         "2026-12-10 15:00", close0=1.10000)
+
     monkeypatch.setattr("core.replay_section._twelve_pool",
                         fake_pool)
     monkeypatch.setattr("core.replay_section._twelve_frames",
                         fake_frames)
-    rows, errors = _ars._collect_rows({})
+    monkeypatch.setattr("core.replay_section._twelve_frame",
+                        fake_frame)
+    rows, errors, basis = _ars._collect_rows({})
+    assert basis == "installed cycles"
     assert len(rows) == 8
     assert len(errors) == 1 and "DATA ERROR" in errors[0]
     by_key = {(r["date"], r["check"]): r for r in rows}
@@ -200,8 +214,18 @@ def test_collect_rows_states_charts_and_errors(monkeypatch):
     # NO SIGNAL rows render as such.
     assert by_key[("2026-12-09", "5:30 PM")]["entry"] == "NO SIGNAL"
     # Chart fetches happened ONLY for the three open symbols.
-    assert sorted(s for (s,) in fetch_calls) == [
+    assert sorted(s for tup in fetch_calls for s in tup
+                  if len(tup) == 1) == [
         "AUDUSD", "CADJPY", "NZDUSD"]
+    # GAP 1 warm: one shared M5 fetch per symbol of the
+    # window's month (28), all ending at the fixed now.
+    from core.replay_section import _month_module
+    _, _mod = _month_module(12)
+    assert sorted(s for s, _tf, _ts in warm_calls) == sorted(
+        _mod.SYMBOLS)
+    assert {ts for _s, _tf, ts in warm_calls} == {
+        str(fixed_now)}
+    assert {_tf for _s, _tf, _ts in warm_calls} == {"M5"}
 
 
 def test_collect_rows_never_raises_when_replay_fails(monkeypatch):
@@ -209,13 +233,20 @@ def test_collect_rows_never_raises_when_replay_fails(monkeypatch):
                         lambda: _pd.Timestamp("2026-12-10 15:00"))
     monkeypatch.setattr(
         "core.replay_section.slots_for_date", _fake_slots_for_date)
+    monkeypatch.setattr(
+        "core.canonical_feed.load_best_prechecks", lambda: [])
+    # The warm is irrelevant here — stub it out so this
+    # test never touches the real Twelve pool.
+    monkeypatch.setattr(_ars, "_warm_shared_m5",
+                        lambda state, symbols, now: {})
 
     def boom(d, ts, state=None):
         raise RuntimeError("boom")
 
     monkeypatch.setattr("core.replay_section.replay_slot", boom)
-    rows, errors = _ars._collect_rows({})
+    rows, errors, basis = _ars._collect_rows({})
     assert rows == []
+    assert basis == "installed cycles"
     assert len(errors) == 9
     assert all("RuntimeError" in e for e in errors)
 
@@ -260,7 +291,7 @@ def _run_section_app(monkeypatch, rows, errors=None):
 
     def fake_collect(state):
         calls.append(1)
-        return list(rows), list(errors or [])
+        return list(rows), list(errors or []), "installed cycles"
 
     monkeypatch.setattr(_ars, "_collect_rows", fake_collect)
     at = AppTest.from_string(
@@ -277,6 +308,8 @@ def test_apptest_renders_table_chart_and_button(monkeypatch):
     assert len(calls) == 1  # auto-run on open, once
     assert any("AUTO LIVE REPLAY" in m.value
                for m in at.markdown)
+    assert any("Holdings: installed cycles" in c.value
+               for c in at.caption)
     assert len(at.dataframe) == 1
     # st.line_chart renders as a vega_lite_chart element in
     # Streamlit 1.68 AppTest — one chart, open entry only.
@@ -315,3 +348,257 @@ def test_apptest_compute_failure_fails_visibly(monkeypatch):
     assert not at.exception, at.exception
     assert len(at.button) == 1  # button stays: one click retries
     assert any("failed to run" in e.value for e in at.error)
+
+
+# ------------------------------------------------------------------
+# GAP 2: best-cycle feed path (core/canonical_feed.best_prechecks)
+# ------------------------------------------------------------------
+def _feed_fixture(rows=None):
+    """9 best-cycle rows for Dec 8-10, 2026 (the real Dec 10
+    5:30/7:30/8:30 PM best-cycle picks + SL30/TP90 rows for
+    Dec 8-9) — all RR 1:3. `rows` overrides the row list."""
+    if rows is None:
+        rows = [
+            ("2026-12-10", "5:30 PM", "2026-12-10 11:00:00",
+             "94u R23 jd48 flip1 SL60", "GBPCHF", "SELL",
+             1.11899, 1.10099, 1.12499),
+            ("2026-12-10", "7:30 PM", "2026-12-10 13:00:00",
+             "94w R23 jd48 flip1 SL60", "AUDJPY", "SELL",
+             106.16719, 104.36719, 106.76719),
+            ("2026-12-10", "8:30 PM", "2026-12-10 14:00:00",
+             "94x R7 pick SL52", "USDJPY", "BUY",
+             161.19232, 162.75232, 160.67232),
+            ("2026-12-09", "5:30 PM", "2026-12-09 11:00:00",
+             "94u R23 jd48 flip1 SL60", "EURUSD", "BUY",
+             1.08500, 1.09400, 1.08200),
+            ("2026-12-09", "7:30 PM", "2026-12-09 13:00:00",
+             "94w R23 jd48 flip1 SL60", "GBPUSD", "SELL",
+             1.27000, 1.26100, 1.27300),
+            ("2026-12-09", "8:30 PM", "2026-12-09 14:00:00",
+             "94x R7 pick SL52", "USDCHF", "BUY",
+             0.84000, 0.84900, 0.83700),
+            ("2026-12-08", "5:30 PM", "2026-12-08 11:00:00",
+             "94u R23 jd48 flip1 SL60", "NZDUSD", "BUY",
+             0.60000, 0.60900, 0.59700),
+            ("2026-12-08", "7:30 PM", "2026-12-08 13:00:00",
+             "94w R23 jd48 flip1 SL60", "AUDCAD", "BUY",
+             0.92000, 0.92900, 0.91700),
+            ("2026-12-08", "8:30 PM", "2026-12-08 14:00:00",
+             "94x R7 pick SL52", "CADJPY", "SELL",
+             112.50000, 111.60000, 112.80000),
+        ]
+    return {
+        "generated_at_mmt": "2026-12-10 21:00",
+        "month": 12, "system": "cycle94v",
+        "best_prechecks": [{
+            "date": d, "check_mmt": lbl, "slot_utc": slot,
+            "cycle": cyc, "symbol": sym, "direction": direction,
+            "entry_px": entry, "tp_px": tp, "sl_px": sl,
+        } for (d, lbl, slot, cyc, sym, direction,
+               entry, tp, sl) in rows],
+    }
+
+
+def test_collect_rows_feed_path_uses_best_cycle_rows(monkeypatch):
+    monkeypatch.setattr(_ars, "_now_utc_naive",
+                        lambda: _pd.Timestamp("2026-12-10 15:00"))
+    monkeypatch.setattr(
+        "core.replay_section.slots_for_date", _fake_slots_for_date)
+    monkeypatch.setattr(
+        "core.canonical_feed.load_best_prechecks",
+        lambda: _cf.best_precheck_rows(_feed_fixture()))
+
+    def fake_net(symbol, direction, entry_px, tp_px, sl_px,
+                 slot, state=None, now=None, m5_frame=None):
+        return {"status": "floating", "net_pips": 7.7,
+                "text": "", "latest_px": entry_px, "note": ""}
+
+    monkeypatch.setattr("core.replay_section.signal_net",
+                        fake_net)
+    monkeypatch.setattr(
+        "core.replay_section._twelve_pool",
+        lambda state: object())
+    monkeypatch.setattr(
+        "core.replay_section._twelve_frame",
+        lambda pool, sym, tf, end_ts, errors: _m5_frame(
+            sym, "2026-12-08 00:00", "2026-12-10 15:00",
+            close0=1.10000))
+    monkeypatch.setattr(
+        "core.replay_section._twelve_frames",
+        lambda pool, symbols, tf, end_ts, errors: {
+            symbols[0]: _m5_frame(
+                symbols[0], "2026-12-08 00:00",
+                "2026-12-10 15:00", close0=1.10000)})
+
+    def boom(d, ts, state=None):
+        raise AssertionError(
+            "installed path must not run on a full feed")
+
+    monkeypatch.setattr("core.replay_section.replay_slot", boom)
+    rows, errors, basis = _ars._collect_rows({})
+    assert basis == "best-cycle feed"
+    assert errors == []
+    assert len(rows) == 9
+    by_key = {(r["date"], r["check"]): r for r in rows}
+    # Best-cycle pick, NOT the installed cycle's pick:
+    # Dec 10 5:30 PM is GBPCHF SELL (94u R23 jd48), while
+    # the installed fixture gives CADJPY BUY (bj3).
+    r = by_key[("2026-12-10", "5:30 PM")]
+    assert r["entry"] == "GBPCHF SELL @ 1.11899"
+    assert r["state"] == "OPEN — holding"
+    assert r["net"] == 7.7
+    assert r["chart"] is not None
+    # 94x R7 levels (SL52/TP156), not a fixed 90/30.
+    r = by_key[("2026-12-10", "8:30 PM")]
+    assert r["entry"] == "USDJPY BUY @ 161.19232"
+    assert r["tp"] == "162.75232"
+    assert r["sl"] == "160.67232"
+    # Every feed row renders, with a chart (all open).
+    assert all(rr["state"] == "OPEN — holding" for rr in rows)
+    assert all(rr["chart"] is not None for rr in rows)
+
+
+def test_collect_rows_partial_feed_falls_back_to_installed(monkeypatch):
+    monkeypatch.setattr(_ars, "_now_utc_naive",
+                        lambda: _pd.Timestamp("2026-12-10 15:00"))
+    monkeypatch.setattr(
+        "core.replay_section.replay_slot", _fixture_replay_slot)
+    monkeypatch.setattr(
+        "core.replay_section.slots_for_date", _fake_slots_for_date)
+    # 8 of 9 rows — one slot uncovered, so the whole feed
+    # is refused and the installed replay runs instead.
+    feed = _feed_fixture()
+    feed["best_prechecks"] = feed["best_prechecks"][:-1]
+    monkeypatch.setattr(
+        "core.canonical_feed.load_best_prechecks",
+        lambda: _cf.best_precheck_rows(feed))
+    monkeypatch.setattr(
+        "core.replay_section._twelve_pool",
+        lambda state: object())
+    monkeypatch.setattr(
+        "core.replay_section._twelve_frame",
+        lambda pool, sym, tf, end_ts, errors: _m5_frame(
+            sym, "2026-12-08 00:00", "2026-12-10 15:00",
+            close0=1.10000))
+    monkeypatch.setattr(
+        "core.replay_section._twelve_frames",
+        lambda pool, symbols, tf, end_ts, errors: {
+            symbols[0]: _m5_frame(
+                symbols[0], "2026-12-08 00:00",
+                "2026-12-10 15:00", close0=1.10000)})
+    rows, errors, basis = _ars._collect_rows({})
+    assert basis == "installed cycles"
+    assert len(rows) == 8  # the installed fixture's rows
+    by_key = {(r["date"], r["check"]): r for r in rows}
+    assert by_key[("2026-12-10", "5:30 PM")]["entry"] \
+        == "CADJPY BUY @ 112.50000"
+
+
+def test_best_precheck_rows_drops_bad_rows():
+    import core.canonical_feed as _cf
+    feed = {"best_prechecks": [
+        {"date": "2026-12-10", "check_mmt": "5:30 PM",
+         "slot_utc": "2026-12-10 11:00:00",
+         "cycle": "94u R23", "symbol": "GBPCHF",
+         "direction": "SELL", "entry_px": 1.11899,
+         "tp_px": 1.10099, "sl_px": 1.12499},
+        # Non-1:3 ratio (TP 50 / SL 60) — dropped.
+        {"date": "2026-12-10", "check_mmt": "7:30 PM",
+         "slot_utc": "2026-12-10 13:00:00",
+         "cycle": "94w R23", "symbol": "AUDJPY",
+         "direction": "SELL", "entry_px": 106.16719,
+         "tp_px": 105.66719, "sl_px": 106.76719},
+        # Missing entry_px — dropped.
+        {"date": "2026-12-10", "check_mmt": "8:30 PM",
+         "slot_utc": "2026-12-10 14:00:00",
+         "cycle": "94x R7", "symbol": "USDJPY",
+         "direction": "BUY", "tp_px": 162.75232,
+         "sl_px": 160.67232},
+        # Bad direction — dropped.
+        {"date": "2026-12-10", "check_mmt": "8:30 PM",
+         "slot_utc": "2026-12-10 14:00:00",
+         "cycle": "94x R7", "symbol": "USDJPY",
+         "direction": "HOLD", "entry_px": 161.19232,
+         "tp_px": 162.75232, "sl_px": 160.67232},
+        # Unparseable slot — dropped.
+        {"date": "2026-12-10", "check_mmt": "8:30 PM",
+         "slot_utc": "soon", "cycle": "94x R7",
+         "symbol": "USDJPY", "direction": "BUY",
+         "entry_px": 161.19232, "tp_px": 162.75232,
+         "sl_px": 160.67232},
+    ]}
+    rows = _cf.best_precheck_rows(feed)
+    assert len(rows) == 1
+    r = rows[0]
+    assert r["symbol"] == "GBPCHF"
+    assert r["direction"] == "SELL"
+    assert r["date"] == "2026-12-10"
+    assert r["check_mmt"] == "5:30 PM"
+    assert str(r["slot_ts"]) == "2026-12-10 11:00:00"
+    assert _cf.best_precheck_rows(None) == []
+    assert _cf.best_precheck_rows({}) == []
+
+
+def test_best_prechecks_cover_full_partial_duplicate():
+    import core.canonical_feed as _cf
+    rows = _cf.best_precheck_rows(_feed_fixture())
+    assert len(rows) == 9
+    passed = []
+    for d in (_dt.date(2026, 12, 8), _dt.date(2026, 12, 9),
+              _dt.date(2026, 12, 10)):
+        passed.append((d, _fake_slots_for_date(d)))
+    assert _cf.best_prechecks_cover(rows, passed) is True
+    assert _cf.best_prechecks_cover(rows[:-1], passed) is False
+    assert _cf.best_prechecks_cover(rows + [rows[0]],
+                                    passed) is False
+    assert _cf.best_prechecks_cover([], passed) is False
+
+
+def test_best_prechecks_freshness_uses_publisher_stamp():
+    """best_prechecks freshness is judged on the
+    publisher's own stamp, NOT the chain generated_at:
+    a feed with frozen Nov chain keys but a fresh
+    publisher stamp yields rows; a stale/absent stamp
+    yields [] (section falls back to installed)."""
+    import datetime as _dt
+    feed = _feed_fixture()
+    feed["generated_at_mmt"] = "2026-11-22 23:40"  # frozen chain
+    _mmt = _dt.timezone(_dt.timedelta(hours=6, minutes=30))
+    now = _dt.datetime.now(_mmt)
+    feed["best_prechecks_generated_at_mmt"] = (
+        now.strftime("%Y-%m-%d %H:%M"))
+    assert len(_cf._best_rows_from_feed(feed)) == 9
+    stale = dict(feed)
+    stale["best_prechecks_generated_at_mmt"] = (
+        (now - _dt.timedelta(hours=30)).strftime("%Y-%m-%d %H:%M"))
+    assert _cf._best_rows_from_feed(stale) == []
+    absent = dict(feed)
+    del absent["best_prechecks_generated_at_mmt"]
+    assert _cf._best_rows_from_feed(absent) == []
+    assert _cf._best_rows_from_feed(None) == []
+
+
+def test_best_prechecks_cover_real_h30_slot_stamps():
+    """Publisher rows carry the app's real slot stamps
+    (check H:30 UTC: 11:30/13:30/14:30), matching
+    slots_for_date — cover must accept them."""
+    import datetime as _dt
+    rows = []
+    passed = []
+    for day in (8, 9, 10):
+        slots = []
+        for hhmm, stamp in (("5:30 PM", "11:30"),
+                            ("7:30 PM", "13:30"),
+                            ("8:30 PM", "14:30")):
+            rows.append({
+                "date": f"2026-12-{day:02d}", "check_mmt": hhmm,
+                "slot_utc": f"2026-12-{day:02d} {stamp}:00",
+                "cycle": "94u R23 jd48 SL60", "symbol": "GBPCHF",
+                "direction": "SELL", "entry_px": 1.11899,
+                "tp_px": 1.10099, "sl_px": 1.12499})
+            slots.append((_pd.Timestamp(
+                f"2026-12-{day:02d} {stamp}"), hhmm))
+        passed.append((_dt.date(2026, 12, day), slots))
+    parsed = _cf.best_precheck_rows({"best_prechecks": rows})
+    assert len(parsed) == 9
+    assert _cf.best_prechecks_cover(parsed, passed) is True

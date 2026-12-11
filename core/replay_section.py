@@ -221,6 +221,131 @@ _TWELVE_URL = "https://api.twelvedata.com/time_series"
 _TWELVE_TF = {"H1": ("1h", 450, 60), "M15": ("15min", 400, 15),
               "M5": ("5min", 5000, 5)}
 _TWELVE_CACHE: dict = {}
+# SHARED TWELVE FRAME CACHE (GAP 1 speed fix, Dec 10):
+# one fetched M5 frame per symbol, kept at its widest
+# extent, so calls with an EARLIER end_ts reuse it by
+# truncation instead of each fetching their own 5000 bars.
+# The auto-replay section was making 9 slots x 28 symbols
+# = 252 fetches (plus nets/charts) because the exact-key
+# cache keys on end_ts and every slot ends at a different
+# time; a pre-warmed frame ending at `now` covers every
+# slot in the 3-day window. Reuse is value-identical: M5
+# bars are 5-minute aligned, so a stored frame whose last
+# bar is at or after the last 5-minute boundary <= end_ts
+# contains exactly the bars a fresh fetch ending at
+# end_ts would return, and the 8-day lookback requirement
+# keeps the eval window whole (longest replay lookback is
+# 2016 M5 bars = 7 days of volume-z history).
+_TWELVE_SHARED: dict = {}
+_SHARED_M5_LOOKBACK = pd.Timedelta(days=8)
+
+
+def _twelve_shared_store(sym, tf, frame, mode=None):
+    """Keep the widest fetched frame per (symbol, tf) for
+    truncation-reuse by later calls with an earlier end_ts,
+    with the stamp reading it was built under ("shifted" /
+    "unshifted") so a later probe flip can refuse the reuse
+    (see _twelve_shared_for). M5 only — M15/H1 are derived
+    from M5 in this path, and their derivation is NOT
+    shareable (a shared derivation would see bars past the
+    slot end — lookahead). Never raises."""
+    try:
+        if frame is None or not len(frame) or tf != "M5":
+            return
+        key = (sym, tf)
+        cur = _TWELVE_SHARED.get(key)
+        if cur is None:
+            _TWELVE_SHARED[key] = (frame, mode)
+            return
+        _cur_frame = cur[0] if isinstance(cur, tuple) else cur
+        _new_max = pd.Timestamp(frame.index.max())
+        _cur_max = pd.Timestamp(_cur_frame.index.max())
+        if _new_max > _cur_max or (
+                _new_max == _cur_max
+                and pd.Timestamp(frame.index.min())
+                < pd.Timestamp(_cur_frame.index.min())):
+            _TWELVE_SHARED[key] = (frame, mode)
+    except Exception:
+        pass
+
+
+def _twelve_shared_for(sym, tf, end_ts, pool=None):
+    """Truncation of the shared frame for (sym, tf) ending
+    at end_ts, or None when the shared frame does not cover
+    the needed window. Returns a copy — callers may mutate
+    the frame (e.g. _twelve_frames sets index.name). Never
+    raises. Refuses the reuse on a direct stamp-mode
+    conflict (the frame was read shifted but the current
+    probe says wire, or vice versa) — a stale reading
+    would put every bar 11 h off; an inconclusive probe
+    (None) does not block, because the alignment guard
+    then decides per response exactly as it would on a
+    fresh fetch."""
+    try:
+        if tf != "M5":
+            return None
+        stored = _TWELVE_SHARED.get((sym, tf))
+        if stored is None:
+            return None
+        if isinstance(stored, tuple):
+            stored, _stored_mode = stored
+        else:
+            _stored_mode = None
+        if stored is None or not len(stored):
+            return None
+        if pool is not None and _stored_mode is not None:
+            try:
+                _cur_mode = _twelve_stamp_mode(pool)
+            except Exception:
+                _cur_mode = None
+            if (_cur_mode == "wire"
+                    and _stored_mode == "unshifted"):
+                return None
+            if (_cur_mode == "true"
+                    and _stored_mode == "shifted"):
+                return None
+        end = pd.Timestamp(end_ts)
+        # Last 5-minute bar boundary at or before end_ts:
+        # a fresh fetch ending at end_ts returns bars up to
+        # exactly this bar.
+        last_bar = end.floor("5min")
+        if pd.Timestamp(stored.index.max()) < last_bar:
+            return None
+        if pd.Timestamp(stored.index.min()) > (
+                end - _SHARED_M5_LOOKBACK):
+            return None
+        out = stored.loc[:end].copy()
+        if out is None or not len(out):
+            return None
+        try:
+            out = out.assign(Datetime=out.index)
+            out.attrs["data_basis"] = "twelve"
+        except Exception:
+            pass
+        return out
+    except Exception:
+        return None
+
+
+def shared_m5_frame(sym, end_ts):
+    """Public read of the shared M5 frame for one symbol,
+    truncated to end_ts (the auto-replay feed path uses it
+    for signal_net so the net walk needs no extra fetch).
+    None when no covering frame is cached."""
+    return _twelve_shared_for(sym, "M5", end_ts)
+
+
+def _twelve_cache_clear():
+    """Evict both Twelve caches (Calculate reloads latest
+    data first — a re-run must never reuse stale bars)."""
+    try:
+        _TWELVE_CACHE.clear()
+    except Exception:
+        pass
+    try:
+        _TWELVE_SHARED.clear()
+    except Exception:
+        pass
 _TWELVE_WAIT_LIMIT_S = 150.0
 # FIX Dec 2 (precheck DATA ERROR): Twelve wire stamps run
 # TWELVE_STAMP_SHIFT_HOURS ahead of true UTC (proven live Dec 2:
@@ -555,11 +680,21 @@ def _twelve_frame(pool, sym, tf, end_ts, errors):
     key = (sym, tf, str(end_ts))
     if key in _TWELVE_CACHE:
         return _TWELVE_CACHE[key]
+    # GAP 1 (Dec 10): reuse the shared frame when it covers
+    # this window — a truncation, not a new fetch. Value-
+    # identical by construction (see _twelve_shared_for);
+    # the pool is passed so a stamp-mode flip can refuse
+    # the reuse.
+    shared = _twelve_shared_for(sym, tf, end_ts, pool)
+    if shared is not None:
+        _TWELVE_CACHE[key] = shared
+        return shared
     values, note = _twelve_fetch_values(pool, sym, interval,
                                         bars, end_ts,
                                         step_minutes=step_minutes)
     frame = None
     wire_note = ""
+    _mode = None  # stamp reading used ("shifted"/"unshifted")
     if values:
         raw = pd.DataFrame(values)
         # FIX Dec 1 (Twelve +11h stamp shift): Twelve wire stamps
@@ -662,6 +797,7 @@ def _twelve_frame(pool, sym, tf, end_ts, errors):
         frame = frame.assign(Datetime=frame.index)
         frame.attrs["data_basis"] = "twelve"
     _TWELVE_CACHE[key] = frame
+    _twelve_shared_store(sym, tf, frame, _mode)
     return frame
 
 
@@ -2214,11 +2350,9 @@ def render_replay_section(st):
     if st.button("Calculate", key="replay_calc"):
         # FIX Dec 1: Calculate reloads LATEST data first —
         # evict this slot's Twelve cache (it caches even None
-        # frames) so a re-run never reuses stale bars.
-        try:
-            _TWELVE_CACHE.clear()
-        except Exception:
-            pass
+        # frames) so a re-run never reuses stale bars. The
+        # shared-frame cache goes with it (GAP 1, Dec 10).
+        _twelve_cache_clear()
         if all_mode:
             # ALL check times (user order 2026-12-04): the
             # PRECHECK for every slot of the day. Not published

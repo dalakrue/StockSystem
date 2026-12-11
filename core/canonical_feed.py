@@ -17,6 +17,7 @@ data/canonical_signal_feed.json (refreshed on app pushes).
 """
 from __future__ import annotations
 
+import datetime as _dt
 import json
 from pathlib import Path
 
@@ -51,9 +52,154 @@ def feed_is_fresh(feed, max_age_minutes=90):
     precheck at all). An unparseable timestamp counts as
     stale — the safe direction is the live calculation."""
     try:
-        import datetime as _dt
-        gen = _dt.datetime.strptime(
+        import datetime as _dt2
+        gen = _dt2.datetime.strptime(
             str((feed or {}).get("generated_at_mmt")),
+            "%Y-%m-%d %H:%M")
+        _mmt = _dt2.timezone(_dt2.timedelta(hours=6, minutes=30))
+        _now = _dt2.datetime.now(_mmt).replace(tzinfo=None)
+        _age = (_now - gen).total_seconds() / 60.0
+        return -15.0 <= _age <= float(max_age_minutes)
+    except Exception:
+        return False
+
+
+# ------------------------------------------------------------------
+# Best-cycle precheck rows (GAP 2, Dec 10) — the canonical
+# feed may carry the BEST-cycle precheck picks (the ones the
+# daily precheck crons deliver: 94u/94w R23 jd48 SL60, 94x
+# R7 SL52) under "best_prechecks", one row per check slot.
+# The publisher writes these from the cron workers' signal
+# JSONs (latest_check/precheck_YYYYMMDD_HHMM/signal_*.json):
+# the app engine cannot express the 94u/94w overlay chains
+# (exactly one rule per spec), so the feed is the only safe
+# way for the app to show best-cycle holdings without an
+# engine change. Rows carry the pick exactly as delivered
+# (entry/TP/SL at RR 1:3); the app replays them (net walk +
+# chart) but never re-scores them. A feed without
+# best_prechecks, or one that does not cover every passed
+# slot in the window, is NOT used — the section falls back
+# to its installed-cycle replay. Publisher contract: the
+# feed must carry the last 3 days' slots (9 rows, weekdays
+# only) and be generated hourly like the rest of the feed.
+# Row schema:
+#   {"date": "2026-12-10", "check_mmt": "8:30 PM",
+#    "slot_utc": "2026-12-10 14:30:00",
+#    "cycle": "94x R7 pick (jd32_tp_dyn7 variant 52)",
+#    "symbol": "USDJPY", "direction": "BUY",
+#    "entry_px": 161.19232, "tp_px": 162.752,
+#    "sl_px": 160.672, "tp_pips": 156.0, "sl_pips": 52.0}
+# date/check_mmt/cycle are descriptive; slot_utc is the
+# match key (the :30 check stamp, UTC). tp_pips/sl_pips
+# are optional (TP/SL distances carry the RR anyway).
+# ------------------------------------------------------------------
+BEST_PRECHECK_REQUIRED = (
+    "date", "check_mmt", "slot_utc", "symbol", "direction",
+    "entry_px", "tp_px", "sl_px")
+
+
+def _parse_slot_utc(value):
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"):
+        try:
+            return _dt.datetime.strptime(str(value), fmt)
+        except Exception:
+            continue
+    return None
+
+
+def best_precheck_rows(feed):
+    """Validated best-cycle precheck rows from a feed, or
+    []. Each row is normalised to {date, check_mmt,
+    slot_ts (naive UTC datetime), cycle, symbol, direction,
+    entry_px, tp_px, sl_px, tp_pips, sl_pips}. Invalid rows
+    are dropped — including any row whose TP distance is
+    not 3x its SL distance within 2% (RR 1:3 law; a
+    malformed row must never reach the section)."""
+    rows = []
+    try:
+        raw = (feed or {}).get("best_prechecks") or []
+        for r in raw:
+            if not isinstance(r, dict):
+                continue
+            if any(r.get(k) in (None, "") for k in
+                   BEST_PRECHECK_REQUIRED):
+                continue
+            if str(r.get("direction")).upper() not in (
+                    "BUY", "SELL"):
+                continue
+            slot_dt = _parse_slot_utc(r.get("slot_utc"))
+            if slot_dt is None:
+                continue
+            try:
+                entry = float(r["entry_px"])
+                tp = float(r["tp_px"])
+                sl = float(r["sl_px"])
+            except Exception:
+                continue
+            try:
+                tp_d = abs(tp - entry)
+                sl_d = abs(sl - entry)
+                if sl_d <= 0 or abs(tp_d - 3.0 * sl_d) \
+                        > 0.02 * tp_d:
+                    continue
+            except Exception:
+                continue
+            rows.append({
+                "date": str(slot_dt.date()),
+                "check_mmt": str(r["check_mmt"]),
+                "slot_ts": slot_dt,
+                "cycle": str(r.get("cycle") or ""),
+                "symbol": str(r["symbol"]),
+                "direction": str(r["direction"]).upper(),
+                "entry_px": entry, "tp_px": tp, "sl_px": sl,
+                "tp_pips": (float(r["tp_pips"])
+                            if r.get("tp_pips") is not None
+                            else None),
+                "sl_pips": (float(r["sl_pips"])
+                            if r.get("sl_pips") is not None
+                            else None),
+            })
+    except Exception:
+        return []
+    return rows
+
+
+def best_prechecks_cover(rows, passed_slots):
+    """True when every passed slot in the window has
+    exactly one feed row. passed_slots: iterable of
+    (date, [(slot_ts, label), ...]) with slot_ts a
+    datetime or pandas Timestamp (a Timestamp IS a
+    datetime subclass, so the lookup matches by value).
+    A partial feed is NOT used — the section falls back
+    whole to its installed-cycle replay."""
+    try:
+        by_slot: dict = {}
+        for r in rows or []:
+            by_slot.setdefault(r["slot_ts"], []).append(r)
+        for _d, slots in passed_slots:
+            for ts, _lbl in slots:
+                if len(by_slot.get(ts, [])) != 1:
+                    return False
+        return True
+    except Exception:
+        return False
+
+
+
+def best_prechecks_is_fresh(feed, max_age_minutes=26 * 60):
+    """True only when the publisher's own stamp
+    (best_prechecks_generated_at_mmt) is recent. Separate
+    from feed_is_fresh: the chain-machine keys may stay
+    frozen (Nov) while best_prechecks are live, and the
+    chain panel must keep treating its data as stale.
+    26h gate: the publisher pushes on row change (3x/day
+    at prechecks) plus hourly checks; the cover check
+    refuses rows that no longer cover the window, so a
+    long gate cannot show wrong holdings."""
+    try:
+        gen = _dt.datetime.strptime(
+            str((feed or {}).get(
+                "best_prechecks_generated_at_mmt")),
             "%Y-%m-%d %H:%M")
         _mmt = _dt.timezone(_dt.timedelta(hours=6, minutes=30))
         _now = _dt.datetime.now(_mmt).replace(tzinfo=None)
@@ -61,6 +207,14 @@ def feed_is_fresh(feed, max_age_minutes=90):
         return -15.0 <= _age <= float(max_age_minutes)
     except Exception:
         return False
+
+
+def _best_rows_from_feed(feed):
+    """Validated best_prechecks rows when the publisher
+    stamp is fresh, else []."""
+    if not best_prechecks_is_fresh(feed):
+        return []
+    return best_precheck_rows(feed)
 
 
 try:
@@ -79,10 +233,26 @@ try:
         # favour of a days-old precheck.
         return feed if feed_is_fresh(feed) else None
 
+    @_st.cache_data(ttl=600, show_spinner=False)
+    def _cached_best_rows(_ten_min_bucket: int):
+        return _best_rows_from_feed(_fetch_feed())
+
+    def load_best_prechecks():
+        """Fresh best-cycle precheck rows for the AUTO
+        LIVE REPLAY section, [] when the publisher is
+        stale/absent (section falls back to installed
+        cycles). 10-min cache so a post-precheck publish
+        syncs into the open app quickly."""
+        import time
+        return _cached_best_rows(int(time.time() // 600))
+
 except Exception:  # streamlit unavailable (offline checks)
     def load_feed():
         feed = _fetch_feed()
         return feed if feed_is_fresh(feed) else None
+
+    def load_best_prechecks():
+        return _best_rows_from_feed(_fetch_feed())
 
 
 _BOX = ("background:rgba(255,255,255,.55);"

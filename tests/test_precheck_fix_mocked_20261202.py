@@ -187,6 +187,7 @@ class PrecheckFixTests(unittest.TestCase):
         orig_requests = sys.modules.get("requests")
         sys.modules["requests"] = fake_requests
         rs._TWELVE_CACHE.clear()
+        rs._TWELVE_SHARED.clear()  # GAP 1 (Dec 10): the shared-frame cache is part of the Twelve cache state
         try:
             frame = rs._twelve_frame(
                 pool, "EURUSD", "M5",
@@ -229,6 +230,7 @@ class PrecheckFixTests(unittest.TestCase):
         sys.modules["requests"] = fake_requests
         rs._twelve_pool = lambda state: pool
         rs._TWELVE_CACHE.clear()
+        rs._TWELVE_SHARED.clear()  # GAP 1 (Dec 10): the shared-frame cache is part of the Twelve cache state
         try:
             out = rs.replay_precheck(12, SLOT_DEC2, state={})
         finally:
@@ -252,6 +254,7 @@ class PrecheckFixTests(unittest.TestCase):
             sys.modules["requests"] = fake_requests
             rs._twelve_pool = lambda state: _pool2
             rs._TWELVE_CACHE.clear()
+            rs._TWELVE_SHARED.clear()  # GAP 1 (Dec 10): the shared-frame cache is part of the Twelve cache state
             try:
                 h1f, m15f, _m5f, _sig = rs._cutoff_frames(
                     _pool2, mod, SYMS, SLOT_DEC2, [])

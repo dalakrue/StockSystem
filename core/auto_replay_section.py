@@ -163,19 +163,188 @@ def _attach_charts(rows, state, now):
         return
 
 
+def _warm_shared_m5(state, symbols, now):
+    """Pre-fetch one shared M5 frame per symbol ending at
+    `now` into the replay module's shared-frame cache
+    (GAP 1 speed fix, Dec 10), so the slot loop's per-slot
+    fetches become truncations instead of 9 x 28 fresh
+    Twelve calls. Parallel, 4 workers — the Twelve key
+    pool is RLock-guarded and built for parallel workers,
+    and 28 calls sit well under the 13-key x 8/min pool.
+    Never raises; a failed warm just means the slot loop
+    fetches as before. Returns the frames dict."""
+    frames: dict = {}
+    try:
+        from core.replay_section import (
+            _twelve_frame as _tf1, _twelve_pool as _tp)
+        pool = _tp(state if state is not None else {})
+        if pool is None or not symbols:
+            return frames
+        errors: list = []
+
+        def _one(sym):
+            try:
+                return sym, _tf1(pool, sym, "M5", now, errors)
+            except Exception:
+                return sym, None
+
+        try:
+            import concurrent.futures as _cf
+            with _cf.ThreadPoolExecutor(max_workers=4) as _ex:
+                for sym, frame in _ex.map(_one, list(symbols)):
+                    if frame is not None:
+                        frames[sym] = frame
+        except Exception:
+            # Threading unavailable — sequential fallback
+            # (same calls, slower).
+            for sym in symbols:
+                try:
+                    frame = _tf1(pool, sym, "M5", now, errors)
+                except Exception:
+                    frame = None
+                if frame is not None:
+                    frames[sym] = frame
+        try:
+            from core.data.store_loaded_ohlc import (
+                store_loaded_ohlc_async)
+            store_loaded_ohlc_async(
+                frames, "M5", source_status="LOADED_TWELVE",
+                run_id="replay_twelve_load")
+        except Exception:
+            pass
+    except Exception:
+        pass
+    return frames
+
+
+def _row_from_pick(d, label, slot_ts, pick, net, now,
+                   slots_for_date):
+    """One tracker row from a pick dict + its net dict
+    (signal_net output). Shared by the installed replay
+    path and the best-cycle feed path, so both show the
+    same table shape."""
+    nstatus = (net or {}).get("status", "")
+    deadline = slot_ts + pd.Timedelta(hours=48)
+    if nstatus in ("settled_tp", "settled_sl"):
+        state_txt = ("SETTLED — TP hit" if nstatus == "settled_tp"
+                     else "SETTLED — SL hit")
+        left, exit_lbl = "", ""
+    elif nstatus == "settled_cap":
+        state_txt = "SETTLED — 48h cap exit"
+        left = ""
+        exit_lbl = _exit_slot_label(slots_for_date, deadline)
+    elif nstatus == "floating":
+        state_txt = "OPEN — holding"
+        left = _fmt_left(deadline - now)
+        exit_lbl = _exit_slot_label(slots_for_date, deadline)
+    else:
+        state_txt = "OPEN — no price yet"
+        left = _fmt_left(deadline - now)
+        exit_lbl = _exit_slot_label(slots_for_date, deadline)
+    return {
+        "date": str(d), "check": label,
+        "entry": (f"{pick.get('symbol')} {pick.get('direction')} @ "
+                  f"{float(pick.get('entry_px') or 0):.5f}"),
+        "tp": f"{float(pick.get('tp_px') or 0):.5f}",
+        "sl": f"{float(pick.get('sl_px') or 0):.5f}",
+        "state": state_txt,
+        "net": (net or {}).get("net_pips"),
+        "left": left, "exit": exit_lbl,
+        "symbol": pick.get("symbol"),
+        "direction": pick.get("direction"),
+        "entry_px": (float(pick["entry_px"])
+                     if pick.get("entry_px") is not None else None),
+        "tp_px": (float(pick["tp_px"])
+                  if pick.get("tp_px") is not None else None),
+        "sl_px": (float(pick["sl_px"])
+                  if pick.get("sl_px") is not None else None),
+        "slot_ts": slot_ts,
+        "chart": None}
+
+
 def _collect_rows(state):
     """Run the replay precheck for the last 3 days'
     passed slots and build the tracker rows. Returns
-    (rows, errors). Never raises."""
+    (rows, errors, basis). Never raises."""
     from core.replay_section import replay_slot, slots_for_date
     rows, errors = [], []
     now = _now_utc_naive()
     today = now.date()
-    for d, slots in _last_days_with_slots(slots_for_date, today):
+    days = _last_days_with_slots(slots_for_date, today)
+    passed = []
+    for d, slots in days:
+        _ps = [(ts, lbl) for ts, lbl in slots
+               if pd.Timestamp(ts) <= now]
+        if _ps:
+            passed.append((d, _ps))
+    # GAP 1 (Dec 10): warm the shared M5 cache once with
+    # one frame per symbol ending at `now` — the slot
+    # loop's 9 x 28 fetches then become truncations.
+    # Symbols come from the window's month modules (the
+    # 28-symbol universe); a failure here is not fatal —
+    # the loop below fetches as before.
+    try:
+        from core.replay_section import _month_module as _mm
+        _syms: set = set()
+        for _d, _slots in days:
+            try:
+                _system, _mod = _mm(int(_d.month))
+                _syms.update(getattr(_mod, "SYMBOLS", []) or [])
+            except Exception:
+                continue
+        if _syms:
+            _warm_shared_m5(state, sorted(_syms), now)
+    except Exception:
+        pass
+    # GAP 2 (Dec 10): best-cycle feed first — the standing
+    # dashboard rule says holdings are the BEST-cycle
+    # signals, not the installed cycles'. The feed's rows
+    # are the cron-delivered picks; the section replays
+    # them (net walk + chart) but never re-scores them.
+    # Any gap in the feed -> installed replay below.
+    try:
+        from core.canonical_feed import (
+            best_prechecks_cover as _bpc,
+            load_best_prechecks as _lbp)
+        _brows = _lbp()
+        if _brows and _bpc(_brows, passed):
+            from core.replay_section import (
+                shared_m5_frame as _smf, signal_net as _sn)
+            _by_slot = {r["slot_ts"]: r for r in _brows}
+            _frows = []
+            for d, slots in passed:
+                for ts, label in slots:
+                    slot_ts = pd.Timestamp(ts)
+                    _r = _by_slot.get(
+                        slot_ts.to_pydatetime())
+                    if _r is None:
+                        _r = _by_slot.get(slot_ts)
+                    if _r is None:
+                        continue
+                    try:
+                        _frame = _smf(_r["symbol"], now)
+                    except Exception:
+                        _frame = None
+                    try:
+                        _net = _sn(
+                            _r["symbol"], _r["direction"],
+                            _r["entry_px"], _r["tp_px"],
+                            _r["sl_px"], slot_ts, state=state,
+                            now=now, m5_frame=_frame)
+                    except Exception:
+                        _net = {"status": "no_price",
+                                "net_pips": None}
+                    _frows.append(_row_from_pick(
+                        d, label, slot_ts, _r, _net, now,
+                        slots_for_date))
+            if _frows:
+                _attach_charts(_frows, state, now)
+                return _frows, errors, "best-cycle feed"
+    except Exception:
+        pass
+    for d, slots in passed:
         for ts, label in slots:
             slot_ts = pd.Timestamp(ts)
-            if slot_ts > now:
-                continue  # check time has not arrived yet
             try:
                 res = replay_slot(d, ts, state=state)
                 side = res.get("precheck") or {}
@@ -197,53 +366,18 @@ def _collect_rows(state):
                     "left": "", "exit": "", "chart": None})
                 continue
             p = picks[0]
-            net = p.get("net") or {}
-            nstatus = net.get("status", "")
-            deadline = slot_ts + pd.Timedelta(hours=48)
-            if nstatus in ("settled_tp", "settled_sl"):
-                state_txt = ("SETTLED — TP hit" if nstatus == "settled_tp"
-                             else "SETTLED — SL hit")
-                left, exit_lbl = "", ""
-            elif nstatus == "settled_cap":
-                state_txt = "SETTLED — 48h cap exit"
-                left = ""
-                exit_lbl = _exit_slot_label(slots_for_date, deadline)
-            elif nstatus == "floating":
-                state_txt = "OPEN — holding"
-                left = _fmt_left(deadline - now)
-                exit_lbl = _exit_slot_label(slots_for_date, deadline)
-            else:
-                state_txt = "OPEN — no price yet"
-                left = _fmt_left(deadline - now)
-                exit_lbl = _exit_slot_label(slots_for_date, deadline)
-            rows.append({
-                "date": str(d), "check": label,
-                "entry": (f"{p.get('symbol')} {p.get('direction')} @ "
-                          f"{float(p.get('entry_px') or 0):.5f}"),
-                "tp": f"{float(p.get('tp_px') or 0):.5f}",
-                "sl": f"{float(p.get('sl_px') or 0):.5f}",
-                "state": state_txt,
-                "net": net.get("net_pips"),
-                "left": left, "exit": exit_lbl,
-                "symbol": p.get("symbol"),
-                "direction": p.get("direction"),
-                "entry_px": (float(p["entry_px"])
-                             if p.get("entry_px") is not None else None),
-                "tp_px": (float(p["tp_px"])
-                          if p.get("tp_px") is not None else None),
-                "sl_px": (float(p["sl_px"])
-                          if p.get("sl_px") is not None else None),
-                "slot_ts": slot_ts,
-                "chart": None})
+            rows.append(_row_from_pick(
+                d, label, slot_ts, p, p.get("net") or {}, now,
+                slots_for_date))
     _attach_charts(rows, state, now)
-    return rows, errors
+    return rows, errors, "installed cycles"
 
 
 def _run_and_store(st):
-    rows, errors = _collect_rows(st.session_state)
+    rows, errors, basis = _collect_rows(st.session_state)
     st.session_state["auto_replay"] = {
         "ran_at": _now_utc_naive(),
-        "rows": rows, "errors": errors}
+        "rows": rows, "errors": errors, "basis": basis}
     return rows, errors
 
 
@@ -289,6 +423,12 @@ def render_auto_replay_section(st):
             with st.spinner("Auto live replay — calculating the "
                             "last 3 days' check times…"):
                 rows, errors = _run_and_store(st)
+                # _run_and_store just wrote the cache — re-read
+                # it, or the "Last run" caption below (and its
+                # Holdings basis) would never show on first open
+                # (FIX Dec 10: the local `cache` was still the
+                # pre-run None).
+                cache = st.session_state.get("auto_replay")
         except Exception as exc:
             # Fail visibly, never silently and never with a
             # crash: the button above stays on screen, so one
@@ -302,7 +442,8 @@ def render_auto_replay_section(st):
     if cache and cache.get("ran_at") is not None:
         st.caption(f"Last run: {cache['ran_at']:%Y-%m-%d %H:%M} UTC"
                    " · auto-refresh after 1 hour, or use the button."
-                   " · charts: open entries only.")
+                   " · charts: open entries only."
+                   f" · Holdings: {cache.get('basis') or 'installed cycles'}.")
     for e in errors:
         st.error(f"Auto replay: {e}")
     if not rows:

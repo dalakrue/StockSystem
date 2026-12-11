@@ -131,6 +131,7 @@ class _Ctx:
         sys.modules["requests"] = self._fake_requests
         rs._twelve_pool = lambda state: self.pool
         rs._TWELVE_CACHE.clear()
+        rs._TWELVE_SHARED.clear()  # GAP 1 (Dec 10): the shared-frame cache is part of the Twelve cache state
         return self
 
     def __exit__(self, *exc):
@@ -140,6 +141,7 @@ class _Ctx:
             sys.modules["requests"] = self._orig_requests
         rs._twelve_pool = self._orig_pool
         rs._TWELVE_CACHE.clear()
+        rs._TWELVE_SHARED.clear()  # GAP 1 (Dec 10): the shared-frame cache is part of the Twelve cache state
         return False
 
 

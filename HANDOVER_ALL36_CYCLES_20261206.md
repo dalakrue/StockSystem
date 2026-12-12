@@ -4345,3 +4345,74 @@ Verify any spec by re-walking it on stored bars before installing.
 - 2026-12-06: created from phases 12c–12f round files (4,365) + Dec-push round files
   (1,170) + summaries. 72/72 specs present with full spec JSON. Rates verified against
   the Dec 6, 12:06 PM scan. Replaces nothing.
+
+- 2026-12-13 (about 2:27 AM Yangon): 20-SYMBOL UPDATE below (§9). No delete, no install.
+
+## 9. CURRENT BEST — 20-SYMBOL BOARD (Dec 13, 2026)
+
+**Order (Liam, Dec 13, 12:48 AM):** restart Round 1, 50 rounds, ONLY 20 symbols,
+existing 20-symbol as base, base changes each round when improved, December first,
+TP dynamic min 50 max under 100, RR 1:3 always, ship limit DISC + UNSEEN both 80%,
+every round 10x effective / 10x huge improve toward ship limit, full RAM/full usage
+12 hours from Dec 13, 12:59 AM. Update handover + upload now, NO delete old files,
+NO cycle install/migrate yet. Supervise after upload/integrate.
+
+**20 symbols:** AUDCAD, AUDCHF, AUDJPY, AUDNZD, AUDUSD, CHFJPY, EURAUD, EURCAD,
+EURCHF, EURGBP, EURJPY, EURNZD, EURUSD, GBPJPY, GBPUSD, NZDCAD, NZDUSD, USDCAD,
+USDCHF, USDJPY.
+**Removed 8 (never candidate on this board):** CADCHF, CADJPY, GBPAUD, GBPCAD,
+GBPCHF, GBPNZD, NZDCHF, NZDJPY.
+
+**Method:** existing best design restricted to 20 symbols — score engine re-ranks
+40 candidates (20 x 2 directions), best enters every slot, entries/day unchanged.
+FIT 2020–2025; Dec FIT Dec 2020–2024, Dec UNSEEN Dec 2025 + Dec 2026 weeks
+(Dec 2025 NOT fitted). M5 only, M15 = 3xM5, H1 = 12xM5, save downloads to file
+immediately, stored M5 stamps +11h subtract, weekend roll. 3-day live replay
+check-table before every final signal, no duplicate within 3 days, check table
+saved as self-learning memory and reused. High-overfit test every final signal:
+HIGH not fielded, MIDDLE allowed only if robustness passes. ALL-20 fill losing
+slots, multi-combination pattern/eq/indicator, max creative, losing slots first,
+win trades last 2 years in comparison step.
+
+### 20-symbol base win rate per month (measured, proxy/unvalidated)
+
+| Month | DISC % | UNSEEN % | ALL % | Distance to ship 80/80 |
+|---|---|---|---|---|
+| Jan | 61.98 | 71.43 | 64.08 | -18.02 / -8.57 |
+| Feb | 55.56 | 63.33 | 56.47 | -24.44 / -16.67 |
+| Mar | 57.00 | 40.91 | 51.88 | -23.00 / -39.09 |
+| Apr | 63.49 | 60.61 | 62.02 | -16.51 / -19.39 |
+| May | 53.55 | 53.97 | 55.23 | -26.45 / -26.03 |
+| Jun | 60.22 | 68.18 | 58.20 | -19.78 / -11.82 |
+| Jul | pending Round 1 | pending | pending | pending |
+| Aug | pending Round 1 | pending | pending | pending |
+| Sep | pending Round 1 | pending | pending | pending |
+| Oct | pending Round 1 | pending | pending | pending |
+| Nov | pending Round 1 | pending | pending | pending |
+| Dec* | 68.56 | 77.63 | 70.22 | -11.44 / -2.37 |
+
+Jan–Jun measured Dec 12 validation leg (Round G base restricted to 20).
+Dec* older main-cycle design measured Dec 11 (283/403, 70.22% vs 28-symbol
+331/403, 82.13%). Jul–Nov NOT yet measured on 20 symbols — validation Jul–Dec
+leg stopped Dec 12, 10:39 PM by Liam's order; Round 1 computes them. Do not
+invent Jul–Nov numbers. Nearest ship limit: December, then January.
+
+### Memory + trade design (current best, related files)
+
+- Memory tables / trade design per slot: §7 specs in this file (72 specs,
+  compA/compB/wA/third + rule) remain the design source; 20-symbol board
+  re-ranks candidates inside that design, overlay cells on removed symbols
+  can never be selected.
+- Round workdirs: `job-2025-2026-48h-unseen/rounds-20symbol/round1-best-base/`
+  (Round 1 running Dec 13), `rounds-B-J/roundH-best-base/ROUND_H_FINAL.md`
+  (28-symbol Round H: combined 3809/4658, 81.77%, DISC 82.82%, UNSEEN 82.47%),
+  `rounds-B-J/validation-12month-21test/` (20-symbol Jan–Jun, saved state).
+- Check-table memory: per-leg CHECK_TABLE / REPLAY_TABLE_MEMORY files in each
+  round dir, reused every round, self-learning.
+- App live replay section already live (auto last-3-days, holdings, 48h time
+  left, exit day + check time, hourly refresh, manual button, best-cycle feed
+  publisher). Supervise step only after app fix / cycle integrate / migrate
+  order, then supervise overall result.
+
+**Status Dec 13, about 2:27 AM Yangon:** Round 1 (20-symbol) running, about 70%
+at 2:20 AM. This update uploaded in parallel. No old files deleted. No install.

@@ -4347,6 +4347,7 @@ Verify any spec by re-walking it on stored bars before installing.
   the Dec 6, 12:06 PM scan. Replaces nothing.
 
 - 2026-12-13 (about 2:27 AM Yangon): 20-SYMBOL UPDATE below (§9). No delete, no install.
+- 2026-12-13 (1:39 PM Yangon order): §9 updated to Round 3 current best, each month. Upload only this file, no delete, no install/migrate.
 
 ## 9. CURRENT BEST — 20-SYMBOL BOARD (Dec 13, 2026)
 
@@ -4374,45 +4375,71 @@ HIGH not fielded, MIDDLE allowed only if robustness passes. ALL-20 fill losing
 slots, multi-combination pattern/eq/indicator, max creative, losing slots first,
 win trades last 2 years in comparison step.
 
-### 20-symbol base win rate per month (measured, proxy/unvalidated)
+### Round 3 current best win rate per month — 20-symbol (measured, proxy/unvalidated)
 
-| Month | DISC % | UNSEEN % | ALL % | Distance to ship 80/80 |
-|---|---|---|---|---|
-| Jan | 61.98 | 71.43 | 64.08 | -18.02 / -8.57 |
-| Feb | 55.56 | 63.33 | 56.47 | -24.44 / -16.67 |
-| Mar | 57.00 | 40.91 | 51.88 | -23.00 / -39.09 |
-| Apr | 63.49 | 60.61 | 62.02 | -16.51 / -19.39 |
-| May | 53.55 | 53.97 | 55.23 | -26.45 / -26.03 |
-| Jun | 60.22 | 68.18 | 58.20 | -19.78 / -11.82 |
-| Jul | pending Round 1 | pending | pending | pending |
-| Aug | pending Round 1 | pending | pending | pending |
-| Sep | pending Round 1 | pending | pending | pending |
-| Oct | pending Round 1 | pending | pending | pending |
-| Nov | pending Round 1 | pending | pending | pending |
-| Dec* | 68.56 | 77.63 | 70.22 | -11.44 / -2.37 |
+Round 3 complete Dec 13, 2026, 1:26 PM Yangon. Scenario: 20 broker symbols only,
+removed 8 never candidate, FIT 2020-2025, Dec UNSEEN Dec 2025 + Dec 2026 weeks
+not fitted, TP dynamic 50 to under 100, RR 1:3, ship limit DISC + UNSEEN both
+80%. Pooled: FIT 2884/3871 (74.50%), UNSEEN 592/788 (75.13%), combined
+3476/4659 (74.61%), DISC 1822/2415 (75.45%). Gain vs Round 2 +150 combined
+(FIT +127, UNSEEN +23, DISC +79). Fielded/changed 30/36, Sep skipped verified
+ship-ready. TP99 x29, TP90 x2. Overfit NO 15 / MIDDLE 15 / HIGH 0, robustness
+PASS, check-table dup3=0, removed-8 picks 0.
 
-Jan–Jun measured Dec 12 validation leg (Round G base restricted to 20).
-Dec* older main-cycle design measured Dec 11 (283/403, 70.22% vs 28-symbol
-331/403, 82.13%). Jul–Nov NOT yet measured on 20 symbols — validation Jul–Dec
-leg stopped Dec 12, 10:39 PM by Liam's order; Round 1 computes them. Do not
-invent Jul–Nov numbers. Nearest ship limit: December, then January.
+| Month | DISC % | Wins to DISC 80 | UNSEEN % | Wins to UNSEEN 80 | Ship 80/80 |
+|---|---:|---:|---:|---:|---|
+| Jan | 75.52 | 9 | 84.13 | 0 | no |
+| Feb | 63.89 | 29 | 75.00 | 3 | no |
+| Mar | 68.60 | 24 | 62.12 | 12 | no |
+| Apr | 73.02 | 14 | 84.85 | 0 | no |
+| May | 65.03 | 28 | 74.60 | 4 | no |
+| Jun | 73.66 | 12 | 87.88 | 0 | no |
+| Jul | 71.35 | 17 | 71.01 | 7 | no |
+| Aug | 84.21 | 0 | 73.02 | 5 | no |
+| Sep | 81.77 | 0 | 80.30 | 0 | YES ship-ready |
+| Oct | 83.85 | 0 | 68.18 | 8 | no |
+| Nov | 83.78 | 0 | 70.00 | 6 | no |
+| Dec | 76.89 | 9 | 71.25 | 7 | no |
+| **Pooled** | **75.45** |  | **75.13** |  | combined 74.61% |
 
-### Memory + trade design (current best, related files)
+Ship-ready: Sep only. December distance +9 DISC / +7 UNSEEN wins (was +13/+8
+in Round 2). Nearest after Sep: Jan +9/+0, Aug +0/+5. Round 4 read: skip Sep
+only (both >=80 verified), mine other 33, December first. Round 4 running in
+parallel Dec 13 afternoon; this board is Round 3 final, not Round 4.
 
-- Memory tables / trade design per slot: §7 specs in this file (72 specs,
-  compA/compB/wA/third + rule) remain the design source; 20-symbol board
-  re-ranks candidates inside that design, overlay cells on removed symbols
-  can never be selected.
-- Round workdirs: `job-2025-2026-48h-unseen/rounds-20symbol/round1-best-base/`
-  (Round 1 running Dec 13), `rounds-B-J/roundH-best-base/ROUND_H_FINAL.md`
-  (28-symbol Round H: combined 3809/4658, 81.77%, DISC 82.82%, UNSEEN 82.47%),
-  `rounds-B-J/validation-12month-21test/` (20-symbol Jan–Jun, saved state).
-- Check-table memory: per-leg CHECK_TABLE / REPLAY_TABLE_MEMORY files in each
-  round dir, reused every round, self-learning.
-- App live replay section already live (auto last-3-days, holdings, 48h time
-  left, exit day + check time, hourly refresh, manual button, best-cycle feed
-  publisher). Supervise step only after app fix / cycle integrate / migrate
-  order, then supervise overall result.
+Earlier base board (Jan-Jun + Dec older design, Jul-Nov pending) is superseded
+by this Round 3 measured 12-month board. Do not mix bases.
 
-**Status Dec 13, about 2:27 AM Yangon:** Round 1 (20-symbol) running, about 70%
-at 2:20 AM. This update uploaded in parallel. No old files deleted. No install.
+### Memory + trade design (Round 3 current best, related files)
+
+- Design source: §7 specs in this file (72 specs, compA/compB/wA/third + rule)
+  remain the memory/trade-design source; the 20-symbol board re-ranks 40
+  candidates inside that design, overlay cells on removed symbols can never
+  be selected. Each sub-cycle keeps its own memory tables, trade design, walk
+  ledger and open-trade lock, combined not mixed.
+- Round 3 workdir: `job-2025-2026-48h-unseen/rounds-20symbol/round3-best-base/`
+  with `ROUND3_20SYM_FINAL.md`, `ROUND3_20SYM_SCOPE.md`,
+  `ROUND3_FINAL_JANJUN.md`, `ROUND3_FINAL_JULDEC.md`, `MINING_R3_JANJUN.md`,
+  `MINING_R3_JULDEC.md`.
+- Best base / picks: `BEST_BASE_R3.json` md5
+  `5e6fd1a807cba1497438b3ae63950c7b`, `BEST_BASE_R3_JANJUN.json`,
+  `BEST_BASE_R3_JULDEC.json`, `PICKS_R3_JANJUN.json` md5
+  `b4f461fa8a2eb4936c6b350bd3108aaa`, `PICKS_R3_JULDEC.json` md5
+  `b1fdd2256b2ec042454eda4cfee1a45e`.
+- Check-table / replay memory (self-learning, reused, no duplicate within
+  3 days): `CHECK_TABLE_R3_JANJUN.json`, `CHECK_TABLE_R3_JULDEC.json`,
+  `REPLAY_TABLE_MEMORY_R3_JANJUN.json`, `REPLAY_TABLE_MEMORY_R3_JULDEC.json`.
+- Prior rounds: `rounds-20symbol/round1-best-base/ROUND1_20SYM_FINAL.md`,
+  `rounds-20symbol/round2-best-base/ROUND2_20SYM_FINAL.md`; 28-symbol history
+  `rounds-B-J/roundH-best-base/ROUND_H_FINAL.md` labelled history, not this board.
+- Upload scope Dec 13, 1:39 PM order: upload ONLY this handover file
+  (`HANDOVER_ALL36_CYCLES_20261206.md`) to dalakrue/StockSystem main. The
+  related Round 3 memory/trade-design files above are listed here, not uploaded
+  in this step. No old files deleted. No cycle install/migrate.
+- App live replay section already live. Supervise step only after app fix /
+  cycle integrate / migrate order, then supervise overall result; upload
+  read-back verification is done for this file.
+
+**Status Dec 13, 2026, 1:39 PM Yangon order:** Round 3 final board above,
+Round 4 running parallel (priority), handover upload in parallel. No delete,
+no install.

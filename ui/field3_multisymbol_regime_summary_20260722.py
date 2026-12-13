@@ -14840,35 +14840,10 @@ def render_multisymbol_regime_summary(
                     unsafe_allow_html=True)
     except Exception:
         pass
-    # Canonical chain signal (user order 2026-11-22): for the
-    # CURRENT month the dashboard's signal is the chain's
-    # canonical feed (FULL WAY — one frame builder, memory
-    # stepped from the month start, delivery gate + ledger
-    # check, published hourly by the chain machine). The app's
-    # own live calculation for that month is retired, so the
-    # app can never show a different signal. Other months keep
-    # their panels (historical tools, not the live signal).
-    import datetime as _dt2
-    _cur_month = _dt2.datetime.now(_dt2.timezone.utc).month
+    # APP INDEPENDENT (Liam Dec 13, 11:45 PM): no
+    # canonical/publisher feed panel. The app's own
+    # live calculation below is the signal.
     _feed = None
-    try:
-        from core.canonical_feed import (
-            load_feed as _load_feed,
-            render_canonical_panel as _render_canon)
-        _feed = _load_feed()
-        if _feed is not None:
-            _render_canon(st, _feed)
-    except Exception:
-        _feed = None
-    # FIX Dec 1: the canonical feed is a DISPLAY CACHE
-    # only — it must NEVER hide the live calculation.
-    # Sections 1/2 always render their own live signal
-    # below the chain panel, so a stale/empty feed can
-    # never blank the dashboard at check time.
-    if (_active_month is not None and _feed is not None
-            and _active_month == _cur_month
-            and int(_feed.get("month", 0)) == _cur_month):
-        st.caption("REAL signal above — from the chain, updated hourly.")
     payload = _panel["render"](st, state)
 
     # Downloads sit BELOW the signals table (full-width, mobile-friendly).
@@ -15018,18 +14993,8 @@ def render_multisymbol_regime_summary(
         except Exception:
             pass
 
-    # ===== History (user order 2026-11-22) =====
-    # The very bottom of the dashboard: the last 24 CHECK and
-    # PRECHECK live replay tables from the canonical feed —
-    # recalculated from candles by the chain machine, updated
-    # every hour, weekends ignored.
-    try:
-        from core.canonical_feed import (
-            render_history_section as _render_hist)
-        _render_hist(st)
-    except Exception:
-        pass
-
+    # History from canonical feed removed Dec 13:
+    # app independent, no publisher dependency.
     # ===== Section 6: MT5 Live Result (user order
     # 2026-11-28) =====
     # The laptop bridge's snapshot, rendered from the local

@@ -221,7 +221,7 @@ def _row_from_pick(d, label, slot_ts, pick, net, now,
                    slots_for_date):
     """One tracker row from a pick dict + its net dict
     (signal_net output). Shared by the installed replay
-    path and the best-cycle feed path, so both show the
+    path, so it shows the
     same table shape."""
     nstatus = (net or {}).get("status", "")
     deadline = slot_ts + pd.Timedelta(hours=48)
@@ -296,52 +296,10 @@ def _collect_rows(state):
             _warm_shared_m5(state, sorted(_syms), now)
     except Exception:
         pass
-    # GAP 2 (Dec 10): best-cycle feed first — the standing
-    # dashboard rule says holdings are the BEST-cycle
-    # signals, not the installed cycles'. The feed's rows
-    # are the cron-delivered picks; the section replays
-    # them (net walk + chart) but never re-scores them.
-    # Any gap in the feed -> installed replay below.
-    try:
-        from core.canonical_feed import (
-            best_prechecks_cover as _bpc,
-            load_best_prechecks as _lbp)
-        _brows = _lbp()
-        if _brows and _bpc(_brows, passed):
-            from core.replay_section import (
-                shared_m5_frame as _smf, signal_net as _sn)
-            _by_slot = {r["slot_ts"]: r for r in _brows}
-            _frows = []
-            for d, slots in passed:
-                for ts, label in slots:
-                    slot_ts = pd.Timestamp(ts)
-                    _r = _by_slot.get(
-                        slot_ts.to_pydatetime())
-                    if _r is None:
-                        _r = _by_slot.get(slot_ts)
-                    if _r is None:
-                        continue
-                    try:
-                        _frame = _smf(_r["symbol"], now)
-                    except Exception:
-                        _frame = None
-                    try:
-                        _net = _sn(
-                            _r["symbol"], _r["direction"],
-                            _r["entry_px"], _r["tp_px"],
-                            _r["sl_px"], slot_ts, state=state,
-                            now=now, m5_frame=_frame)
-                    except Exception:
-                        _net = {"status": "no_price",
-                                "net_pips": None}
-                    _frows.append(_row_from_pick(
-                        d, label, slot_ts, _r, _net, now,
-                        slots_for_date))
-            if _frows:
-                _attach_charts(_frows, state, now)
-                return _frows, errors, "best-cycle feed"
-    except Exception:
-        pass
+    # APP INDEPENDENT (Liam Dec 13, 11:45 PM): holdings
+    # are calculated by the app itself from its own
+    # installed cycles/memory via replay_slot below.
+    # No publisher/canonical feed is read here.
     for d, slots in passed:
         for ts, label in slots:
             slot_ts = pd.Timestamp(ts)
@@ -370,7 +328,7 @@ def _collect_rows(state):
                 d, label, slot_ts, p, p.get("net") or {}, now,
                 slots_for_date))
     _attach_charts(rows, state, now)
-    return rows, errors, "installed cycles"
+    return rows, errors, "installed cycles (app own)"
 
 
 def _run_and_store(st):

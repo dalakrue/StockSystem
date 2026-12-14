@@ -453,3 +453,41 @@ def render_auto_replay_section(st):
             st.line_chart(chart, height=180)
         except Exception:
             continue
+
+
+def render_live_exit_countdown(st):
+    """Compact dashboard-live block shown TOGETHER with the
+    precheck signal (Liam Dec 14, 5:13 PM): EXIT FIRST +
+    STILL OPEN -- each open entry's symbol, 48h exit day +
+    check time, and countdown time left. Reads the AUTO LIVE
+    cache only (no fetch, no recompute); if the cache is not
+    loaded yet it says so plainly. Never raises."""
+    try:
+        cache = st.session_state.get("auto_replay") or {}
+        rows = cache.get("rows") or []
+        opens = [r for r in rows
+                 if str(r.get("state", "")).startswith("OPEN")]
+        st.markdown("**🟢 Dashboard live — 48h exit countdown**")
+        if not rows:
+            st.caption("Live holdings not loaded yet — they load "
+                       "with AUTO LIVE REPLAY below on open; "
+                       "this countdown then shows here together "
+                       "with the precheck signal.")
+            return
+        if not opens:
+            st.caption("No open entries — nothing exits in 48h.")
+            return
+        # EXIT FIRST: soonest 48h exit first (rows are in slot
+        # order, so the earliest open slot exits first).
+        first, rest = opens[0], opens[1:]
+        st.markdown(
+            f"⏳ **EXIT FIRST: {first.get('symbol')} "
+            f"{first.get('direction')}** — {first.get('left')} "
+            f"— exits {first.get('exit')}")
+        for r in rest:
+            st.markdown(
+                f"⏳ STILL OPEN: {r.get('symbol')} "
+                f"{r.get('direction')} — {r.get('left')} "
+                f"— exits {r.get('exit')}")
+    except Exception:
+        pass

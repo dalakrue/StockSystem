@@ -13332,6 +13332,114 @@ def _render_manual_check_calculate(st, state, month):
         _render_manual_result_block(st, result, "check")
 
 
+def _last_passed_check_slot(month):
+    """(slot_ts, label) of the most recent check time that has
+    already passed (weekday slots, scan back 21 days), or None.
+    Liam Dec 14, 5:13 PM: clicking precheck signal ALWAYS gives
+    a signal, even outside the check-time range -- the signal
+    of the LAST check time."""
+    import datetime as _dt_lc
+    import pandas as _pd_lc
+    try:
+        from core.replay_section import slots_for_date as _sfd_lc
+        now = _pd_lc.Timestamp(
+            _dt_lc.datetime.now(_dt_lc.timezone.utc)).tz_localize(None)
+        d = now.date()
+        for _ in range(21):
+            passed = [(ts, lbl) for ts, lbl in _sfd_lc(d)
+                      if _pd_lc.Timestamp(ts) <= now]
+            if passed:
+                return passed[-1]
+            d = d - _dt_lc.timedelta(days=1)
+    except Exception:
+        pass
+    return None
+
+
+def _render_live_exit_together(st):
+    """Dashboard live exit countdown TOGETHER with the precheck
+    signal (Liam Dec 14, 5:13 PM): EXIT FIRST + STILL OPEN,
+    48h exit symbol + countdown, shown from 30 min before the
+    check and after the precheck signal -- not separate.
+    Reads the AUTO LIVE cache only; never fetches here."""
+    try:
+        from core.auto_replay_section import (
+            render_live_exit_countdown as _rlec)
+        _rlec(st)
+    except Exception:
+        pass
+
+
+def _render_precheck_last_check_button(st, state, month):
+    """Always-available precheck signal button (Liam Dec 14,
+    5:13 PM): click any time, even outside the check range,
+    and get the LAST check time's precheck signal, with the
+    dashboard live exit countdown together under it."""
+    found = _last_passed_check_slot(month)
+    if not found:
+        st.caption("No past check time found for the last-check "
+                   "precheck signal.")
+        return
+    slot, label = found
+    res_key = f"lastcheck_pre_result_{month}"
+    job_key_state = f"lastcheck_pre_job_{month}"
+    if st.button(f"🔵 Precheck signal — last check ({label})",
+                 key=f"lastcheck_pre_btn_{month}"):
+        from core.check_async_20261201 import (
+            ensure_job as _lc_ensure, job_key as _lc_key)
+        _pk = _lc_key("lastcheck-precheck", month, str(slot))
+        try:
+            state[job_key_state] = _pk
+        except Exception:
+            pass
+        _lc_ensure(
+            state, key=_pk,
+            target=lambda _detached, _m=int(month), _s=slot: (
+                _manual_precheck_calculate(_m, _s, state=_detached)),
+            restart_terminal=True,
+            serialize_key="precheck-day-log-20261201")
+    try:
+        from core.check_async_20261201 import (
+            claim_result as _lc_claim, get_job as _lc_get,
+            mark_claimed as _lc_mark,
+            progress_frac as _lc_frac, progress_text as _lc_text)
+        _pk2 = state.get(job_key_state)
+        if _pk2:
+            _job = _lc_get(_pk2)
+            _claimed = _lc_claim(state, _pk2)
+            if _claimed is not None:
+                _res = _claimed.get("result")
+                _err = _claimed.get("error")
+                if _err is not None:
+                    st.session_state[res_key] = {
+                        "slot": slot,
+                        "precheck": {"status": "DATA ERROR",
+                                     "missing": (f"calculation failed: "
+                                                 f"{_err}")},
+                        "past": {"kind": "none"},
+                        "compare": ("Not compared — the calculation "
+                                    "did not run.")}
+                elif _res is not None:
+                    st.session_state[res_key] = _res
+                _lc_mark(state, _pk2, _claimed.get("run_id"))
+            elif _job is not None and _job.get("status") == "running":
+                st.caption(
+                    f"⏳ Last-check precheck calculating in "
+                    f"background — {_lc_text(_job)}. The signal "
+                    f"appears below when ready.")
+                _frac = _lc_frac(_job)
+                if _frac is not None:
+                    st.progress(_frac)
+    except Exception:
+        pass
+    result = st.session_state.get(res_key)
+    if result and str(result.get("slot")) == str(slot):
+        st.markdown(f"**Last check precheck signal — {label}**")
+        _render_manual_result_block(st, result, "precheck")
+        # Dashboard live together, not separate (Dec 14 order).
+        _render_live_exit_together(st)
+
+
 def _render_precheck_manual_calculate(st, state, month):
     """Section 2 add-on: CHOOSE a slot + CALCULATE button +
     progress bar + memory compare, under the live precheck
@@ -14870,12 +14978,19 @@ def render_multisymbol_regime_summary(
     try:
         if _active_month is not None:
             _render_precheck_timer_box(st, _active_month)
-            # Current month: the precheck comes from the
-            # canonical feed panel above (user order
-            # 2026-11-22) — the app's own possible-read is
-            # retired for that month.
             # FIX Dec 1: precheck always renders too.
             _render_precheck_possible(st, state, _active_month)
+            # Liam Dec 14, 5:13 PM: dashboard live 48h exit
+            # countdown TOGETHER with the precheck signal --
+            # visible from 30 min before the check (the
+            # precheck window) and after the signal, in this
+            # same section, not separate.
+            _render_live_exit_together(st)
+            # Liam Dec 14, 5:13 PM: click precheck signal any
+            # time, even outside the check range, and always
+            # get the LAST check time's signal.
+            _render_precheck_last_check_button(
+                st, state, _active_month)
     except Exception as _pc_exc:
         st.error(f"Precheck section failed: "
                  f"{type(_pc_exc).__name__}: {_pc_exc}")
@@ -14975,23 +15090,7 @@ def render_multisymbol_regime_summary(
         except Exception:
             pass
 
-    # ===== Twelve Data API Memory Building (user order
-    # 2026-11-27) =====
-    # Immediately after Replay: pick a month + year and build
-    # that month's memory from Twelve Data candles, with a
-    # progress bar, a compare against the stored past, and an
-    # XLSX download.
-    try:
-        from core.twelve_memory_section import (
-            render_twelve_memory_section as _render_twmem)
-        _render_twmem(st)
-    except Exception as _twmem_exc:
-        try:
-            st.error(f"🔷 TWELVE MEMORY section failed to "
-                     f"render: {type(_twmem_exc).__name__}: "
-                     f"{_twmem_exc}")
-        except Exception:
-            pass
+    # Memory Building section deleted (Liam Dec 14, 5:13 PM).
 
     # History from canonical feed removed Dec 13:
     # app independent, no publisher dependency.

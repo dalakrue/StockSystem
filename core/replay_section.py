@@ -1967,6 +1967,18 @@ def replay_precheck(month: int, slot, state=None,
     cutoff is never required."""
     system, mod = _month_module(month)
     symbols = list(mod.SYMBOLS)
+    if int(month) == 12:
+        # Liam Dec 14, 5:26 PM: Dec precheck = Dec20 ship best
+        # (DISC 90.91 / UNSEEN 81.25, R7 registry), 20 gate.
+        # Old 28-symbol process stopped, removed 8 never
+        # candidates. Chain exact in chat walker; app labelled
+        # proxy/unvalidated until engine exact.
+        _broker20 = ["AUDCAD","AUDCHF","AUDJPY","AUDNZD",
+            "AUDUSD","CHFJPY","EURAUD","EURCAD","EURCHF",
+            "EURGBP","EURJPY","EURNZD","EURUSD","GBPJPY",
+            "GBPUSD","NZDCAD","NZDUSD","USDCAD","USDCHF",
+            "USDJPY"]
+        symbols = [x for x in _broker20 if x in symbols]
     slot = pd.Timestamp(slot)
     sig = slot - pd.Timedelta(hours=1, minutes=30)
     try:

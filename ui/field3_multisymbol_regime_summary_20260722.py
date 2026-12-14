@@ -14966,7 +14966,7 @@ def render_multisymbol_regime_summary(
         "padding:10px 14px;font-size:20px;font-weight:800;'>"
         "🔵 REAL — PRECHECK SIGNAL</div>"
         "<div style='font-size:14px;margin:6px 2px;'>"
-        "Early read, 30 minutes before the check. REAL data, "
+        "Dec20 ship best 90.91/81.25, 20 symbols, signal 10 min before check, entry at check. Early read, REAL data, "
         "but NOT final — the check can change it.</div>",
         unsafe_allow_html=True)
     # POSSIBLE (pre-check) block for this panel's next check

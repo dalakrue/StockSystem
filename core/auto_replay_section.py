@@ -453,6 +453,65 @@ def render_auto_replay_section(st):
             st.line_chart(chart, height=180)
         except Exception:
             continue
+    # 48H EXIT REMINDER directly under the live replay
+    # table/charts (Liam Dec 14, 11:22 PM), same rows.
+    render_48h_exit_reminder(st, rows)
+
+
+def render_48h_exit_reminder(st, rows):
+    """48H EXIT REMINDER sub-section directly under AUTO
+    LIVE REPLAY (Liam Dec 14, 11:22 PM): every still-open
+    entry from the last 3 days' precheck check times,
+    soonest 48h exit first, with entry, TP/SL, holding
+    net, exact countdown left (recomputed at render),
+    and the day + check time it exits. Reads the rows
+    already calculated above -- no extra fetch, so it is
+    fast and always in sync with the table/charts.
+    Hourly refresh comes from the section's autorefresh +
+    1-hour cache; the button is the manual fallback if
+    the auto run failed. Never raises."""
+    try:
+        st.markdown(
+            "<div style='background:#b45309;color:#fff;"
+            "border-radius:10px;padding:10px 14px;"
+            "font-size:18px;font-weight:800;margin-top:14px;'>"
+            "⏰ 48H EXIT REMINDER — when to exit each entry</div>"
+            "<div style='font-size:14px;margin:6px 2px;'>"
+            "Auto-checked on open from the last 3 days' "
+            "precheck check times. Look only at the "
+            "remaining time: EXIT DUE = exit now. "
+            "Refreshes every hour while the app is open.</div>",
+            unsafe_allow_html=True)
+        if st.button("▶ Refresh 48h exit reminder now",
+                     key="exit_reminder_refresh"):
+            st.session_state.pop("auto_replay", None)
+            st.rerun()
+        now = _now_utc_naive()
+        opens = [r for r in (rows or [])
+                 if str(r.get("state", "")).startswith("OPEN")]
+        opens.sort(key=lambda r: (r.get("slot_ts")
+                                  is None, r.get("slot_ts")))
+        if not opens:
+            st.caption("No open entries — nothing to exit.")
+            return
+        for i, r in enumerate(opens):
+            slot_ts = r.get("slot_ts")
+            left = (_fmt_left(slot_ts + pd.Timedelta(hours=48)
+                              - now)
+                    if slot_ts is not None else r.get("left", ""))
+            tag = "EXIT FIRST" if i == 0 else "STILL OPEN"
+            net = r.get("net")
+            net_txt = (f" · net {net:+.1f} pips"
+                       if net is not None else "")
+            st.markdown(
+                f"⏳ **{tag}: {r.get('symbol')} "
+                f"{r.get('direction')}** @ "
+                f"{float(r.get('entry_px') or 0):.5f} · "
+                f"TP {r.get('tp')} · SL {r.get('sl')}{net_txt} · "
+                f"entered {r.get('date')} {r.get('check')} · "
+                f"**{left}** — exits **{r.get('exit')}**")
+    except Exception:
+        pass
 
 
 def render_live_exit_countdown(st):

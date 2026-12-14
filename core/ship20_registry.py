@@ -1,6 +1,7 @@
 """Ship-ready 20-symbol cycles (Liam Dec 14, 2026 Step 1 integrate).
 
-7 months at DISC+UNSEEN >=80% on broker-20 universe. Memory/trade-design
+8 months at DISC+UNSEEN >=80% on broker-20 universe (Apr added R10,
+Liam Dec 14, 1:44 PM). Memory/trade-design
 JSON (BEST_BASE/PICKS/CHECK_TABLE) lives in core/ship20/ and is the
 respective month's main-cycle design record, synced across dashboard
 sections. Broker-20 is the auto-load/sync universe; extra 8 manual only.
@@ -12,6 +13,7 @@ from pathlib import Path
 
 SHIP20 = {  # month: (DISC%, UNSEEN%, source round, data files)
     1: (82.29, 85.71, "R7", ["BEST_BASE_R7_JAN.json", "PICKS_R7_JAN.json", "CHECK_TABLE_R7_JAN.json"]),
+    4: (81.48, 89.39, "R10", ["BEST_BASE_R10_APR.json", "PICKS_R10_APR.json", "CHECK_TABLE_R10_APR.json"]),
     6: (82.26, 86.36, "R8", ["BEST_BASE_R8_JUN.json", "PICKS_R8_JUN.json", "CHECK_TABLE_R8_JUN.json"]),
     7: (81.77, 85.51, "R9", ["BEST_BASE_R9_JUL.json", "PICKS_R9_JUL.json", "CHECK_TABLE_R9_JUL.json"]),
     8: (91.05, 80.95, "R8", ["BEST_BASE_R8_AUGNOV.json", "PICKS_R8_AUGNOV.json", "CHECK_TABLE_R8_AUGNOV.json"]),

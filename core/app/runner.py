@@ -320,13 +320,13 @@ def run_app():
                 maybe_auto_load_field3_async)
 
             _auto_outcome = maybe_auto_load_field3_async(st.session_state)
-            # FIX Dec 1: first open auto-loads all 28
+            # Liam Dec 14: every open auto-loads broker 20
             # symbols' latest data (M5 only, background).
             try:
                 from core.auto_load_startup_20261019 import (
-                    maybe_refresh_latest_28_async)
-                st.session_state["latest28_outcome_20261201"] = (
-                    maybe_refresh_latest_28_async(st.session_state))
+                    maybe_refresh_latest_20_async)
+                st.session_state["latest20_outcome_20261214"] = (
+                    maybe_refresh_latest_20_async(st.session_state))
             except Exception:
                 pass
             # Keep the outcome visible for diagnosis instead of

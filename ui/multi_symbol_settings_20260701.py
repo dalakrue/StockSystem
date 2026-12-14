@@ -383,6 +383,17 @@ def render_multi_symbol_selectors(
             help="Clears only the foreground load board/session state. It does not delete saved candles.",
         )
 
+        # Liam Dec 14: 28-symbol load is manual click only, never auto.
+        if st.button("Load 28 symbols", key="load_28_manual_20261214",
+                     use_container_width=True, disabled=load_locked,
+                     help="Manual only. App auto-loads broker 20 symbols on open."):
+            from core.auto_load_startup_20261019 import refresh_latest_28_manual
+            state["latest28_outcome_20261214"] = refresh_latest_28_manual(state)
+            st.info("Loading 28 symbols in background (manual).")
+        _l20 = state.get("latest20_status_20261214")
+        if isinstance(_l20, dict):
+            st.caption(f"Broker 20 auto-load: {_l20.get('loaded', 0)}/20")
+
         if clear_clicked:
             from core.multi_symbol_load_manager_20260707 import (
                 LOAD_RECORDS_KEY, CANONICAL_GROUP, CANONICAL_LOADED_KEY, CANONICAL_SYMBOL_LOAD_STATUS_KEY,

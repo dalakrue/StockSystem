@@ -1,0 +1,1858 @@
+{
+ "table": "CHECK_TABLE_R8_AUGNOV",
+ "purpose": "3-day trigger events from Round 7 20sym Dec final walks (40 candidates asserted per step)",
+ "slots": {
+  "aug01": {
+   "final_pick": {
+    "round": "R8-20",
+    "family": "jd78_revattack2526",
+    "variant": "jd78_sym_dir_pent78_wday:flip1",
+    "verified": true,
+    "sl_pips": 33.0,
+    "tp_pips": 99.0,
+    "tp_rung": 99,
+    "overfit": "no",
+    "description": "jd78_revattack2526 jd78_sym_dir_pent78_wday:flip1"
+   },
+   "sl_pips": 33.0,
+   "three_day_triggers_final_walk": 17,
+   "three_day_triggers_picks_audit": 17,
+   "trigger_count_delta_vs_picks": 0,
+   "three_day_triggers_rewalk": 17,
+   "events_recorded": 17,
+   "counts_match": true,
+   "removed_picks": 0,
+   "events": [
+    {
+     "slot": "aug01",
+     "era": "FIT-2021",
+     "date_utc": "2021-08-12",
+     "blocked_symbol": "CHFJPY",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.94,
+     "substituted_symbol": "EURCHF",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9257,
+     "last3_delivered": [
+      "CHFJPY SELL",
+      "EURUSD SELL",
+      "EURGBP BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug01",
+     "era": "FIT-2021",
+     "date_utc": "2021-08-13",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.97,
+     "substituted_symbol": "AUDCHF",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8929,
+     "last3_delivered": [
+      "EURUSD SELL",
+      "EURGBP BUY",
+      "EURCHF SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug01",
+     "era": "FIT-2022",
+     "date_utc": "2022-08-10",
+     "blocked_symbol": "NZDCAD",
+     "blocked_direction": "BUY",
+     "blocked_score": 1.0,
+     "substituted_symbol": "EURCHF",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9554,
+     "last3_delivered": [
+      "NZDCAD BUY",
+      "CHFJPY BUY",
+      "EURUSD BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug01",
+     "era": "FIT-2022",
+     "date_utc": "2022-08-24",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.991,
+     "substituted_symbol": "CHFJPY",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9474,
+     "last3_delivered": [
+      "EURJPY SELL",
+      "EURGBP BUY",
+      "CHFJPY SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug01",
+     "era": "FIT-2023",
+     "date_utc": "2023-08-04",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "BUY",
+     "blocked_score": 1.0,
+     "substituted_symbol": "EURCAD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9351,
+     "last3_delivered": [
+      "GBPUSD SELL",
+      "EURGBP BUY",
+      "EURCHF BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug01",
+     "era": "FIT-2024",
+     "date_utc": "2024-08-29",
+     "blocked_symbol": "NZDCAD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9649,
+     "substituted_symbol": "AUDCAD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8054,
+     "last3_delivered": [
+      "NZDCAD BUY",
+      "EURCHF SELL",
+      "AUDJPY BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug01",
+     "era": "FIT-2025",
+     "date_utc": "2025-08-19",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9141,
+     "substituted_symbol": "AUDCHF",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9026,
+     "last3_delivered": [
+      "AUDJPY SELL",
+      "AUDCAD SELL",
+      "EURGBP BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug01",
+     "era": "FIT-2025",
+     "date_utc": "2025-08-20",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9446,
+     "substituted_symbol": "EURCHF",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9378,
+     "last3_delivered": [
+      "AUDCAD SELL",
+      "EURGBP BUY",
+      "AUDCHF BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug01",
+     "era": "FIT-2025",
+     "date_utc": "2025-08-21",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9716,
+     "substituted_symbol": "NZDCAD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9176,
+     "last3_delivered": [
+      "EURGBP BUY",
+      "AUDCHF BUY",
+      "EURCHF SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug01",
+     "era": "FIT-2025",
+     "date_utc": "2025-08-22",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9297,
+     "substituted_symbol": "AUDCAD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.7676,
+     "last3_delivered": [
+      "AUDCHF BUY",
+      "EURCHF SELL",
+      "NZDCAD BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug01",
+     "era": "FIT-2025",
+     "date_utc": "2025-08-28",
+     "blocked_symbol": "AUDCAD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.973,
+     "substituted_symbol": "AUDNZD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8919,
+     "last3_delivered": [
+      "AUDCAD BUY",
+      "AUDCHF SELL",
+      "EURJPY SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug01",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-08-10",
+     "blocked_symbol": "EURCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9821,
+     "substituted_symbol": "EURCAD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9051,
+     "last3_delivered": [
+      "NZDCAD SELL",
+      "EURCHF BUY",
+      "AUDCAD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug01",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-08-13",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.8459,
+     "substituted_symbol": "NZDCAD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8027,
+     "last3_delivered": [
+      "EURCAD SELL",
+      "AUDCHF BUY",
+      "EURCHF BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug01",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-08-14",
+     "blocked_symbol": "EURCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": -Infinity,
+     "substituted_symbol": "EURCHF",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9821,
+     "last3_delivered": [
+      "AUDCHF BUY",
+      "EURCHF BUY",
+      "NZDCAD BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug01",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-08-18",
+     "blocked_symbol": "EURCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.6919,
+     "substituted_symbol": "EURGBP",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9905,
+     "last3_delivered": [
+      "NZDCAD BUY",
+      "EURCHF SELL",
+      "AUDCAD BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug01",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-08-19",
+     "blocked_symbol": "EURCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.2878,
+     "substituted_symbol": "EURCHF",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9027,
+     "last3_delivered": [
+      "EURCHF SELL",
+      "AUDCAD BUY",
+      "EURGBP BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug01",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-08-24",
+     "blocked_symbol": "NZDCAD",
+     "blocked_direction": "BUY",
+     "blocked_score": 1.0,
+     "substituted_symbol": "AUDCAD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.941,
+     "last3_delivered": [
+      "EURCHF BUY",
+      "NZDCAD BUY",
+      "USDCHF BUY"
+     ],
+     "overlay_changed_pick": false
+    }
+   ]
+  },
+  "aug16": {
+   "final_pick": {
+    "round": "R8-7",
+    "family": "jd78_combo",
+    "variant": "combo:R8-20=jd78_sym_dir_pos78_wday:redeal1;R8-21=fixedalt:CHFJPY:opp:jd78_sym_dir_epx29_78_wday1;R8-2=jd78_sym_dir_epx29_78:redeal1;R8-13=jd78_sym_dir_pos78_wday:redeal1",
+    "verified": true,
+    "sl_pips": 33.0,
+    "tp_pips": 99.0,
+    "tp_rung": 99,
+    "overfit": "no",
+    "description": "jd78_combo combo:R8-20=jd78_sym_dir_pos78_wday:redeal1;R8-21=fixedalt:CHFJPY:opp:jd78_sym_dir_epx29_78_wday1;R8-2=jd78_sym_dir_epx29_78:redeal1;R8-13=jd78_sym_dir_pos78_wday:redeal1"
+   },
+   "sl_pips": 33.0,
+   "three_day_triggers_final_walk": 21,
+   "three_day_triggers_picks_audit": 21,
+   "trigger_count_delta_vs_picks": 0,
+   "three_day_triggers_rewalk": 21,
+   "events_recorded": 21,
+   "counts_match": true,
+   "removed_picks": 0,
+   "events": [
+    {
+     "slot": "aug16",
+     "era": "FIT-2021",
+     "date_utc": "2021-08-11",
+     "blocked_symbol": "CHFJPY",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.83,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9514,
+     "last3_delivered": [
+      "AUDUSD SELL",
+      "CHFJPY SELL",
+      "EURGBP SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug16",
+     "era": "FIT-2021",
+     "date_utc": "2021-08-16",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9865,
+     "substituted_symbol": "AUDNZD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9324,
+     "last3_delivered": [
+      "NZDUSD BUY",
+      "EURGBP BUY",
+      "AUDCHF SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug16",
+     "era": "FIT-2022",
+     "date_utc": "2022-08-11",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9716,
+     "substituted_symbol": "AUDCAD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9054,
+     "last3_delivered": [
+      "CHFJPY BUY",
+      "NZDUSD BUY",
+      "AUDCHF BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug16",
+     "era": "FIT-2022",
+     "date_utc": "2022-08-19",
+     "blocked_symbol": "CHFJPY",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.973,
+     "substituted_symbol": "AUDJPY",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9027,
+     "last3_delivered": [
+      "EURNZD BUY",
+      "CHFJPY BUY",
+      "AUDCHF BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug16",
+     "era": "FIT-2022",
+     "date_utc": "2022-08-22",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9974,
+     "substituted_symbol": "AUDCAD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9231,
+     "last3_delivered": [
+      "CHFJPY BUY",
+      "AUDCHF BUY",
+      "AUDJPY BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug16",
+     "era": "FIT-2022",
+     "date_utc": "2022-08-23",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.973,
+     "substituted_symbol": "AUDUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9419,
+     "last3_delivered": [
+      "AUDCHF BUY",
+      "AUDJPY BUY",
+      "AUDCAD BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug16",
+     "era": "FIT-2022",
+     "date_utc": "2022-08-31",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9581,
+     "substituted_symbol": "AUDCAD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9216,
+     "last3_delivered": [
+      "EURNZD BUY",
+      "EURGBP BUY",
+      "AUDCHF BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug16",
+     "era": "FIT-2023",
+     "date_utc": "2023-08-21",
+     "blocked_symbol": "AUDUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": -Infinity,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.959,
+     "last3_delivered": [
+      "EURCHF SELL",
+      "AUDCHF BUY",
+      "AUDUSD BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug16",
+     "era": "FIT-2023",
+     "date_utc": "2023-08-25",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9581,
+     "substituted_symbol": "EURCHF",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9216,
+     "last3_delivered": [
+      "AUDCAD BUY",
+      "AUDCHF BUY",
+      "EURGBP BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug16",
+     "era": "FIT-2023",
+     "date_utc": "2023-08-28",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9718,
+     "substituted_symbol": "USDJPY",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9308,
+     "last3_delivered": [
+      "AUDCHF BUY",
+      "EURGBP BUY",
+      "EURCHF BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug16",
+     "era": "FIT-2023",
+     "date_utc": "2023-08-31",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9743,
+     "substituted_symbol": "EURGBP",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9365,
+     "last3_delivered": [
+      "USDJPY BUY",
+      "AUDCHF BUY",
+      "USDCAD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug16",
+     "era": "FIT-2024",
+     "date_utc": "2024-08-06",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9423,
+     "substituted_symbol": "AUDCHF",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9987,
+     "last3_delivered": [
+      "EURGBP BUY",
+      "EURCHF SELL",
+      "EURNZD BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug16",
+     "era": "FIT-2024",
+     "date_utc": "2024-08-08",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9878,
+     "substituted_symbol": "EURCHF",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8095,
+     "last3_delivered": [
+      "EURNZD BUY",
+      "AUDCHF BUY",
+      "USDCAD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug16",
+     "era": "FIT-2024",
+     "date_utc": "2024-08-21",
+     "blocked_symbol": "USDCAD",
+     "blocked_direction": "SELL",
+     "blocked_score": -Infinity,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9603,
+     "last3_delivered": [
+      "AUDUSD BUY",
+      "USDCAD SELL",
+      "CHFJPY SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug16",
+     "era": "FIT-2025",
+     "date_utc": "2025-08-07",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9986,
+     "substituted_symbol": "EURGBP",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.8878,
+     "last3_delivered": [
+      "AUDJPY SELL",
+      "AUDCHF BUY",
+      "USDCHF BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug16",
+     "era": "FIT-2025",
+     "date_utc": "2025-08-08",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9919,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9351,
+     "last3_delivered": [
+      "AUDCHF BUY",
+      "USDCHF BUY",
+      "EURGBP SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug16",
+     "era": "FIT-2025",
+     "date_utc": "2025-08-11",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "SELL",
+     "blocked_score": -Infinity,
+     "substituted_symbol": "EURGBP",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9833,
+     "last3_delivered": [
+      "USDCHF BUY",
+      "EURGBP SELL",
+      "NZDUSD BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug16",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-08-10",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9962,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.95,
+     "last3_delivered": [
+      "EURGBP SELL",
+      "AUDCHF BUY",
+      "EURGBP BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug16",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-08-17",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9821,
+     "substituted_symbol": "AUDUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9449,
+     "last3_delivered": [
+      "USDJPY BUY",
+      "EURGBP BUY",
+      "NZDUSD BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug16",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-08-18",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9757,
+     "substituted_symbol": "NZDCAD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9257,
+     "last3_delivered": [
+      "EURGBP BUY",
+      "NZDUSD BUY",
+      "AUDUSD BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug16",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-08-26",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9973,
+     "substituted_symbol": "NZDCAD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.8784,
+     "last3_delivered": [
+      "AUDUSD BUY",
+      "AUDCHF BUY",
+      "EURGBP BUY"
+     ],
+     "overlay_changed_pick": false
+    }
+   ]
+  },
+  "nov13": {
+   "final_pick": {
+    "round": "R8-21",
+    "family": "jd78_fixedalt_fill",
+    "variant": "fixedalt:CHFJPY:same:jd78_sym_dir_epx29_78_wday1",
+    "verified": true,
+    "sl_pips": 33.0,
+    "tp_pips": 99.0,
+    "tp_rung": 99,
+    "overfit": "middle",
+    "description": "jd78_fixedalt_fill fixedalt:CHFJPY:same:jd78_sym_dir_epx29_78_wday1"
+   },
+   "sl_pips": 33.0,
+   "three_day_triggers_final_walk": 16,
+   "three_day_triggers_picks_audit": 16,
+   "trigger_count_delta_vs_picks": 0,
+   "three_day_triggers_rewalk": 16,
+   "events_recorded": 16,
+   "counts_match": true,
+   "removed_picks": 0,
+   "events": [
+    {
+     "slot": "nov13",
+     "era": "FIT-2020",
+     "date_utc": "2020-11-06",
+     "blocked_symbol": "CHFJPY",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.3514,
+     "substituted_symbol": "AUDNZD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9459,
+     "last3_delivered": [
+      "AUDUSD BUY",
+      "CHFJPY BUY",
+      "EURCHF BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "nov13",
+     "era": "FIT-2020",
+     "date_utc": "2020-11-26",
+     "blocked_symbol": "AUDNZD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9622,
+     "substituted_symbol": "EURGBP",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8649,
+     "last3_delivered": [
+      "EURCAD SELL",
+      "AUDNZD BUY",
+      "NZDUSD BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov13",
+     "era": "FIT-2021",
+     "date_utc": "2021-11-08",
+     "blocked_symbol": "AUDNZD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.7568,
+     "substituted_symbol": "USDJPY",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.7676,
+     "last3_delivered": [
+      "AUDNZD SELL",
+      "AUDUSD SELL",
+      "CHFJPY BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "nov13",
+     "era": "FIT-2022",
+     "date_utc": "2022-11-10",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.8919,
+     "substituted_symbol": "USDJPY",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.8757,
+     "last3_delivered": [
+      "EURGBP SELL",
+      "EURCHF SELL",
+      "AUDCHF SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov13",
+     "era": "FIT-2022",
+     "date_utc": "2022-11-24",
+     "blocked_symbol": "AUDCAD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.8595,
+     "substituted_symbol": "AUDNZD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.827,
+     "last3_delivered": [
+      "AUDCAD SELL",
+      "NZDUSD BUY",
+      "AUDCHF BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov13",
+     "era": "FIT-2023",
+     "date_utc": "2023-11-16",
+     "blocked_symbol": "EURCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.8486,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.7838,
+     "last3_delivered": [
+      "EURCHF BUY",
+      "EURCAD BUY",
+      "GBPUSD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov13",
+     "era": "FIT-2023",
+     "date_utc": "2023-11-28",
+     "blocked_symbol": "USDCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.8486,
+     "substituted_symbol": "USDJPY",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.8216,
+     "last3_delivered": [
+      "AUDNZD SELL",
+      "USDCHF SELL",
+      "USDCAD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov13",
+     "era": "FIT-2024",
+     "date_utc": "2024-11-13",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.3514,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9514,
+     "last3_delivered": [
+      "EURUSD SELL",
+      "NZDUSD SELL",
+      "AUDJPY SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "nov13",
+     "era": "FIT-2024",
+     "date_utc": "2024-11-18",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9179,
+     "substituted_symbol": "EURUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8769,
+     "last3_delivered": [
+      "NZDUSD BUY",
+      "AUDNZD SELL",
+      "AUDUSD BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov13",
+     "era": "FIT-2024",
+     "date_utc": "2024-11-21",
+     "blocked_symbol": "EURCAD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.3946,
+     "substituted_symbol": "AUDNZD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9568,
+     "last3_delivered": [
+      "EURUSD BUY",
+      "EURCAD SELL",
+      "EURGBP SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "nov13",
+     "era": "FIT-2025",
+     "date_utc": "2025-11-13",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.8378,
+     "substituted_symbol": "AUDCHF",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8649,
+     "last3_delivered": [
+      "NZDUSD BUY",
+      "AUDUSD BUY",
+      "EURGBP BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "nov13",
+     "era": "FIT-2025",
+     "date_utc": "2025-11-26",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.8486,
+     "substituted_symbol": "AUDCHF",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8541,
+     "last3_delivered": [
+      "EURGBP SELL",
+      "NZDUSD BUY",
+      "NZDCAD BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "nov13",
+     "era": "FIT-2025",
+     "date_utc": "2025-11-27",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9676,
+     "substituted_symbol": "AUDNZD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9622,
+     "last3_delivered": [
+      "NZDUSD BUY",
+      "NZDCAD BUY",
+      "AUDCHF BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov13",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-11-04",
+     "blocked_symbol": "AUDNZD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.8919,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9459,
+     "last3_delivered": [
+      "AUDNZD SELL",
+      "EURUSD BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "nov13",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-11-09",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.8923,
+     "substituted_symbol": "AUDCHF",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9128,
+     "last3_delivered": [
+      "NZDUSD BUY",
+      "USDCHF BUY",
+      "AUDUSD SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "nov13",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-11-13",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.8595,
+     "substituted_symbol": "USDCHF",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.7838,
+     "last3_delivered": [
+      "NZDUSD BUY",
+      "USDCAD BUY",
+      "EURCHF BUY"
+     ],
+     "overlay_changed_pick": true
+    }
+   ]
+  },
+  "aug17": {
+   "final_pick": {
+    "round": "R8-8",
+    "family": "jd78_pairs",
+    "variant": "pairs:R8-20=jd78_sym_dir_epx29_78_wday:flip1;R8-13=jd78_sym_dir_dom78_phase:flip1",
+    "verified": true,
+    "sl_pips": 33.0,
+    "tp_pips": 99.0,
+    "tp_rung": 99,
+    "overfit": "no",
+    "description": "jd78_pairs pairs:R8-20=jd78_sym_dir_epx29_78_wday:flip1;R8-13=jd78_sym_dir_dom78_phase:flip1"
+   },
+   "sl_pips": 33.0,
+   "three_day_triggers_final_walk": 22,
+   "three_day_triggers_picks_audit": 22,
+   "trigger_count_delta_vs_picks": 0,
+   "three_day_triggers_rewalk": 22,
+   "events_recorded": 22,
+   "counts_match": true,
+   "removed_picks": 0,
+   "events": [
+    {
+     "slot": "aug17",
+     "era": "FIT-2021",
+     "date_utc": "2021-08-09",
+     "blocked_symbol": "EURCAD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.0946,
+     "substituted_symbol": "EURCHF",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.873,
+     "last3_delivered": [
+      "EURCHF SELL",
+      "AUDCHF BUY",
+      "EURCAD SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2021",
+     "date_utc": "2021-08-25",
+     "blocked_symbol": "EURCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9162,
+     "substituted_symbol": "AUDCAD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.873,
+     "last3_delivered": [
+      "EURCHF BUY",
+      "NZDUSD BUY",
+      "AUDCHF BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2021",
+     "date_utc": "2021-08-26",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9541,
+     "substituted_symbol": "EURGBP",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8432,
+     "last3_delivered": [
+      "NZDUSD BUY",
+      "AUDCHF BUY",
+      "AUDCAD BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2021",
+     "date_utc": "2021-08-27",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9622,
+     "substituted_symbol": "AUDUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8919,
+     "last3_delivered": [
+      "AUDCHF BUY",
+      "AUDCAD BUY",
+      "EURGBP BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2021",
+     "date_utc": "2021-08-31",
+     "blocked_symbol": "AUDUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.8919,
+     "substituted_symbol": "AUDCAD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9243,
+     "last3_delivered": [
+      "EURGBP BUY",
+      "AUDUSD BUY",
+      "AUDCHF BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2022",
+     "date_utc": "2022-08-05",
+     "blocked_symbol": "EURCAD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.1432,
+     "substituted_symbol": "AUDCAD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8405,
+     "last3_delivered": [
+      "EURCAD SELL",
+      "AUDCHF BUY",
+      "EURGBP BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2022",
+     "date_utc": "2022-08-12",
+     "blocked_symbol": "EURCAD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.2649,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9378,
+     "last3_delivered": [
+      "NZDCAD BUY",
+      "EURCAD BUY",
+      "EURGBP BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2022",
+     "date_utc": "2022-08-24",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9243,
+     "substituted_symbol": "AUDCHF",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8973,
+     "last3_delivered": [
+      "EURGBP BUY",
+      "EURCAD BUY",
+      "AUDNZD BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2022",
+     "date_utc": "2022-08-29",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9128,
+     "substituted_symbol": "NZDCAD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8282,
+     "last3_delivered": [
+      "AUDCHF BUY",
+      "AUDCAD BUY",
+      "EURCHF BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2023",
+     "date_utc": "2023-08-09",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.3811,
+     "substituted_symbol": "EURGBP",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9108,
+     "last3_delivered": [
+      "EURCAD BUY",
+      "AUDCHF SELL",
+      "AUDUSD BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2023",
+     "date_utc": "2023-08-25",
+     "blocked_symbol": "AUDUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9135,
+     "substituted_symbol": "EURGBP",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8568,
+     "last3_delivered": [
+      "AUDUSD BUY",
+      "AUDCHF BUY",
+      "AUDJPY BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2023",
+     "date_utc": "2023-08-29",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9243,
+     "substituted_symbol": "AUDCHF",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9108,
+     "last3_delivered": [
+      "AUDJPY BUY",
+      "EURGBP BUY",
+      "NZDUSD BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2023",
+     "date_utc": "2023-08-31",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9054,
+     "substituted_symbol": "EURGBP",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8351,
+     "last3_delivered": [
+      "NZDUSD BUY",
+      "AUDCHF BUY",
+      "EURCHF BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2024",
+     "date_utc": "2024-08-06",
+     "blocked_symbol": "AUDNZD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.5162,
+     "substituted_symbol": "AUDCHF",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8973,
+     "last3_delivered": [
+      "AUDNZD SELL",
+      "EURCHF SELL",
+      "EURGBP BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2024",
+     "date_utc": "2024-08-15",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.8649,
+     "substituted_symbol": "AUDJPY",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8189,
+     "last3_delivered": [
+      "AUDCHF BUY",
+      "USDJPY SELL",
+      "EURCAD BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2024",
+     "date_utc": "2024-08-21",
+     "blocked_symbol": "AUDNZD",
+     "blocked_direction": "SELL",
+     "blocked_score": -Infinity,
+     "substituted_symbol": "AUDUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8649,
+     "last3_delivered": [
+      "AUDNZD SELL",
+      "EURGBP BUY",
+      "AUDCHF SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2024",
+     "date_utc": "2024-08-26",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.8872,
+     "substituted_symbol": "EURGBP",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9538,
+     "last3_delivered": [
+      "AUDUSD BUY",
+      "NZDUSD BUY",
+      "AUDNZD SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2025",
+     "date_utc": "2025-08-05",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.8811,
+     "substituted_symbol": "EURUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8432,
+     "last3_delivered": [
+      "EURGBP BUY",
+      "AUDCHF BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2025",
+     "date_utc": "2025-08-18",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.541,
+     "substituted_symbol": "EURGBP",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9667,
+     "last3_delivered": [
+      "EURGBP SELL",
+      "USDJPY BUY",
+      "AUDUSD SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2025",
+     "date_utc": "2025-08-26",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.8865,
+     "substituted_symbol": "EURCHF",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8595,
+     "last3_delivered": [
+      "NZDUSD BUY",
+      "AUDCHF BUY",
+      "AUDUSD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug17",
+     "era": "FIT-2025",
+     "date_utc": "2025-08-27",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9459,
+     "substituted_symbol": "EURGBP",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.8081,
+     "last3_delivered": [
+      "AUDCHF BUY",
+      "AUDUSD SELL",
+      "EURCHF BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "aug17",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-08-12",
+     "blocked_symbol": "EURCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9459,
+     "substituted_symbol": "AUDCAD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8676,
+     "last3_delivered": [
+      "EURCAD SELL",
+      "EURCHF BUY",
+      "AUDCHF BUY"
+     ],
+     "overlay_changed_pick": false
+    }
+   ]
+  },
+  "nov15": {
+   "final_pick": {
+    "round": "R8-7",
+    "family": "jd78_combo",
+    "variant": "combo:R8-20=jd78_sym_dir_pent78_wday:flip1;R8-21=fixedalt:USDCHF:same:jd78_dir_dom78_wday1;R8-2=jd78_sym_dir_epx29_78:flip1;R8-13=jd78_sym_dir_pos78_wday:flip1",
+    "verified": true,
+    "sl_pips": 33.0,
+    "tp_pips": 99.0,
+    "tp_rung": 99,
+    "overfit": "no",
+    "description": "jd78_combo combo:R8-20=jd78_sym_dir_pent78_wday:flip1;R8-21=fixedalt:USDCHF:same:jd78_dir_dom78_wday1;R8-2=jd78_sym_dir_epx29_78:flip1;R8-13=jd78_sym_dir_pos78_wday:flip1"
+   },
+   "sl_pips": 33.0,
+   "three_day_triggers_final_walk": 9,
+   "three_day_triggers_picks_audit": 9,
+   "trigger_count_delta_vs_picks": 0,
+   "three_day_triggers_rewalk": 9,
+   "events_recorded": 9,
+   "counts_match": true,
+   "removed_picks": 0,
+   "events": [
+    {
+     "slot": "nov15",
+     "era": "FIT-2020",
+     "date_utc": "2020-11-30",
+     "blocked_symbol": "AUDNZD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.959,
+     "substituted_symbol": "EURAUD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9051,
+     "last3_delivered": [
+      "AUDNZD SELL",
+      "USDCHF SELL",
+      "NZDUSD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov15",
+     "era": "FIT-2021",
+     "date_utc": "2021-11-24",
+     "blocked_symbol": "GBPJPY",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.92,
+     "substituted_symbol": "USDJPY",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.8815,
+     "last3_delivered": [
+      "GBPJPY SELL",
+      "AUDJPY BUY",
+      "EURGBP BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov15",
+     "era": "FIT-2022",
+     "date_utc": "2022-11-11",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.4745,
+     "substituted_symbol": "AUDCHF",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9444,
+     "last3_delivered": [
+      "EURGBP BUY",
+      "AUDCHF SELL",
+      "EURGBP SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "nov15",
+     "era": "FIT-2022",
+     "date_utc": "2022-11-21",
+     "blocked_symbol": "AUDNZD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.9513,
+     "substituted_symbol": "EURAUD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8255,
+     "last3_delivered": [
+      "GBPJPY SELL",
+      "AUDNZD SELL",
+      "NZDCAD BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov15",
+     "era": "FIT-2023",
+     "date_utc": "2023-11-03",
+     "blocked_symbol": "NZDCAD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9235,
+     "substituted_symbol": "AUDNZD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9189,
+     "last3_delivered": [
+      "NZDCAD BUY",
+      "USDJPY SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov15",
+     "era": "FIT-2024",
+     "date_utc": "2024-11-05",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.9316,
+     "substituted_symbol": "EURAUD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.8053,
+     "last3_delivered": [
+      "EURGBP SELL",
+      "USDCHF BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov15",
+     "era": "FIT-2024",
+     "date_utc": "2024-11-15",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.3135,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9455,
+     "last3_delivered": [
+      "USDCAD BUY",
+      "NZDUSD SELL",
+      "AUDJPY SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "nov15",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-11-06",
+     "blocked_symbol": "AUDNZD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.304,
+     "substituted_symbol": "AUDNZD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9106,
+     "last3_delivered": [
+      "GBPJPY BUY",
+      "AUDNZD BUY",
+      "AUDJPY BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "nov15",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-11-24",
+     "blocked_symbol": "AUDNZD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.8485,
+     "substituted_symbol": "AUDJPY",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.8122,
+     "last3_delivered": [
+      "AUDCAD SELL",
+      "AUDNZD SELL",
+      "EURGBP SELL"
+     ],
+     "overlay_changed_pick": false
+    }
+   ]
+  },
+  "nov17": {
+   "final_pick": {
+    "round": "R8-7",
+    "family": "jd78_combo",
+    "variant": "combo:R8-20=jd78_sym_dir_epx29_78_wday:flip1;R8-21=fixedalt:AUDNZD:same:jd78_sym_dir_h1sign729_wday1",
+    "verified": true,
+    "sl_pips": 30.0,
+    "tp_pips": 90.0,
+    "tp_rung": 90,
+    "overfit": "no",
+    "description": "jd78_combo combo:R8-20=jd78_sym_dir_epx29_78_wday:flip1;R8-21=fixedalt:AUDNZD:same:jd78_sym_dir_h1sign729_wday1"
+   },
+   "sl_pips": 30.0,
+   "three_day_triggers_final_walk": 16,
+   "three_day_triggers_picks_audit": 16,
+   "trigger_count_delta_vs_picks": 0,
+   "three_day_triggers_rewalk": 16,
+   "events_recorded": 16,
+   "counts_match": true,
+   "removed_picks": 0,
+   "events": [
+    {
+     "slot": "nov17",
+     "era": "FIT-2020",
+     "date_utc": "2020-11-19",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": 1.0,
+     "substituted_symbol": "NZDCAD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.973,
+     "last3_delivered": [
+      "AUDNZD SELL",
+      "NZDUSD BUY",
+      "USDCAD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov17",
+     "era": "FIT-2020",
+     "date_utc": "2020-11-30",
+     "blocked_symbol": "AUDNZD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.9744,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 1.0,
+     "last3_delivered": [
+      "AUDNZD SELL",
+      "AUDCAD SELL",
+      "AUDJPY BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "nov17",
+     "era": "FIT-2021",
+     "date_utc": "2021-11-03",
+     "blocked_symbol": "AUDNZD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.8714,
+     "substituted_symbol": "AUDJPY",
+     "substituted_direction": "BUY",
+     "substituted_score": 1.0,
+     "last3_delivered": [
+      "AUDNZD SELL",
+      "AUDCHF SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "nov17",
+     "era": "FIT-2021",
+     "date_utc": "2021-11-04",
+     "blocked_symbol": "AUDNZD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.9857,
+     "substituted_symbol": "USDJPY",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9714,
+     "last3_delivered": [
+      "AUDNZD SELL",
+      "AUDCHF SELL",
+      "AUDJPY BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov17",
+     "era": "FIT-2021",
+     "date_utc": "2021-11-24",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 1.0,
+     "substituted_symbol": "AUDJPY",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9595,
+     "last3_delivered": [
+      "AUDCHF SELL",
+      "AUDJPY BUY",
+      "AUDUSD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov17",
+     "era": "FIT-2021",
+     "date_utc": "2021-11-29",
+     "blocked_symbol": "EURUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": 1.0,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9744,
+     "last3_delivered": [
+      "AUDJPY SELL",
+      "EURUSD BUY",
+      "USDCHF SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov17",
+     "era": "FIT-2022",
+     "date_utc": "2022-11-11",
+     "blocked_symbol": "EURCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.9872,
+     "substituted_symbol": "EURJPY",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9872,
+     "last3_delivered": [
+      "EURUSD BUY",
+      "EURCHF SELL",
+      "AUDCAD BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov17",
+     "era": "FIT-2022",
+     "date_utc": "2022-11-18",
+     "blocked_symbol": "AUDNZD",
+     "blocked_direction": "SELL",
+     "blocked_score": 1.0,
+     "substituted_symbol": "EURCHF",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9615,
+     "last3_delivered": [
+      "AUDUSD BUY",
+      "AUDNZD SELL",
+      "USDCAD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov17",
+     "era": "FIT-2023",
+     "date_utc": "2023-11-08",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.9865,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9459,
+     "last3_delivered": [
+      "AUDNZD SELL",
+      "AUDCHF SELL",
+      "EURUSD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov17",
+     "era": "FIT-2023",
+     "date_utc": "2023-11-09",
+     "blocked_symbol": "EURUSD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.7703,
+     "substituted_symbol": "USDCAD",
+     "substituted_direction": "SELL",
+     "substituted_score": 1.0,
+     "last3_delivered": [
+      "AUDCHF SELL",
+      "EURUSD SELL",
+      "NZDUSD BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "nov17",
+     "era": "FIT-2023",
+     "date_utc": "2023-11-13",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": 1.0,
+     "substituted_symbol": "EURCHF",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9744,
+     "last3_delivered": [
+      "NZDUSD BUY",
+      "USDCAD SELL",
+      "EURJPY BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "nov17",
+     "era": "FIT-2024",
+     "date_utc": "2024-11-12",
+     "blocked_symbol": "EURUSD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.1216,
+     "substituted_symbol": "EURUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 1.0,
+     "last3_delivered": [
+      "USDCAD BUY",
+      "EURUSD SELL",
+      "AUDCHF SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "nov17",
+     "era": "FIT-2024",
+     "date_utc": "2024-11-13",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.2949,
+     "substituted_symbol": "AUDNZD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9872,
+     "last3_delivered": [
+      "EURUSD SELL",
+      "AUDCHF SELL",
+      "EURUSD BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "nov17",
+     "era": "FIT-2024",
+     "date_utc": "2024-11-21",
+     "blocked_symbol": "EURUSD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.0946,
+     "substituted_symbol": "EURUSD",
+     "substituted_direction": "BUY",
+     "substituted_score": 1.0,
+     "last3_delivered": [
+      "AUDCHF BUY",
+      "EURUSD SELL",
+      "AUDCHF SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "nov17",
+     "era": "FIT-2024",
+     "date_utc": "2024-11-25",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.4615,
+     "substituted_symbol": "USDJPY",
+     "substituted_direction": "SELL",
+     "substituted_score": 1.0,
+     "last3_delivered": [
+      "AUDCHF SELL",
+      "EURUSD BUY",
+      "AUDCAD BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "nov17",
+     "era": "FIT-2025",
+     "date_utc": "2025-11-28",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.3378,
+     "substituted_symbol": "EURCHF",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9865,
+     "last3_delivered": [
+      "EURUSD BUY",
+      "AUDCHF BUY",
+      "USDCAD SELL"
+     ],
+     "overlay_changed_pick": true
+    }
+   ]
+  }
+ },
+ "total_events": 101,
+ "count_mismatches": []
+}

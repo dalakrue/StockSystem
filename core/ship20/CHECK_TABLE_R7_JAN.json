@@ -1,0 +1,514 @@
+{
+ "file": "CHECK_TABLE_R7_JAN.json",
+ "round": "R7-20SYM",
+ "leg": "January only",
+ "total_triggers": 36,
+ "dup3": 0,
+ "trigger_count_assert": "PASS == sum final_per_year triggers per slot/year/pooled",
+ "triggers": [
+  {
+   "slot": "jan11",
+   "year": 2021,
+   "T": 1611226800,
+   "date": "2021-01-21 11:00 UTC",
+   "dup": [
+    "EURGBP",
+    0
+   ],
+   "to": [
+    "AUDNZD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan11",
+   "year": 2023,
+   "T": 1673521200,
+   "date": "2023-01-12 11:00 UTC",
+   "dup": [
+    "EURGBP",
+    1
+   ],
+   "to": [
+    "EURGBP",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan11",
+   "year": 2023,
+   "T": 1674039600,
+   "date": "2023-01-18 11:00 UTC",
+   "dup": [
+    "EURGBP",
+    0
+   ],
+   "to": [
+    "USDCHF",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jan11",
+   "year": 2023,
+   "T": 1674212400,
+   "date": "2023-01-20 11:00 UTC",
+   "dup": [
+    "USDCHF",
+    1
+   ],
+   "to": [
+    "USDJPY",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan11",
+   "year": 2023,
+   "T": 1674817200,
+   "date": "2023-01-27 11:00 UTC",
+   "dup": [
+    "AUDNZD",
+    1
+   ],
+   "to": [
+    "AUDCAD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan11",
+   "year": 2024,
+   "T": 1704711600,
+   "date": "2024-01-08 11:00 UTC",
+   "dup": [
+    "AUDNZD",
+    0
+   ],
+   "to": [
+    "NZDUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan11",
+   "year": 2024,
+   "T": 1704970800,
+   "date": "2024-01-11 11:00 UTC",
+   "dup": [
+    "CHFJPY",
+    0
+   ],
+   "to": [
+    "EURGBP",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan11",
+   "year": 2024,
+   "T": 1705489200,
+   "date": "2024-01-17 11:00 UTC",
+   "dup": [
+    "NZDUSD",
+    0
+   ],
+   "to": [
+    "GBPUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan11",
+   "year": 2025,
+   "T": 1737370800,
+   "date": "2025-01-20 11:00 UTC",
+   "dup": [
+    "EURGBP",
+    1
+   ],
+   "to": [
+    "NZDUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan11",
+   "year": 2025,
+   "T": 1737716400,
+   "date": "2025-01-24 11:00 UTC",
+   "dup": [
+    "AUDNZD",
+    1
+   ],
+   "to": [
+    "AUDCHF",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan11",
+   "year": 2025,
+   "T": 1738062000,
+   "date": "2025-01-28 11:00 UTC",
+   "dup": [
+    "CHFJPY",
+    1
+   ],
+   "to": [
+    "EURGBP",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan11",
+   "year": 2026,
+   "T": 1767870000,
+   "date": "2026-01-08 11:00 UTC",
+   "dup": [
+    "NZDUSD",
+    1
+   ],
+   "to": [
+    "NZDUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan13",
+   "year": 2021,
+   "T": 1611838800,
+   "date": "2021-01-28 13:00 UTC",
+   "dup": [
+    "AUDNZD",
+    0
+   ],
+   "to": [
+    "EURAUD",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jan13",
+   "year": 2022,
+   "T": 1642597200,
+   "date": "2022-01-19 13:00 UTC",
+   "dup": [
+    "AUDCAD",
+    0
+   ],
+   "to": [
+    "NZDCAD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan13",
+   "year": 2023,
+   "T": 1672923600,
+   "date": "2023-01-05 13:00 UTC",
+   "dup": [
+    "USDCHF",
+    1
+   ],
+   "to": [
+    "EURCHF",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jan13",
+   "year": 2024,
+   "T": 1705496400,
+   "date": "2024-01-17 13:00 UTC",
+   "dup": [
+    "AUDNZD",
+    0
+   ],
+   "to": [
+    "USDCHF",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jan13",
+   "year": 2025,
+   "T": 1737637200,
+   "date": "2025-01-23 13:00 UTC",
+   "dup": [
+    "EURCHF",
+    1
+   ],
+   "to": [
+    "EURCHF",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2021,
+   "T": 1610643600,
+   "date": "2021-01-14 17:00 UTC",
+   "dup": [
+    "EURGBP",
+    0
+   ],
+   "to": [
+    "NZDCAD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2021,
+   "T": 1610730000,
+   "date": "2021-01-15 17:00 UTC",
+   "dup": [
+    "EURCHF",
+    0
+   ],
+   "to": [
+    "USDCHF",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2021,
+   "T": 1611248400,
+   "date": "2021-01-21 17:00 UTC",
+   "dup": [
+    "EURGBP",
+    0
+   ],
+   "to": [
+    "NZDCAD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2021,
+   "T": 1611853200,
+   "date": "2021-01-28 17:00 UTC",
+   "dup": [
+    "EURGBP",
+    0
+   ],
+   "to": [
+    "NZDCAD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2022,
+   "T": 1642006800,
+   "date": "2022-01-12 17:00 UTC",
+   "dup": [
+    "EURGBP",
+    0
+   ],
+   "to": [
+    "EURCHF",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2022,
+   "T": 1642093200,
+   "date": "2022-01-13 17:00 UTC",
+   "dup": [
+    "EURGBP",
+    0
+   ],
+   "to": [
+    "USDJPY",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2022,
+   "T": 1642179600,
+   "date": "2022-01-14 17:00 UTC",
+   "dup": [
+    "EURCHF",
+    0
+   ],
+   "to": [
+    "EURGBP",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2022,
+   "T": 1642611600,
+   "date": "2022-01-19 17:00 UTC",
+   "dup": [
+    "EURGBP",
+    0
+   ],
+   "to": [
+    "EURCHF",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2022,
+   "T": 1642784400,
+   "date": "2022-01-21 17:00 UTC",
+   "dup": [
+    "EURCHF",
+    1
+   ],
+   "to": [
+    "NZDCAD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2022,
+   "T": 1643302800,
+   "date": "2022-01-27 17:00 UTC",
+   "dup": [
+    "EURGBP",
+    1
+   ],
+   "to": [
+    "EURGBP",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2023,
+   "T": 1672938000,
+   "date": "2023-01-05 17:00 UTC",
+   "dup": [
+    "EURGBP",
+    0
+   ],
+   "to": [
+    "USDJPY",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2024,
+   "T": 1704387600,
+   "date": "2024-01-04 17:00 UTC",
+   "dup": [
+    "EURGBP",
+    0
+   ],
+   "to": [
+    "USDCHF",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2024,
+   "T": 1704906000,
+   "date": "2024-01-10 17:00 UTC",
+   "dup": [
+    "EURGBP",
+    0
+   ],
+   "to": [
+    "USDCHF",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2024,
+   "T": 1704992400,
+   "date": "2024-01-11 17:00 UTC",
+   "dup": [
+    "EURGBP",
+    0
+   ],
+   "to": [
+    "NZDCAD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2024,
+   "T": 1706288400,
+   "date": "2024-01-26 17:00 UTC",
+   "dup": [
+    "EURCHF",
+    0
+   ],
+   "to": [
+    "NZDCAD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2025,
+   "T": 1738170000,
+   "date": "2025-01-29 17:00 UTC",
+   "dup": [
+    "EURGBP",
+    0
+   ],
+   "to": [
+    "NZDUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2025,
+   "T": 1738256400,
+   "date": "2025-01-30 17:00 UTC",
+   "dup": [
+    "EURGBP",
+    0
+   ],
+   "to": [
+    "NZDCAD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2026,
+   "T": 1768496400,
+   "date": "2026-01-15 17:00 UTC",
+   "dup": [
+    "EURGBP",
+    0
+   ],
+   "to": [
+    "USDJPY",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jan17",
+   "year": 2026,
+   "T": 1769792400,
+   "date": "2026-01-30 17:00 UTC",
+   "dup": [
+    "EURCHF",
+    0
+   ],
+   "to": [
+    "NZDCAD",
+    "SELL"
+   ]
+  }
+ ]
+}

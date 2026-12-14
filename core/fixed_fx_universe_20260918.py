@@ -35,6 +35,10 @@ FIRST_TARGET_10: tuple[str, ...] = TARGET_FX_SYMBOLS[:10]
 SECOND_TARGET_10: tuple[str, ...] = TARGET_FX_SYMBOLS[10:20]
 THIRD_TARGET_8: tuple[str, ...] = TARGET_FX_SYMBOLS[20:]
 TARGET_FX_SET = frozenset(TARGET_FX_SYMBOLS)
+# Liam Dec 14: broker 20 auto-load/sync default; extra 8 manual only.
+BROKER_20_SYMBOLS: tuple[str, ...] = TARGET_FX_SYMBOLS[:20]
+EXTRA_8_SYMBOLS: tuple[str, ...] = TARGET_FX_SYMBOLS[20:]
+BROKER_20_SET = frozenset(BROKER_20_SYMBOLS)
 
 
 def normalize_fx_symbol(value: Any) -> str:

@@ -1,0 +1,44 @@
+"""Ship-ready 20-symbol cycles (Liam Dec 14, 2026 Step 1 integrate).
+
+7 months at DISC+UNSEEN >=80% on broker-20 universe. Memory/trade-design
+JSON (BEST_BASE/PICKS/CHECK_TABLE) lives in core/ship20/ and is the
+respective month's main-cycle design record, synced across dashboard
+sections. Broker-20 is the auto-load/sync universe; extra 8 manual only.
+Proxy/unvalidated until Step 2 (21-test) -- do not present as validated.
+"""
+from __future__ import annotations
+import json
+from pathlib import Path
+
+SHIP20 = {  # month: (DISC%, UNSEEN%, source round, data files)
+    1: (82.29, 85.71, "R7", ["BEST_BASE_R7_JAN.json", "PICKS_R7_JAN.json", "CHECK_TABLE_R7_JAN.json"]),
+    6: (82.26, 86.36, "R8", ["BEST_BASE_R8_JUN.json", "PICKS_R8_JUN.json", "CHECK_TABLE_R8_JUN.json"]),
+    7: (81.77, 85.51, "R9", ["BEST_BASE_R9_JUL.json", "PICKS_R9_JUL.json", "CHECK_TABLE_R9_JUL.json"]),
+    8: (91.05, 80.95, "R8", ["BEST_BASE_R8_AUGNOV.json", "PICKS_R8_AUGNOV.json", "CHECK_TABLE_R8_AUGNOV.json"]),
+    9: (82.32, 84.85, "R4-carried", ["BEST_BASE_R4.json"]),
+    11: (91.51, 83.33, "R8", ["BEST_BASE_R8_AUGNOV.json", "PICKS_R8_AUGNOV.json", "CHECK_TABLE_R8_AUGNOV.json"]),
+    12: (90.91, 81.25, "R7", ["BEST_BASE_R7_DEC.json", "PICKS_R7_DEC.json", "CHECK_TABLE_R7_DEC.json"]),
+}
+_DIR = Path(__file__).parent / "ship20"
+
+
+def ship20_month(month: int) -> dict | None:
+    row = SHIP20.get(int(month))
+    if not row:
+        return None
+    disc, unseen, rnd, files = row
+    return {"month": int(month), "disc_pct": disc, "unseen_pct": unseen,
+            "round": rnd, "universe": "broker20", "files": files,
+            "ship_ready": disc >= 80 and unseen >= 80}
+
+
+def load_ship20_data(month: int) -> dict:
+    info = ship20_month(month)
+    if not info:
+        return {}
+    out = {}
+    for name in info["files"]:
+        path = _DIR / name
+        if path.exists():
+            out[name] = json.loads(path.read_text())
+    return out

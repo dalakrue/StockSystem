@@ -123,7 +123,7 @@ def maybe_auto_load_field3(state: MutableMapping[str, Any],
                     TARGET_FX_SYMBOLS,
                 )
 
-                fetch_m15_frames({}, list(TARGET_FX_SYMBOLS))
+                fetch_m15_frames({}, list(TARGET_FX_SYMBOLS[:20]))  # broker 20 sync
             except Exception:
                 pass
 
@@ -222,7 +222,7 @@ _LATEST28_FLAG = "latest28_refresh_20261201"
 _LATEST28_RUNNING = False
 
 
-def maybe_refresh_latest_28_async(state):
+def _refresh_latest_async(state, symbols, flag, status_key, manual=False):
     """FIX Dec 1: first open auto-loads ALL 28 symbols'
     latest data. Background daemon thread, once per
     session, never blocks the paint, never raises.
@@ -245,7 +245,7 @@ def maybe_refresh_latest_28_async(state):
                         "reason": "deferred_check_job_running"}
         except Exception:
             pass
-        if state.get(_LATEST28_FLAG) or _LATEST28_RUNNING:
+        if (not manual and state.get(flag)) or _LATEST28_RUNNING:
             return {"attempted": False, "ok": False,
                     "reason": "already_attempted_or_running"}
         _LATEST28_RUNNING = True
@@ -262,8 +262,7 @@ def maybe_refresh_latest_28_async(state):
         def _run():
             global _LATEST28_RUNNING
             try:
-                from core.fixed_fx_universe_20260918 import (
-                    TARGET_FX_SYMBOLS as _SYMS)
+                _SYMS = tuple(symbols)
                 from core.data.multi_symbol_scheduler import (
                     MultiSymbolScheduler as _Sched)
                 from core.data.deployment_migrations_20260705 import (
@@ -279,7 +278,7 @@ def maybe_refresh_latest_28_async(state):
                     if isinstance(results.get(s), dict)
                     and results[s].get("frame") is not None)
                 import datetime as _dt
-                state["latest28_status_20261201"] = {
+                state[status_key] = {
                     "loaded": loaded, "total": len(_SYMS),
                     "as_of": _dt.datetime.now(
                         _dt.timezone.utc).strftime("%H:%M UTC")}
@@ -288,15 +287,15 @@ def maybe_refresh_latest_28_async(state):
                 # leaves the flag clear so a later rerun
                 # retries instead of never auto-loading.
                 if loaded > 0:
-                    state[_LATEST28_FLAG] = True
+                    state[flag] = True
             except Exception as _exc:
-                state["latest28_status_20261201"] = {
+                state[status_key] = {
                     "loaded": 0, "total": 28,
                     "error": f"{type(_exc).__name__}: {_exc}"}
                 # Dec 1: failure must NOT set the done flag —
                 # clear it so the next rerun retries.
                 try:
-                    state.pop(_LATEST28_FLAG, None)
+                    state.pop(flag, None)
                 except Exception:
                     pass
             finally:
@@ -304,13 +303,32 @@ def maybe_refresh_latest_28_async(state):
 
         import threading as _th
         _th.Thread(target=_run, daemon=True,
-                   name="latest28_refresh").start()
+                   name="latest_refresh").start()
         return {"attempted": True, "ok": True,
                 "reason": "latest28_started_in_background"}
     except Exception as _exc:
         _LATEST28_RUNNING = False
         return {"attempted": False, "ok": False,
                 "reason": f"{type(_exc).__name__}: {_exc}"}
+
+
+def maybe_refresh_latest_20_async(state):
+    """Liam Dec 14: every open auto-loads broker 20 latest candle."""
+    from core.fixed_fx_universe_20260918 import BROKER_20_SYMBOLS
+    return _refresh_latest_async(state, BROKER_20_SYMBOLS,
+        "latest20_refresh_20261214", "latest20_status_20261214")
+
+
+def refresh_latest_28_manual(state):
+    """Manual sidebar click only: load all 28. Never auto-called."""
+    from core.fixed_fx_universe_20260918 import TARGET_FX_SYMBOLS
+    return _refresh_latest_async(state, TARGET_FX_SYMBOLS,
+        _LATEST28_FLAG, "latest28_status_20261201", manual=True)
+
+
+def maybe_refresh_latest_28_async(state):
+    """Deprecated auto entry: now broker-20 auto (28 is manual)."""
+    return maybe_refresh_latest_20_async(state)
 
 
 def maybe_auto_load_field3_async(
@@ -379,5 +397,6 @@ def maybe_auto_load_field3_async(
 
 
 __all__ = ["maybe_auto_load_field3", "maybe_auto_load_field3_async",
-           "maybe_refresh_latest_28_async",
+           "maybe_refresh_latest_28_async", "maybe_refresh_latest_20_async",
+           "refresh_latest_28_manual",
            "AUTO_LOAD_FLAG", "AUTO_LOAD_ERROR"]

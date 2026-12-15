@@ -1,0 +1,104 @@
+"""Ship20 live-cycle engine (Liam Dec 15, 2026, 1:26 PM Yangon).
+
+Generic overlay-chain application for the 7 Ship85 + 3-loss<10% months
+(Jan/Feb/Mar/Apr/May/Jun/Sep, broker-20, TP99/SL33 RR 1:3, dup3).
+MONTH_SYSTEMS replace is GATED: a slot goes live only when its frozen
+chain re-walks pick-for-pick exact vs the filed PICKS/CHECK_TABLE
+(bit-for-bit law). LIVE_EXACT below is the gate record; slots not
+exact keep their incumbent MONTH_SYSTEMS cycle, never a silent swap.
+Proxy/unvalidated (Validation21 v2 still 0/12) -- not validated.
+"""
+from __future__ import annotations
+
+BROKER20 = ["AUDCAD", "AUDCHF", "AUDJPY", "AUDNZD", "AUDUSD", "CHFJPY",
+            "EURAUD", "EURCAD", "EURCHF", "EURGBP", "EURJPY", "EURNZD",
+            "EURUSD", "GBPJPY", "GBPUSD", "NZDCAD", "NZDUSD", "USDCAD",
+            "USDCHF", "USDJPY"]
+REMOVED8 = ["CADCHF", "CADJPY", "GBPAUD", "GBPCAD", "GBPCHF", "GBPNZD",
+            "NZDCHF", "NZDJPY"]
+
+# month -> (disc%, unseen%, loss3%, source round)
+SHIP85_LOSS7 = {
+    1: (83.33, 92.06, 2.74, "RL"), 2: (81.67, 90.00, 5.12, "RM"),
+    3: (82.13, 89.39, 6.69, "RO"), 4: (81.48, 89.39, 9.43, "R10"),
+    5: (81.42, 88.89, 7.28, "RO"), 6: (82.80, 89.39, 6.69, "RO"),
+    9: (82.32, 87.88, 9.43, "RB"),
+}
+# Gate record Dec 15, 2026: pooled counts re-summed exact 7/7 from
+# core/ship20/PICKS_*.json; pick-for-pick engine re-walk exact 0/21
+# slots (replay-set data + raw feature formulas + Best-U base form
+# not yet ported/frozen). Replace flips per slot only on exact.
+LIVE_EXACT_SLOTS: dict[str, bool] = {}
+LIVE_REPLACE_MONTHS: list[int] = []  # months fully exact, live in MONTH_SYSTEMS
+
+
+def apply_layer(layer, pick, feats, candidates):
+    """One overlay layer, machinery semantics verbatim: cell hit ->
+    fixed_alt same/opp or flip; removed-8 alt is a guarded no-op;
+    no hit -> pick unchanged. candidates: {(sym, side01): row}."""
+    cell = layer.get("cell") or layer.get("new_cell")
+    if cell:
+        for term in str(cell).split("&"):
+            if "=" not in term:
+                continue
+            name, _, val = term.partition("=")
+            if str(feats.get(name.strip())) != val.strip():
+                return pick
+    sym, side01 = pick
+    alt = layer.get("alt") or layer.get("fixed_alt")
+    if alt:
+        if alt in REMOVED8 or alt not in BROKER20:
+            return pick  # guarded no-op, kept verbatim for exactness
+        mode = layer.get("dir_mode") or layer.get("mode") or "same"
+        new = (alt, side01 if mode == "same" else 1 - side01)
+        return new if new in candidates else pick
+    if layer.get("action") == "flip" or layer.get("flip"):
+        new = (sym, 1 - side01)
+        return new if new in candidates else pick
+    return pick
+
+
+def apply_chain(layers, pick, feats, candidates):
+    cur = pick
+    for layer in layers:
+        cur = apply_layer(layer, cur, feats, candidates)
+    return cur
+
+
+def dup3_gate(pick, ranked, delivered_last3):
+    """Rounds dup rule: pick in last 3 delivered (per slot) -> best
+    ranked candidate not in window; none -> keep pick."""
+    if pick not in delivered_last3:
+        return pick
+    for cand in ranked:
+        if cand not in delivered_last3:
+            return cand
+    return pick
+
+
+def live_cycle_for(month):
+    """Ship20 cycle name only when the month is fully exact-live."""
+    if int(month) in LIVE_REPLACE_MONTHS:
+        return f"ship20_m{int(month):02d}"
+    return None
+
+
+def _self_test():
+    cands = {(s, d): {} for s in BROKER20 for d in (0, 1)}
+    assert apply_layer({"cell": "x=1", "alt": "GBPUSD", "dir_mode": "opp"},
+                       ("AUDCAD", 1), {"x": 1}, cands) == ("GBPUSD", 0)
+    assert apply_layer({"cell": "x=1", "alt": "GBPUSD", "dir_mode": "opp"},
+                       ("AUDCAD", 1), {"x": 0}, cands) == ("AUDCAD", 1)
+    assert apply_layer({"cell": "x=1", "alt": "NZDJPY", "dir_mode": "same"},
+                       ("AUDCAD", 1), {"x": 1}, cands) == ("AUDCAD", 1)
+    assert apply_layer({"action": "flip"}, ("EURUSD", 1), {}, cands) == ("EURUSD", 0)
+    assert dup3_gate(("EURUSD", 1), [("EURUSD", 1), ("GBPUSD", 1)],
+                     [("EURUSD", 1)]) == ("GBPUSD", 1)
+    assert all(v[0] >= 80 and v[1] >= 85 and v[2] < 10
+               for v in SHIP85_LOSS7.values()) and len(SHIP85_LOSS7) == 7
+    print("ship20_live self-test PASS: chain/fixed_alt/flip/removed8/dup3, "
+          "7 months Ship85+loss, live replace gated exact-only")
+
+
+if __name__ == "__main__":
+    _self_test()

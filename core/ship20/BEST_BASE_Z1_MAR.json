@@ -1,0 +1,352 @@
+{
+ "rule": "ROUND O Mar final pick per slot; Round H Mar final + romar entries. Other months carried.",
+ "slots": {
+  "mar11": {
+   "best_round": "RH-final",
+   "variant": null,
+   "tp_pips": 99,
+   "sl_pips": 33,
+   "base": {
+    "FIT": {
+     "wins": 87,
+     "n": 111,
+     "net": 4138.2,
+     "win_pct": 78.38
+    },
+    "UNSEEN": {
+     "wins": 21,
+     "n": 22,
+     "net": 1060.1,
+     "win_pct": 95.45
+    },
+    "DISC": {
+     "wins": 55,
+     "n": 69,
+     "net": 2944.5,
+     "win_pct": 79.71
+    },
+    "combined": {
+     "wins": 108,
+     "n": 133,
+     "net": 5198.3,
+     "win_pct": 81.2
+    }
+   },
+   "final": {
+    "FIT": {
+     "wins": 87,
+     "n": 111,
+     "net": 4138.2,
+     "win_pct": 78.38
+    },
+    "UNSEEN": {
+     "wins": 21,
+     "n": 22,
+     "net": 1060.1,
+     "win_pct": 95.45
+    },
+    "DISC": {
+     "wins": 55,
+     "n": 69,
+     "net": 2944.5,
+     "win_pct": 79.71
+    },
+    "combined": {
+     "wins": 108,
+     "n": 133,
+     "net": 5198.3,
+     "win_pct": 81.2
+    }
+   }
+  },
+  "mar16": {
+   "best_round": "RH-final",
+   "variant": null,
+   "tp_pips": 99,
+   "sl_pips": 33,
+   "base": {
+    "FIT": {
+     "wins": 78,
+     "n": 111,
+     "net": 3951.4,
+     "win_pct": 70.27
+    },
+    "UNSEEN": {
+     "wins": 18,
+     "n": 22,
+     "net": 915.4,
+     "win_pct": 81.82
+    },
+    "DISC": {
+     "wins": 53,
+     "n": 69,
+     "net": 3208.5,
+     "win_pct": 76.81
+    },
+    "combined": {
+     "wins": 96,
+     "n": 133,
+     "net": 4866.8,
+     "win_pct": 72.18
+    }
+   },
+   "final": {
+    "FIT": {
+     "wins": 78,
+     "n": 111,
+     "net": 3951.4,
+     "win_pct": 70.27
+    },
+    "UNSEEN": {
+     "wins": 18,
+     "n": 22,
+     "net": 915.4,
+     "win_pct": 81.82
+    },
+    "DISC": {
+     "wins": 53,
+     "n": 69,
+     "net": 3208.5,
+     "win_pct": 76.81
+    },
+    "combined": {
+     "wins": 96,
+     "n": 133,
+     "net": 4866.8,
+     "win_pct": 72.18
+    }
+   }
+  },
+  "mar17": {
+   "best_round": "RO",
+   "variant": {
+    "slot": "mar17",
+    "variant": "fixedalt1_sl33",
+    "cell": "RHFINAL[fixedalt2_sl33|rh2q_rng947=8&kk_symgrp=0]+RHDIFF[{'mode': 'fixed_alt', 'alt': 'USDCAD', 'dir_mode': 'opp'}]+DIFF[{'mode': 'fixed_alt', 'alt': 'CHFJPY', 'dir_mode': 'same'}]+Z1MAR[z1q_vol1597=1&ccc_ret36=4]+TP99/SL33",
+    "new_cell": "z1q_vol1597=1&ccc_ret36=4",
+    "sl": 33,
+    "tp": 99,
+    "dyn": null,
+    "diff": {
+     "mode": "fixed_alt",
+     "alt": "CHFJPY",
+     "dir_mode": "same"
+    },
+    "tp_lt_100": true,
+    "dFIT": 2,
+    "d26": 2,
+    "dDISC": 0,
+    "comb": 4,
+    "gate_path": "unseen-first",
+    "dNetFIT": 341.3,
+    "dNet26": 264.0,
+    "dW_by_year": {
+     "2021": 0,
+     "2022": 0,
+     "2023": 0,
+     "2024": 2,
+     "2025": 0,
+     "2026": 2
+    },
+    "per_year": {
+     "2021": {
+      "wins": 21,
+      "n": 23,
+      "net": 1130.5,
+      "triggers": 2,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2022": {
+      "wins": 23,
+      "n": 23,
+      "net": 1770.5,
+      "triggers": 0,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2023": {
+      "wins": 18,
+      "n": 23,
+      "net": 1285.5,
+      "triggers": 1,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2024": {
+      "wins": 16,
+      "n": 21,
+      "net": 854.4,
+      "triggers": 1,
+      "dW": 2,
+      "dNet": 286.3
+     },
+     "2025": {
+      "wins": 14,
+      "n": 21,
+      "net": 554.5,
+      "triggers": 1,
+      "dW": 0,
+      "dNet": 55.0
+     },
+     "2026": {
+      "wins": 22,
+      "n": 22,
+      "net": 1555.2,
+      "triggers": 0,
+      "dW": 2,
+      "dNet": 264.0
+     }
+    },
+    "agg": {
+     "FIT": {
+      "wins": 92,
+      "n": 111,
+      "net": 5595.4,
+      "win_pct": 82.88
+     },
+     "UNSEEN": {
+      "wins": 22,
+      "n": 22,
+      "net": 1555.2,
+      "win_pct": 100.0
+     },
+     "DISC": {
+      "wins": 62,
+      "n": 69,
+      "net": 4186.5,
+      "win_pct": 89.86
+     },
+     "combined": {
+      "wins": 114,
+      "n": 133,
+      "net": 7150.6,
+      "win_pct": 85.71
+     }
+    },
+    "robustness": {
+     "pass": true,
+     "dW_H1": 0,
+     "dW_H2": 2,
+     "dW_2026": 2,
+     "n_H1": 46,
+     "n_H2": 65,
+     "adapted": "H1>=0,H2>=0,dUN>=1,pooledDISC>=166/207",
+     "un_wins": 22
+    },
+    "overfit": {
+     "fit_pp": 1.8,
+     "unseen_pp": 9.09,
+     "gap_pp": -7.29,
+     "robust_pass": true,
+     "class": "no"
+    },
+    "gate_vs_rh": true,
+    "verdict": "PASS",
+    "walk_tag": "cand0",
+    "mining": {
+     "slot": "mar17",
+     "round": "Z1MAR-R3",
+     "family": "diffsymbol-fixed-alt-20",
+     "cell": "z1q_vol1597=1&ccc_ret36=4",
+     "sl": 33,
+     "tp": 99,
+     "dFIT": 2,
+     "d26": 2,
+     "dDISC": 0,
+     "comb": 4,
+     "dNetFIT": 341.4,
+     "dNet26": 264.0,
+     "dH1": 0,
+     "dH2": 2,
+     "dWin2425": 2,
+     "n_fire": 6,
+     "alt": "CHFJPY",
+     "dir_mode": "same"
+    }
+   },
+   "tp_pips": 99,
+   "sl_pips": 33,
+   "base": {
+    "FIT": {
+     "wins": 90,
+     "n": 111,
+     "net": 5254.1,
+     "win_pct": 81.08
+    },
+    "UNSEEN": {
+     "wins": 20,
+     "n": 22,
+     "net": 1291.2,
+     "win_pct": 90.91
+    },
+    "DISC": {
+     "wins": 62,
+     "n": 69,
+     "net": 4186.5,
+     "win_pct": 89.86
+    },
+    "combined": {
+     "wins": 110,
+     "n": 133,
+     "net": 6545.3,
+     "win_pct": 82.71
+    }
+   },
+   "final": {
+    "FIT": {
+     "wins": 92,
+     "n": 111,
+     "net": 5595.4,
+     "win_pct": 82.88
+    },
+    "UNSEEN": {
+     "wins": 22,
+     "n": 22,
+     "net": 1555.2,
+     "win_pct": 100.0
+    },
+    "DISC": {
+     "wins": 62,
+     "n": 69,
+     "net": 4186.5,
+     "win_pct": 89.86
+    },
+    "combined": {
+     "wins": 114,
+     "n": 133,
+     "net": 7150.6,
+     "win_pct": 85.71
+    }
+   }
+  }
+ },
+ "pooled_mar_final": {
+  "FIT": {
+   "wins": 257,
+   "n": 333,
+   "net": 13685.0,
+   "win_pct": 77.18
+  },
+  "UNSEEN": {
+   "wins": 61,
+   "n": 66,
+   "net": 3530.7,
+   "win_pct": 92.42
+  },
+  "DISC": {
+   "wins": 170,
+   "n": 207,
+   "net": 10339.5,
+   "win_pct": 82.13
+  },
+  "combined": {
+   "wins": 318,
+   "n": 399,
+   "net": 17215.7,
+   "win_pct": 79.7
+  }
+ },
+ "ship_80_80": true,
+ "ship_disc80_unseen85": true
+}

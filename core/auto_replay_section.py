@@ -96,6 +96,36 @@ def _fmt_left(delta):
     return f"{h}h {m}m left"
 
 
+def _left_now(row, now=None):
+    """Countdown recomputed at render (Dec 15 sync fix):
+    the cached row 'left' can be up to 1 hour old, so
+    table, countdown block and reminder must all derive
+    time-left from slot_ts + 48h at render, never cache."""
+    try:
+        slot_ts = row.get("slot_ts")
+        if slot_ts is None:
+            return row.get("left", "")
+        if not str(row.get("state", "")).startswith("OPEN"):
+            return row.get("left", "")
+        return _fmt_left(pd.Timestamp(slot_ts)
+                         + pd.Timedelta(hours=48)
+                         - (now or _now_utc_naive()))
+    except Exception:
+        return row.get("left", "")
+
+
+def _opens_soonest_first(rows):
+    """Open rows sorted by entry slot ascending, so the
+    first row is EXIT FIRST (soonest 48h exit). Rows are
+    collected newest-day-first, so unsorted opens[0] was
+    the NEWEST entry, not the soonest exit (Dec 15 fix)."""
+    opens = [r for r in (rows or [])
+             if str(r.get("state", "")).startswith("OPEN")]
+    opens.sort(key=lambda r: (r.get("slot_ts") is None,
+                              r.get("slot_ts")))
+    return opens
+
+
 def _build_chart(frame, slot_ts, entry_px, tp_px, sl_px):
     """Close vs Entry/TP/SL chart frame for one entry, or
     None. Closes from 2h before entry through the latest
@@ -315,6 +345,12 @@ def _collect_rows(state):
             if status == "DATA ERROR":
                 errors.append(f"{d} {label}: DATA ERROR — "
                               f"{side.get('missing', '')}")
+                rows.append({
+                    "date": str(d), "check": label,
+                    "entry": "DATA ERROR", "tp": "", "sl": "",
+                    "state": "DATA ERROR", "net": None,
+                    "left": "", "exit": "", "chart": None,
+                    "slot_ts": slot_ts})
                 continue
             if not picks:
                 rows.append({
@@ -327,6 +363,8 @@ def _collect_rows(state):
             rows.append(_row_from_pick(
                 d, label, slot_ts, p, p.get("net") or {}, now,
                 slots_for_date))
+    rows.sort(key=lambda r: (r.get("slot_ts") is None,
+                             r.get("slot_ts")))
     _attach_charts(rows, state, now)
     return rows, errors, "installed cycles (app own)"
 
@@ -398,7 +436,8 @@ def render_auto_replay_section(st):
     else:
         rows, errors = cache["rows"], cache["errors"]
     if cache and cache.get("ran_at") is not None:
-        st.caption(f"Last run: {cache['ran_at']:%Y-%m-%d %H:%M} UTC"
+        _ran_ygn = cache["ran_at"] + pd.Timedelta(hours=6, minutes=30)
+        st.caption(f"Last run: {_ran_ygn:%a %Y-%m-%d %-I:%M %p} Yangon"
                    " · auto-refresh after 1 hour, or use the button."
                    " · charts: open entries only."
                    f" · Holdings: {cache.get('basis') or 'installed cycles'}.")
@@ -413,9 +452,7 @@ def render_auto_replay_section(st):
                 f" · {opens} entr{'y' if opens == 1 else 'ies'} still open")
     # Countdown reminder first: the thing Liam looks at
     # when a check time arrives — one line per open entry.
-    open_rows = [r for r in rows
-                 if str(r.get("state", "")).startswith("OPEN")
-                 and r.get("left")]
+    open_rows = _opens_soonest_first(rows)
     if open_rows:
         lines = []
         for r in open_rows:
@@ -423,7 +460,7 @@ def render_auto_replay_section(st):
                     if r.get("exit") else "")
             lines.append(
                 f"⏳ <b>{r.get('symbol')} {r.get('direction')}</b>"
-                f" — <b>{r['left']}</b>{tail}")
+                f" — <b>{_left_now(r)}</b>{tail}")
         st.markdown(
             "<div style='background:rgba(14,149,148,.08);"
             "border:1px solid rgba(14,149,148,.35);"
@@ -436,7 +473,7 @@ def render_auto_replay_section(st):
         "Entry": r["entry"], "TP": r["tp"], "SL": r["sl"],
         "State": r["state"],
         "Net (pips)": ("" if r["net"] is None else f"{r['net']:+.1f}"),
-        "Time left for 48h": r["left"],
+        "Time left for 48h": _left_now(r),
         "Exits at (day · check time)": r["exit"],
     } for r in rows]
     st.dataframe(table, use_container_width=True, hide_index=True)
@@ -454,7 +491,9 @@ def render_auto_replay_section(st):
         except Exception:
             continue
     # 48H EXIT REMINDER directly under the live replay
-    # table/charts (Liam Dec 14, 11:22 PM), same rows.
+    # table/charts (Liam Dec 14, 11:22 PM; Dec 15 sync fix:
+    # live countdown, EXIT FIRST soonest-first, Yangon
+    # AM/PM last-run, DATA ERROR slot row kept), same rows.
     render_48h_exit_reminder(st, rows)
 
 
@@ -487,18 +526,13 @@ def render_48h_exit_reminder(st, rows):
             st.session_state.pop("auto_replay", None)
             st.rerun()
         now = _now_utc_naive()
-        opens = [r for r in (rows or [])
-                 if str(r.get("state", "")).startswith("OPEN")]
-        opens.sort(key=lambda r: (r.get("slot_ts")
-                                  is None, r.get("slot_ts")))
+        opens = _opens_soonest_first(rows)
         if not opens:
             st.caption("No open entries — nothing to exit.")
             return
         for i, r in enumerate(opens):
             slot_ts = r.get("slot_ts")
-            left = (_fmt_left(slot_ts + pd.Timedelta(hours=48)
-                              - now)
-                    if slot_ts is not None else r.get("left", ""))
+            left = _left_now(r, now)
             tag = "EXIT FIRST" if i == 0 else "STILL OPEN"
             net = r.get("net")
             net_txt = (f" · net {net:+.1f} pips"
@@ -524,8 +558,7 @@ def render_live_exit_countdown(st):
     try:
         cache = st.session_state.get("auto_replay") or {}
         rows = cache.get("rows") or []
-        opens = [r for r in rows
-                 if str(r.get("state", "")).startswith("OPEN")]
+        opens = _opens_soonest_first(rows)
         st.markdown("**🟢 Dashboard live — 48h exit countdown**")
         if not rows:
             st.caption("Live holdings not loaded yet — they load "
@@ -536,17 +569,17 @@ def render_live_exit_countdown(st):
         if not opens:
             st.caption("No open entries — nothing exits in 48h.")
             return
-        # EXIT FIRST: soonest 48h exit first (rows are in slot
-        # order, so the earliest open slot exits first).
+        # EXIT FIRST: soonest 48h exit first (sorted by
+        # entry slot; countdown recomputed at render).
         first, rest = opens[0], opens[1:]
         st.markdown(
             f"⏳ **EXIT FIRST: {first.get('symbol')} "
-            f"{first.get('direction')}** — {first.get('left')} "
+            f"{first.get('direction')}** — {_left_now(first)} "
             f"— exits {first.get('exit')}")
         for r in rest:
             st.markdown(
                 f"⏳ STILL OPEN: {r.get('symbol')} "
-                f"{r.get('direction')} — {r.get('left')} "
+                f"{r.get('direction')} — {_left_now(r)} "
                 f"— exits {r.get('exit')}")
     except Exception:
         pass

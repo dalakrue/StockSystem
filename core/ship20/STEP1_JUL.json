@@ -16,5 +16,8 @@
  "rr": "1:3",
  "tp_range": "50-<100 (Dec search 30-<100 ordered)",
  "status": "proxy/unvalidated; registry/memory/trade-design Step1 only; live MONTH_SYSTEMS replace exact 0 slots, live signal unchanged",
- "source": "Restart Rounds1-30 final table Dec16 2026"
+ "source": "Restart Rounds1-30 final table Dec16 2026",
+ "step1_focus_8": true,
+ "step1_change_dec17": "Step1 card updated to current best20, labelled NOT target; target change only when UNSEEN>=90 and month 2-loss<30",
+ "unseen_wins_needed_for_target": 5
 }

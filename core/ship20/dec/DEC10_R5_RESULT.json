@@ -1,0 +1,651 @@
+{
+ "round": 5,
+ "designs": [
+  "aa",
+  "ab",
+  "ac",
+  "ad",
+  "ae",
+  "af"
+ ],
+ "design_names": {
+  "aa": "epoch-clock",
+  "ab": "bar-distribution",
+  "ac": "cross-rank",
+  "ad": "beta-agree",
+  "ae": "vol-curve",
+  "af": "efficiency-z"
+ },
+ "base_dec": [
+  242,
+  264,
+  67,
+  80
+ ],
+ "final_dec": [
+  245,
+  264,
+  69,
+  80
+ ],
+ "dec_2loss_month_only_pct": 73.97,
+ "dec_3loss_month_only_pct": 16.19,
+ "wins_still_needed_to_75": 6,
+ "gain_unseen_vs_report_base": 2,
+ "gain_disc_vs_report_base": 3,
+ "net_change_vs_report_base": 334.1,
+ "walked_count": 108,
+ "best_walked": {
+  "design": "aa",
+  "round": "D10AA-21",
+  "slot": "94x",
+  "variant": "fixedalt:EURGBP:opp:d10_aa11_s1",
+  "g_unseen": 1,
+  "disc_gain": 2,
+  "g_fit": 4,
+  "combined_gain": 5,
+  "net_combined": 150.0,
+  "net_unseen": 30.5,
+  "h1_gain": 1,
+  "h2_gain": 3,
+  "overfit": "no",
+  "robustness_pass": true,
+  "passed": true,
+  "sl_pips": 33.0
+ },
+ "screen_best_gUN": [
+  0,
+  "af",
+  "D10AF-21",
+  "94u"
+ ],
+ "fielded": [
+  {
+   "design": "aa",
+   "round": "D10AA-21",
+   "slot": "94w",
+   "variant": "fixedalt:EURGBP:opp:d10_aa9_s1",
+   "g_unseen": 1,
+   "disc_gain": 1,
+   "net_combined": 70.1,
+   "overfit": "no",
+   "sl_pips": 33.0
+  },
+  {
+   "design": "aa",
+   "round": "D10AA-21",
+   "slot": "94x",
+   "variant": "fixedalt:EURGBP:opp:d10_aa11_s1",
+   "g_unseen": 1,
+   "disc_gain": 2,
+   "net_combined": 150.0,
+   "overfit": "no",
+   "sl_pips": 33.0
+  },
+  {
+   "design": "ad",
+   "round": "D10AD-21",
+   "slot": "94x",
+   "variant": "fixedalt:NZDUSD:same:d10_ad11_s1",
+   "g_unseen": 1,
+   "disc_gain": 0,
+   "net_combined": 207.9,
+   "overfit": "no",
+   "sl_pips": 31.0
+  },
+  {
+   "design": "ae",
+   "round": "D10AE-21",
+   "slot": "94u",
+   "variant": "fixedalt:USDJPY:same:d10_ae7_s1",
+   "g_unseen": 1,
+   "disc_gain": 1,
+   "net_combined": 179.5,
+   "overfit": "no",
+   "sl_pips": 32.0
+  },
+  {
+   "design": "ae",
+   "round": "D10AE-21",
+   "slot": "94x",
+   "variant": "fixedalt:GBPUSD:same:d10_ae3_s1",
+   "g_unseen": 1,
+   "disc_gain": -3,
+   "net_combined": -148.6,
+   "overfit": "no",
+   "sl_pips": 32.0
+  },
+  {
+   "design": "af",
+   "round": "D10AF-21",
+   "slot": "94x",
+   "variant": "fixedalt:GBPUSD:same:d10_af11_s1",
+   "g_unseen": 1,
+   "disc_gain": 0,
+   "net_combined": 187.1,
+   "overfit": "no",
+   "sl_pips": 33.0
+  }
+ ],
+ "chosen_slots": {
+  "94x": {
+   "design": "aa",
+   "slot": "94x",
+   "disc": [
+    80,
+    88
+   ],
+   "unseen": [
+    21,
+    27
+   ],
+   "g_unseen": 1,
+   "disc_gain": 2,
+   "net_combined": 150.0,
+   "variant": "1"
+  },
+  "94w": {
+   "design": "aa",
+   "slot": "94w",
+   "disc": [
+    80,
+    88
+   ],
+   "unseen": [
+    25,
+    26
+   ],
+   "g_unseen": 1,
+   "disc_gain": 1,
+   "net_combined": 70.1,
+   "variant": "1"
+  },
+  "94u": {
+   "design": "ae",
+   "slot": "94u",
+   "disc": [
+    85,
+    88
+   ],
+   "unseen": [
+    23,
+    27
+   ],
+   "g_unseen": 1,
+   "disc_gain": 1,
+   "net_combined": 179.5,
+   "variant": "1"
+  }
+ },
+ "dropped_pooled": [],
+ "compile_info": {
+  "aa_compile": {
+   "rc": 0,
+   "tail": "compile verify chunk 0 ['94u', '94w', '94x']\n94u final FIT 102/109 UN 22/27 DISC 95.45% changed=False pick=RS base\n94w cand D10AA-21 fixedalt:EURGBP:opp:d10_aa9_s1 fresh exact=True passed=True comb=+2\n94w final FIT 101/109 UN 25/26 DISC 90.91% changed=True pick=fixedalt:EURGBP:opp:d10_aa9_s1\n94x cand D10AA-21 fixedalt:EURGBP:opp:d10_aa11_s1 fresh exact=True passed=True comb=+5\n94x final FIT 99/109 UN 21/27 DISC 90.91% changed=True pick=fixedalt:EURGBP:opp:d10_aa11_s1\ncompile done\n"
+  },
+  "aa_checktable": {
+   "rc": 0,
+   "tail": "mmap bars 20sym gate 20/20 avail 2.12GB (no RAM wait)\ncheck-table 94u events 17 final 17 match=True removed=0\ncheck-table 94w events 5 final 5 match=True removed=0\ncheck-table 94x events 15 final 15 match=True removed=0\nchecktable done 37 mismatches []\n"
+  },
+  "ad_compile": {
+   "rc": 0,
+   "tail": "compile verify chunk 0 ['94u', '94w', '94x']\n94u final FIT 102/109 UN 22/27 DISC 95.45% changed=False pick=RS base\n94w final FIT 100/109 UN 24/26 DISC 89.77% changed=False pick=RS base\n94x cand D10AD-21 fixedalt:NZDUSD:same:d10_ad11_s1 fresh exact=True passed=True comb=+2\n94x final FIT 96/109 UN 21/26 DISC 88.64% changed=True pick=fixedalt:NZDUSD:same:d10_ad11_s1\ncompile done\n"
+  },
+  "ad_checktable": {
+   "rc": 0,
+   "tail": "mmap bars 20sym gate 20/20 avail 1.65GB (no RAM wait)\ncheck-table 94u events 17 final 17 match=True removed=0\ncheck-table 94w events 5 final 5 match=True removed=0\ncheck-table 94x events 14 final 14 match=True removed=0\nchecktable done 36 mismatches []\n"
+  },
+  "ae_compile": {
+   "rc": 0,
+   "tail": "compile verify chunk 0 ['94u', '94w', '94x']\n94u cand D10AE-21 fixedalt:USDJPY:same:d10_ae7_s1 fresh exact=True passed=True comb=+2\n94u final FIT 103/109 UN 23/27 DISC 96.59% changed=True pick=fixedalt:USDJPY:same:d10_ae7_s1\n94w final FIT 100/109 UN 24/26 DISC 89.77% changed=False pick=RS base\n94x cand D10AE-21 fixedalt:GBPUSD:same:d10_ae3_s1 fresh exact=True passed=True comb=-1\n94x final FIT 93/109 UN 21/27 DISC 85.23% changed=True pick=fixedalt:GBPUSD:same:d10_ae3_s1\ncompile done\n"
+  },
+  "ae_checktable": {
+   "rc": 0,
+   "tail": "mmap bars 20sym gate 20/20 avail 2.37GB (no RAM wait)\ncheck-table 94u events 17 final 17 match=True removed=0\ncheck-table 94w events 5 final 5 match=True removed=0\ncheck-table 94x events 15 final 15 match=True removed=0\nchecktable done 37 mismatches []\n"
+  },
+  "af_compile": {
+   "rc": 0,
+   "tail": "compile verify chunk 0 ['94u', '94w', '94x']\n94u final FIT 102/109 UN 22/27 DISC 95.45% changed=False pick=RS base\n94w final FIT 100/109 UN 24/26 DISC 89.77% changed=False pick=RS base\n94x cand D10AF-21 fixedalt:GBPUSD:same:d10_af11_s1 fresh exact=True passed=True comb=+2\n94x final FIT 96/109 UN 21/27 DISC 88.64% changed=True pick=fixedalt:GBPUSD:same:d10_af11_s1\ncompile done\n"
+  },
+  "af_checktable": {
+   "rc": 0,
+   "tail": "mmap bars 20sym gate 20/20 avail 2.20GB (no RAM wait)\ncheck-table 94u events 17 final 17 match=True removed=0\ncheck-table 94w events 5 final 5 match=True removed=0\ncheck-table 94x events 15 final 15 match=True removed=0\nchecktable done 37 mismatches []\n"
+  }
+ },
+ "all12_final": {
+  "Jan": [
+   161,
+   192,
+   60,
+   63
+  ],
+  "Feb": [
+   149,
+   180,
+   56,
+   60
+  ],
+  "Mar": [
+   170,
+   207,
+   61,
+   66
+  ],
+  "Apr": [
+   162,
+   189,
+   62,
+   66
+  ],
+  "May": [
+   150,
+   183,
+   58,
+   63
+  ],
+  "Jun": [
+   154,
+   186,
+   60,
+   66
+  ],
+  "Jul": [
+   157,
+   192,
+   59,
+   69
+  ],
+  "Aug": [
+   177,
+   190,
+   54,
+   63
+  ],
+  "Sep": [
+   150,
+   181,
+   58,
+   66
+  ],
+  "Oct": [
+   177,
+   192,
+   52,
+   66
+  ],
+  "Nov": [
+   237,
+   259,
+   52,
+   60
+  ],
+  "Dec": [
+   245,
+   264,
+   69,
+   80
+  ]
+ },
+ "walked": [
+  {
+   "design": "aa",
+   "round": "D10AA-21",
+   "slot": "94x",
+   "variant": "fixedalt:EURGBP:opp:d10_aa11_s1",
+   "g_unseen": 1,
+   "disc_gain": 2,
+   "g_fit": 4,
+   "combined_gain": 5,
+   "net_combined": 150.0,
+   "net_unseen": 30.5,
+   "h1_gain": 1,
+   "h2_gain": 3,
+   "overfit": "no",
+   "robustness_pass": true,
+   "passed": true,
+   "sl_pips": 33.0
+  },
+  {
+   "design": "aa",
+   "round": "D10AA-21",
+   "slot": "94w",
+   "variant": "fixedalt:EURGBP:opp:d10_aa9_s1",
+   "g_unseen": 1,
+   "disc_gain": 1,
+   "g_fit": 1,
+   "combined_gain": 2,
+   "net_combined": 70.1,
+   "net_unseen": 36.6,
+   "h1_gain": 1,
+   "h2_gain": 0,
+   "overfit": "no",
+   "robustness_pass": true,
+   "passed": true,
+   "sl_pips": 33.0
+  },
+  {
+   "design": "ae",
+   "round": "D10AE-21",
+   "slot": "94u",
+   "variant": "fixedalt:USDJPY:same:d10_ae7_s1",
+   "g_unseen": 1,
+   "disc_gain": 1,
+   "g_fit": 1,
+   "combined_gain": 2,
+   "net_combined": 179.5,
+   "net_unseen": 120.0,
+   "h1_gain": 1,
+   "h2_gain": 0,
+   "overfit": "no",
+   "robustness_pass": true,
+   "passed": true,
+   "sl_pips": 32.0
+  },
+  {
+   "design": "ad",
+   "round": "D10AD-21",
+   "slot": "94x",
+   "variant": "fixedalt:NZDUSD:same:d10_ad11_s1",
+   "g_unseen": 1,
+   "disc_gain": 0,
+   "g_fit": 1,
+   "combined_gain": 2,
+   "net_combined": 207.9,
+   "net_unseen": 99.9,
+   "h1_gain": 0,
+   "h2_gain": 1,
+   "overfit": "no",
+   "robustness_pass": true,
+   "passed": true,
+   "sl_pips": 31.0
+  },
+  {
+   "design": "ad",
+   "round": "D10AD-21",
+   "slot": "94x",
+   "variant": "fixedalt:AUDUSD:same:d10_ad11_s1",
+   "g_unseen": 1,
+   "disc_gain": 0,
+   "g_fit": -1,
+   "combined_gain": 0,
+   "net_combined": 55.2,
+   "net_unseen": 97.7,
+   "h1_gain": 0,
+   "h2_gain": -1,
+   "overfit": "no",
+   "robustness_pass": true,
+   "passed": true,
+   "sl_pips": 31.0
+  },
+  {
+   "design": "af",
+   "round": "D10AF-21",
+   "slot": "94x",
+   "variant": "fixedalt:GBPUSD:same:d10_af11_s1",
+   "g_unseen": 1,
+   "disc_gain": 0,
+   "g_fit": 1,
+   "combined_gain": 2,
+   "net_combined": 187.1,
+   "net_unseen": 55.1,
+   "h1_gain": 0,
+   "h2_gain": 1,
+   "overfit": "no",
+   "robustness_pass": true,
+   "passed": true,
+   "sl_pips": 33.0
+  },
+  {
+   "design": "af",
+   "round": "D10AF-21",
+   "slot": "94x",
+   "variant": "fixedalt:NZDCAD:same:d10_af11_s1",
+   "g_unseen": 1,
+   "disc_gain": 0,
+   "g_fit": 1,
+   "combined_gain": 2,
+   "net_combined": 176.3,
+   "net_unseen": 95.8,
+   "h1_gain": 0,
+   "h2_gain": 1,
+   "overfit": "no",
+   "robustness_pass": true,
+   "passed": true,
+   "sl_pips": 33.0
+  },
+  {
+   "design": "ae",
+   "round": "D10AE-21",
+   "slot": "94x",
+   "variant": "fixedalt:GBPUSD:same:d10_ae3_s1",
+   "g_unseen": 1,
+   "disc_gain": -3,
+   "g_fit": -2,
+   "combined_gain": -1,
+   "net_combined": -148.6,
+   "net_unseen": 101.5,
+   "h1_gain": 0,
+   "h2_gain": -2,
+   "overfit": "no",
+   "robustness_pass": true,
+   "passed": true,
+   "sl_pips": 32.0
+  },
+  {
+   "design": "ae",
+   "round": "D10AE-21",
+   "slot": "94x",
+   "variant": "fixedalt:NZDCAD:same:d10_ae3_s1",
+   "g_unseen": 1,
+   "disc_gain": -4,
+   "g_fit": -3,
+   "combined_gain": -2,
+   "net_combined": -286.6,
+   "net_unseen": 34.5,
+   "h1_gain": 0,
+   "h2_gain": -3,
+   "overfit": "no",
+   "robustness_pass": true,
+   "passed": true,
+   "sl_pips": 32.0
+  },
+  {
+   "design": "aa",
+   "round": "D10AA-21",
+   "slot": "94w",
+   "variant": "fixedalt:EURCHF:opp:d10_aa9_s1",
+   "g_unseen": 0,
+   "disc_gain": 4,
+   "g_fit": 4,
+   "combined_gain": 4,
+   "net_combined": 157.2,
+   "net_unseen": -3.8,
+   "h1_gain": 4,
+   "h2_gain": 0,
+   "overfit": "middle",
+   "robustness_pass": true,
+   "passed": false,
+   "sl_pips": 33.0
+  },
+  {
+   "design": "aa",
+   "round": "D10AA-21",
+   "slot": "94w",
+   "variant": "fixedalt:EURCHF:opp:d10_aa2_s1",
+   "g_unseen": 0,
+   "disc_gain": 4,
+   "g_fit": 4,
+   "combined_gain": 4,
+   "net_combined": 161.0,
+   "net_unseen": 0.0,
+   "h1_gain": 4,
+   "h2_gain": 0,
+   "overfit": "middle",
+   "robustness_pass": true,
+   "passed": false,
+   "sl_pips": 33.0
+  },
+  {
+   "design": "af",
+   "round": "D10AF-21",
+   "slot": "94w",
+   "variant": "fixedalt:USDCHF:opp:d10_af4_s1",
+   "g_unseen": 0,
+   "disc_gain": 3,
+   "g_fit": 3,
+   "combined_gain": 3,
+   "net_combined": 61.3,
+   "net_unseen": -53.7,
+   "h1_gain": 3,
+   "h2_gain": 0,
+   "overfit": "middle",
+   "robustness_pass": true,
+   "passed": false,
+   "sl_pips": 33.0
+  },
+  {
+   "design": "ac",
+   "round": "D10AC-21",
+   "slot": "94w",
+   "variant": "fixedalt:CHFJPY:same:d10_ac7_s1",
+   "g_unseen": 0,
+   "disc_gain": 2,
+   "g_fit": 2,
+   "combined_gain": 2,
+   "net_combined": 97.2,
+   "net_unseen": 1.2,
+   "h1_gain": 2,
+   "h2_gain": 0,
+   "overfit": "middle",
+   "robustness_pass": true,
+   "passed": false,
+   "sl_pips": 33.0
+  },
+  {
+   "design": "ac",
+   "round": "D10AC-21",
+   "slot": "94w",
+   "variant": "fixedalt:EURGBP:same:d10_ac1_s1",
+   "g_unseen": 0,
+   "disc_gain": 2,
+   "g_fit": 2,
+   "combined_gain": 2,
+   "net_combined": 92.9,
+   "net_unseen": -8.3,
+   "h1_gain": 1,
+   "h2_gain": 1,
+   "overfit": "middle",
+   "robustness_pass": true,
+   "passed": false,
+   "sl_pips": 33.0
+  },
+  {
+   "design": "ac",
+   "round": "D10AC-21",
+   "slot": "94x",
+   "variant": "fixedalt:AUDCHF:opp:d10_ac6_s1",
+   "g_unseen": 0,
+   "disc_gain": 2,
+   "g_fit": 4,
+   "combined_gain": 4,
+   "net_combined": 221.0,
+   "net_unseen": -7.0,
+   "h1_gain": 2,
+   "h2_gain": 2,
+   "overfit": "middle",
+   "robustness_pass": true,
+   "passed": false,
+   "sl_pips": 33.0
+  },
+  {
+   "design": "ac",
+   "round": "D10AC-21",
+   "slot": "94x",
+   "variant": "fixedalt:EURGBP:opp:d10_ac11_s1",
+   "g_unseen": 0,
+   "disc_gain": 2,
+   "g_fit": 3,
+   "combined_gain": 3,
+   "net_combined": 85.5,
+   "net_unseen": 35.5,
+   "h1_gain": 1,
+   "h2_gain": 2,
+   "overfit": "no",
+   "robustness_pass": true,
+   "passed": false,
+   "sl_pips": 33.0
+  },
+  {
+   "design": "aa",
+   "round": "D10AA-21",
+   "slot": "94w",
+   "variant": "fixedalt:AUDCHF:opp:d10_aa9_s1",
+   "g_unseen": 0,
+   "disc_gain": 1,
+   "g_fit": 1,
+   "combined_gain": 1,
+   "net_combined": -71.2,
+   "net_unseen": -21.7,
+   "h1_gain": 1,
+   "h2_gain": 0,
+   "overfit": "middle",
+   "robustness_pass": true,
+   "passed": false,
+   "sl_pips": 33.0
+  },
+  {
+   "design": "ab",
+   "round": "D10AB-2",
+   "slot": "94w",
+   "variant": "d10_ab7:redeal_s1",
+   "g_unseen": 0,
+   "disc_gain": 1,
+   "g_fit": 1,
+   "combined_gain": 1,
+   "net_combined": 50.5,
+   "net_unseen": -35.5,
+   "h1_gain": 1,
+   "h2_gain": 0,
+   "overfit": "middle",
+   "robustness_pass": true,
+   "passed": false,
+   "sl_pips": 33.0
+  },
+  {
+   "design": "ab",
+   "round": "D10AB-2",
+   "slot": "94x",
+   "variant": "d10_ab3:flip_s1",
+   "g_unseen": 0,
+   "disc_gain": 1,
+   "g_fit": 1,
+   "combined_gain": 1,
+   "net_combined": 102.3,
+   "net_unseen": 0.0,
+   "h1_gain": 0,
+   "h2_gain": 1,
+   "overfit": "middle",
+   "robustness_pass": true,
+   "passed": false,
+   "sl_pips": 33.0
+  },
+  {
+   "design": "ab",
+   "round": "D10AB-2",
+   "slot": "94x",
+   "variant": "d10_ab6:flip_s1",
+   "g_unseen": 0,
+   "disc_gain": 1,
+   "g_fit": 1,
+   "combined_gain": 1,
+   "net_combined": 52.0,
+   "net_unseen": 0.0,
+   "h1_gain": 1,
+   "h2_gain": 0,
+   "overfit": "middle",
+   "robustness_pass": true,
+   "passed": false,
+   "sl_pips": 33.0
+  }
+ ]
+}

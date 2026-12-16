@@ -1,0 +1,86 @@
+{
+ "order": "Liam Dec17 12:55AM Step1 fast focus only 8 non-target months",
+ "universe": "broker20",
+ "target": "UNSEEN>=90 + month-only 2-loss<30",
+ "target_meet_months": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "focus_8_not_target": [
+  {
+   "month": 5,
+   "name": "MAY",
+   "cycle": "best20 May Restart R19 may16 fixedalt1_sl33",
+   "disc_pct": 81.97,
+   "unseen_pct": 92.06,
+   "loss2_pct_month": 30.6,
+   "unseen_wins_needed_for_target": 1
+  },
+  {
+   "month": 6,
+   "name": "JUN",
+   "cycle": "best20 Jun Restart R9 jun15 fixedalt1_sl33",
+   "disc_pct": 82.8,
+   "unseen_pct": 90.91,
+   "loss2_pct_month": 39.25,
+   "unseen_wins_needed_for_target": 1
+  },
+  {
+   "month": 7,
+   "name": "JUL",
+   "cycle": "best20 Jul R9",
+   "disc_pct": 81.77,
+   "unseen_pct": 85.51,
+   "loss2_pct_month": 72.26,
+   "unseen_wins_needed_for_target": 5
+  },
+  {
+   "month": 8,
+   "name": "AUG",
+   "cycle": "best20 Aug RoundI",
+   "disc_pct": 93.16,
+   "unseen_pct": 85.71,
+   "loss2_pct_month": 67.93,
+   "unseen_wins_needed_for_target": 5
+  },
+  {
+   "month": 9,
+   "name": "SEP",
+   "cycle": "best20 Sep Restart R3",
+   "disc_pct": 82.87,
+   "unseen_pct": 87.88,
+   "loss2_pct_month": 58.06,
+   "unseen_wins_needed_for_target": 3
+  },
+  {
+   "month": 10,
+   "name": "OCT",
+   "cycle": "best20 Oct (RoundO carried)",
+   "disc_pct": 92.19,
+   "unseen_pct": 78.79,
+   "loss2_pct_month": 92.17,
+   "unseen_wins_needed_for_target": 9
+  },
+  {
+   "month": 11,
+   "name": "NOV",
+   "cycle": "best20 Nov RoundP",
+   "disc_pct": 91.51,
+   "unseen_pct": 86.67,
+   "loss2_pct_month": 61.25,
+   "unseen_wins_needed_for_target": 4
+  },
+  {
+   "month": 12,
+   "name": "DEC",
+   "cycle": "best20 Dec Dec10 R5 (AA 94w/94x + AE 94u fixedalt)",
+   "disc_pct": 92.8,
+   "unseen_pct": 86.25,
+   "loss2_pct_month": 73.97,
+   "unseen_wins_needed_for_target": 6
+  }
+ ],
+ "status": "proxy/unvalidated; Step1 registry/bundle only; live MONTH_SYSTEMS exact 0, live signal/precheck unchanged; nothing deleted"
+}

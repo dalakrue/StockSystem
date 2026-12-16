@@ -14,7 +14,7 @@ from pathlib import Path
 
 SHIP20 = {  # month: (DISC%, UNSEEN%, source cycle, data files)
     1: (83.85, 95.24, "Z1", ["BEST_BASE_Z1_JAN.json", "PICKS_Z1_JAN.json", "CHECK_TABLE_Z1_JAN.json"]),
-    2: (81.67, 90.00, "RM", ["BEST_BASE_RM_FEB.json", "PICKS_RM_FEB.json", "CHECK_TABLE_RM_FEB.json", "SIX_TESTS_RM_FEB.json"]),
+    2: (82.78, 93.33, "R11", ["STEP1_FEB.json", "BEST_BASE_RM_FEB.json", "PICKS_RM_FEB.json", "CHECK_TABLE_RM_FEB.json", "SIX_TESTS_RM_FEB.json"]),
     3: (82.13, 92.42, "Z1-R1", ["STEP1_MAR.json", "BEST_BASE_Z1_MAR.json", "PICKS_Z1_MAR.json", "CHECK_TABLE_Z1_MAR.json"]),
     4: (84.13, 90.91, "Z1", ["BEST_BASE_Z1_APR.json", "PICKS_Z1_APR.json", "CHECK_TABLE_Z1_APR.json"]),
     5: (81.97, 92.06, "R19", ["STEP1_MAY.json", "BEST_BASE_Z1_MAY.json", "PICKS_Z1_MAY.json", "CHECK_TABLE_Z1_MAY.json"]),
@@ -26,8 +26,8 @@ SHIP20 = {  # month: (DISC%, UNSEEN%, source cycle, data files)
     11: (91.51, 86.67, "RP", ["STEP1_NOV.json", "BEST_BASE_R8_AUGNOV.json", "PICKS_R8_AUGNOV.json", "CHECK_TABLE_R8_AUGNOV.json"]),
     12: (91.29, 82.50, "94u/94w/94x-R30", ["STEP1_DEC.json", "BEST_BASE_R7_DEC.json", "PICKS_R7_DEC.json", "CHECK_TABLE_R7_DEC.json"]),
 }
-LOSS3_PCT = {1: 0.63, 2: 5.12, 3: 2.55, 4: 4.29, 5: 2.78, 6: 4.29, 7: 16.17, 8: 14.29, 9: 9.6, 10: 39.12, 11: 11.34, 12: 29.61}  # month-only 3-loss % (updated months)
-LOSS2_PCT = {1: 12.6, 2: 41.97, 3: 29.52, 4: 39.25, 5: 30.6, 6: 39.25, 7: 72.26, 8: 67.93, 9: 58.06, 10: 92.17, 11: 61.25, 12: 88.22}  # month-only 2-loss %, priority test
+LOSS3_PCT = {1: 0.63, 2: 1.59, 3: 2.55, 4: 4.29, 5: 2.78, 6: 4.29, 7: 16.17, 8: 14.29, 9: 9.6, 10: 39.12, 11: 11.34, 12: 29.61}  # month-only 3-loss % (updated months)
+LOSS2_PCT = {1: 12.6, 2: 21.93, 3: 29.52, 4: 39.25, 5: 30.6, 6: 39.25, 7: 72.26, 8: 67.93, 9: 58.06, 10: 92.17, 11: 61.25, 12: 88.22}  # month-only 2-loss %, priority test
 _DIR = Path(__file__).parent / "ship20"
 
 

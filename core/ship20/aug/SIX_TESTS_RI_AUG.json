@@ -1,0 +1,43 @@
+{
+ "aug_base": {
+  "p_pct": 84.13,
+  "n": 63,
+  "loss3": 18.79,
+  "loss4": 3.17,
+  "testA": [
+   99.67,
+   100.0
+  ]
+ },
+ "aug_final": {
+  "p_pct": 85.71,
+  "n": 63,
+  "loss3": 14.37,
+  "loss4": 2.17,
+  "testA": [
+   99.9,
+   100.0
+  ]
+ },
+ "overall_before": {
+  "p_pct": 85.15,
+  "n": 788,
+  "loss3": 88.94,
+  "loss4": 27.77,
+  "testA": [
+   100.0,
+   100.0
+  ]
+ },
+ "overall_ri": {
+  "p_pct": 85.28,
+  "n": 788,
+  "loss3": 88.42,
+  "loss4": 27.04,
+  "testA": [
+   100.0,
+   100.0
+  ]
+ },
+ "note": "aggregate MC filed w/n, TP99/SL33 cost2.5, seed20261214, 200k paths"
+}

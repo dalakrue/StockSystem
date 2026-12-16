@@ -1,0 +1,2731 @@
+{
+ "source": "engine/FREEZE_B.json (Dec14)",
+ "method": "stored RECORD JSON only, no bars/live API; machinery build_piece mining (slot rows, net>0 win, loss cells win_pct<=0); ret16s70 7-edge machinery definition (ship20 registry 6-edge bug patched)",
+ "month": {
+  "ship_disc_unseen_round": [
+   91.05,
+   80.95,
+   "R8"
+  ],
+  "slots": {
+   "aug01": {
+    "month": 8,
+    "utc_hour": 1,
+    "base_spec": {
+     "path": "install-48h-bestu/rebuild/aug01/cycle67v_01_best.py",
+     "m15_variant": "partial",
+     "kind": "bestu-rebuilt",
+     "name": "12c_C3_flip-dir_posq_wday-BUY-5-1",
+     "below_top_chain": "Best-U SPEC+tables + spec rule + jd53-jd69 rh_base chain (R28-RG) -- NOT extracted, see AUDIT_B"
+    },
+    "universe": "broker20",
+    "dup_days": 3,
+    "layers": [
+     {
+      "layer": "RH_jd70",
+      "new_pick": true,
+      "variant": "combo:RH-21=fixedalt:EURNZD:opp:jd70_sym_dir_ret16s70_phase1;RH-13=jd70_sym_dir_dom70_phase:flip1",
+      "sl_pips": 33.0
+     },
+     {
+      "layer": "R1_jd71",
+      "new_pick": true,
+      "variant": "pairs:R1-2=jd71_sym_trq_ret16s71:flip1;R1-21=fixedalt:EURUSD:opp:jd71_sym_dir_ret16s71_phase1",
+      "sl_pips": 33.0
+     },
+     {
+      "layer": "R2_jd72",
+      "new_pick": true,
+      "variant": "R2-8|pairs:R2-21=fixedalt:EURJPY:opp:jd72_sym_dir_epx11_72_wday1;R2-20=jd72_sym_dir_epx11_72:redeal1|SL33",
+      "sl_pips": 33.0
+     },
+     {
+      "layer": "R3_jd73",
+      "new_pick": false,
+      "variant": null,
+      "sl_pips": null
+     },
+     {
+      "layer": "R4_jd74",
+      "new_pick": true,
+      "variant": "fixedalt:EURCHF:opp:jd74_sym_dir_m5sign2226_wday1",
+      "sl_pips": 33.0
+     },
+     {
+      "layer": "R8_jd78_augnov",
+      "new_pick": true,
+      "variant": "jd78_sym_dir_pent78_wday:flip1",
+      "sl_pips": 33.0
+     }
+    ],
+    "rules": [
+     {
+      "mode": "fixed_alt",
+      "alt": "EURNZD",
+      "dir_mode": "opp",
+      "family": "jd70_sym_dir_ret16s70_phase",
+      "factors": [
+       "sym",
+       "dir",
+       "ret16s70",
+       "phase"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        2,
+        1,
+        2,
+        2
+       ],
+       [
+        6,
+        0,
+        1,
+        1
+       ],
+       [
+        10,
+        1,
+        5,
+        0
+       ],
+       [
+        20,
+        0,
+        1,
+        1
+       ]
+      ],
+      "alt_in_universe20": true,
+      "layer": "RH_jd70",
+      "round_id": "RH-21",
+      "index": 0,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-B-J/roundH-best-base/work_juldec/RECORD_RH_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 89,
+       "settled_n": 89,
+       "wins": 81,
+       "losses": 8,
+       "distinct_keys": 75,
+       "cells_n": 4,
+       "cell_record_rows": 4
+      },
+      "status": "frozen",
+      "cells_md5": "87f68575ce30ad82aedadef97eb5dbbf"
+     },
+     {
+      "mode": "cell",
+      "action": "flip",
+      "family": "jd70_sym_dir_dom70_phase",
+      "factors": [
+       "sym",
+       "dir",
+       "dom70",
+       "phase"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        6,
+        0,
+        2,
+        1
+       ],
+       [
+        11,
+        1,
+        4,
+        2
+       ],
+       [
+        20,
+        0,
+        2,
+        1
+       ]
+      ],
+      "layer": "RH_jd70",
+      "round_id": "RH-13",
+      "index": 1,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-B-J/roundH-best-base/work_juldec/RECORD_RH_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 89,
+       "settled_n": 89,
+       "wins": 81,
+       "losses": 8,
+       "distinct_keys": 60,
+       "cells_n": 3,
+       "cell_record_rows": 3
+      },
+      "status": "frozen",
+      "cells_md5": "93290c9b448699dd23bbdf13d1824bad"
+     },
+     {
+      "mode": "cell",
+      "action": "flip",
+      "family": "jd71_sym_trq_ret16s71",
+      "factors": [
+       "sym",
+       "trq",
+       "ret16s71"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        0,
+        3,
+        4
+       ],
+       [
+        1,
+        1,
+        1
+       ],
+       [
+        1,
+        1,
+        2
+       ],
+       [
+        3,
+        4,
+        4
+       ],
+       [
+        7,
+        1,
+        2
+       ],
+       [
+        7,
+        3,
+        5
+       ],
+       [
+        13,
+        3,
+        2
+       ],
+       [
+        20,
+        0,
+        3
+       ],
+       [
+        21,
+        2,
+        1
+       ],
+       [
+        24,
+        2,
+        2
+       ],
+       [
+        25,
+        1,
+        5
+       ],
+       [
+        25,
+        4,
+        5
+       ]
+      ],
+      "layer": "R1_jd71",
+      "round_id": "R1-2",
+      "index": 2,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round1-best-base/work_juldec/RECORD_R1_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 89,
+       "settled_n": 89,
+       "wins": 69,
+       "losses": 20,
+       "distinct_keys": 68,
+       "cells_n": 12,
+       "cell_record_rows": 13
+      },
+      "status": "frozen",
+      "cells_md5": "c26632f561a5c3b8a8306fcaccd3e5b9"
+     },
+     {
+      "mode": "fixed_alt",
+      "alt": "EURUSD",
+      "dir_mode": "opp",
+      "family": "jd71_sym_dir_ret16s71_phase",
+      "factors": [
+       "sym",
+       "dir",
+       "ret16s71",
+       "phase"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        0,
+        0,
+        3,
+        0
+       ],
+       [
+        0,
+        1,
+        4,
+        1
+       ],
+       [
+        1,
+        0,
+        1,
+        0
+       ],
+       [
+        1,
+        1,
+        2,
+        1
+       ],
+       [
+        1,
+        1,
+        2,
+        2
+       ],
+       [
+        3,
+        0,
+        4,
+        2
+       ],
+       [
+        7,
+        1,
+        2,
+        2
+       ],
+       [
+        7,
+        1,
+        5,
+        0
+       ],
+       [
+        11,
+        1,
+        1,
+        1
+       ],
+       [
+        13,
+        0,
+        2,
+        2
+       ],
+       [
+        20,
+        0,
+        3,
+        0
+       ],
+       [
+        21,
+        0,
+        5,
+        2
+       ],
+       [
+        21,
+        1,
+        1,
+        0
+       ],
+       [
+        21,
+        1,
+        4,
+        0
+       ],
+       [
+        21,
+        1,
+        5,
+        0
+       ],
+       [
+        24,
+        1,
+        2,
+        2
+       ],
+       [
+        25,
+        0,
+        5,
+        1
+       ]
+      ],
+      "alt_in_universe20": true,
+      "layer": "R1_jd71",
+      "round_id": "R1-21",
+      "index": 3,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round1-best-base/work_juldec/RECORD_R1_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 89,
+       "settled_n": 89,
+       "wins": 69,
+       "losses": 20,
+       "distinct_keys": 73,
+       "cells_n": 17,
+       "cell_record_rows": 18
+      },
+      "status": "frozen",
+      "cells_md5": "f83b41a70843809dd5e1f829dc6a0e21"
+     },
+     {
+      "mode": "fixed_alt",
+      "alt": "EURJPY",
+      "dir_mode": "opp",
+      "family": "jd72_sym_dir_epx11_72_wday",
+      "factors": [
+       "sym",
+       "dir",
+       "epx11_72",
+       "wday"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        1,
+        0,
+        8,
+        3
+       ],
+       [
+        11,
+        1,
+        4,
+        4
+       ],
+       [
+        13,
+        1,
+        2,
+        2
+       ],
+       [
+        14,
+        0,
+        1,
+        2
+       ],
+       [
+        21,
+        0,
+        8,
+        3
+       ],
+       [
+        25,
+        1,
+        8,
+        3
+       ]
+      ],
+      "alt_in_universe20": true,
+      "layer": "R2_jd72",
+      "round_id": "R2-21",
+      "index": 4,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round2-best-base/work_juldec/RECORD_R2_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 89,
+       "settled_n": 89,
+       "wins": 82,
+       "losses": 7,
+       "distinct_keys": 83,
+       "cells_n": 6,
+       "cell_record_rows": 6
+      },
+      "status": "frozen",
+      "cells_md5": "5776faf81a2a1ca2b1d3689635493aac"
+     },
+     {
+      "mode": "cell",
+      "action": "redeal",
+      "family": "jd72_sym_dir_epx11_72",
+      "factors": [
+       "sym",
+       "dir",
+       "epx11_72"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        0,
+        1,
+        4
+       ],
+       [
+        9,
+        0,
+        5
+       ],
+       [
+        10,
+        0,
+        4
+       ],
+       [
+        10,
+        1,
+        6
+       ],
+       [
+        13,
+        1,
+        2
+       ],
+       [
+        21,
+        1,
+        0
+       ],
+       [
+        24,
+        1,
+        8
+       ]
+      ],
+      "layer": "R2_jd72",
+      "round_id": "R2-20",
+      "index": 5,
+      "freeze": {
+       "source_kind": "fit2025+unseen",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round2-best-base/work_juldec/RECORD_R2_NEWFIT.json",
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round2-best-base/work_juldec/RECORD_R2_UNSEEN.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 38,
+       "settled_n": 38,
+       "wins": 31,
+       "losses": 7,
+       "distinct_keys": 36,
+       "cells_n": 7,
+       "cell_record_rows": 7
+      },
+      "status": "frozen",
+      "cells_md5": "73e53303c30e306e9488cdaec9dd295f"
+     },
+     {
+      "mode": "fixed_alt",
+      "alt": "EURCHF",
+      "dir_mode": "opp",
+      "family": "jd74_sym_dir_m5sign2226_wday",
+      "factors": [
+       "sym",
+       "dir",
+       "m5sign2226",
+       "wday"
+      ],
+      "singleton": true,
+      "cells": null,
+      "alt_in_universe20": true,
+      "layer": "R4_jd74",
+      "round_id": "R4-21",
+      "index": 6,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round4-best-base/work_juldec/RECORD_R4_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 89,
+       "blocker": "factor(s) ['m5sign2226'] need M5 bars (lag [('m5', 678)]); NO bars this leg"
+      },
+      "status": "blocked_sign_bars",
+      "cells_md5": "37a6259cc0c1dae299a7866489dff0bd"
+     },
+     {
+      "mode": "cell",
+      "action": "flip",
+      "family": "jd78_sym_dir_pent78_wday",
+      "factors": [
+       "sym",
+       "dir",
+       "pent78",
+       "wday"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        7,
+        1,
+        2,
+        0
+       ],
+       [
+        8,
+        1,
+        3,
+        4
+       ],
+       [
+        11,
+        1,
+        1,
+        3
+       ],
+       [
+        14,
+        0,
+        4,
+        0
+       ],
+       [
+        21,
+        0,
+        0,
+        2
+       ]
+      ],
+      "layer": "R8_jd78_augnov",
+      "round_id": "R8-20",
+      "index": 7,
+      "freeze": {
+       "source_kind": "fit2025+unseen",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round8-nearest/work_augnov/RECORD_R8_NEWFIT.json",
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round8-nearest/work_augnov/RECORD_R8_UNSEEN.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 38,
+       "settled_n": 38,
+       "wins": 33,
+       "losses": 5,
+       "distinct_keys": 38,
+       "cells_n": 5,
+       "cell_record_rows": 5
+      },
+      "status": "frozen",
+      "cells_md5": "c33de8cda29abfcd032f33ed0ddddedf"
+     }
+    ],
+    "rule_count_top_chain": 8,
+    "frozen": 7,
+    "blocked": 1,
+    "dropped": 0,
+    "cells_total": 54,
+    "dropped_cells": 0,
+    "top_chain_fully_frozen": false,
+    "slot_md5": "c90c99f5519ace2f7fccf3ece8320d48"
+   },
+   "aug16": {
+    "month": 8,
+    "utc_hour": 16,
+    "base_spec": {
+     "path": "replay-2026-bestu/code/core/cycle67v_16_best.py",
+     "m15_variant": "partial",
+     "kind": "bestu",
+     "name": "12d_r30_dir_posq_wday-action-redeal->flip",
+     "below_top_chain": "Best-U SPEC+tables + spec rule + jd53-jd69 rh_base chain (R28-RG) -- NOT extracted, see AUDIT_B"
+    },
+    "universe": "broker20",
+    "dup_days": 3,
+    "layers": [
+     {
+      "layer": "RH_jd70",
+      "new_pick": true,
+      "variant": "combo:RH-21=fixedalt:USDCAD:opp:jd70_sym_dir_pos70_wday1;RH-2=jd70_sym_trq_ret16s70:flip1",
+      "sl_pips": 33.0
+     },
+     {
+      "layer": "R1_jd71",
+      "new_pick": true,
+      "variant": "pairs:R1-13=jd71_sym_dir_ret16s71_phase:flip1;R1-2=jd71_sym_dir_epx7_71:flip1",
+      "sl_pips": 33.0
+     },
+     {
+      "layer": "R2_jd72",
+      "new_pick": true,
+      "variant": "fixedalt:AUDUSD:same:jd72_dir_epx11_72_wday1",
+      "sl_pips": 33.0
+     },
+     {
+      "layer": "R3_jd73",
+      "new_pick": true,
+      "variant": "fixedalt:EURCAD:opp:jd73_sym_dir_epx13_73_wday1",
+      "sl_pips": 33.0
+     },
+     {
+      "layer": "R4_jd74",
+      "new_pick": true,
+      "variant": "fixedalt:EURNZD:opp:jd74_sym_dir_pos74_wday1",
+      "sl_pips": 33.0
+     },
+     {
+      "layer": "R8_jd78_augnov",
+      "new_pick": true,
+      "variant": "combo:R8-20=jd78_sym_dir_pos78_wday:redeal1;R8-21=fixedalt:CHFJPY:opp:jd78_sym_dir_epx29_78_wday1;R8-2=jd78_sym_dir_epx29_78:redeal1;R8-13=jd78_sym_dir_pos78_wday:redeal1",
+      "sl_pips": 33.0
+     }
+    ],
+    "rules": [
+     {
+      "mode": "fixed_alt",
+      "alt": "USDCAD",
+      "dir_mode": "opp",
+      "family": "jd70_sym_dir_pos70_wday",
+      "factors": [
+       "sym",
+       "dir",
+       "pos70",
+       "wday"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        5,
+        0,
+        1,
+        4
+       ],
+       [
+        7,
+        0,
+        2,
+        1
+       ],
+       [
+        11,
+        0,
+        2,
+        3
+       ],
+       [
+        11,
+        1,
+        2,
+        3
+       ],
+       [
+        11,
+        1,
+        2,
+        4
+       ],
+       [
+        11,
+        1,
+        4,
+        2
+       ],
+       [
+        26,
+        0,
+        3,
+        2
+       ],
+       [
+        26,
+        0,
+        3,
+        4
+       ],
+       [
+        26,
+        0,
+        4,
+        2
+       ],
+       [
+        26,
+        1,
+        0,
+        0
+       ]
+      ],
+      "alt_in_universe20": true,
+      "layer": "RH_jd70",
+      "round_id": "RH-21",
+      "index": 0,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-B-J/roundH-best-base/work_juldec/RECORD_RH_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 111,
+       "settled_n": 111,
+       "wins": 93,
+       "losses": 18,
+       "distinct_keys": 84,
+       "cells_n": 10,
+       "cell_record_rows": 11
+      },
+      "status": "frozen",
+      "cells_md5": "6df226692adb7bf92b3302f8c038bc8e"
+     },
+     {
+      "mode": "cell",
+      "action": "flip",
+      "family": "jd70_sym_trq_ret16s70",
+      "factors": [
+       "sym",
+       "trq",
+       "ret16s70"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        3
+       ],
+       [
+        1,
+        4,
+        6
+       ],
+       [
+        5,
+        2,
+        2
+       ],
+       [
+        11,
+        3,
+        3
+       ],
+       [
+        26,
+        0,
+        1
+       ],
+       [
+        26,
+        0,
+        5
+       ],
+       [
+        26,
+        4,
+        3
+       ]
+      ],
+      "layer": "RH_jd70",
+      "round_id": "RH-2",
+      "index": 1,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-B-J/roundH-best-base/work_juldec/RECORD_RH_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 111,
+       "settled_n": 111,
+       "wins": 93,
+       "losses": 18,
+       "distinct_keys": 67,
+       "cells_n": 8,
+       "cell_record_rows": 9
+      },
+      "status": "frozen",
+      "cells_md5": "cbb1802cba81e334b27c80c014c9496e"
+     },
+     {
+      "mode": "cell",
+      "action": "flip",
+      "family": "jd71_sym_dir_ret16s71_phase",
+      "factors": [
+       "sym",
+       "dir",
+       "ret16s71",
+       "phase"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        2,
+        2
+       ],
+       [
+        1,
+        0,
+        3,
+        2
+       ],
+       [
+        1,
+        0,
+        4,
+        2
+       ],
+       [
+        1,
+        1,
+        1,
+        1
+       ],
+       [
+        2,
+        0,
+        5,
+        1
+       ],
+       [
+        2,
+        1,
+        3,
+        0
+       ],
+       [
+        2,
+        1,
+        4,
+        0
+       ],
+       [
+        4,
+        1,
+        5,
+        1
+       ],
+       [
+        7,
+        0,
+        4,
+        1
+       ],
+       [
+        7,
+        0,
+        5,
+        2
+       ],
+       [
+        7,
+        1,
+        5,
+        2
+       ],
+       [
+        7,
+        1,
+        6,
+        2
+       ],
+       [
+        9,
+        0,
+        4,
+        1
+       ],
+       [
+        10,
+        0,
+        4,
+        2
+       ],
+       [
+        20,
+        1,
+        2,
+        1
+       ],
+       [
+        21,
+        1,
+        4,
+        0
+       ],
+       [
+        24,
+        0,
+        1,
+        1
+       ],
+       [
+        24,
+        0,
+        2,
+        2
+       ],
+       [
+        24,
+        0,
+        3,
+        1
+       ],
+       [
+        24,
+        0,
+        4,
+        1
+       ],
+       [
+        24,
+        1,
+        2,
+        2
+       ],
+       [
+        25,
+        0,
+        4,
+        1
+       ],
+       [
+        25,
+        1,
+        2,
+        2
+       ],
+       [
+        25,
+        1,
+        3,
+        0
+       ],
+       [
+        25,
+        1,
+        3,
+        2
+       ],
+       [
+        26,
+        0,
+        2,
+        0
+       ]
+      ],
+      "layer": "R1_jd71",
+      "round_id": "R1-13",
+      "index": 2,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round1-best-base/work_juldec/RECORD_R1_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 111,
+       "settled_n": 111,
+       "wins": 70,
+       "losses": 41,
+       "distinct_keys": 75,
+       "cells_n": 27,
+       "cell_record_rows": 30
+      },
+      "status": "frozen",
+      "cells_md5": "9299fba5cb49dd34763461afbdd22d15"
+     },
+     {
+      "mode": "cell",
+      "action": "flip",
+      "family": "jd71_sym_dir_epx7_71",
+      "factors": [
+       "sym",
+       "dir",
+       "epx7_71"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        0,
+        2
+       ],
+       [
+        2,
+        0,
+        2
+       ],
+       [
+        2,
+        1,
+        3
+       ],
+       [
+        2,
+        1,
+        6
+       ],
+       [
+        4,
+        1,
+        5
+       ],
+       [
+        7,
+        0,
+        4
+       ],
+       [
+        7,
+        0,
+        5
+       ],
+       [
+        7,
+        1,
+        3
+       ],
+       [
+        7,
+        1,
+        6
+       ],
+       [
+        9,
+        0,
+        1
+       ],
+       [
+        10,
+        0,
+        0
+       ],
+       [
+        10,
+        0,
+        6
+       ],
+       [
+        11,
+        1,
+        4
+       ],
+       [
+        20,
+        1,
+        1
+       ],
+       [
+        21,
+        1,
+        5
+       ],
+       [
+        24,
+        0,
+        0
+       ],
+       [
+        24,
+        0,
+        2
+       ],
+       [
+        24,
+        0,
+        4
+       ],
+       [
+        24,
+        1,
+        1
+       ],
+       [
+        25,
+        0,
+        1
+       ],
+       [
+        25,
+        1,
+        0
+       ],
+       [
+        25,
+        1,
+        1
+       ],
+       [
+        26,
+        0,
+        6
+       ]
+      ],
+      "layer": "R1_jd71",
+      "round_id": "R1-2",
+      "index": 3,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round1-best-base/work_juldec/RECORD_R1_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 111,
+       "settled_n": 111,
+       "wins": 70,
+       "losses": 41,
+       "distinct_keys": 69,
+       "cells_n": 24,
+       "cell_record_rows": 26
+      },
+      "status": "frozen",
+      "cells_md5": "032cade19a7bcef4fd5031700803169e"
+     },
+     {
+      "mode": "fixed_alt",
+      "alt": "AUDUSD",
+      "dir_mode": "same",
+      "family": "jd72_dir_epx11_72_wday",
+      "factors": [
+       "dir",
+       "epx11_72",
+       "wday"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        0,
+        9,
+        0
+       ],
+       [
+        0,
+        9,
+        2
+       ],
+       [
+        0,
+        10,
+        3
+       ],
+       [
+        0,
+        10,
+        4
+       ],
+       [
+        1,
+        0,
+        4
+       ],
+       [
+        1,
+        4,
+        3
+       ],
+       [
+        1,
+        5,
+        0
+       ],
+       [
+        1,
+        5,
+        2
+       ],
+       [
+        1,
+        8,
+        2
+       ]
+      ],
+      "alt_in_universe20": true,
+      "layer": "R2_jd72",
+      "round_id": "R2-21",
+      "index": 4,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round2-best-base/work_juldec/RECORD_R2_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 111,
+       "settled_n": 111,
+       "wins": 88,
+       "losses": 23,
+       "distinct_keys": 66,
+       "cells_n": 9,
+       "cell_record_rows": 10
+      },
+      "status": "frozen",
+      "cells_md5": "c5b1cffc399f498f31a1fca45cef1eff"
+     },
+     {
+      "mode": "fixed_alt",
+      "alt": "EURCAD",
+      "dir_mode": "opp",
+      "family": "jd73_sym_dir_epx13_73_wday",
+      "factors": [
+       "sym",
+       "dir",
+       "epx13_73",
+       "wday"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        1,
+        1,
+        0,
+        4
+       ],
+       [
+        1,
+        1,
+        4,
+        3
+       ],
+       [
+        1,
+        1,
+        5,
+        2
+       ],
+       [
+        1,
+        1,
+        9,
+        4
+       ],
+       [
+        2,
+        0,
+        11,
+        0
+       ],
+       [
+        2,
+        1,
+        2,
+        1
+       ],
+       [
+        4,
+        0,
+        0,
+        3
+       ],
+       [
+        4,
+        0,
+        9,
+        0
+       ],
+       [
+        4,
+        1,
+        4,
+        3
+       ],
+       [
+        4,
+        1,
+        7,
+        2
+       ],
+       [
+        4,
+        1,
+        8,
+        0
+       ],
+       [
+        4,
+        1,
+        9,
+        0
+       ],
+       [
+        7,
+        1,
+        5,
+        0
+       ],
+       [
+        11,
+        1,
+        7,
+        1
+       ],
+       [
+        11,
+        1,
+        11,
+        4
+       ]
+      ],
+      "alt_in_universe20": true,
+      "layer": "R3_jd73",
+      "round_id": "R3-21",
+      "index": 5,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round3-best-base/work_juldec/RECORD_R3_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 111,
+       "settled_n": 111,
+       "wins": 94,
+       "losses": 17,
+       "distinct_keys": 102,
+       "cells_n": 15,
+       "cell_record_rows": 15
+      },
+      "status": "frozen",
+      "cells_md5": "8f93955f335d10f869b35a3761d6ff62"
+     },
+     {
+      "mode": "fixed_alt",
+      "alt": "EURNZD",
+      "dir_mode": "opp",
+      "family": "jd74_sym_dir_pos74_wday",
+      "factors": [
+       "sym",
+       "dir",
+       "pos74",
+       "wday"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        7,
+        1,
+        5,
+        1
+       ],
+       [
+        9,
+        0,
+        1,
+        1
+       ],
+       [
+        9,
+        0,
+        1,
+        3
+       ],
+       [
+        9,
+        0,
+        3,
+        4
+       ],
+       [
+        9,
+        0,
+        4,
+        1
+       ],
+       [
+        9,
+        0,
+        4,
+        2
+       ],
+       [
+        9,
+        0,
+        5,
+        0
+       ],
+       [
+        9,
+        1,
+        3,
+        3
+       ],
+       [
+        11,
+        1,
+        0,
+        4
+       ]
+      ],
+      "alt_in_universe20": true,
+      "layer": "R4_jd74",
+      "round_id": "R4-21",
+      "index": 6,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round4-best-base/work_juldec/RECORD_R4_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 111,
+       "settled_n": 111,
+       "wins": 100,
+       "losses": 11,
+       "distinct_keys": 96,
+       "cells_n": 9,
+       "cell_record_rows": 10
+      },
+      "status": "frozen",
+      "cells_md5": "53890bacc7c5575434f0f8190a38055f"
+     },
+     {
+      "mode": "cell",
+      "action": "redeal",
+      "family": "jd78_sym_dir_pos78_wday",
+      "factors": [
+       "sym",
+       "dir",
+       "pos78",
+       "wday"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        2,
+        1,
+        4,
+        2
+       ],
+       [
+        4,
+        1,
+        3,
+        1
+       ],
+       [
+        11,
+        0,
+        6,
+        3
+       ],
+       [
+        11,
+        0,
+        7,
+        0
+       ],
+       [
+        11,
+        0,
+        7,
+        4
+       ],
+       [
+        21,
+        0,
+        0,
+        1
+       ]
+      ],
+      "layer": "R8_jd78_augnov",
+      "round_id": "R8-20",
+      "index": 7,
+      "freeze": {
+       "source_kind": "fit2025+unseen",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round8-nearest/work_augnov/RECORD_R8_NEWFIT.json",
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round8-nearest/work_augnov/RECORD_R8_UNSEEN.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 42,
+       "settled_n": 42,
+       "wins": 36,
+       "losses": 6,
+       "distinct_keys": 42,
+       "cells_n": 6,
+       "cell_record_rows": 6
+      },
+      "status": "frozen",
+      "cells_md5": "a7ead57ad9197bda7689d68dc019c265"
+     },
+     {
+      "mode": "fixed_alt",
+      "alt": "CHFJPY",
+      "dir_mode": "opp",
+      "family": "jd78_sym_dir_epx29_78_wday",
+      "factors": [
+       "sym",
+       "dir",
+       "epx29_78",
+       "wday"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        4,
+        1,
+        10,
+        0
+       ],
+       [
+        9,
+        0,
+        6,
+        4
+       ],
+       [
+        13,
+        0,
+        14,
+        3
+       ],
+       [
+        13,
+        1,
+        21,
+        2
+       ],
+       [
+        13,
+        1,
+        24,
+        1
+       ]
+      ],
+      "alt_in_universe20": true,
+      "layer": "R8_jd78_augnov",
+      "round_id": "R8-21",
+      "index": 8,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round8-nearest/work_augnov/RECORD_R8_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 111,
+       "settled_n": 111,
+       "wins": 106,
+       "losses": 5,
+       "distinct_keys": 111,
+       "cells_n": 5,
+       "cell_record_rows": 5
+      },
+      "status": "frozen",
+      "cells_md5": "9c5192f88db4b7d06d7a1ee118f01105"
+     },
+     {
+      "mode": "cell",
+      "action": "redeal",
+      "family": "jd78_sym_dir_epx29_78",
+      "factors": [
+       "sym",
+       "dir",
+       "epx29_78"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        13,
+        0,
+        14
+       ],
+       [
+        13,
+        1,
+        21
+       ],
+       [
+        13,
+        1,
+        24
+       ]
+      ],
+      "layer": "R8_jd78_augnov",
+      "round_id": "R8-2",
+      "index": 9,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round8-nearest/work_augnov/RECORD_R8_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 111,
+       "settled_n": 111,
+       "wins": 106,
+       "losses": 5,
+       "distinct_keys": 99,
+       "cells_n": 3,
+       "cell_record_rows": 3
+      },
+      "status": "frozen",
+      "cells_md5": "a8d438692c8cf150dcdf2395c91db777"
+     },
+     {
+      "mode": "cell",
+      "action": "redeal",
+      "family": "jd78_sym_dir_pos78_wday",
+      "factors": [
+       "sym",
+       "dir",
+       "pos78",
+       "wday"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        9,
+        0,
+        5,
+        4
+       ],
+       [
+        13,
+        0,
+        2,
+        3
+       ],
+       [
+        13,
+        1,
+        2,
+        1
+       ],
+       [
+        13,
+        1,
+        4,
+        2
+       ]
+      ],
+      "layer": "R8_jd78_augnov",
+      "round_id": "R8-13",
+      "index": 10,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round8-nearest/work_augnov/RECORD_R8_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 111,
+       "settled_n": 111,
+       "wins": 106,
+       "losses": 5,
+       "distinct_keys": 100,
+       "cells_n": 4,
+       "cell_record_rows": 4
+      },
+      "status": "frozen",
+      "cells_md5": "0c3a9bdac6b5292b6f09f1fe473f946a"
+     }
+    ],
+    "rule_count_top_chain": 11,
+    "frozen": 11,
+    "blocked": 0,
+    "dropped": 0,
+    "cells_total": 120,
+    "dropped_cells": 0,
+    "top_chain_fully_frozen": true,
+    "slot_md5": "b161b611b761abd8dcc86627ba52f419"
+   },
+   "aug17": {
+    "month": 8,
+    "utc_hour": 17,
+    "base_spec": {
+     "path": "replay-2026-bestu/code/core/cycle67v_17_best.py",
+     "m15_variant": "partial",
+     "kind": "bestu",
+     "name": "12d_r5c08_D12_K-A20",
+     "below_top_chain": "Best-U SPEC+tables + spec rule + jd53-jd69 rh_base chain (R28-RG) -- NOT extracted, see AUDIT_B"
+    },
+    "universe": "broker20",
+    "dup_days": 3,
+    "layers": [
+     {
+      "layer": "RH_jd70",
+      "new_pick": false,
+      "variant": null,
+      "sl_pips": null
+     },
+     {
+      "layer": "R1_jd71",
+      "new_pick": true,
+      "variant": "pairs:R1-2=jd71_sym_trq_ret16s71:flip1;R1-13=jd71_cur71_dir_pos71_wday:redeal1",
+      "sl_pips": 33.0
+     },
+     {
+      "layer": "R2_jd72",
+      "new_pick": false,
+      "variant": null,
+      "sl_pips": null
+     },
+     {
+      "layer": "R3_jd73",
+      "new_pick": true,
+      "variant": "R3-21|fixedalt:EURCAD:opp:jd73_sym_dir_epx13_73_wday1|SL33",
+      "sl_pips": 33.0
+     },
+     {
+      "layer": "R4_jd74",
+      "new_pick": true,
+      "variant": "pairs:R4-21=fixedalt:AUDNZD:opp:jd74_sym_dir_pos74_wday1;R4-13=jd74_cur74_dir_pos74_wday:flip1",
+      "sl_pips": 33.0
+     },
+     {
+      "layer": "R8_jd78_augnov",
+      "new_pick": true,
+      "variant": "pairs:R8-20=jd78_sym_dir_epx29_78_wday:flip1;R8-13=jd78_sym_dir_dom78_phase:flip1",
+      "sl_pips": 33.0
+     }
+    ],
+    "rules": [
+     {
+      "mode": "cell",
+      "action": "flip",
+      "family": "jd71_sym_trq_ret16s71",
+      "factors": [
+       "sym",
+       "trq",
+       "ret16s71"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        0,
+        4,
+        4
+       ],
+       [
+        1,
+        0,
+        3
+       ],
+       [
+        1,
+        1,
+        2
+       ],
+       [
+        1,
+        1,
+        3
+       ],
+       [
+        2,
+        0,
+        2
+       ],
+       [
+        2,
+        0,
+        4
+       ],
+       [
+        4,
+        4,
+        4
+       ],
+       [
+        10,
+        0,
+        1
+       ],
+       [
+        10,
+        0,
+        4
+       ],
+       [
+        10,
+        1,
+        3
+       ],
+       [
+        10,
+        4,
+        4
+       ],
+       [
+        27,
+        0,
+        1
+       ],
+       [
+        27,
+        1,
+        3
+       ],
+       [
+        27,
+        4,
+        6
+       ]
+      ],
+      "layer": "R1_jd71",
+      "round_id": "R1-2",
+      "index": 0,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round1-best-base/work_juldec/RECORD_R1_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 111,
+       "settled_n": 111,
+       "wins": 64,
+       "losses": 47,
+       "distinct_keys": 57,
+       "cells_n": 14,
+       "cell_record_rows": 17
+      },
+      "status": "frozen",
+      "cells_md5": "e8542dc8e3dbcf8e78724f1763df2a99"
+     },
+     {
+      "mode": "cell",
+      "action": "redeal",
+      "family": "jd71_cur71_dir_pos71_wday",
+      "factors": [
+       "cur71",
+       "dir",
+       "pos71",
+       "wday"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        0,
+        0,
+        0,
+        3
+       ],
+       [
+        0,
+        1,
+        0,
+        4
+       ],
+       [
+        0,
+        1,
+        2,
+        1
+       ],
+       [
+        1,
+        0,
+        1,
+        1
+       ],
+       [
+        1,
+        1,
+        0,
+        0
+       ],
+       [
+        1,
+        1,
+        2,
+        1
+       ],
+       [
+        1,
+        1,
+        2,
+        4
+       ],
+       [
+        3,
+        0,
+        0,
+        3
+       ],
+       [
+        3,
+        0,
+        1,
+        0
+       ],
+       [
+        3,
+        0,
+        1,
+        3
+       ],
+       [
+        3,
+        0,
+        2,
+        1
+       ],
+       [
+        3,
+        0,
+        2,
+        3
+       ],
+       [
+        3,
+        1,
+        0,
+        4
+       ],
+       [
+        3,
+        1,
+        1,
+        2
+       ],
+       [
+        3,
+        1,
+        2,
+        4
+       ]
+      ],
+      "layer": "R1_jd71",
+      "round_id": "R1-13",
+      "index": 1,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round1-best-base/work_juldec/RECORD_R1_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 111,
+       "settled_n": 111,
+       "wins": 64,
+       "losses": 47,
+       "distinct_keys": 49,
+       "cells_n": 15,
+       "cell_record_rows": 22
+      },
+      "status": "frozen",
+      "cells_md5": "35fafbf7f64d2d8de687c4d7b6e2b6bf"
+     },
+     {
+      "mode": "fixed_alt",
+      "alt": "EURCAD",
+      "dir_mode": "opp",
+      "family": "jd73_sym_dir_epx13_73_wday",
+      "factors": [
+       "sym",
+       "dir",
+       "epx13_73",
+       "wday"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        0,
+        0,
+        2,
+        1
+       ],
+       [
+        0,
+        1,
+        3,
+        4
+       ],
+       [
+        1,
+        0,
+        3,
+        2
+       ],
+       [
+        1,
+        0,
+        11,
+        0
+       ],
+       [
+        1,
+        1,
+        0,
+        3
+       ],
+       [
+        1,
+        1,
+        1,
+        3
+       ],
+       [
+        1,
+        1,
+        2,
+        2
+       ],
+       [
+        1,
+        1,
+        7,
+        0
+       ],
+       [
+        1,
+        1,
+        8,
+        3
+       ],
+       [
+        1,
+        1,
+        11,
+        4
+       ],
+       [
+        4,
+        0,
+        4,
+        4
+       ],
+       [
+        4,
+        0,
+        6,
+        2
+       ],
+       [
+        4,
+        1,
+        7,
+        0
+       ],
+       [
+        4,
+        1,
+        8,
+        1
+       ],
+       [
+        10,
+        0,
+        2,
+        2
+       ],
+       [
+        10,
+        1,
+        1,
+        0
+       ],
+       [
+        11,
+        1,
+        3,
+        2
+       ],
+       [
+        11,
+        1,
+        9,
+        1
+       ],
+       [
+        14,
+        1,
+        5,
+        0
+       ],
+       [
+        24,
+        1,
+        3,
+        0
+       ],
+       [
+        24,
+        1,
+        3,
+        4
+       ],
+       [
+        24,
+        1,
+        11,
+        4
+       ],
+       [
+        24,
+        1,
+        12,
+        2
+       ]
+      ],
+      "alt_in_universe20": true,
+      "layer": "R3_jd73",
+      "round_id": "R3-21",
+      "tp_ladder_sl_pips": 33.0,
+      "index": 2,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round3-best-base/work_juldec/RECORD_R3_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 111,
+       "settled_n": 111,
+       "wins": 81,
+       "losses": 30,
+       "distinct_keys": 99,
+       "cells_n": 23,
+       "cell_record_rows": 24
+      },
+      "status": "frozen",
+      "cells_md5": "bb4c8ba68c6b98ca75245508b6a2093d"
+     },
+     {
+      "mode": "fixed_alt",
+      "alt": "AUDNZD",
+      "dir_mode": "opp",
+      "family": "jd74_sym_dir_pos74_wday",
+      "factors": [
+       "sym",
+       "dir",
+       "pos74",
+       "wday"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        1,
+        1,
+        0,
+        3
+       ],
+       [
+        1,
+        1,
+        3,
+        1
+       ],
+       [
+        1,
+        1,
+        5,
+        1
+       ],
+       [
+        1,
+        1,
+        5,
+        4
+       ],
+       [
+        9,
+        0,
+        1,
+        3
+       ],
+       [
+        9,
+        0,
+        2,
+        4
+       ],
+       [
+        9,
+        0,
+        3,
+        0
+       ],
+       [
+        9,
+        0,
+        3,
+        4
+       ],
+       [
+        9,
+        0,
+        4,
+        1
+       ],
+       [
+        9,
+        0,
+        5,
+        3
+       ],
+       [
+        9,
+        1,
+        1,
+        4
+       ],
+       [
+        10,
+        0,
+        0,
+        1
+       ],
+       [
+        11,
+        1,
+        1,
+        4
+       ],
+       [
+        11,
+        1,
+        4,
+        2
+       ]
+      ],
+      "alt_in_universe20": true,
+      "layer": "R4_jd74",
+      "round_id": "R4-21",
+      "index": 3,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round4-best-base/work_juldec/RECORD_R4_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 111,
+       "settled_n": 111,
+       "wins": 90,
+       "losses": 21,
+       "distinct_keys": 93,
+       "cells_n": 14,
+       "cell_record_rows": 14
+      },
+      "status": "frozen",
+      "cells_md5": "7d986d20014e8d41ca212d5efbde9331"
+     },
+     {
+      "mode": "cell",
+      "action": "flip",
+      "family": "jd74_cur74_dir_pos74_wday",
+      "factors": [
+       "cur74",
+       "dir",
+       "pos74",
+       "wday"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        0,
+        0,
+        1,
+        3
+       ],
+       [
+        0,
+        0,
+        2,
+        4
+       ],
+       [
+        0,
+        0,
+        3,
+        0
+       ],
+       [
+        0,
+        0,
+        3,
+        4
+       ],
+       [
+        0,
+        0,
+        4,
+        1
+       ],
+       [
+        0,
+        1,
+        1,
+        4
+       ],
+       [
+        0,
+        1,
+        4,
+        2
+       ],
+       [
+        2,
+        1,
+        0,
+        3
+       ],
+       [
+        2,
+        1,
+        3,
+        1
+       ],
+       [
+        2,
+        1,
+        5,
+        4
+       ]
+      ],
+      "layer": "R4_jd74",
+      "round_id": "R4-13",
+      "index": 4,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round4-best-base/work_juldec/RECORD_R4_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 111,
+       "settled_n": 111,
+       "wins": 90,
+       "losses": 21,
+       "distinct_keys": 80,
+       "cells_n": 10,
+       "cell_record_rows": 11
+      },
+      "status": "frozen",
+      "cells_md5": "4a5a2b393f8837f474edf2873e1c1c10"
+     },
+     {
+      "mode": "cell",
+      "action": "flip",
+      "family": "jd78_sym_dir_epx29_78_wday",
+      "factors": [
+       "sym",
+       "dir",
+       "epx29_78",
+       "wday"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        1,
+        0,
+        0,
+        4
+       ],
+       [
+        1,
+        1,
+        8,
+        0
+       ],
+       [
+        9,
+        0,
+        16,
+        0
+       ],
+       [
+        10,
+        0,
+        0,
+        4
+       ],
+       [
+        10,
+        0,
+        1,
+        2
+       ],
+       [
+        11,
+        1,
+        20,
+        3
+       ],
+       [
+        11,
+        1,
+        21,
+        3
+       ],
+       [
+        14,
+        1,
+        11,
+        4
+       ],
+       [
+        24,
+        1,
+        1,
+        1
+       ]
+      ],
+      "layer": "R8_jd78_augnov",
+      "round_id": "R8-20",
+      "index": 5,
+      "freeze": {
+       "source_kind": "fit2025+unseen",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round8-nearest/work_augnov/RECORD_R8_NEWFIT.json",
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round8-nearest/work_augnov/RECORD_R8_UNSEEN.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 42,
+       "settled_n": 42,
+       "wins": 33,
+       "losses": 9,
+       "distinct_keys": 42,
+       "cells_n": 9,
+       "cell_record_rows": 9
+      },
+      "status": "frozen",
+      "cells_md5": "0a13bcff911857fa6c9cb226906fb6ad"
+     },
+     {
+      "mode": "cell",
+      "action": "flip",
+      "family": "jd78_sym_dir_dom78_phase",
+      "factors": [
+       "sym",
+       "dir",
+       "dom78",
+       "phase"
+      ],
+      "singleton": true,
+      "cells": [
+       [
+        1,
+        1,
+        2,
+        0
+       ],
+       [
+        3,
+        1,
+        4,
+        1
+       ],
+       [
+        9,
+        0,
+        3,
+        1
+       ],
+       [
+        9,
+        0,
+        4,
+        1
+       ],
+       [
+        10,
+        1,
+        1,
+        0
+       ],
+       [
+        11,
+        0,
+        6,
+        1
+       ],
+       [
+        24,
+        1,
+        4,
+        1
+       ]
+      ],
+      "layer": "R8_jd78_augnov",
+      "round_id": "R8-13",
+      "index": 6,
+      "freeze": {
+       "source_kind": "newfit",
+       "source_paths": [
+        "/home/hatch/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round8-nearest/work_augnov/RECORD_R8_NEWFIT.json"
+       ],
+       "min_n": 1,
+       "min_losses": 1,
+       "max_win_pct": 0.0,
+       "records_n": 111,
+       "settled_n": 111,
+       "wins": 102,
+       "losses": 9,
+       "distinct_keys": 80,
+       "cells_n": 7,
+       "cell_record_rows": 8
+      },
+      "status": "frozen",
+      "cells_md5": "953a6030cf7104a24002048e299725be"
+     }
+    ],
+    "rule_count_top_chain": 7,
+    "frozen": 7,
+    "blocked": 0,
+    "dropped": 0,
+    "cells_total": 92,
+    "dropped_cells": 0,
+    "top_chain_fully_frozen": true,
+    "slot_md5": "7d07b549691f86c03508e98c00df6408"
+   }
+  }
+ },
+ "blockers": [
+  {
+   "slot": "jul17",
+   "index": 5,
+   "layer": "R2_jd72",
+   "round_id": "R2-21",
+   "family": "jd72_sym_dir_h1sign403_wday",
+   "sign_factors": [
+    "h1sign403"
+   ],
+   "lags": [
+    [
+     "h1",
+     163
+    ]
+   ],
+   "records_n": 110,
+   "reason": "needs M5 bars; excluded (RAM/precheck)"
+  },
+  {
+   "slot": "jul18",
+   "index": 1,
+   "layer": "R1_jd71",
+   "round_id": "R1-21",
+   "family": "jd71_sym_dir_h1sign301_wday",
+   "sign_factors": [
+    "h1sign301"
+   ],
+   "lags": [
+    [
+     "h1",
+     149
+    ]
+   ],
+   "records_n": 110,
+   "reason": "needs M5 bars; excluded (RAM/precheck)"
+  },
+  {
+   "slot": "aug01",
+   "index": 6,
+   "layer": "R4_jd74",
+   "round_id": "R4-21",
+   "family": "jd74_sym_dir_m5sign2226_wday",
+   "sign_factors": [
+    "m5sign2226"
+   ],
+   "lags": [
+    [
+     "m5",
+     678
+    ]
+   ],
+   "records_n": 89,
+   "reason": "needs M5 bars; excluded (RAM/precheck)"
+  },
+  {
+   "slot": "nov17",
+   "index": 6,
+   "layer": "R8_jd78_augnov",
+   "round_id": "R8-21",
+   "family": "jd78_sym_dir_h1sign729_wday",
+   "sign_factors": [
+    "h1sign729"
+   ],
+   "lags": [
+    [
+     "h1",
+     311
+    ]
+   ],
+   "records_n": 128,
+   "reason": "needs M5 bars; excluded (RAM/precheck)"
+  },
+  {
+   "slot": "94w",
+   "index": 5,
+   "layer": "R5_jd75_dec",
+   "round_id": "R5-21",
+   "family": "jd75_sym_dir_m5sign2326_wday",
+   "sign_factors": [
+    "m5sign2326"
+   ],
+   "lags": [
+    [
+     "m5",
+     582
+    ]
+   ],
+   "records_n": 109,
+   "reason": "needs M5 bars; excluded (RAM/precheck)"
+  }
+ ]
+}

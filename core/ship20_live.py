@@ -35,6 +35,26 @@ SHIP85_LOSS7 = {
 # stays cycle94v, precheck cycle separate 90.91/81.25.
 DEC_BEST20 = {12: (91.29, 82.50, 88.22, "RJ-jd33",
                    "core/ship20/dec/DEC_BEST20_README.md")}
+# All-month best20 bundles (Liam Dec 16, 2026 5:13 PM): same full
+# bundle as Dec for Jan-Nov in core/ship20/<mon>/ (README chain,
+# driver/formula code, chains/freeze where extracted, per-date picks).
+# GATED all: pick-for-pick exact 0 slots every month, NOT in
+# MONTH_SYSTEMS, live cycles unchanged, proxy/unvalidated. Known
+# pooled re-sum owed: Feb R11, Apr R11, May R19 (see READMEs).
+BEST20_BUNDLES = {  # month: (disc%, unseen%, loss2%, source, readme)
+    1: (83.85, 95.24, 12.60, "Z1-R1", "core/ship20/jan/JAN_BEST20_README.md"),
+    2: (82.78, 93.33, 21.93, "R11", "core/ship20/feb/FEB_BEST20_README.md"),
+    3: (82.13, 92.42, 29.52, "Z1-R1", "core/ship20/mar/MAR_BEST20_README.md"),
+    4: (85.71, 93.94, 20.26, "R11", "core/ship20/apr/APR_BEST20_README.md"),
+    5: (81.97, 92.06, 30.60, "R19", "core/ship20/may/MAY_BEST20_README.md"),
+    6: (82.80, 90.91, 39.25, "R9", "core/ship20/jun/JUN_BEST20_README.md"),
+    7: (81.77, 85.51, 72.26, "R9", "core/ship20/jul/JUL_BEST20_README.md"),
+    8: (93.16, 85.71, 67.93, "RI", "core/ship20/aug/AUG_BEST20_README.md"),
+    9: (82.87, 87.88, 58.06, "R3", "core/ship20/sep/SEP_BEST20_README.md"),
+    10: (92.19, 78.79, 92.17, "R11-jd84", "core/ship20/oct/OCT_BEST20_README.md"),
+    11: (91.51, 86.67, 61.25, "RP", "core/ship20/nov/NOV_BEST20_README.md"),
+    12: (91.29, 82.50, 88.22, "RJ-jd33", "core/ship20/dec/DEC_BEST20_README.md"),
+}
 LIVE_EXACT_SLOTS: dict[str, bool] = {}
 LIVE_REPLACE_MONTHS: list[int] = []  # months fully exact, live in MONTH_SYSTEMS
 

@@ -1,0 +1,1631 @@
+{
+ "round": "ROUND-O-20SYM",
+ "leg": "Mar only (Round O leg 1/7)",
+ "basis": "20-symbol ROUND O leg Mar only (leg 1/7 of 7-month Round O Mar May Jun Jul Aug Nov Oct; mar11/mar16/mar17), hard 15-min leg; base=Round H Mar final filed DISC 170/207 82.13% UNSEEN 57/66 86.36% 3-loss 13.29% target 3-loss<10% (needs roughly UNSEEN +2), floor DISC and UNSEEN both >=80% (sacrifice only above floor, pooled DISC>=166/207), Ship85 already YES keep it, graded vs fresh reproduce (drift reported), FIT2021-2025 UNSEEN2026 DISC2021-2023 same filed basis, TP50-<100 SL=TP/3 RR1:3, 48h-cap job input no install, cost2.5 SL-first, 3-day dup3=0 + 2-day dup2=0 live-replay check, removed8 never. Other months carried labelled not re-mined in this leg.",
+ "method": "Round H Mar final + ONE new disjoint roq_ cell single-step (new lags 613/1289/2311/4409/1031/3607/317/1327/2903/1601/461/337 + dw3/wom3/dom6/clusdw3/sixth/dommod4/wdmod4 cluster terms, decile edges on Round-H-final FIT, cell must contain roq_; pairs/triples flip + ALL-20 fixed-alt), UNSEEN-first gate dUN>=1/dDISC>=-3 per slot/comb>=0/dFIT>=-2, pooled DISC>=166/207, robustness H1/H2>=0, HIGH never, MIDDLE robustness PASS only, survivor verify cap3/slot (heavy work deleted for 15-min cap), fresh base reproduce + fresh re-walk refield + check-table. Proxy/unvalidated.",
+ "allowed20": [
+  "AUDCAD",
+  "AUDCHF",
+  "AUDJPY",
+  "AUDNZD",
+  "AUDUSD",
+  "CHFJPY",
+  "EURAUD",
+  "EURCAD",
+  "EURCHF",
+  "EURGBP",
+  "EURJPY",
+  "EURNZD",
+  "EURUSD",
+  "GBPJPY",
+  "GBPUSD",
+  "NZDCAD",
+  "NZDUSD",
+  "USDCAD",
+  "USDCHF",
+  "USDJPY"
+ ],
+ "removed8_never_candidate": [
+  "CADCHF",
+  "CADJPY",
+  "GBPAUD",
+  "GBPCAD",
+  "GBPCHF",
+  "GBPNZD",
+  "NZDCHF",
+  "NZDJPY"
+ ],
+ "pooled_mar": {
+  "rh_fresh_base": {
+   "FIT": {
+    "wins": 255,
+    "n": 333,
+    "net": 13310.7,
+    "win_pct": 76.58
+   },
+   "UNSEEN": {
+    "wins": 57,
+    "n": 66,
+    "net": 3025.2,
+    "win_pct": 86.36
+   },
+   "DISC": {
+    "wins": 170,
+    "n": 207,
+    "net": 10339.5,
+    "win_pct": 82.13
+   },
+   "combined": {
+    "wins": 312,
+    "n": 399,
+    "net": 16335.9,
+    "win_pct": 78.2
+   }
+  },
+  "romar_final": {
+   "FIT": {
+    "wins": 255,
+    "n": 333,
+    "net": 13343.7,
+    "win_pct": 76.58
+   },
+   "UNSEEN": {
+    "wins": 59,
+    "n": 66,
+    "net": 3266.7,
+    "win_pct": 89.39
+   },
+   "DISC": {
+    "wins": 170,
+    "n": 207,
+    "net": 10339.5,
+    "win_pct": 82.13
+   },
+   "combined": {
+    "wins": 314,
+    "n": 399,
+    "net": 16610.4,
+    "win_pct": 78.7
+   }
+  },
+  "gains_vs_fresh_base": {
+   "FIT": 0,
+   "UNSEEN": 2,
+   "DISC": 0,
+   "combined": 2,
+   "dNet": 274.5
+  }
+ },
+ "march": {
+  "slots": [
+   "mar11",
+   "mar16",
+   "mar17"
+  ],
+  "base": {
+   "FIT": {
+    "wins": 255,
+    "n": 333,
+    "net": 13310.7,
+    "win_pct": 76.58
+   },
+   "UNSEEN": {
+    "wins": 57,
+    "n": 66,
+    "net": 3025.2,
+    "win_pct": 86.36
+   },
+   "DISC": {
+    "wins": 170,
+    "n": 207,
+    "net": 10339.5,
+    "win_pct": 82.13
+   },
+   "combined": {
+    "wins": 312,
+    "n": 399,
+    "net": 16335.9,
+    "win_pct": 78.2
+   }
+  },
+  "final": {
+   "FIT": {
+    "wins": 255,
+    "n": 333,
+    "net": 13343.7,
+    "win_pct": 76.58
+   },
+   "UNSEEN": {
+    "wins": 59,
+    "n": 66,
+    "net": 3266.7,
+    "win_pct": 89.39
+   },
+   "DISC": {
+    "wins": 170,
+    "n": 207,
+    "net": 10339.5,
+    "win_pct": 82.13
+   },
+   "combined": {
+    "wins": 314,
+    "n": 399,
+    "net": 16610.4,
+    "win_pct": 78.7
+   }
+  },
+  "wins_to_80": {
+   "DISC": 0,
+   "UNSEEN": 0
+  },
+  "wins_to_disc80_unseen85": {
+   "DISC": 0,
+   "UNSEEN": 0
+  },
+  "ship_80_80": true,
+  "ship_disc80_unseen85": true
+ },
+ "other_months": "carried labelled, not re-mined in Round O Mar leg",
+ "fielded": 1,
+ "fielded_slots": [
+  "mar17"
+ ],
+ "overfit_counts_fielded": {
+  "no": 1,
+  "middle": 0,
+  "high": 0
+ },
+ "reproduce_check": {
+  "mar11": true,
+  "mar16": true,
+  "mar17": true
+ },
+ "drift_fresh_minus_filed": {
+  "mar11": {
+   "FIT": 0,
+   "UNSEEN": 0,
+   "DISC": 0,
+   "combined": 0
+  },
+  "mar16": {
+   "FIT": 0,
+   "UNSEEN": 0,
+   "DISC": 0,
+   "combined": 0
+  },
+  "mar17": {
+   "FIT": 0,
+   "UNSEEN": 0,
+   "DISC": 0,
+   "combined": 0
+  }
+ },
+ "refield_check": {
+  "mar11": {
+   "slot": "mar11",
+   "fielded": null
+  },
+  "mar16": {
+   "slot": "mar16",
+   "fielded": null
+  },
+  "mar17": {
+   "slot": "mar17",
+   "fielded": "fixedalt1_sl33",
+   "match_verify": true,
+   "dup3": 0,
+   "dup2": 0,
+   "per": {
+    "2021": {
+     "wins": 21,
+     "n": 23,
+     "net": 1130.5,
+     "triggers": 2,
+     "dW": 0,
+     "dNet": 0.0
+    },
+    "2022": {
+     "wins": 23,
+     "n": 23,
+     "net": 1770.5,
+     "triggers": 0,
+     "dW": 0,
+     "dNet": 0.0
+    },
+    "2023": {
+     "wins": 18,
+     "n": 23,
+     "net": 1285.5,
+     "triggers": 1,
+     "dW": 0,
+     "dNet": 0.0
+    },
+    "2024": {
+     "wins": 14,
+     "n": 21,
+     "net": 568.1,
+     "triggers": 1,
+     "dW": 0,
+     "dNet": 33.0
+    },
+    "2025": {
+     "wins": 14,
+     "n": 21,
+     "net": 499.5,
+     "triggers": 1,
+     "dW": 0,
+     "dNet": 0.0
+    },
+    "2026": {
+     "wins": 20,
+     "n": 22,
+     "net": 1291.2,
+     "triggers": 0,
+     "dW": 2,
+     "dNet": 241.5
+    }
+   }
+  }
+ },
+ "mining_summary": {
+  "mar11": {
+   "modal": "EURGBP",
+   "rows": 133,
+   "base_wins": 108,
+   "losing_rows": 25,
+   "ladder_nocell": {
+    "17": {
+     "tp": 51,
+     "dDISC": -13,
+     "dFIT": -23,
+     "d26": -9,
+     "comb": -32,
+     "dNetFIT": -2395.3,
+     "dNet26": -743.8,
+     "dH1": -8,
+     "dH2": -15
+    },
+    "20": {
+     "tp": 60,
+     "dDISC": -11,
+     "dFIT": -20,
+     "d26": -8,
+     "comb": -28,
+     "dNetFIT": -2001.5,
+     "dNet26": -758.9,
+     "dH1": -6,
+     "dH2": -14
+    },
+    "23": {
+     "tp": 69,
+     "dDISC": -6,
+     "dFIT": -14,
+     "d26": -4,
+     "comb": -18,
+     "dNetFIT": -1351.5,
+     "dNet26": -386.3,
+     "dH1": -3,
+     "dH2": -11
+    },
+    "25": {
+     "tp": 75,
+     "dDISC": -5,
+     "dFIT": -8,
+     "d26": -4,
+     "comb": -12,
+     "dNetFIT": -887.0,
+     "dNet26": -342.3,
+     "dH1": -3,
+     "dH2": -5
+    },
+    "28": {
+     "tp": 84,
+     "dDISC": -1,
+     "dFIT": -2,
+     "d26": -2,
+     "comb": -4,
+     "dNetFIT": -260.5,
+     "dNet26": -204.8,
+     "dH1": 0,
+     "dH2": -2
+    },
+    "30": {
+     "tp": 90,
+     "dDISC": 0,
+     "dFIT": 0,
+     "d26": -2,
+     "comb": -2,
+     "dNetFIT": -116.5,
+     "dNet26": -162.8,
+     "dH1": 1,
+     "dH2": -1
+    },
+    "33": {
+     "tp": 99,
+     "dDISC": 0,
+     "dFIT": 0,
+     "d26": 0,
+     "comb": 0,
+     "dNetFIT": 0.0,
+     "dNet26": 0.0,
+     "dH1": 0,
+     "dH2": 0
+    }
+   },
+   "tried": 1714129,
+   "qualified": 0,
+   "alt_tried": 34021760,
+   "alt_qualified": 63190,
+   "alt_symbols_tried": [
+    "AUDCAD",
+    "AUDCHF",
+    "AUDJPY",
+    "AUDNZD",
+    "AUDUSD",
+    "CHFJPY",
+    "EURAUD",
+    "EURCAD",
+    "EURCHF",
+    "EURGBP",
+    "EURJPY",
+    "EURNZD",
+    "EURUSD",
+    "GBPJPY",
+    "GBPUSD",
+    "NZDCAD",
+    "NZDUSD",
+    "USDCAD",
+    "USDCHF",
+    "USDJPY"
+   ],
+   "dyn_screen": [
+    {
+     "slot": "mar11",
+     "scheme": "dyn_roqvol",
+     "max_sl": 33,
+     "dDISC": -10,
+     "dFIT": -11,
+     "d26": -5,
+     "dNetFIT": -1197.0,
+     "dNet26": -459.3,
+     "dH1": -6,
+     "dH2": -5,
+     "comb": -16
+    },
+    {
+     "slot": "mar11",
+     "scheme": "dyn_roqpos",
+     "max_sl": 33,
+     "dDISC": -4,
+     "dFIT": -8,
+     "d26": -2,
+     "dNetFIT": -571.5,
+     "dNet26": -157.5,
+     "dH1": -3,
+     "dH2": -5,
+     "comb": -10
+    },
+    {
+     "slot": "mar11",
+     "scheme": "dyn_roqrng",
+     "max_sl": 33,
+     "dDISC": 0,
+     "dFIT": 0,
+     "d26": -3,
+     "dNetFIT": -531.0,
+     "dNet26": -343.6,
+     "dH1": 0,
+     "dH2": 0,
+     "comb": -3
+    }
+   ],
+   "best_qual": null,
+   "best_alt": {
+    "slot": "mar11",
+    "round": "ROMAR-R3",
+    "family": "diffsymbol-fixed-alt-20",
+    "cell": "roq_vol2903=6&rh2q_wdmod3=1",
+    "sl": 33,
+    "tp": 99,
+    "dFIT": 2,
+    "d26": 1,
+    "dDISC": 2,
+    "comb": 3,
+    "dNetFIT": 201.0,
+    "dNet26": 132.0,
+    "dH1": 0,
+    "dH2": 2,
+    "dWin2425": 0,
+    "n_fire": 6,
+    "alt": "EURUSD",
+    "dir_mode": "same"
+   }
+  },
+  "mar16": {
+   "modal": "EURCHF",
+   "rows": 133,
+   "base_wins": 96,
+   "losing_rows": 37,
+   "ladder_nocell": {
+    "17": {
+     "tp": 51,
+     "dDISC": -21,
+     "dFIT": -30,
+     "d26": -3,
+     "comb": -33,
+     "dNetFIT": -3104.7,
+     "dNet26": -415.6,
+     "dH1": -13,
+     "dH2": -17
+    },
+    "20": {
+     "tp": 60,
+     "dDISC": -17,
+     "dFIT": -25,
+     "d26": -2,
+     "comb": -27,
+     "dNetFIT": -2630.2,
+     "dNet26": -301.5,
+     "dH1": -12,
+     "dH2": -13
+    },
+    "23": {
+     "tp": 69,
+     "dDISC": -16,
+     "dFIT": -21,
+     "d26": -2,
+     "comb": -23,
+     "dNetFIT": -2229.0,
+     "dNet26": -287.1,
+     "dH1": -10,
+     "dH2": -11
+    },
+    "25": {
+     "tp": 75,
+     "dDISC": -13,
+     "dFIT": -17,
+     "d26": -1,
+     "comb": -18,
+     "dNetFIT": -1763.0,
+     "dNet26": -181.3,
+     "dH1": -8,
+     "dH2": -9
+    },
+    "28": {
+     "tp": 84,
+     "dDISC": -8,
+     "dFIT": -11,
+     "d26": -1,
+     "comb": -12,
+     "dNetFIT": -1145.5,
+     "dNet26": -152.1,
+     "dH1": -5,
+     "dH2": -6
+    },
+    "30": {
+     "tp": 90,
+     "dDISC": -4,
+     "dFIT": -7,
+     "d26": -1,
+     "comb": -8,
+     "dNetFIT": -703.5,
+     "dNet26": -114.1,
+     "dH1": -3,
+     "dH2": -4
+    },
+    "33": {
+     "tp": 99,
+     "dDISC": 0,
+     "dFIT": 0,
+     "d26": 0,
+     "comb": 0,
+     "dNetFIT": 0.0,
+     "dNet26": 0.0,
+     "dH1": 0,
+     "dH2": 0
+    }
+   },
+   "tried": 1722285,
+   "qualified": 3926,
+   "alt_tried": 34184880,
+   "alt_qualified": 185761,
+   "alt_symbols_tried": [
+    "AUDCAD",
+    "AUDCHF",
+    "AUDJPY",
+    "AUDNZD",
+    "AUDUSD",
+    "CHFJPY",
+    "EURAUD",
+    "EURCAD",
+    "EURCHF",
+    "EURGBP",
+    "EURJPY",
+    "EURNZD",
+    "EURUSD",
+    "GBPJPY",
+    "GBPUSD",
+    "NZDCAD",
+    "NZDUSD",
+    "USDCAD",
+    "USDCHF",
+    "USDJPY"
+   ],
+   "dyn_screen": [
+    {
+     "slot": "mar16",
+     "scheme": "dyn_roqvol",
+     "max_sl": 33,
+     "dDISC": -12,
+     "dFIT": -16,
+     "d26": -2,
+     "dNetFIT": -2145.0,
+     "dNet26": -153.5,
+     "dH1": -7,
+     "dH2": -9,
+     "comb": -18
+    },
+    {
+     "slot": "mar16",
+     "scheme": "dyn_roqpos",
+     "max_sl": 33,
+     "dDISC": -8,
+     "dFIT": -13,
+     "d26": -1,
+     "dNetFIT": -1518.5,
+     "dNet26": -150.1,
+     "dH1": -7,
+     "dH2": -6,
+     "comb": -14
+    },
+    {
+     "slot": "mar16",
+     "scheme": "dyn_roqrng",
+     "max_sl": 33,
+     "dDISC": -5,
+     "dFIT": -9,
+     "d26": -1,
+     "dNetFIT": -959.8,
+     "dNet26": -184.2,
+     "dH1": -4,
+     "dH2": -5,
+     "comb": -10
+    }
+   ],
+   "best_qual": {
+    "slot": "mar16",
+    "round": "ROMAR-R1",
+    "family": "roq-ctx-x-all-pair",
+    "cell": "roq_ret4409=5&kk_vol48=2",
+    "sl": 33,
+    "tp": 99,
+    "dFIT": 2,
+    "d26": 2,
+    "dDISC": 0,
+    "comb": 4,
+    "dNetFIT": 205.0,
+    "dNet26": 227.8,
+    "dH1": 0,
+    "dH2": 2,
+    "dWin2425": 2,
+    "n_fire": 6
+   },
+   "best_alt": {
+    "slot": "mar16",
+    "round": "ROMAR-R3",
+    "family": "diffsymbol-fixed-alt-20",
+    "cell": "roq_ret4409=5&eee_atr180=2",
+    "sl": 33,
+    "tp": 99,
+    "dFIT": 0,
+    "d26": 3,
+    "dDISC": 0,
+    "comb": 3,
+    "dNetFIT": -40.0,
+    "dNet26": 303.6,
+    "dH1": 0,
+    "dH2": 0,
+    "dWin2425": 0,
+    "n_fire": 5,
+    "alt": "AUDCHF",
+    "dir_mode": "same"
+   }
+  },
+  "mar17": {
+   "modal": "USDJPY",
+   "rows": 133,
+   "base_wins": 108,
+   "losing_rows": 25,
+   "ladder_nocell": {
+    "17": {
+     "tp": 51,
+     "dDISC": -17,
+     "dFIT": -24,
+     "d26": -4,
+     "comb": -28,
+     "dNetFIT": -3183.1,
+     "dNet26": -650.8,
+     "dH1": -12,
+     "dH2": -12
+    },
+    "20": {
+     "tp": 60,
+     "dDISC": -15,
+     "dFIT": -21,
+     "d26": -3,
+     "comb": -24,
+     "dNetFIT": -2755.0,
+     "dNet26": -559.9,
+     "dH1": -11,
+     "dH2": -10
+    },
+    "23": {
+     "tp": 69,
+     "dDISC": -10,
+     "dFIT": -14,
+     "d26": -1,
+     "comb": -15,
+     "dNetFIT": -1936.0,
+     "dNet26": -347.2,
+     "dH1": -8,
+     "dH2": -6
+    },
+    "25": {
+     "tp": 75,
+     "dDISC": -6,
+     "dFIT": -9,
+     "d26": -1,
+     "comb": -10,
+     "dNetFIT": -1421.0,
+     "dNet26": -315.2,
+     "dH1": -5,
+     "dH2": -4
+    },
+    "28": {
+     "tp": 84,
+     "dDISC": -4,
+     "dFIT": -5,
+     "d26": -2,
+     "comb": -7,
+     "dNetFIT": -787.0,
+     "dNet26": -334.7,
+     "dH1": -4,
+     "dH2": -1
+    },
+    "30": {
+     "tp": 90,
+     "dDISC": -1,
+     "dFIT": -2,
+     "d26": -1,
+     "comb": -3,
+     "dNetFIT": -369.0,
+     "dNet26": -182.8,
+     "dH1": -1,
+     "dH2": -1
+    },
+    "33": {
+     "tp": 99,
+     "dDISC": 0,
+     "dFIT": 0,
+     "d26": 0,
+     "comb": 0,
+     "dNetFIT": 0.0,
+     "dNet26": 0.0,
+     "dH1": 0,
+     "dH2": 0
+    }
+   },
+   "tried": 1737665,
+   "qualified": 1207,
+   "alt_tried": 34492480,
+   "alt_qualified": 94119,
+   "alt_symbols_tried": [
+    "AUDCAD",
+    "AUDCHF",
+    "AUDJPY",
+    "AUDNZD",
+    "AUDUSD",
+    "CHFJPY",
+    "EURAUD",
+    "EURCAD",
+    "EURCHF",
+    "EURGBP",
+    "EURJPY",
+    "EURNZD",
+    "EURUSD",
+    "GBPJPY",
+    "GBPUSD",
+    "NZDCAD",
+    "NZDUSD",
+    "USDCAD",
+    "USDCHF",
+    "USDJPY"
+   ],
+   "dyn_screen": [
+    {
+     "slot": "mar17",
+     "scheme": "dyn_roqvol",
+     "max_sl": 33,
+     "dDISC": -13,
+     "dFIT": -15,
+     "d26": -2,
+     "dNetFIT": -2143.0,
+     "dNet26": -393.9,
+     "dH1": -10,
+     "dH2": -5,
+     "comb": -17
+    },
+    {
+     "slot": "mar17",
+     "scheme": "dyn_roqpos",
+     "max_sl": 33,
+     "dDISC": -6,
+     "dFIT": -9,
+     "d26": -1,
+     "dNetFIT": -1193.5,
+     "dNet26": -154.5,
+     "dH1": -3,
+     "dH2": -6,
+     "comb": -10
+    },
+    {
+     "slot": "mar17",
+     "scheme": "dyn_roqrng",
+     "max_sl": 33,
+     "dDISC": -2,
+     "dFIT": -4,
+     "d26": 0,
+     "dNetFIT": -605.0,
+     "dNet26": -44.5,
+     "dH1": -2,
+     "dH2": -2,
+     "comb": -4
+    }
+   ],
+   "best_qual": {
+    "slot": "mar17",
+    "round": "ROMAR-R1",
+    "family": "roq-ctx-x-all-pair",
+    "cell": "roq_pos1601=1&www_ret1925=1",
+    "sl": 33,
+    "tp": 99,
+    "dFIT": 1,
+    "d26": 1,
+    "dDISC": 1,
+    "comb": 2,
+    "dNetFIT": 74.0,
+    "dNet26": 82.3,
+    "dH1": 0,
+    "dH2": 1,
+    "dWin2425": 0,
+    "n_fire": 3
+   },
+   "best_alt": {
+    "slot": "mar17",
+    "round": "ROMAR-R3",
+    "family": "diffsymbol-fixed-alt-20",
+    "cell": "roq_wdmod4=2&rr_rng60=4",
+    "sl": 33,
+    "tp": 99,
+    "dFIT": 1,
+    "d26": 2,
+    "dDISC": 1,
+    "comb": 3,
+    "dNetFIT": 165.0,
+    "dNet26": 241.5,
+    "dH1": 0,
+    "dH2": 1,
+    "dWin2425": 0,
+    "n_fire": 5,
+    "alt": "EURAUD",
+    "dir_mode": "opp"
+   }
+  }
+ },
+ "slots": {
+  "mar11": {
+   "slot": "mar11",
+   "base_spec_rh": {
+    "sl": 33,
+    "dyn": null,
+    "rhmar_cell": null,
+    "rhmar_variant": "base_kept_rgfinal",
+    "rhmar_diff": null
+   },
+   "base": {
+    "FIT": {
+     "wins": 87,
+     "n": 111,
+     "net": 4138.2,
+     "win_pct": 78.38
+    },
+    "UNSEEN": {
+     "wins": 21,
+     "n": 22,
+     "net": 1060.1,
+     "win_pct": 95.45
+    },
+    "DISC": {
+     "wins": 55,
+     "n": 69,
+     "net": 2944.5,
+     "win_pct": 79.71
+    },
+    "combined": {
+     "wins": 108,
+     "n": 133,
+     "net": 5198.3,
+     "win_pct": 81.2
+    }
+   },
+   "base_per_year": {
+    "2021": {
+     "wins": 19,
+     "n": 23,
+     "net": 850.5,
+     "triggers": 2
+    },
+    "2022": {
+     "wins": 20,
+     "n": 23,
+     "net": 1224.5,
+     "triggers": 4
+    },
+    "2023": {
+     "wins": 16,
+     "n": 23,
+     "net": 869.5,
+     "triggers": 2
+    },
+    "2024": {
+     "wins": 15,
+     "n": 21,
+     "net": 415.2,
+     "triggers": 1
+    },
+    "2025": {
+     "wins": 17,
+     "n": 21,
+     "net": 778.5,
+     "triggers": 3
+    },
+    "2026": {
+     "wins": 21,
+     "n": 22,
+     "net": 1060.1,
+     "triggers": 5
+    }
+   },
+   "final": {
+    "FIT": {
+     "wins": 87,
+     "n": 111,
+     "net": 4138.2,
+     "win_pct": 78.38
+    },
+    "UNSEEN": {
+     "wins": 21,
+     "n": 22,
+     "net": 1060.1,
+     "win_pct": 95.45
+    },
+    "DISC": {
+     "wins": 55,
+     "n": 69,
+     "net": 2944.5,
+     "win_pct": 79.71
+    },
+    "combined": {
+     "wins": 108,
+     "n": 133,
+     "net": 5198.3,
+     "win_pct": 81.2
+    }
+   },
+   "final_per_year": {
+    "2021": {
+     "wins": 19,
+     "n": 23,
+     "net": 850.5,
+     "triggers": 2
+    },
+    "2022": {
+     "wins": 20,
+     "n": 23,
+     "net": 1224.5,
+     "triggers": 4
+    },
+    "2023": {
+     "wins": 16,
+     "n": 23,
+     "net": 869.5,
+     "triggers": 2
+    },
+    "2024": {
+     "wins": 15,
+     "n": 21,
+     "net": 415.2,
+     "triggers": 1
+    },
+    "2025": {
+     "wins": 17,
+     "n": 21,
+     "net": 778.5,
+     "triggers": 3
+    },
+    "2026": {
+     "wins": 21,
+     "n": 22,
+     "net": 1060.1,
+     "triggers": 5
+    }
+   },
+   "variant": null,
+   "tp_pips": 99,
+   "sl_pips": 33,
+   "overfit": null,
+   "fielded": false,
+   "variants_walked": 3,
+   "variants_pass": 0,
+   "refield": {
+    "slot": "mar11",
+    "fielded": null
+   },
+   "fresh_reproduce_exact": true,
+   "rh_final_filed": {
+    "FIT": {
+     "wins": 87,
+     "n": 111,
+     "net": 4138.2,
+     "win_pct": 78.38
+    },
+    "UNSEEN": {
+     "wins": 21,
+     "n": 22,
+     "net": 1060.1,
+     "win_pct": 95.45
+    },
+    "DISC": {
+     "wins": 55,
+     "n": 69,
+     "net": 2944.5,
+     "win_pct": 79.71
+    },
+    "combined": {
+     "wins": 108,
+     "n": 133,
+     "net": 5198.3,
+     "win_pct": 81.2
+    }
+   },
+   "rh_variant": null,
+   "drift_fresh_minus_filed": {
+    "FIT": 0,
+    "UNSEEN": 0,
+    "DISC": 0,
+    "combined": 0
+   },
+   "symbols_used_base": [
+    "AUDCHF",
+    "AUDJPY",
+    "AUDNZD",
+    "CHFJPY",
+    "EURCAD",
+    "EURCHF",
+    "EURGBP",
+    "EURJPY",
+    "EURNZD",
+    "EURUSD",
+    "NZDUSD",
+    "USDCHF",
+    "USDJPY"
+   ]
+  },
+  "mar16": {
+   "slot": "mar16",
+   "base_spec_rh": {
+    "sl": 33,
+    "dyn": null,
+    "rhmar_cell": "rh2q_wom2=1&ll_rsi7=0",
+    "rhmar_variant": "fixedalt1_sl33",
+    "rhmar_diff": {
+     "mode": "fixed_alt",
+     "alt": "EURGBP",
+     "dir_mode": "opp"
+    }
+   },
+   "base": {
+    "FIT": {
+     "wins": 78,
+     "n": 111,
+     "net": 3951.4,
+     "win_pct": 70.27
+    },
+    "UNSEEN": {
+     "wins": 18,
+     "n": 22,
+     "net": 915.4,
+     "win_pct": 81.82
+    },
+    "DISC": {
+     "wins": 53,
+     "n": 69,
+     "net": 3208.5,
+     "win_pct": 76.81
+    },
+    "combined": {
+     "wins": 96,
+     "n": 133,
+     "net": 4866.8,
+     "win_pct": 72.18
+    }
+   },
+   "base_per_year": {
+    "2021": {
+     "wins": 20,
+     "n": 23,
+     "net": 1163.5,
+     "triggers": 7
+    },
+    "2022": {
+     "wins": 16,
+     "n": 23,
+     "net": 1119.0,
+     "triggers": 5
+    },
+    "2023": {
+     "wins": 17,
+     "n": 23,
+     "net": 926.0,
+     "triggers": 3
+    },
+    "2024": {
+     "wins": 14,
+     "n": 21,
+     "net": 327.4,
+     "triggers": 1
+    },
+    "2025": {
+     "wins": 11,
+     "n": 21,
+     "net": 415.5,
+     "triggers": 3
+    },
+    "2026": {
+     "wins": 18,
+     "n": 22,
+     "net": 915.4,
+     "triggers": 3
+    }
+   },
+   "final": {
+    "FIT": {
+     "wins": 78,
+     "n": 111,
+     "net": 3951.4,
+     "win_pct": 70.27
+    },
+    "UNSEEN": {
+     "wins": 18,
+     "n": 22,
+     "net": 915.4,
+     "win_pct": 81.82
+    },
+    "DISC": {
+     "wins": 53,
+     "n": 69,
+     "net": 3208.5,
+     "win_pct": 76.81
+    },
+    "combined": {
+     "wins": 96,
+     "n": 133,
+     "net": 4866.8,
+     "win_pct": 72.18
+    }
+   },
+   "final_per_year": {
+    "2021": {
+     "wins": 20,
+     "n": 23,
+     "net": 1163.5,
+     "triggers": 7
+    },
+    "2022": {
+     "wins": 16,
+     "n": 23,
+     "net": 1119.0,
+     "triggers": 5
+    },
+    "2023": {
+     "wins": 17,
+     "n": 23,
+     "net": 926.0,
+     "triggers": 3
+    },
+    "2024": {
+     "wins": 14,
+     "n": 21,
+     "net": 327.4,
+     "triggers": 1
+    },
+    "2025": {
+     "wins": 11,
+     "n": 21,
+     "net": 415.5,
+     "triggers": 3
+    },
+    "2026": {
+     "wins": 18,
+     "n": 22,
+     "net": 915.4,
+     "triggers": 3
+    }
+   },
+   "variant": null,
+   "tp_pips": 99,
+   "sl_pips": 33,
+   "overfit": null,
+   "fielded": false,
+   "variants_walked": 3,
+   "variants_pass": 0,
+   "refield": {
+    "slot": "mar16",
+    "fielded": null
+   },
+   "fresh_reproduce_exact": true,
+   "rh_final_filed": {
+    "FIT": {
+     "wins": 78,
+     "n": 111,
+     "net": 3951.4,
+     "win_pct": 70.27
+    },
+    "UNSEEN": {
+     "wins": 18,
+     "n": 22,
+     "net": 915.4,
+     "win_pct": 81.82
+    },
+    "DISC": {
+     "wins": 53,
+     "n": 69,
+     "net": 3208.5,
+     "win_pct": 76.81
+    },
+    "combined": {
+     "wins": 96,
+     "n": 133,
+     "net": 4866.8,
+     "win_pct": 72.18
+    }
+   },
+   "rh_variant": "fixedalt1_sl33",
+   "drift_fresh_minus_filed": {
+    "FIT": 0,
+    "UNSEEN": 0,
+    "DISC": 0,
+    "combined": 0
+   },
+   "symbols_used_base": [
+    "AUDCHF",
+    "AUDJPY",
+    "AUDNZD",
+    "AUDUSD",
+    "EURCAD",
+    "EURCHF",
+    "EURGBP",
+    "EURJPY",
+    "EURUSD",
+    "GBPJPY",
+    "NZDUSD",
+    "USDCAD",
+    "USDCHF",
+    "USDJPY"
+   ]
+  },
+  "mar17": {
+   "slot": "mar17",
+   "base_spec_rh": {
+    "sl": 33,
+    "dyn": null,
+    "rhmar_cell": "rh2q_rng947=8&kk_symgrp=0",
+    "rhmar_variant": "fixedalt2_sl33",
+    "rhmar_diff": {
+     "mode": "fixed_alt",
+     "alt": "USDCAD",
+     "dir_mode": "opp"
+    }
+   },
+   "base": {
+    "FIT": {
+     "wins": 90,
+     "n": 111,
+     "net": 5221.1,
+     "win_pct": 81.08
+    },
+    "UNSEEN": {
+     "wins": 18,
+     "n": 22,
+     "net": 1049.7,
+     "win_pct": 81.82
+    },
+    "DISC": {
+     "wins": 62,
+     "n": 69,
+     "net": 4186.5,
+     "win_pct": 89.86
+    },
+    "combined": {
+     "wins": 108,
+     "n": 133,
+     "net": 6270.8,
+     "win_pct": 81.2
+    }
+   },
+   "base_per_year": {
+    "2021": {
+     "wins": 21,
+     "n": 23,
+     "net": 1130.5,
+     "triggers": 2
+    },
+    "2022": {
+     "wins": 23,
+     "n": 23,
+     "net": 1770.5,
+     "triggers": 0
+    },
+    "2023": {
+     "wins": 18,
+     "n": 23,
+     "net": 1285.5,
+     "triggers": 0
+    },
+    "2024": {
+     "wins": 14,
+     "n": 21,
+     "net": 535.1,
+     "triggers": 1
+    },
+    "2025": {
+     "wins": 14,
+     "n": 21,
+     "net": 499.5,
+     "triggers": 1
+    },
+    "2026": {
+     "wins": 18,
+     "n": 22,
+     "net": 1049.7,
+     "triggers": 0
+    }
+   },
+   "final": {
+    "FIT": {
+     "wins": 90,
+     "n": 111,
+     "net": 5254.1,
+     "win_pct": 81.08
+    },
+    "UNSEEN": {
+     "wins": 20,
+     "n": 22,
+     "net": 1291.2,
+     "win_pct": 90.91
+    },
+    "DISC": {
+     "wins": 62,
+     "n": 69,
+     "net": 4186.5,
+     "win_pct": 89.86
+    },
+    "combined": {
+     "wins": 110,
+     "n": 133,
+     "net": 6545.3,
+     "win_pct": 82.71
+    }
+   },
+   "final_per_year": {
+    "2021": {
+     "wins": 21,
+     "n": 23,
+     "net": 1130.5,
+     "triggers": 2
+    },
+    "2022": {
+     "wins": 23,
+     "n": 23,
+     "net": 1770.5,
+     "triggers": 0
+    },
+    "2023": {
+     "wins": 18,
+     "n": 23,
+     "net": 1285.5,
+     "triggers": 1
+    },
+    "2024": {
+     "wins": 14,
+     "n": 21,
+     "net": 568.1,
+     "triggers": 1
+    },
+    "2025": {
+     "wins": 14,
+     "n": 21,
+     "net": 499.5,
+     "triggers": 1
+    },
+    "2026": {
+     "wins": 20,
+     "n": 22,
+     "net": 1291.2,
+     "triggers": 0
+    }
+   },
+   "variant": {
+    "slot": "mar17",
+    "variant": "fixedalt1_sl33",
+    "cell": "RHFINAL[fixedalt2_sl33|rh2q_rng947=8&kk_symgrp=0]+RHDIFF[{'mode': 'fixed_alt', 'alt': 'USDCAD', 'dir_mode': 'opp'}]+DIFF[{'mode': 'fixed_alt', 'alt': 'EURAUD', 'dir_mode': 'opp'}]+ROMAR[roq_wdmod4=2&rr_rng60=4]+TP99/SL33",
+    "new_cell": "roq_wdmod4=2&rr_rng60=4",
+    "sl": 33,
+    "tp": 99,
+    "dyn": null,
+    "diff": {
+     "mode": "fixed_alt",
+     "alt": "EURAUD",
+     "dir_mode": "opp"
+    },
+    "tp_lt_100": true,
+    "dFIT": 0,
+    "d26": 2,
+    "dDISC": 0,
+    "comb": 2,
+    "gate_path": "unseen-first",
+    "dNetFIT": 33.0,
+    "dNet26": 241.5,
+    "dW_by_year": {
+     "2021": 0,
+     "2022": 0,
+     "2023": 0,
+     "2024": 0,
+     "2025": 0,
+     "2026": 2
+    },
+    "per_year": {
+     "2021": {
+      "wins": 21,
+      "n": 23,
+      "net": 1130.5,
+      "triggers": 2,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2022": {
+      "wins": 23,
+      "n": 23,
+      "net": 1770.5,
+      "triggers": 0,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2023": {
+      "wins": 18,
+      "n": 23,
+      "net": 1285.5,
+      "triggers": 1,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2024": {
+      "wins": 14,
+      "n": 21,
+      "net": 568.1,
+      "triggers": 1,
+      "dW": 0,
+      "dNet": 33.0
+     },
+     "2025": {
+      "wins": 14,
+      "n": 21,
+      "net": 499.5,
+      "triggers": 1,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2026": {
+      "wins": 20,
+      "n": 22,
+      "net": 1291.2,
+      "triggers": 0,
+      "dW": 2,
+      "dNet": 241.5
+     }
+    },
+    "agg": {
+     "FIT": {
+      "wins": 90,
+      "n": 111,
+      "net": 5254.1,
+      "win_pct": 81.08
+     },
+     "UNSEEN": {
+      "wins": 20,
+      "n": 22,
+      "net": 1291.2,
+      "win_pct": 90.91
+     },
+     "DISC": {
+      "wins": 62,
+      "n": 69,
+      "net": 4186.5,
+      "win_pct": 89.86
+     },
+     "combined": {
+      "wins": 110,
+      "n": 133,
+      "net": 6545.3,
+      "win_pct": 82.71
+     }
+    },
+    "robustness": {
+     "pass": true,
+     "dW_H1": 0,
+     "dW_H2": 0,
+     "dW_2026": 2,
+     "n_H1": 46,
+     "n_H2": 65,
+     "adapted": "H1>=0,H2>=0,dUN>=1,pooledDISC>=166/207",
+     "un_wins": 20
+    },
+    "overfit": {
+     "fit_pp": 0.0,
+     "unseen_pp": 9.09,
+     "gap_pp": -9.09,
+     "robust_pass": true,
+     "class": "no"
+    },
+    "gate_vs_rh": true,
+    "verdict": "PASS",
+    "walk_tag": "cand0",
+    "mining": {
+     "slot": "mar17",
+     "round": "ROMAR-R3",
+     "family": "diffsymbol-fixed-alt-20",
+     "cell": "roq_wdmod4=2&rr_rng60=4",
+     "sl": 33,
+     "tp": 99,
+     "dFIT": 1,
+     "d26": 2,
+     "dDISC": 1,
+     "comb": 3,
+     "dNetFIT": 165.0,
+     "dNet26": 241.5,
+     "dH1": 0,
+     "dH2": 1,
+     "dWin2425": 0,
+     "n_fire": 5,
+     "alt": "EURAUD",
+     "dir_mode": "opp"
+    }
+   },
+   "tp_pips": 99,
+   "sl_pips": 33,
+   "overfit": "no",
+   "fielded": true,
+   "variants_walked": 2,
+   "variants_pass": 1,
+   "refield": {
+    "slot": "mar17",
+    "fielded": "fixedalt1_sl33",
+    "match_verify": true,
+    "dup3": 0,
+    "dup2": 0,
+    "per": {
+     "2021": {
+      "wins": 21,
+      "n": 23,
+      "net": 1130.5,
+      "triggers": 2,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2022": {
+      "wins": 23,
+      "n": 23,
+      "net": 1770.5,
+      "triggers": 0,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2023": {
+      "wins": 18,
+      "n": 23,
+      "net": 1285.5,
+      "triggers": 1,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2024": {
+      "wins": 14,
+      "n": 21,
+      "net": 568.1,
+      "triggers": 1,
+      "dW": 0,
+      "dNet": 33.0
+     },
+     "2025": {
+      "wins": 14,
+      "n": 21,
+      "net": 499.5,
+      "triggers": 1,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2026": {
+      "wins": 20,
+      "n": 22,
+      "net": 1291.2,
+      "triggers": 0,
+      "dW": 2,
+      "dNet": 241.5
+     }
+    }
+   },
+   "fresh_reproduce_exact": true,
+   "rh_final_filed": {
+    "FIT": {
+     "wins": 90,
+     "n": 111,
+     "net": 5221.1,
+     "win_pct": 81.08
+    },
+    "UNSEEN": {
+     "wins": 18,
+     "n": 22,
+     "net": 1049.7,
+     "win_pct": 81.82
+    },
+    "DISC": {
+     "wins": 62,
+     "n": 69,
+     "net": 4186.5,
+     "win_pct": 89.86
+    },
+    "combined": {
+     "wins": 108,
+     "n": 133,
+     "net": 6270.8,
+     "win_pct": 81.2
+    }
+   },
+   "rh_variant": "fixedalt2_sl33",
+   "drift_fresh_minus_filed": {
+    "FIT": 0,
+    "UNSEEN": 0,
+    "DISC": 0,
+    "combined": 0
+   },
+   "symbols_used_base": [
+    "AUDCAD",
+    "AUDCHF",
+    "AUDJPY",
+    "AUDNZD",
+    "AUDUSD",
+    "EURAUD",
+    "EURCAD",
+    "EURCHF",
+    "EURGBP",
+    "EURUSD",
+    "GBPJPY",
+    "GBPUSD",
+    "NZDUSD",
+    "USDCAD",
+    "USDCHF",
+    "USDJPY"
+   ]
+  }
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "slot": "mar11",
+ "spec": {
+  "sl": 33,
+  "dyn": null,
+  "rhmar_cell": null,
+  "rhmar_variant": "base_kept_rgfinal",
+  "rhmar_diff": null
+ },
+ "per_year": {
+  "2021": {
+   "wins": 19,
+   "n": 23,
+   "net": 850.5,
+   "triggers": 2
+  },
+  "2022": {
+   "wins": 20,
+   "n": 23,
+   "net": 1224.5,
+   "triggers": 4
+  },
+  "2023": {
+   "wins": 16,
+   "n": 23,
+   "net": 869.5,
+   "triggers": 2
+  },
+  "2024": {
+   "wins": 15,
+   "n": 21,
+   "net": 415.2,
+   "triggers": 1
+  },
+  "2025": {
+   "wins": 17,
+   "n": 21,
+   "net": 778.5,
+   "triggers": 3
+  },
+  "2026": {
+   "wins": 21,
+   "n": 22,
+   "net": 1060.1,
+   "triggers": 5
+  }
+ },
+ "FIT": {
+  "wins": 87,
+  "n": 111,
+  "net": 4138.2,
+  "win_pct": 78.38
+ },
+ "UNSEEN": {
+  "wins": 21,
+  "n": 22,
+  "net": 1060.1,
+  "win_pct": 95.45
+ },
+ "DISC": {
+  "wins": 55,
+  "n": 69,
+  "net": 2944.5,
+  "win_pct": 79.71
+ },
+ "combined": {
+  "wins": 108,
+  "n": 133,
+  "net": 5198.3,
+  "win_pct": 81.2
+ },
+ "symbols_used": [
+  "AUDCHF",
+  "AUDJPY",
+  "AUDNZD",
+  "CHFJPY",
+  "EURCAD",
+  "EURCHF",
+  "EURGBP",
+  "EURJPY",
+  "EURNZD",
+  "EURUSD",
+  "NZDUSD",
+  "USDCHF",
+  "USDJPY"
+ ],
+ "val20_reuse": {
+  "rg_fielded_exact": true,
+  "agg_exact_rg": true,
+  "drift_fresh_minus_filed": {
+   "FIT": 0,
+   "UNSEEN": 0,
+   "DISC": 0,
+   "combined": 0
+  }
+ },
+ "rg_final": {
+  "FIT": {
+   "wins": 87,
+   "n": 111,
+   "net": 4138.2,
+   "win_pct": 78.38
+  },
+  "UNSEEN": {
+   "wins": 21,
+   "n": 22,
+   "net": 1060.1,
+   "win_pct": 95.45
+  },
+  "DISC": {
+   "wins": 55,
+   "n": 69,
+   "net": 2944.5,
+   "win_pct": 79.71
+  },
+  "combined": {
+   "wins": 108,
+   "n": 133,
+   "net": 5198.3,
+   "win_pct": 81.2
+  }
+ },
+ "rg_variant": null
+}

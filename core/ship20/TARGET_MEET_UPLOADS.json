@@ -1,0 +1,106 @@
+{
+ "updated": "2026-12-17 12:45 AM Yangon, Liam order: update uploads, cycle only meet target",
+ "target": "UNSEEN>=90% + month-only 2-loss cluster <30%",
+ "universe": "broker20",
+ "status": "proxy/unvalidated; bundle/registry only; live MONTH_SYSTEMS replace exact 0 slots, live signal/precheck unchanged; nothing deleted",
+ "target_meet_count": "4/12",
+ "target_meet_only": [
+  {
+   "month": 1,
+   "name": "JAN",
+   "disc_pct": 83.85,
+   "unseen_pct": 95.24,
+   "loss2_pct_month": 12.6,
+   "cycle": "Z1-R1",
+   "bundle": "core/ship20/jan/JAN_BEST20_README.md"
+  },
+  {
+   "month": 2,
+   "name": "FEB",
+   "disc_pct": 82.78,
+   "unseen_pct": 93.33,
+   "loss2_pct_month": 21.93,
+   "cycle": "R11",
+   "bundle": "core/ship20/feb/FEB_BEST20_README.md"
+  },
+  {
+   "month": 3,
+   "name": "MAR",
+   "disc_pct": 82.13,
+   "unseen_pct": 92.42,
+   "loss2_pct_month": 29.52,
+   "cycle": "Z1-R1",
+   "bundle": "core/ship20/mar/MAR_BEST20_README.md"
+  },
+  {
+   "month": 4,
+   "name": "APR",
+   "disc_pct": 85.71,
+   "unseen_pct": 93.94,
+   "loss2_pct_month": 20.26,
+   "cycle": "R11",
+   "bundle": "core/ship20/apr/APR_BEST20_README.md"
+  }
+ ],
+ "not_target_meet_bundles_in_repo_not_target_uploads": [
+  {
+   "month": 5,
+   "name": "MAY",
+   "disc_pct": 81.97,
+   "unseen_pct": 92.06,
+   "loss2_pct_month": 30.6,
+   "note": "nearly, 2-loss fail only"
+  },
+  {
+   "month": 6,
+   "name": "JUN",
+   "disc_pct": 82.8,
+   "unseen_pct": 90.91,
+   "loss2_pct_month": 39.25,
+   "note": "nearly, 2-loss fail only"
+  },
+  {
+   "month": 7,
+   "name": "JUL",
+   "disc_pct": 81.77,
+   "unseen_pct": 85.51,
+   "loss2_pct_month": 72.26
+  },
+  {
+   "month": 8,
+   "name": "AUG",
+   "disc_pct": 93.16,
+   "unseen_pct": 85.71,
+   "loss2_pct_month": 67.93
+  },
+  {
+   "month": 9,
+   "name": "SEP",
+   "disc_pct": 82.87,
+   "unseen_pct": 87.88,
+   "loss2_pct_month": 58.06
+  },
+  {
+   "month": 10,
+   "name": "OCT",
+   "disc_pct": 92.19,
+   "unseen_pct": 78.79,
+   "loss2_pct_month": 92.17
+  },
+  {
+   "month": 11,
+   "name": "NOV",
+   "disc_pct": 91.51,
+   "unseen_pct": 86.67,
+   "loss2_pct_month": 61.25
+  },
+  {
+   "month": 12,
+   "name": "DEC",
+   "disc_pct": 91.29,
+   "unseen_pct": 82.5,
+   "loss2_pct_month": 88.22,
+   "note": "registry value; Dec10 R5 research 92.80/86.25 loss2 73.97 not yet Step1-uploaded, still not target"
+  }
+ ]
+}

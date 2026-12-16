@@ -55,6 +55,11 @@ BEST20_BUNDLES = {  # month: (disc%, unseen%, loss2%, source, readme)
     11: (91.51, 86.67, 61.25, "RP", "core/ship20/nov/NOV_BEST20_README.md"),
     12: (91.29, 82.50, 88.22, "RJ-jd33", "core/ship20/dec/DEC_BEST20_README.md"),
 }
+# Liam Dec 17, 2026 12:45 AM: uploads updated, cycle ONLY meet target.
+# Only Jan-Apr meet UNSEEN>=90 + month-only 2-loss<30 (4/12). Other 8
+# bundles stay in repo, NOT target-meet, gated exact 0, live unchanged.
+TARGET_MEET_MONTHS = [1, 2, 3, 4]
+TARGET_MEET_BUNDLES = {m: BEST20_BUNDLES[m] for m in TARGET_MEET_MONTHS}
 LIVE_EXACT_SLOTS: dict[str, bool] = {}
 LIVE_REPLACE_MONTHS: list[int] = []  # months fully exact, live in MONTH_SYSTEMS
 

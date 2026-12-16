@@ -28,6 +28,12 @@ SHIP20 = {  # month: (DISC%, UNSEEN%, source cycle, data files)
 }
 LOSS3_PCT = {1: 0.63, 2: 1.59, 3: 2.55, 4: 1.33, 5: 2.78, 6: 4.29, 7: 16.17, 8: 14.29, 9: 9.6, 10: 39.12, 11: 11.34, 12: 29.61}  # month-only 3-loss % (updated months)
 LOSS2_PCT = {1: 12.6, 2: 21.93, 3: 29.52, 4: 20.26, 5: 30.6, 6: 39.25, 7: 72.26, 8: 67.93, 9: 58.06, 10: 92.17, 11: 61.25, 12: 88.22}  # month-only 2-loss %, priority test
+# Liam Dec 17, 2026 12:45 AM: Step1 uploads updated -- cycle ONLY meet
+# target. Target = UNSEEN>=90 + month-only 2-loss<30. Only these 4 are
+# target-meet uploads. Other 8 bundles remain in repo for research,
+# labelled NOT target-meet, never presented as target uploads.
+TARGET_MEET_MONTHS = [1, 2, 3, 4]  # Jan, Feb, Mar, Apr -- 4/12
+NOT_TARGET_MONTHS = [5, 6, 7, 8, 9, 10, 11, 12]  # May-Dec, 8/12
 _DIR = Path(__file__).parent / "ship20"
 
 
@@ -57,3 +63,9 @@ def load_ship20_data(month: int) -> dict:
         if path.exists() and name.endswith(".json"):
             out[name] = json.loads(path.read_text())
     return out
+
+
+def target_meet_cycles() -> list[dict]:
+    """Only cycles meeting target (UNSEEN>=90 + month 2-loss<30)."""
+    return [ship20_month(m) for m in TARGET_MEET_MONTHS
+            if ship20_month(m) and ship20_month(m)["target"]]

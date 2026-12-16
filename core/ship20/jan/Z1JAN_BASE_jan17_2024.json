@@ -1,0 +1,1298 @@
+{
+ "slot": "jan17",
+ "year": 2024,
+ "month": 1,
+ "utc_hour": 17,
+ "module": "cycle60v_17_best",
+ "tag": "rljanbase",
+ "twoday": false,
+ "stats": {
+  "entered": 22,
+  "settled": 22,
+  "wins": 16,
+  "losses": 6,
+  "win_pct": 72.73,
+  "net": 382.0,
+  "tp": 0,
+  "sl": 0,
+  "cap": 22,
+  "open": 0
+ },
+ "engine_swaps": 0,
+ "twoday_triggers": [],
+ "threeday": true,
+ "threeday_triggers": [
+  {
+   "T": 1704387600,
+   "date": "2024-01-04 17:00 UTC",
+   "dup": [
+    "EURGBP",
+    0
+   ],
+   "to": [
+    "USDCHF",
+    "BUY"
+   ]
+  },
+  {
+   "T": 1704906000,
+   "date": "2024-01-10 17:00 UTC",
+   "dup": [
+    "EURGBP",
+    0
+   ],
+   "to": [
+    "USDCHF",
+    "BUY"
+   ]
+  },
+  {
+   "T": 1704992400,
+   "date": "2024-01-11 17:00 UTC",
+   "dup": [
+    "EURGBP",
+    0
+   ],
+   "to": [
+    "NZDCAD",
+    "SELL"
+   ]
+  },
+  {
+   "T": 1706288400,
+   "date": "2024-01-26 17:00 UTC",
+   "dup": [
+    "EURCHF",
+    0
+   ],
+   "to": [
+    "NZDCAD",
+    "SELL"
+   ]
+  }
+ ],
+ "day_rows": [
+  {
+   "T": 1704128400,
+   "date": "2024-01-01 17:00 UTC",
+   "pick": null,
+   "score": null,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "top5": []
+  },
+  {
+   "T": 1704214800,
+   "date": "2024-01-02 17:00 UTC",
+   "pick": [
+    "EURGBP",
+    "SELL"
+   ],
+   "score": 0.9923076923076923,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "EURGBP",
+     "SELL",
+     0.9923
+    ],
+    [
+     "EURCHF",
+     "SELL",
+     0.9821
+    ],
+    [
+     "AUDNZD",
+     "BUY",
+     0.9179
+    ],
+    [
+     "EURAUD",
+     "SELL",
+     0.9128
+    ],
+    [
+     "USDJPY",
+     "SELL",
+     0.8872
+    ]
+   ]
+  },
+  {
+   "T": 1704301200,
+   "date": "2024-01-03 17:00 UTC",
+   "pick": [
+    "EURCHF",
+    "SELL"
+   ],
+   "score": 0.9810810810810812,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "EURCHF",
+     "SELL",
+     0.9811
+    ],
+    [
+     "USDCHF",
+     "BUY",
+     0.927
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.9135
+    ],
+    [
+     "USDJPY",
+     "SELL",
+     0.9081
+    ],
+    [
+     "EURUSD",
+     "SELL",
+     0.8811
+    ]
+   ]
+  },
+  {
+   "T": 1704387600,
+   "date": "2024-01-04 17:00 UTC",
+   "pick": [
+    "USDCHF",
+    "BUY"
+   ],
+   "score": 0.9081081081081082,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": true,
+   "top5": [
+    [
+     "EURGBP",
+     "SELL",
+     1.0
+    ],
+    [
+     "USDCHF",
+     "BUY",
+     0.9081
+    ],
+    [
+     "USDJPY",
+     "SELL",
+     0.9081
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.9054
+    ],
+    [
+     "AUDCAD",
+     "SELL",
+     0.8784
+    ]
+   ]
+  },
+  {
+   "T": 1704474000,
+   "date": "2024-01-05 17:00 UTC",
+   "pick": [
+    "AUDCHF",
+    "SELL"
+   ],
+   "score": 0.5027027027027028,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "NZDCAD",
+     "SELL",
+     0.973
+    ],
+    [
+     "EURCHF",
+     "SELL",
+     0.9514
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.9216
+    ],
+    [
+     "EURUSD",
+     "SELL",
+     0.9189
+    ],
+    [
+     "EURGBP",
+     "BUY",
+     0.8676
+    ]
+   ]
+  },
+  {
+   "T": 1704733200,
+   "date": "2024-01-08 17:00 UTC",
+   "pick": [
+    "EURGBP",
+    "SELL"
+   ],
+   "score": 1.0,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "EURGBP",
+     "SELL",
+     1.0
+    ],
+    [
+     "USDJPY",
+     "SELL",
+     0.9205
+    ],
+    [
+     "EURUSD",
+     "SELL",
+     0.9051
+    ],
+    [
+     "EURCHF",
+     "SELL",
+     0.9
+    ],
+    [
+     "AUDCAD",
+     "BUY",
+     0.8949
+    ]
+   ]
+  },
+  {
+   "T": 1704819600,
+   "date": "2024-01-09 17:00 UTC",
+   "pick": [
+    "EURCHF",
+    "BUY"
+   ],
+   "score": 0.6162162162162163,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "EURCHF",
+     "SELL",
+     0.9676
+    ],
+    [
+     "USDJPY",
+     "SELL",
+     0.9243
+    ],
+    [
+     "AUDNZD",
+     "BUY",
+     0.9
+    ],
+    [
+     "EURUSD",
+     "SELL",
+     0.827
+    ],
+    [
+     "USDCHF",
+     "BUY",
+     0.8216
+    ]
+   ]
+  },
+  {
+   "T": 1704906000,
+   "date": "2024-01-10 17:00 UTC",
+   "pick": [
+    "USDCHF",
+    "BUY"
+   ],
+   "score": 0.9567567567567569,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": true,
+   "top5": [
+    [
+     "EURGBP",
+     "SELL",
+     0.9919
+    ],
+    [
+     "USDCHF",
+     "BUY",
+     0.9568
+    ],
+    [
+     "USDJPY",
+     "BUY",
+     0.927
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.873
+    ],
+    [
+     "AUDCAD",
+     "SELL",
+     0.8459
+    ]
+   ]
+  },
+  {
+   "T": 1704992400,
+   "date": "2024-01-11 17:00 UTC",
+   "pick": [
+    "NZDCAD",
+    "SELL"
+   ],
+   "score": 0.972972972972973,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": true,
+   "top5": [
+    [
+     "EURGBP",
+     "SELL",
+     0.9757
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.973
+    ],
+    [
+     "AUDCAD",
+     "SELL",
+     0.9459
+    ],
+    [
+     "USDJPY",
+     "SELL",
+     0.8946
+    ],
+    [
+     "USDJPY",
+     "BUY",
+     0.8676
+    ]
+   ]
+  },
+  {
+   "T": 1705078800,
+   "date": "2024-01-12 17:00 UTC",
+   "pick": [
+    "GBPUSD",
+    "SELL"
+   ],
+   "score": 0.6351351351351351,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "EURCHF",
+     "SELL",
+     0.9676
+    ],
+    [
+     "USDCHF",
+     "BUY",
+     0.9351
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.9
+    ],
+    [
+     "AUDCAD",
+     "SELL",
+     0.8703
+    ],
+    [
+     "USDJPY",
+     "BUY",
+     0.8676
+    ]
+   ]
+  },
+  {
+   "T": 1705338000,
+   "date": "2024-01-15 17:00 UTC",
+   "pick": [
+    "EURGBP",
+    "BUY"
+   ],
+   "score": 0.6756756756756757,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "EURGBP",
+     "SELL",
+     0.9919
+    ],
+    [
+     "USDJPY",
+     "SELL",
+     0.9568
+    ],
+    [
+     "EURCHF",
+     "SELL",
+     0.9432
+    ],
+    [
+     "EURUSD",
+     "SELL",
+     0.8919
+    ],
+    [
+     "AUDNZD",
+     "BUY",
+     0.8568
+    ]
+   ]
+  },
+  {
+   "T": 1705424400,
+   "date": "2024-01-16 17:00 UTC",
+   "pick": [
+    "EURCHF",
+    "BUY"
+   ],
+   "score": 0.4914285714285715,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "EURCHF",
+     "SELL",
+     1.0
+    ],
+    [
+     "AUDNZD",
+     "BUY",
+     0.9371
+    ],
+    [
+     "EURAUD",
+     "SELL",
+     0.9314
+    ],
+    [
+     "USDJPY",
+     "SELL",
+     0.9029
+    ],
+    [
+     "EURCAD",
+     "SELL",
+     0.8743
+    ]
+   ]
+  },
+  {
+   "T": 1705510800,
+   "date": "2024-01-17 17:00 UTC",
+   "pick": [
+    "EURGBP",
+    "SELL"
+   ],
+   "score": 1.0,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "EURGBP",
+     "SELL",
+     1.0
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.9135
+    ],
+    [
+     "USDCHF",
+     "BUY",
+     0.9081
+    ],
+    [
+     "USDJPY",
+     "SELL",
+     0.9081
+    ],
+    [
+     "EURUSD",
+     "SELL",
+     0.8811
+    ]
+   ]
+  },
+  {
+   "T": 1705597200,
+   "date": "2024-01-18 17:00 UTC",
+   "pick": [
+    "USDCHF",
+    "BUY"
+   ],
+   "score": 0.9837837837837837,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "USDCHF",
+     "BUY",
+     0.9838
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.9568
+    ],
+    [
+     "AUDCAD",
+     "SELL",
+     0.9297
+    ],
+    [
+     "AUDNZD",
+     "SELL",
+     0.8757
+    ],
+    [
+     "USDJPY",
+     "BUY",
+     0.8595
+    ]
+   ]
+  },
+  {
+   "T": 1705683600,
+   "date": "2024-01-19 17:00 UTC",
+   "pick": [
+    "EURCHF",
+    "SELL"
+   ],
+   "score": 1.0,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "EURCHF",
+     "SELL",
+     1.0
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.9162
+    ],
+    [
+     "EURUSD",
+     "SELL",
+     0.9108
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.9054
+    ],
+    [
+     "EURGBP",
+     "BUY",
+     0.8351
+    ]
+   ]
+  },
+  {
+   "T": 1705942800,
+   "date": "2024-01-22 17:00 UTC",
+   "pick": [
+    "EURGBP",
+    "SELL"
+   ],
+   "score": 0.9923076923076923,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "EURGBP",
+     "SELL",
+     0.9923
+    ],
+    [
+     "USDJPY",
+     "SELL",
+     0.959
+    ],
+    [
+     "EURCHF",
+     "SELL",
+     0.9462
+    ],
+    [
+     "EURUSD",
+     "SELL",
+     0.8974
+    ],
+    [
+     "AUDCAD",
+     "BUY",
+     0.8641
+    ]
+   ]
+  },
+  {
+   "T": 1706029200,
+   "date": "2024-01-23 17:00 UTC",
+   "pick": [
+    "EURCHF",
+    "SELL"
+   ],
+   "score": 1.0,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "EURCHF",
+     "SELL",
+     1.0
+    ],
+    [
+     "AUDNZD",
+     "BUY",
+     0.9405
+    ],
+    [
+     "EURAUD",
+     "SELL",
+     0.9351
+    ],
+    [
+     "USDJPY",
+     "SELL",
+     0.9081
+    ],
+    [
+     "EURCAD",
+     "SELL",
+     0.8811
+    ]
+   ]
+  },
+  {
+   "T": 1706115600,
+   "date": "2024-01-24 17:00 UTC",
+   "pick": [
+    "EURGBP",
+    "BUY"
+   ],
+   "score": 0.7432432432432432,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "EURGBP",
+     "SELL",
+     1.0
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.9216
+    ],
+    [
+     "USDCHF",
+     "BUY",
+     0.9
+    ],
+    [
+     "EURUSD",
+     "SELL",
+     0.8811
+    ],
+    [
+     "USDJPY",
+     "SELL",
+     0.8676
+    ]
+   ]
+  },
+  {
+   "T": 1706202000,
+   "date": "2024-01-25 17:00 UTC",
+   "pick": [
+    "USDCAD",
+    "SELL"
+   ],
+   "score": 0.20270270270270271,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "USDCHF",
+     "BUY",
+     0.927
+    ],
+    [
+     "USDJPY",
+     "SELL",
+     0.927
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.9243
+    ],
+    [
+     "AUDCAD",
+     "SELL",
+     0.8973
+    ],
+    [
+     "EURCHF",
+     "SELL",
+     0.8865
+    ]
+   ]
+  },
+  {
+   "T": 1706288400,
+   "date": "2024-01-26 17:00 UTC",
+   "pick": [
+    "NZDCAD",
+    "SELL"
+   ],
+   "score": 0.9162162162162163,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": true,
+   "top5": [
+    [
+     "EURCHF",
+     "SELL",
+     1.0
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.9162
+    ],
+    [
+     "EURUSD",
+     "SELL",
+     0.9108
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.9054
+    ],
+    [
+     "USDCHF",
+     "BUY",
+     0.8432
+    ]
+   ]
+  },
+  {
+   "T": 1706547600,
+   "date": "2024-01-29 17:00 UTC",
+   "pick": [
+    "USDCAD",
+    "SELL"
+   ],
+   "score": 0.3384615384615385,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "EURGBP",
+     "SELL",
+     0.9923
+    ],
+    [
+     "EURCHF",
+     "SELL",
+     0.8846
+    ],
+    [
+     "AUDNZD",
+     "BUY",
+     0.8641
+    ],
+    [
+     "AUDCAD",
+     "SELL",
+     0.8538
+    ],
+    [
+     "EURUSD",
+     "SELL",
+     0.8436
+    ]
+   ]
+  },
+  {
+   "T": 1706634000,
+   "date": "2024-01-30 17:00 UTC",
+   "pick": [
+    "EURGBP",
+    "BUY"
+   ],
+   "score": 0.6216216216216217,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "EURGBP",
+     "SELL",
+     1.0
+    ],
+    [
+     "AUDNZD",
+     "BUY",
+     0.9459
+    ],
+    [
+     "EURCHF",
+     "SELL",
+     0.9324
+    ],
+    [
+     "USDJPY",
+     "SELL",
+     0.8405
+    ],
+    [
+     "EURCAD",
+     "SELL",
+     0.8378
+    ]
+   ]
+  },
+  {
+   "T": 1706720400,
+   "date": "2024-01-31 17:00 UTC",
+   "pick": [
+    "EURUSD",
+    "BUY"
+   ],
+   "score": 0.5270270270270271,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "USDCHF",
+     "BUY",
+     0.9919
+    ],
+    [
+     "EURCHF",
+     "SELL",
+     0.9486
+    ],
+    [
+     "USDJPY",
+     "BUY",
+     0.9432
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.8811
+    ],
+    [
+     "USDJPY",
+     "SELL",
+     0.8757
+    ]
+   ]
+  }
+ ],
+ "trades": [
+  {
+   "entry_ep": 1704214800,
+   "entry": "2024-01-02 17:00 UTC",
+   "symbol": "EURGBP",
+   "direction": "SELL",
+   "entry_px": 0.86619997,
+   "score": 0.9923076923076923,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 31.999800000000747,
+   "exit_ep": 1704387600,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1704301200,
+   "entry": "2024-01-03 17:00 UTC",
+   "symbol": "EURCHF",
+   "direction": "SELL",
+   "entry_px": 0.93080002,
+   "score": 0.9810810810810812,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 2.500199999999344,
+   "exit_ep": 1704474000,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1704387600,
+   "entry": "2024-01-04 17:00 UTC",
+   "symbol": "USDCHF",
+   "direction": "BUY",
+   "entry_px": 0.84979999,
+   "score": 0.9081081081081082,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": true,
+   "net": -35.5,
+   "exit_ep": 1704507300,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1704474000,
+   "entry": "2024-01-05 17:00 UTC",
+   "symbol": "AUDCHF",
+   "direction": "SELL",
+   "entry_px": 0.57026023,
+   "score": 0.5027027027027028,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "net": 14.239399999999847,
+   "exit_ep": 1704646800,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1704733200,
+   "entry": "2024-01-08 17:00 UTC",
+   "symbol": "EURGBP",
+   "direction": "SELL",
+   "entry_px": 0.86094999,
+   "score": 1.0,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 0.3997000000008377,
+   "exit_ep": 1704906000,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1704819600,
+   "entry": "2024-01-09 17:00 UTC",
+   "symbol": "EURCHF",
+   "direction": "BUY",
+   "entry_px": 0.92825502,
+   "score": 0.6162162162162163,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 46.949799999999875,
+   "exit_ep": 1704992400,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1704906000,
+   "entry": "2024-01-10 17:00 UTC",
+   "symbol": "USDCHF",
+   "direction": "BUY",
+   "entry_px": 0.85224998,
+   "score": 0.9567567567567569,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": true,
+   "net": -35.5,
+   "exit_ep": 1705020300,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1704992400,
+   "entry": "2024-01-11 17:00 UTC",
+   "symbol": "NZDCAD",
+   "direction": "SELL",
+   "entry_px": 0.8351,
+   "score": 0.972972972972973,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": true,
+   "net": 22.499999999999467,
+   "exit_ep": 1705165200,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1705078800,
+   "entry": "2024-01-12 17:00 UTC",
+   "symbol": "GBPUSD",
+   "direction": "SELL",
+   "entry_px": 1.27735,
+   "score": 0.6351351351351351,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "net": 96.5,
+   "exit_ep": 1705428900,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1705338000,
+   "entry": "2024-01-15 17:00 UTC",
+   "symbol": "EURGBP",
+   "direction": "BUY",
+   "entry_px": 0.85979998,
+   "score": 0.6756756756756757,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "net": 15.250300000000106,
+   "exit_ep": 1705510800,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1705424400,
+   "entry": "2024-01-16 17:00 UTC",
+   "symbol": "EURCHF",
+   "direction": "BUY",
+   "entry_px": 0.93779999,
+   "score": 0.4914285714285715,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 41.05009999999937,
+   "exit_ep": 1705597200,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1705510800,
+   "entry": "2024-01-17 17:00 UTC",
+   "symbol": "EURGBP",
+   "direction": "SELL",
+   "entry_px": 0.86157501,
+   "score": 1.0,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 44.250300000000244,
+   "exit_ep": 1705683600,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1705597200,
+   "entry": "2024-01-18 17:00 UTC",
+   "symbol": "USDCHF",
+   "direction": "BUY",
+   "entry_px": 0.86479998,
+   "score": 0.9837837837837837,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 31.50019999999948,
+   "exit_ep": 1705770000,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1705683600,
+   "entry": "2024-01-19 17:00 UTC",
+   "symbol": "EURCHF",
+   "direction": "SELL",
+   "entry_px": 0.94529998,
+   "score": 1.0,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": -3.5001999999997846,
+   "exit_ep": 1705856400,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1705942800,
+   "entry": "2024-01-22 17:00 UTC",
+   "symbol": "EURGBP",
+   "direction": "SELL",
+   "entry_px": 0.85710001,
+   "score": 0.9923076923076923,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 17.500300000000415,
+   "exit_ep": 1706115600,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1706029200,
+   "entry": "2024-01-23 17:00 UTC",
+   "symbol": "EURCHF",
+   "direction": "SELL",
+   "entry_px": 0.94419998,
+   "score": 1.0,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "net": 33.500000000000476,
+   "exit_ep": 1706202000,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1706115600,
+   "entry": "2024-01-24 17:00 UTC",
+   "symbol": "EURGBP",
+   "direction": "BUY",
+   "entry_px": 0.85509998,
+   "score": 0.7432432432432432,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "net": -18.999799999999397,
+   "exit_ep": 1706288400,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1706202000,
+   "entry": "2024-01-25 17:00 UTC",
+   "symbol": "USDCAD",
+   "direction": "SELL",
+   "entry_px": 1.35245,
+   "score": 0.20270270270270271,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "net": 96.5,
+   "exit_ep": 1706316300,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1706288400,
+   "entry": "2024-01-26 17:00 UTC",
+   "symbol": "NZDCAD",
+   "direction": "SELL",
+   "entry_px": 0.82239997,
+   "score": 0.9162162162162163,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": true,
+   "net": -18.500299999999744,
+   "exit_ep": 1706461200,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1706547600,
+   "entry": "2024-01-29 17:00 UTC",
+   "symbol": "USDCAD",
+   "direction": "SELL",
+   "entry_px": 1.3448,
+   "score": 0.3384615384615385,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "net": 27.499999999998916,
+   "exit_ep": 1706720400,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1706634000,
+   "entry": "2024-01-30 17:00 UTC",
+   "symbol": "EURGBP",
+   "direction": "BUY",
+   "entry_px": 0.85180998,
+   "score": 0.6216216216216217,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "net": 7.400300000000861,
+   "exit_ep": 1706806800,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1706720400,
+   "entry": "2024-01-31 17:00 UTC",
+   "symbol": "EURUSD",
+   "direction": "BUY",
+   "entry_px": 1.082,
+   "score": 0.5270270270270271,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "net": -35.5,
+   "exit_ep": 1706812200,
+   "hit": "CAP"
+  }
+ ]
+}

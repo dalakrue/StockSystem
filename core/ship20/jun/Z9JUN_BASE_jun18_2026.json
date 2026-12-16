@@ -1,0 +1,1276 @@
+{
+ "slot": "jun18",
+ "year": 2026,
+ "month": 6,
+ "utc_hour": 18,
+ "module": "cycle89v2_18_best",
+ "tag": "rojunbase",
+ "twoday": false,
+ "stats": {
+  "entered": 22,
+  "settled": 22,
+  "wins": 18,
+  "losses": 4,
+  "win_pct": 81.82,
+  "net": 346.5,
+  "tp": 0,
+  "sl": 0,
+  "cap": 22,
+  "open": 0
+ },
+ "engine_swaps": 4,
+ "twoday_triggers": [],
+ "threeday": true,
+ "threeday_triggers": [
+  {
+   "T": 1780509600,
+   "date": "2026-06-03 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    1
+   ],
+   "to": [
+    "GBPUSD",
+    "SELL"
+   ]
+  },
+  {
+   "T": 1781287200,
+   "date": "2026-06-12 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    0
+   ],
+   "to": [
+    "USDJPY",
+    "BUY"
+   ]
+  },
+  {
+   "T": 1782151200,
+   "date": "2026-06-22 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    0
+   ],
+   "to": [
+    "USDJPY",
+    "BUY"
+   ]
+  }
+ ],
+ "day_rows": [
+  {
+   "T": 1780336800,
+   "date": "2026-06-01 18:00 UTC",
+   "pick": [
+    "USDJPY",
+    "BUY"
+   ],
+   "score": 0.9961538461538462,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "USDJPY",
+     "BUY",
+     0.9962
+    ],
+    [
+     "AUDUSD",
+     "SELL",
+     0.9551
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.9295
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.9128
+    ],
+    [
+     "EURGBP",
+     "BUY",
+     0.8692
+    ]
+   ]
+  },
+  {
+   "T": 1780423200,
+   "date": "2026-06-02 18:00 UTC",
+   "pick": [
+    "AUDUSD",
+    "SELL"
+   ],
+   "score": 0.9959459459459459,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "AUDUSD",
+     "SELL",
+     0.9959
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     0.9649
+    ],
+    [
+     "EURGBP",
+     "BUY",
+     0.9338
+    ],
+    [
+     "USDCAD",
+     "BUY",
+     0.9311
+    ],
+    [
+     "AUDNZD",
+     "BUY",
+     0.8554
+    ]
+   ]
+  },
+  {
+   "T": 1780509600,
+   "date": "2026-06-03 18:00 UTC",
+   "pick": [
+    "GBPUSD",
+    "SELL"
+   ],
+   "score": 0.9689189189189189,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": true,
+   "top5": [
+    [
+     "USDJPY",
+     "BUY",
+     0.9959
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     0.9689
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.9419
+    ],
+    [
+     "EURGBP",
+     "BUY",
+     0.8676
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.8622
+    ]
+   ]
+  },
+  {
+   "T": 1780596000,
+   "date": "2026-06-04 18:00 UTC",
+   "pick": [
+    "USDCAD",
+    "SELL"
+   ],
+   "score": 0.004054054054054054,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "USDCAD",
+     "BUY",
+     0.9284
+    ],
+    [
+     "USDJPY",
+     "BUY",
+     0.8824
+    ],
+    [
+     "EURCHF",
+     "SELL",
+     0.8649
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.8568
+    ],
+    [
+     "EURGBP",
+     "BUY",
+     0.8459
+    ]
+   ]
+  },
+  {
+   "T": 1780682400,
+   "date": "2026-06-05 18:00 UTC",
+   "pick": [
+    "USDJPY",
+    "BUY"
+   ],
+   "score": 1.0,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "USDJPY",
+     "BUY",
+     1.0
+    ],
+    [
+     "AUDUSD",
+     "SELL",
+     0.973
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.9257
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.9068
+    ],
+    [
+     "EURGBP",
+     "BUY",
+     0.8959
+    ]
+   ]
+  },
+  {
+   "T": 1780941600,
+   "date": "2026-06-08 18:00 UTC",
+   "pick": [
+    "NZDCAD",
+    "BUY"
+   ],
+   "score": 0.17435897435897435,
+   "swapped": true,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "USDJPY",
+     "BUY",
+     0.9962
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.9564
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.9513
+    ],
+    [
+     "AUDUSD",
+     "SELL",
+     0.9115
+    ],
+    [
+     "AUDNZD",
+     "BUY",
+     0.8603
+    ]
+   ]
+  },
+  {
+   "T": 1781028000,
+   "date": "2026-06-09 18:00 UTC",
+   "pick": [
+    "AUDUSD",
+    "SELL"
+   ],
+   "score": 0.9918918918918919,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "AUDUSD",
+     "SELL",
+     0.9919
+    ],
+    [
+     "USDJPY",
+     "BUY",
+     0.973
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.9419
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     0.9149
+    ],
+    [
+     "EURGBP",
+     "BUY",
+     0.8878
+    ]
+   ]
+  },
+  {
+   "T": 1781114400,
+   "date": "2026-06-10 18:00 UTC",
+   "pick": [
+    "USDJPY",
+    "SELL"
+   ],
+   "score": 0.26891891891891895,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "USDJPY",
+     "BUY",
+     0.9959
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     0.9689
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.9189
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.8851
+    ],
+    [
+     "AUDCHF",
+     "SELL",
+     0.8649
+    ]
+   ]
+  },
+  {
+   "T": 1781200800,
+   "date": "2026-06-11 18:00 UTC",
+   "pick": [
+    "USDCAD",
+    "BUY"
+   ],
+   "score": 0.9554054054054054,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "USDCAD",
+     "BUY",
+     0.9554
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.8838
+    ],
+    [
+     "EURGBP",
+     "BUY",
+     0.8689
+    ],
+    [
+     "EURCHF",
+     "BUY",
+     0.8514
+    ],
+    [
+     "AUDNZD",
+     "SELL",
+     0.8378
+    ]
+   ]
+  },
+  {
+   "T": 1781287200,
+   "date": "2026-06-12 18:00 UTC",
+   "pick": [
+    "USDJPY",
+    "BUY"
+   ],
+   "score": 1.0,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": true,
+   "top5": [
+    [
+     "USDJPY",
+     "BUY",
+     1.0
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     0.9689
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.9297
+    ],
+    [
+     "AUDUSD",
+     "SELL",
+     0.927
+    ],
+    [
+     "EURGBP",
+     "BUY",
+     0.8959
+    ]
+   ]
+  },
+  {
+   "T": 1781546400,
+   "date": "2026-06-15 18:00 UTC",
+   "pick": [
+    "NZDCAD",
+    "SELL"
+   ],
+   "score": 0.9782051282051282,
+   "swapped": true,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "USDJPY",
+     "BUY",
+     0.9962
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.9782
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.9077
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     0.8949
+    ],
+    [
+     "AUDUSD",
+     "SELL",
+     0.8897
+    ]
+   ]
+  },
+  {
+   "T": 1781632800,
+   "date": "2026-06-16 18:00 UTC",
+   "pick": [
+    "USDJPY",
+    "BUY"
+   ],
+   "score": 0.9959459459459459,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "USDJPY",
+     "BUY",
+     0.9959
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     0.9608
+    ],
+    [
+     "AUDUSD",
+     "SELL",
+     0.9459
+    ],
+    [
+     "AUDCHF",
+     "SELL",
+     0.8905
+    ],
+    [
+     "EURGBP",
+     "BUY",
+     0.8878
+    ]
+   ]
+  },
+  {
+   "T": 1781719200,
+   "date": "2026-06-17 18:00 UTC",
+   "pick": [
+    "NZDUSD",
+    "SELL"
+   ],
+   "score": 0.9918918918918919,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "NZDUSD",
+     "SELL",
+     0.9919
+    ],
+    [
+     "AUDUSD",
+     "SELL",
+     0.9405
+    ],
+    [
+     "AUDCHF",
+     "SELL",
+     0.8919
+    ],
+    [
+     "EURGBP",
+     "BUY",
+     0.8905
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.8892
+    ]
+   ]
+  },
+  {
+   "T": 1781805600,
+   "date": "2026-06-18 18:00 UTC",
+   "pick": [
+    "EURGBP",
+    "BUY"
+   ],
+   "score": 0.9418918918918919,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "EURGBP",
+     "BUY",
+     0.9419
+    ],
+    [
+     "USDJPY",
+     "BUY",
+     0.8865
+    ],
+    [
+     "CHFJPY",
+     "SELL",
+     0.8851
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.8838
+    ],
+    [
+     "EURCHF",
+     "BUY",
+     0.8514
+    ]
+   ]
+  },
+  {
+   "T": 1781892000,
+   "date": "2026-06-19 18:00 UTC",
+   "pick": [
+    "USDJPY",
+    "SELL"
+   ],
+   "score": 0.24324324324324326,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "USDJPY",
+     "BUY",
+     1.0
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     0.9689
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.9338
+    ],
+    [
+     "EURUSD",
+     "SELL",
+     0.9189
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.8838
+    ]
+   ]
+  },
+  {
+   "T": 1782151200,
+   "date": "2026-06-22 18:00 UTC",
+   "pick": [
+    "USDJPY",
+    "BUY"
+   ],
+   "score": 0.9961538461538462,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": true,
+   "top5": [
+    [
+     "USDJPY",
+     "BUY",
+     0.9962
+    ],
+    [
+     "AUDUSD",
+     "SELL",
+     0.9551
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.9295
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.9128
+    ],
+    [
+     "EURGBP",
+     "BUY",
+     0.8692
+    ]
+   ]
+  },
+  {
+   "T": 1782237600,
+   "date": "2026-06-23 18:00 UTC",
+   "pick": [
+    "NZDCAD",
+    "SELL"
+   ],
+   "score": 0.9666666666666666,
+   "swapped": true,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "USDJPY",
+     "BUY",
+     0.9962
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.9667
+    ],
+    [
+     "EURGBP",
+     "BUY",
+     0.9333
+    ],
+    [
+     "AUDUSD",
+     "SELL",
+     0.9269
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.8974
+    ]
+   ]
+  },
+  {
+   "T": 1782324000,
+   "date": "2026-06-24 18:00 UTC",
+   "pick": [
+    "USDJPY",
+    "SELL"
+   ],
+   "score": 0.26891891891891895,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "USDJPY",
+     "BUY",
+     0.9959
+    ],
+    [
+     "EURCHF",
+     "SELL",
+     0.977
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.9419
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     0.9
+    ],
+    [
+     "EURGBP",
+     "BUY",
+     0.8905
+    ]
+   ]
+  },
+  {
+   "T": 1782410400,
+   "date": "2026-06-25 18:00 UTC",
+   "pick": [
+    "EURGBP",
+    "BUY"
+   ],
+   "score": 0.9148648648648648,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "EURGBP",
+     "BUY",
+     0.9149
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     0.8703
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.8608
+    ],
+    [
+     "AUDUSD",
+     "SELL",
+     0.8514
+    ],
+    [
+     "USDCAD",
+     "BUY",
+     0.8405
+    ]
+   ]
+  },
+  {
+   "T": 1782496800,
+   "date": "2026-06-26 18:00 UTC",
+   "pick": [
+    "USDJPY",
+    "BUY"
+   ],
+   "score": 1.0,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "USDJPY",
+     "BUY",
+     1.0
+    ],
+    [
+     "AUDUSD",
+     "SELL",
+     0.973
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.9297
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     0.923
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.8878
+    ]
+   ]
+  },
+  {
+   "T": 1782756000,
+   "date": "2026-06-29 18:00 UTC",
+   "pick": [
+    "NZDCAD",
+    "BUY"
+   ],
+   "score": 0.08717948717948718,
+   "swapped": true,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "USDJPY",
+     "BUY",
+     0.9962
+    ],
+    [
+     "NZDCAD",
+     "SELL",
+     0.9782
+    ],
+    [
+     "AUDUSD",
+     "SELL",
+     0.9333
+    ],
+    [
+     "AUDCHF",
+     "SELL",
+     0.8756
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     0.8731
+    ]
+   ]
+  },
+  {
+   "T": 1782842400,
+   "date": "2026-06-30 18:00 UTC",
+   "pick": [
+    "USDJPY",
+    "SELL"
+   ],
+   "score": 0.06891891891891892,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "top5": [
+    [
+     "USDJPY",
+     "BUY",
+     0.9959
+    ],
+    [
+     "NZDUSD",
+     "SELL",
+     0.9649
+    ],
+    [
+     "GBPUSD",
+     "SELL",
+     0.9378
+    ],
+    [
+     "AUDUSD",
+     "SELL",
+     0.923
+    ],
+    [
+     "EURGBP",
+     "BUY",
+     0.8878
+    ]
+   ]
+  }
+ ],
+ "trades": [
+  {
+   "entry_ep": 1780336800,
+   "entry": "2026-06-01 18:00 UTC",
+   "symbol": "USDJPY",
+   "direction": "BUY",
+   "entry_px": 159.46874,
+   "score": 0.9961538461538462,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 19.757999999999356,
+   "exit_ep": 1780509600,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1780423200,
+   "entry": "2026-06-02 18:00 UTC",
+   "symbol": "AUDUSD",
+   "direction": "SELL",
+   "entry_px": 0.71816,
+   "score": 0.9959459459459459,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 48.90000000000033,
+   "exit_ep": 1780596000,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1780509600,
+   "entry": "2026-06-03 18:00 UTC",
+   "symbol": "GBPUSD",
+   "direction": "SELL",
+   "entry_px": 1.34552,
+   "score": 0.9689189189189189,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": true,
+   "net": 5.700000000000429,
+   "exit_ep": 1780682400,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1780596000,
+   "entry": "2026-06-04 18:00 UTC",
+   "symbol": "USDCAD",
+   "direction": "SELL",
+   "entry_px": 1.39231,
+   "score": 0.004054054054054054,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "net": -19.399999999999693,
+   "exit_ep": 1780768800,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1780682400,
+   "entry": "2026-06-05 18:00 UTC",
+   "symbol": "USDJPY",
+   "direction": "BUY",
+   "entry_px": 159.9463,
+   "score": 1.0,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 36.06700000000046,
+   "exit_ep": 1780855200,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1780941600,
+   "entry": "2026-06-08 18:00 UTC",
+   "symbol": "NZDCAD",
+   "direction": "BUY",
+   "entry_px": 0.80954,
+   "score": 0.17435897435897435,
+   "swapped": true,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "net": 4.499999999999229,
+   "exit_ep": 1781114400,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1781028000,
+   "entry": "2026-06-09 18:00 UTC",
+   "symbol": "AUDUSD",
+   "direction": "SELL",
+   "entry_px": 0.70517,
+   "score": 0.9918918918918919,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 47.59999999999959,
+   "exit_ep": 1781200800,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1781114400,
+   "entry": "2026-06-10 18:00 UTC",
+   "symbol": "USDJPY",
+   "direction": "SELL",
+   "entry_px": 160.39882,
+   "score": 0.26891891891891895,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "net": 7.757999999998901,
+   "exit_ep": 1781287200,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1781200800,
+   "entry": "2026-06-11 18:00 UTC",
+   "symbol": "USDCAD",
+   "direction": "BUY",
+   "entry_px": 1.39627,
+   "score": 0.9554054054054054,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 23.800000000001322,
+   "exit_ep": 1781373600,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1781287200,
+   "entry": "2026-06-12 18:00 UTC",
+   "symbol": "USDJPY",
+   "direction": "BUY",
+   "entry_px": 160.29624,
+   "score": 1.0,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": true,
+   "net": -9.615000000001714,
+   "exit_ep": 1781460000,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1781546400,
+   "entry": "2026-06-15 18:00 UTC",
+   "symbol": "NZDCAD",
+   "direction": "SELL",
+   "entry_px": 0.81717,
+   "score": 0.9782051282051282,
+   "swapped": true,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 20.399999999999032,
+   "exit_ep": 1781719200,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1781632800,
+   "entry": "2026-06-16 18:00 UTC",
+   "symbol": "USDJPY",
+   "direction": "BUY",
+   "entry_px": 160.24701,
+   "score": 0.9959459459459459,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 36.90100000000086,
+   "exit_ep": 1781805600,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1781719200,
+   "entry": "2026-06-17 18:00 UTC",
+   "symbol": "NZDUSD",
+   "direction": "SELL",
+   "entry_px": 0.58213,
+   "score": 0.9918918918918919,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 83.30000000000031,
+   "exit_ep": 1781892000,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1781805600,
+   "entry": "2026-06-18 18:00 UTC",
+   "symbol": "EURGBP",
+   "direction": "BUY",
+   "entry_px": 0.86586,
+   "score": 0.9418918918918919,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 10.800000000000534,
+   "exit_ep": 1781978400,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1781892000,
+   "entry": "2026-06-19 18:00 UTC",
+   "symbol": "USDJPY",
+   "direction": "SELL",
+   "entry_px": 161.32605,
+   "score": 0.24324324324324326,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "net": 0.967000000000553,
+   "exit_ep": 1782064800,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1782151200,
+   "entry": "2026-06-22 18:00 UTC",
+   "symbol": "USDJPY",
+   "direction": "BUY",
+   "entry_px": 161.75061,
+   "score": 0.9961538461538462,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": true,
+   "net": -35.5,
+   "exit_ep": 1782173700,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1782237600,
+   "entry": "2026-06-23 18:00 UTC",
+   "symbol": "NZDCAD",
+   "direction": "SELL",
+   "entry_px": 0.80588,
+   "score": 0.9666666666666666,
+   "swapped": true,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 24.900000000000755,
+   "exit_ep": 1782410400,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1782324000,
+   "entry": "2026-06-24 18:00 UTC",
+   "symbol": "USDJPY",
+   "direction": "SELL",
+   "entry_px": 161.72549,
+   "score": 0.26891891891891895,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "net": 6.215000000000828,
+   "exit_ep": 1782496800,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1782410400,
+   "entry": "2026-06-25 18:00 UTC",
+   "symbol": "EURGBP",
+   "direction": "BUY",
+   "entry_px": 0.86144,
+   "score": 0.9148648648648648,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 12.000000000000624,
+   "exit_ep": 1782583200,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1782496800,
+   "entry": "2026-06-26 18:00 UTC",
+   "symbol": "USDJPY",
+   "direction": "BUY",
+   "entry_px": 161.63834,
+   "score": 1.0,
+   "swapped": false,
+   "flipped": false,
+   "twoday": false,
+   "threeday": false,
+   "net": 9.10199999999918,
+   "exit_ep": 1782669600,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1782756000,
+   "entry": "2026-06-29 18:00 UTC",
+   "symbol": "NZDCAD",
+   "direction": "BUY",
+   "entry_px": 0.8022,
+   "score": 0.08717948717948718,
+   "swapped": true,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "net": 47.799999999999784,
+   "exit_ep": 1782928800,
+   "hit": "CAP"
+  },
+  {
+   "entry_ep": 1782842400,
+   "entry": "2026-06-30 18:00 UTC",
+   "symbol": "USDJPY",
+   "direction": "SELL",
+   "entry_px": 162.26918,
+   "score": 0.06891891891891892,
+   "swapped": false,
+   "flipped": true,
+   "twoday": false,
+   "threeday": false,
+   "net": -35.5,
+   "exit_ep": 1782859500,
+   "hit": "CAP"
+  }
+ ]
+}

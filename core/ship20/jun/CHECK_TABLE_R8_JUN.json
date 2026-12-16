@@ -1,0 +1,556 @@
+{
+ "file": "CHECK_TABLE_R8_JUN.json",
+ "round": "R8-20SYM",
+ "leg": "June only",
+ "total_triggers": 39,
+ "dup3": 0,
+ "trigger_count_assert": "PASS == sum final_per_year triggers per slot/year/pooled",
+ "triggers": [
+  {
+   "slot": "jun01",
+   "year": 2021,
+   "T": 1622682000,
+   "date": "2021-06-03 01:00 UTC",
+   "dup": [
+    "USDJPY",
+    1
+   ],
+   "to": [
+    "CHFJPY",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jun01",
+   "year": 2021,
+   "T": 1623373200,
+   "date": "2021-06-11 01:00 UTC",
+   "dup": [
+    "USDJPY",
+    1
+   ],
+   "to": [
+    "EURCHF",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun01",
+   "year": 2022,
+   "T": 1655427600,
+   "date": "2022-06-17 01:00 UTC",
+   "dup": [
+    "AUDJPY",
+    1
+   ],
+   "to": [
+    "EURCHF",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun01",
+   "year": 2023,
+   "T": 1686272400,
+   "date": "2023-06-09 01:00 UTC",
+   "dup": [
+    "AUDJPY",
+    0
+   ],
+   "to": [
+    "USDJPY",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jun01",
+   "year": 2024,
+   "T": 1719536400,
+   "date": "2024-06-28 01:00 UTC",
+   "dup": [
+    "AUDNZD",
+    1
+   ],
+   "to": [
+    "AUDNZD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun01",
+   "year": 2026,
+   "T": 1780621200,
+   "date": "2026-06-05 01:00 UTC",
+   "dup": [
+    "NZDUSD",
+    0
+   ],
+   "to": [
+    "NZDCAD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun01",
+   "year": 2026,
+   "T": 1781053200,
+   "date": "2026-06-10 01:00 UTC",
+   "dup": [
+    "NZDUSD",
+    0
+   ],
+   "to": [
+    "AUDUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun01",
+   "year": 2026,
+   "T": 1781485200,
+   "date": "2026-06-15 01:00 UTC",
+   "dup": [
+    "NZDUSD",
+    1
+   ],
+   "to": [
+    "NZDUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun01",
+   "year": 2026,
+   "T": 1781658000,
+   "date": "2026-06-17 01:00 UTC",
+   "dup": [
+    "NZDUSD",
+    0
+   ],
+   "to": [
+    "EURJPY",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun01",
+   "year": 2026,
+   "T": 1781744400,
+   "date": "2026-06-18 01:00 UTC",
+   "dup": [
+    "NZDUSD",
+    0
+   ],
+   "to": [
+    "AUDUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun01",
+   "year": 2026,
+   "T": 1782435600,
+   "date": "2026-06-26 01:00 UTC",
+   "dup": [
+    "USDJPY",
+    1
+   ],
+   "to": [
+    "CHFJPY",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jun15",
+   "year": 2021,
+   "T": 1623250800,
+   "date": "2021-06-09 15:00 UTC",
+   "dup": [
+    "EURGBP",
+    1
+   ],
+   "to": [
+    "CHFJPY",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jun15",
+   "year": 2021,
+   "T": 1624633200,
+   "date": "2021-06-25 15:00 UTC",
+   "dup": [
+    "EURGBP",
+    1
+   ],
+   "to": [
+    "GBPUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun15",
+   "year": 2025,
+   "T": 1749222000,
+   "date": "2025-06-06 15:00 UTC",
+   "dup": [
+    "AUDCHF",
+    1
+   ],
+   "to": [
+    "USDJPY",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jun15",
+   "year": 2025,
+   "T": 1749740400,
+   "date": "2025-06-12 15:00 UTC",
+   "dup": [
+    "EURCHF",
+    1
+   ],
+   "to": [
+    "EURCHF",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun15",
+   "year": 2025,
+   "T": 1750258800,
+   "date": "2025-06-18 15:00 UTC",
+   "dup": [
+    "EURGBP",
+    1
+   ],
+   "to": [
+    "NZDUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun15",
+   "year": 2025,
+   "T": 1750345200,
+   "date": "2025-06-19 15:00 UTC",
+   "dup": [
+    "EURGBP",
+    1
+   ],
+   "to": [
+    "EURJPY",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun15",
+   "year": 2026,
+   "T": 1781708400,
+   "date": "2026-06-17 15:00 UTC",
+   "dup": [
+    "AUDUSD",
+    0
+   ],
+   "to": [
+    "AUDCHF",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2021,
+   "T": 1622829600,
+   "date": "2021-06-04 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    1
+   ],
+   "to": [
+    "EURGBP",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2021,
+   "T": 1624039200,
+   "date": "2021-06-18 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    1
+   ],
+   "to": [
+    "AUDUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2021,
+   "T": 1624471200,
+   "date": "2021-06-23 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    1
+   ],
+   "to": [
+    "GBPUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2022,
+   "T": 1654279200,
+   "date": "2022-06-03 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    1
+   ],
+   "to": [
+    "GBPUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2022,
+   "T": 1654711200,
+   "date": "2022-06-08 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    1
+   ],
+   "to": [
+    "NZDUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2022,
+   "T": 1655402400,
+   "date": "2022-06-16 18:00 UTC",
+   "dup": [
+    "CHFJPY",
+    0
+   ],
+   "to": [
+    "USDCAD",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2022,
+   "T": 1655488800,
+   "date": "2022-06-17 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    1
+   ],
+   "to": [
+    "AUDUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2023,
+   "T": 1686765600,
+   "date": "2023-06-14 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    1
+   ],
+   "to": [
+    "NZDCAD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2023,
+   "T": 1686852000,
+   "date": "2023-06-15 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    1
+   ],
+   "to": [
+    "NZDUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2023,
+   "T": 1688148000,
+   "date": "2023-06-30 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    1
+   ],
+   "to": [
+    "GBPUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2024,
+   "T": 1717783200,
+   "date": "2024-06-07 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    1
+   ],
+   "to": [
+    "GBPUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2024,
+   "T": 1718992800,
+   "date": "2024-06-21 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    0
+   ],
+   "to": [
+    "USDJPY",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2024,
+   "T": 1719424800,
+   "date": "2024-06-26 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    0
+   ],
+   "to": [
+    "USDJPY",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2024,
+   "T": 1719597600,
+   "date": "2024-06-28 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    0
+   ],
+   "to": [
+    "NZDCAD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2025,
+   "T": 1749060000,
+   "date": "2025-06-04 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    1
+   ],
+   "to": [
+    "NZDUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2025,
+   "T": 1749837600,
+   "date": "2025-06-13 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    1
+   ],
+   "to": [
+    "GBPUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2025,
+   "T": 1750442400,
+   "date": "2025-06-20 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    1
+   ],
+   "to": [
+    "AUDUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2025,
+   "T": 1751047200,
+   "date": "2025-06-27 18:00 UTC",
+   "dup": [
+    "AUDCHF",
+    1
+   ],
+   "to": [
+    "USDJPY",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2026,
+   "T": 1780509600,
+   "date": "2026-06-03 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    1
+   ],
+   "to": [
+    "GBPUSD",
+    "SELL"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2026,
+   "T": 1781287200,
+   "date": "2026-06-12 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    0
+   ],
+   "to": [
+    "USDJPY",
+    "BUY"
+   ]
+  },
+  {
+   "slot": "jun18",
+   "year": 2026,
+   "T": 1782151200,
+   "date": "2026-06-22 18:00 UTC",
+   "dup": [
+    "USDJPY",
+    0
+   ],
+   "to": [
+    "USDJPY",
+    "BUY"
+   ]
+  }
+ ]
+}

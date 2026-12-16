@@ -1,0 +1,748 @@
+{
+ "rule": "Round 8 June final pick per slot; R4 Jun final + r8jun entries. Other months carried.",
+ "basis": "20-symbol ROUND 8 June leg only (jun01/jun15/jun18); base = R4 Jun final chain exact-wrap reproduced fresh first (filed R4 Jun DISC 143/186 76.88% UNSEEN 56/66 84.85% FIT 227/300 comb 283/366), graded vs fresh reproduced base if drift, FIT 2021-2025, UNSEEN 2026, DISC 2021-2023, TP dynamic 51-99 ladder SL=TP/3 RR1:3, 48h-cap job input no install, cost 2.5, SL-first, 3-day check table dup3=0. Other months carried labelled, not re-mined in this leg; Aug/Nov leg parallel, untouched.",
+ "method": "R4 Jun final + ONE new disjoint r8q_ family cell single-step (octile binning, new lags 311/919/1303/2963/523/1877/179/571/1399/743/293/181, edges mined on R4-final Jun FIT records, cell must contain an r8q_ term; flip + ALL-20 fixed-alt fill), DISC-first gate dDISC>=+1/comb>=-4/UNSEEN-per-slot>=17/22/pooled-UNSEEN>=53/66 (>80%) OR balanced comb>=+2/dFIT>=0/dUN>=0, DISC-gain ranking first then combined, adapted robustness H1>=0/H2>=0/UN-floor, HIGH-overfit never fielded, MIDDLE only robustness PASS, TP ladder 51-99 on survivors, fresh base reproduce vs R4 fielded walks + fresh re-walk refield. Proxy/unvalidated.",
+ "allowed20": [
+  "AUDCAD",
+  "AUDCHF",
+  "AUDJPY",
+  "AUDNZD",
+  "AUDUSD",
+  "CHFJPY",
+  "EURAUD",
+  "EURCAD",
+  "EURCHF",
+  "EURGBP",
+  "EURJPY",
+  "EURNZD",
+  "EURUSD",
+  "GBPJPY",
+  "GBPUSD",
+  "NZDCAD",
+  "NZDUSD",
+  "USDCAD",
+  "USDCHF",
+  "USDJPY"
+ ],
+ "removed8_never_candidate": [
+  "CADCHF",
+  "CADJPY",
+  "GBPAUD",
+  "GBPCAD",
+  "GBPCHF",
+  "GBPNZD",
+  "NZDCHF",
+  "NZDJPY"
+ ],
+ "pooled_jun_best_base": {
+  "FIT": {
+   "wins": 236,
+   "n": 300,
+   "net": 9865.3,
+   "win_pct": 78.67
+  },
+  "UNSEEN": {
+   "wins": 57,
+   "n": 66,
+   "net": 1762.1,
+   "win_pct": 86.36
+  },
+  "DISC": {
+   "wins": 153,
+   "n": 186,
+   "net": 6956.7,
+   "win_pct": 82.26
+  },
+  "combined": {
+   "wins": 293,
+   "n": 366,
+   "net": 11627.4,
+   "win_pct": 80.05
+  }
+ },
+ "pooled_r4_fresh_base": {
+  "FIT": {
+   "wins": 227,
+   "n": 300,
+   "net": 8992.2,
+   "win_pct": 75.67
+  },
+  "UNSEEN": {
+   "wins": 56,
+   "n": 66,
+   "net": 1729.5,
+   "win_pct": 84.85
+  },
+  "DISC": {
+   "wins": 143,
+   "n": 186,
+   "net": 6023.1,
+   "win_pct": 76.88
+  },
+  "combined": {
+   "wins": 283,
+   "n": 366,
+   "net": 10721.7,
+   "win_pct": 77.32
+  }
+ },
+ "pooled_r4_filed": {
+  "FIT": {
+   "wins": 227,
+   "n": 300,
+   "net": 8992.2,
+   "win_pct": 75.67
+  },
+  "UNSEEN": {
+   "wins": 56,
+   "n": 66,
+   "net": 1729.5,
+   "win_pct": 84.85
+  },
+  "DISC": {
+   "wins": 143,
+   "n": 186,
+   "net": 6023.1,
+   "win_pct": 76.88
+  },
+  "combined": {
+   "wins": 283,
+   "n": 366,
+   "net": 10721.7,
+   "win_pct": 77.32
+  }
+ },
+ "june": {
+  "slots": [
+   "jun01",
+   "jun15",
+   "jun18"
+  ],
+  "base": {
+   "FIT": {
+    "wins": 227,
+    "n": 300,
+    "net": 8992.2,
+    "win_pct": 75.67
+   },
+   "UNSEEN": {
+    "wins": 56,
+    "n": 66,
+    "net": 1729.5,
+    "win_pct": 84.85
+   },
+   "DISC": {
+    "wins": 143,
+    "n": 186,
+    "net": 6023.1,
+    "win_pct": 76.88
+   },
+   "combined": {
+    "wins": 283,
+    "n": 366,
+    "net": 10721.7,
+    "win_pct": 77.32
+   }
+  },
+  "final": {
+   "FIT": {
+    "wins": 236,
+    "n": 300,
+    "net": 9865.3,
+    "win_pct": 78.67
+   },
+   "UNSEEN": {
+    "wins": 57,
+    "n": 66,
+    "net": 1762.1,
+    "win_pct": 86.36
+   },
+   "DISC": {
+    "wins": 153,
+    "n": 186,
+    "net": 6956.7,
+    "win_pct": 82.26
+   },
+   "combined": {
+    "wins": 293,
+    "n": 366,
+    "net": 11627.4,
+    "win_pct": 80.05
+   }
+  },
+  "wins_to_80": {
+   "DISC": 0,
+   "UNSEEN": 0
+  },
+  "wins_to_80_base": {
+   "DISC": 6,
+   "UNSEEN": 0
+  },
+  "wins_to_85": {
+   "DISC": 6,
+   "UNSEEN": 0
+  },
+  "ship_80_80": true,
+  "unseen_over_80": true
+ },
+ "slots": {
+  "jun01": {
+   "slot": "jun01",
+   "best_round": "R8JUN",
+   "sl_pips": 33,
+   "tp_pips": 99,
+   "variant": {
+    "variant": "fixedalt4_sl33",
+    "cell": "R4FINAL[diffsymbol_fixedalt_sl33|r3q_body271=4&rhq_ret2713=4]+R4DIFF[{'mode': 'fixed_alt', 'alt': 'AUDCAD', 'dir_mode': 'same'}]+DIFF[{'mode': 'fixed_alt', 'alt': 'AUDJPY', 'dir_mode': 'opp'}]+R8JUN[r8q_ret311=0&oo_rng36=4]+TP99/SL33",
+    "new_cell": "r8q_ret311=0&oo_rng36=4",
+    "sl": 33,
+    "tp": 99,
+    "dyn": null,
+    "diff": {
+     "mode": "fixed_alt",
+     "alt": "AUDJPY",
+     "dir_mode": "opp"
+    },
+    "dFIT": 3,
+    "d26": 0,
+    "dDISC": 3,
+    "comb": 3,
+    "dNetFIT": 351.5,
+    "dNet26": 0.0,
+    "overfit": {
+     "fit_pp": 3.49,
+     "unseen_pp": 0.0,
+     "gap_pp": 3.49,
+     "robust_pass": true,
+     "class": "middle"
+    },
+    "robustness": {
+     "pass": true,
+     "dW_H1": 3,
+     "dW_H2": 0,
+     "dW_2026": 0,
+     "n_H1": 36,
+     "n_H2": 50,
+     "adapted": "H1>=0,H2>=0,UN>=17/22",
+     "un_wins": 19
+    },
+    "gate_vs_r4": true,
+    "gate_path": "disc",
+    "verdict": "PASS"
+   },
+   "base_spec_r4": {
+    "sl": 33,
+    "dyn": null,
+    "r4_cell": "r3q_body271=4&rhq_ret2713=4",
+    "r4_variant": "diffsymbol_fixedalt_sl33",
+    "r4_diff": {
+     "mode": "fixed_alt",
+     "alt": "AUDCAD",
+     "dir_mode": "same"
+    }
+   },
+   "all_candidates": {
+    "R4fresh": {
+     "FIT": {
+      "wins": 65,
+      "n": 86,
+      "net": 2271.1,
+      "win_pct": 75.58
+     },
+     "UNSEEN": {
+      "wins": 19,
+      "n": 22,
+      "net": 828.9,
+      "win_pct": 86.36
+     },
+     "DISC": {
+      "wins": 40,
+      "n": 54,
+      "net": 1459.0,
+      "win_pct": 74.07
+     },
+     "combined": {
+      "wins": 84,
+      "n": 108,
+      "net": 3100.0,
+      "win_pct": 77.78
+     },
+     "per_year": {
+      "2021": {
+       "wins": 15,
+       "n": 18,
+       "net": 351.0,
+       "triggers": 2
+      },
+      "2022": {
+       "wins": 12,
+       "n": 18,
+       "net": 587.0,
+       "triggers": 0
+      },
+      "2023": {
+       "wins": 13,
+       "n": 18,
+       "net": 521.0,
+       "triggers": 1
+      },
+      "2024": {
+       "wins": 14,
+       "n": 16,
+       "net": 484.5,
+       "triggers": 1
+      },
+      "2025": {
+       "wins": 11,
+       "n": 16,
+       "net": 327.6,
+       "triggers": 0
+      },
+      "2026": {
+       "wins": 19,
+       "n": 22,
+       "net": 828.9,
+       "triggers": 6
+      }
+     }
+    },
+    "R8JUN": {
+     "FIT": {
+      "wins": 68,
+      "n": 86,
+      "net": 2622.6,
+      "win_pct": 79.07
+     },
+     "UNSEEN": {
+      "wins": 19,
+      "n": 22,
+      "net": 828.9,
+      "win_pct": 86.36
+     },
+     "DISC": {
+      "wins": 43,
+      "n": 54,
+      "net": 1810.5,
+      "win_pct": 79.63
+     },
+     "combined": {
+      "wins": 87,
+      "n": 108,
+      "net": 3451.5,
+      "win_pct": 80.56
+     },
+     "per_year": {
+      "2021": {
+       "wins": 16,
+       "n": 18,
+       "net": 412.5,
+       "triggers": 2
+      },
+      "2022": {
+       "wins": 14,
+       "n": 18,
+       "net": 877.0,
+       "triggers": 1
+      },
+      "2023": {
+       "wins": 13,
+       "n": 18,
+       "net": 521.0,
+       "triggers": 1
+      },
+      "2024": {
+       "wins": 14,
+       "n": 16,
+       "net": 484.5,
+       "triggers": 1
+      },
+      "2025": {
+       "wins": 11,
+       "n": 16,
+       "net": 327.6,
+       "triggers": 0
+      },
+      "2026": {
+       "wins": 19,
+       "n": 22,
+       "net": 828.9,
+       "triggers": 6
+      }
+     }
+    }
+   }
+  },
+  "jun15": {
+   "slot": "jun15",
+   "best_round": "R8JUN",
+   "sl_pips": 33,
+   "tp_pips": 99,
+   "variant": {
+    "variant": "fixedalt1_sl33",
+    "cell": "R4FINAL[diffsymbol_fixedalt_sl33|r4q_ret967=1&week=2]+R4DIFF[{'mode': 'fixed_alt', 'alt': 'AUDUSD', 'dir_mode': 'same'}]+DIFF[{'mode': 'fixed_alt', 'alt': 'EURGBP', 'dir_mode': 'opp'}]+R8JUN[r8q_pos743=7&lll_h1ret312=3]+TP99/SL33",
+    "new_cell": "r8q_pos743=7&lll_h1ret312=3",
+    "sl": 33,
+    "tp": 99,
+    "dyn": null,
+    "diff": {
+     "mode": "fixed_alt",
+     "alt": "EURGBP",
+     "dir_mode": "opp"
+    },
+    "dFIT": 3,
+    "d26": 1,
+    "dDISC": 4,
+    "comb": 4,
+    "dNetFIT": 208.6,
+    "dNet26": 32.6,
+    "overfit": {
+     "fit_pp": 2.81,
+     "unseen_pp": 4.55,
+     "gap_pp": -1.74,
+     "robust_pass": true,
+     "class": "no"
+    },
+    "robustness": {
+     "pass": true,
+     "dW_H1": 1,
+     "dW_H2": 2,
+     "dW_2026": 1,
+     "n_H1": 44,
+     "n_H2": 63,
+     "adapted": "H1>=0,H2>=0,UN>=17/22",
+     "un_wins": 20
+    },
+    "gate_vs_r4": true,
+    "gate_path": "disc",
+    "verdict": "PASS"
+   },
+   "base_spec_r4": {
+    "sl": 33,
+    "dyn": null,
+    "r4_cell": "r4q_ret967=1&week=2",
+    "r4_variant": "diffsymbol_fixedalt_sl33",
+    "r4_diff": {
+     "mode": "fixed_alt",
+     "alt": "AUDUSD",
+     "dir_mode": "same"
+    }
+   },
+   "all_candidates": {
+    "R4fresh": {
+     "FIT": {
+      "wins": 90,
+      "n": 107,
+      "net": 3579.1,
+      "win_pct": 84.11
+     },
+     "UNSEEN": {
+      "wins": 19,
+      "n": 22,
+      "net": 554.1,
+      "win_pct": 86.36
+     },
+     "DISC": {
+      "wins": 55,
+      "n": 66,
+      "net": 2225.6,
+      "win_pct": 83.33
+     },
+     "combined": {
+      "wins": 109,
+      "n": 129,
+      "net": 4133.2,
+      "win_pct": 84.5
+     },
+     "per_year": {
+      "2021": {
+       "wins": 21,
+       "n": 22,
+       "net": 646.0,
+       "triggers": 1
+      },
+      "2022": {
+       "wins": 18,
+       "n": 22,
+       "net": 1042.0,
+       "triggers": 0
+      },
+      "2023": {
+       "wins": 16,
+       "n": 22,
+       "net": 537.6,
+       "triggers": 1
+      },
+      "2024": {
+       "wins": 19,
+       "n": 20,
+       "net": 758.5,
+       "triggers": 0
+      },
+      "2025": {
+       "wins": 16,
+       "n": 21,
+       "net": 595.0,
+       "triggers": 4
+      },
+      "2026": {
+       "wins": 19,
+       "n": 22,
+       "net": 554.1,
+       "triggers": 1
+      }
+     }
+    },
+    "R8JUN": {
+     "FIT": {
+      "wins": 93,
+      "n": 107,
+      "net": 3787.7,
+      "win_pct": 86.92
+     },
+     "UNSEEN": {
+      "wins": 20,
+      "n": 22,
+      "net": 586.7,
+      "win_pct": 90.91
+     },
+     "DISC": {
+      "wins": 59,
+      "n": 66,
+      "net": 2494.7,
+      "win_pct": 89.39
+     },
+     "combined": {
+      "wins": 113,
+      "n": 129,
+      "net": 4374.4,
+      "win_pct": 87.6
+     },
+     "per_year": {
+      "2021": {
+       "wins": 21,
+       "n": 22,
+       "net": 696.0,
+       "triggers": 2
+      },
+      "2022": {
+       "wins": 19,
+       "n": 22,
+       "net": 1097.0,
+       "triggers": 0
+      },
+      "2023": {
+       "wins": 19,
+       "n": 22,
+       "net": 701.7,
+       "triggers": 0
+      },
+      "2024": {
+       "wins": 18,
+       "n": 20,
+       "net": 698.0,
+       "triggers": 0
+      },
+      "2025": {
+       "wins": 16,
+       "n": 21,
+       "net": 595.0,
+       "triggers": 4
+      },
+      "2026": {
+       "wins": 20,
+       "n": 22,
+       "net": 586.7,
+       "triggers": 1
+      }
+     }
+    }
+   }
+  },
+  "jun18": {
+   "slot": "jun18",
+   "best_round": "R8JUN",
+   "sl_pips": 33,
+   "tp_pips": 99,
+   "variant": {
+    "variant": "fixedalt4_sl33",
+    "cell": "R4FINAL[diffsymbol_fixedalt2_sl33|yyy_trend2141=1&ttt_vol883=3]+R4DIFF[{'mode': 'fixed_alt', 'alt': 'AUDCHF', 'dir_mode': 'opp'}]+DIFF[{'mode': 'fixed_alt', 'alt': 'CHFJPY', 'dir_mode': 'same'}]+R8JUN[r8q_rng523=7&qqq_h1mom425=1]+TP99/SL33",
+    "new_cell": "r8q_rng523=7&qqq_h1mom425=1",
+    "sl": 33,
+    "tp": 99,
+    "dyn": null,
+    "diff": {
+     "mode": "fixed_alt",
+     "alt": "CHFJPY",
+     "dir_mode": "same"
+    },
+    "dFIT": 3,
+    "d26": 0,
+    "dDISC": 3,
+    "comb": 3,
+    "dNetFIT": 313.0,
+    "dNet26": 0.0,
+    "overfit": {
+     "fit_pp": 2.8,
+     "unseen_pp": 0.0,
+     "gap_pp": 2.8,
+     "robust_pass": true,
+     "class": "middle"
+    },
+    "robustness": {
+     "pass": true,
+     "dW_H1": 1,
+     "dW_H2": 2,
+     "dW_2026": 0,
+     "n_H1": 44,
+     "n_H2": 63,
+     "adapted": "H1>=0,H2>=0,UN>=17/22",
+     "un_wins": 18
+    },
+    "gate_vs_r4": true,
+    "gate_path": "disc",
+    "verdict": "PASS"
+   },
+   "base_spec_r4": {
+    "sl": 33,
+    "dyn": null,
+    "r4_cell": "yyy_trend2141=1&ttt_vol883=3",
+    "r4_variant": "diffsymbol_fixedalt2_sl33",
+    "r4_diff": {
+     "mode": "fixed_alt",
+     "alt": "AUDCHF",
+     "dir_mode": "opp"
+    }
+   },
+   "all_candidates": {
+    "R4fresh": {
+     "FIT": {
+      "wins": 72,
+      "n": 107,
+      "net": 3142.0,
+      "win_pct": 67.29
+     },
+     "UNSEEN": {
+      "wins": 18,
+      "n": 22,
+      "net": 346.5,
+      "win_pct": 81.82
+     },
+     "DISC": {
+      "wins": 48,
+      "n": 66,
+      "net": 2338.5,
+      "win_pct": 72.73
+     },
+     "combined": {
+      "wins": 90,
+      "n": 129,
+      "net": 3488.5,
+      "win_pct": 69.77
+     },
+     "per_year": {
+      "2021": {
+       "wins": 18,
+       "n": 22,
+       "net": 826.0,
+       "triggers": 3
+      },
+      "2022": {
+       "wins": 18,
+       "n": 22,
+       "net": 1176.5,
+       "triggers": 3
+      },
+      "2023": {
+       "wins": 12,
+       "n": 22,
+       "net": 336.0,
+       "triggers": 3
+      },
+      "2024": {
+       "wins": 12,
+       "n": 20,
+       "net": 484.3,
+       "triggers": 4
+      },
+      "2025": {
+       "wins": 12,
+       "n": 21,
+       "net": 319.2,
+       "triggers": 4
+      },
+      "2026": {
+       "wins": 18,
+       "n": 22,
+       "net": 346.5,
+       "triggers": 3
+      }
+     }
+    },
+    "R8JUN": {
+     "FIT": {
+      "wins": 75,
+      "n": 107,
+      "net": 3455.0,
+      "win_pct": 70.09
+     },
+     "UNSEEN": {
+      "wins": 18,
+      "n": 22,
+      "net": 346.5,
+      "win_pct": 81.82
+     },
+     "DISC": {
+      "wins": 51,
+      "n": 66,
+      "net": 2651.5,
+      "win_pct": 77.27
+     },
+     "combined": {
+      "wins": 93,
+      "n": 129,
+      "net": 3801.5,
+      "win_pct": 72.09
+     },
+     "per_year": {
+      "2021": {
+       "wins": 18,
+       "n": 22,
+       "net": 826.0,
+       "triggers": 3
+      },
+      "2022": {
+       "wins": 19,
+       "n": 22,
+       "net": 1222.5,
+       "triggers": 4
+      },
+      "2023": {
+       "wins": 14,
+       "n": 22,
+       "net": 603.0,
+       "triggers": 3
+      },
+      "2024": {
+       "wins": 12,
+       "n": 20,
+       "net": 484.3,
+       "triggers": 4
+      },
+      "2025": {
+       "wins": 12,
+       "n": 21,
+       "net": 319.2,
+       "triggers": 4
+      },
+      "2026": {
+       "wins": 18,
+       "n": 22,
+       "net": 346.5,
+       "triggers": 3
+      }
+     }
+    }
+   }
+  }
+ }
+}

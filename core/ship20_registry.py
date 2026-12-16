@@ -13,7 +13,7 @@ import json
 from pathlib import Path
 
 SHIP20 = {  # month: (DISC%, UNSEEN%, source cycle, data files)
-    1: (83.85, 95.24, "Z1", ["BEST_BASE_Z1_JAN.json", "PICKS_Z1_JAN.json", "CHECK_TABLE_Z1_JAN.json"]),
+    1: (83.85, 95.24, "Z1-R1", ["STEP1_JAN.json", "BEST_BASE_Z1_JAN.json", "PICKS_Z1_JAN.json", "CHECK_TABLE_Z1_JAN.json"]),
     2: (82.78, 93.33, "R11", ["STEP1_FEB.json", "BEST_BASE_RM_FEB.json", "PICKS_RM_FEB.json", "CHECK_TABLE_RM_FEB.json", "SIX_TESTS_RM_FEB.json"]),
     3: (82.13, 92.42, "Z1-R1", ["STEP1_MAR.json", "BEST_BASE_Z1_MAR.json", "PICKS_Z1_MAR.json", "CHECK_TABLE_Z1_MAR.json"]),
     4: (85.71, 93.94, "R11", ["STEP1_APR.json", "BEST_BASE_Z1_APR.json", "PICKS_Z1_APR.json", "CHECK_TABLE_Z1_APR.json"]),

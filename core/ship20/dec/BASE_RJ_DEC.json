@@ -1,0 +1,479 @@
+{
+ "slots": {
+  "94u": {
+   "fit_by_year": {
+    "2020": {
+     "entered": 23,
+     "settled": 23,
+     "wins": 23,
+     "losses": 0,
+     "win_pct": 100.0,
+     "net": 1253.5,
+     "tp": 8,
+     "sl": 0,
+     "cap": 15,
+     "open": 0
+    },
+    "2021": {
+     "entered": 23,
+     "settled": 23,
+     "wins": 21,
+     "losses": 2,
+     "win_pct": 91.30434782608695,
+     "net": 802.0,
+     "tp": 3,
+     "sl": 1,
+     "cap": 19,
+     "open": 0
+    },
+    "2022": {
+     "entered": 22,
+     "settled": 22,
+     "wins": 21,
+     "losses": 1,
+     "win_pct": 95.45454545454545,
+     "net": 1505.0,
+     "tp": 12,
+     "sl": 1,
+     "cap": 9,
+     "open": 0
+    },
+    "2023": {
+     "entered": 20,
+     "settled": 20,
+     "wins": 19,
+     "losses": 1,
+     "win_pct": 95.0,
+     "net": 851.5,
+     "tp": 5,
+     "sl": 1,
+     "cap": 14,
+     "open": 0
+    },
+    "2024": {
+     "entered": 21,
+     "settled": 21,
+     "wins": 18,
+     "losses": 3,
+     "win_pct": 85.71428571428571,
+     "net": 645.8,
+     "tp": 5,
+     "sl": 3,
+     "cap": 13,
+     "open": 0
+    }
+   },
+   "fit_pooled": {
+    "wins": 102,
+    "n": 109,
+    "net": 5057.8,
+    "three_day": 15
+   },
+   "unseen": {
+    "entered": 27,
+    "settled": 27,
+    "wins": 22,
+    "losses": 5,
+    "net": 727.2,
+    "tp": 4,
+    "sl": 4,
+    "cap": 19,
+    "open": 0,
+    "win_pct": 81.48
+   },
+   "combined": {
+    "wins": 124,
+    "losses": 12,
+    "settled": 136,
+    "win_pct": 91.18,
+    "net": 5785.0
+   },
+   "disc": {
+    "wins": 84,
+    "n": 88,
+    "net": 4412.0,
+    "win_pct": 95.45
+   },
+   "fit_h1_2020_2022": {
+    "wins": 65,
+    "n": 68
+   },
+   "fit_h2_2023_2025": {
+    "wins": 37,
+    "n": 41
+   },
+   "triggers": {
+    "three_day": 17,
+    "two_day": 0,
+    "overlay": 21,
+    "hard_step": 1
+   },
+   "dup3_violations": 0,
+   "removed_picks_delivered": 0,
+   "symbols_used": [
+    "AUDCAD",
+    "AUDCHF",
+    "AUDJPY",
+    "AUDNZD",
+    "AUDUSD",
+    "CHFJPY",
+    "EURCHF",
+    "EURGBP",
+    "EURJPY",
+    "EURUSD",
+    "GBPJPY",
+    "NZDCAD",
+    "NZDUSD",
+    "USDCAD",
+    "USDCHF",
+    "USDJPY"
+   ],
+   "dec2025_leg": {
+    "entered": 22,
+    "settled": 22,
+    "wins": 21,
+    "losses": 1,
+    "win_pct": 95.45454545454545,
+    "net": 849.7,
+    "tp": 4,
+    "sl": 0,
+    "cap": 18,
+    "open": 0
+   },
+   "removed_picks_dec2025": 0,
+   "base_sl_pips": 33.0,
+   "base_tp_pips": 99.0,
+   "base_pick": null,
+   "expected_base": {
+    "fit_wins": 102,
+    "fit_n": 109,
+    "fit_net": 5057.8,
+    "unseen_wins": 22,
+    "unseen_n": 27,
+    "unseen_net": 727.2,
+    "disc_wins": 84,
+    "disc_n": 88
+   },
+   "reproduce_match": true
+  },
+  "94w": {
+   "fit_by_year": {
+    "2020": {
+     "entered": 23,
+     "settled": 23,
+     "wins": 21,
+     "losses": 2,
+     "win_pct": 91.30434782608695,
+     "net": 1026.0,
+     "tp": 6,
+     "sl": 2,
+     "cap": 15,
+     "open": 0
+    },
+    "2021": {
+     "entered": 23,
+     "settled": 23,
+     "wins": 20,
+     "losses": 3,
+     "win_pct": 86.95652173913044,
+     "net": 766.5,
+     "tp": 4,
+     "sl": 1,
+     "cap": 18,
+     "open": 0
+    },
+    "2022": {
+     "entered": 22,
+     "settled": 22,
+     "wins": 18,
+     "losses": 4,
+     "win_pct": 81.81818181818181,
+     "net": 853.5,
+     "tp": 5,
+     "sl": 3,
+     "cap": 14,
+     "open": 0
+    },
+    "2023": {
+     "entered": 20,
+     "settled": 20,
+     "wins": 18,
+     "losses": 2,
+     "win_pct": 90.0,
+     "net": 1115.5,
+     "tp": 9,
+     "sl": 2,
+     "cap": 9,
+     "open": 0
+    },
+    "2024": {
+     "entered": 21,
+     "settled": 21,
+     "wins": 21,
+     "losses": 0,
+     "win_pct": 100.0,
+     "net": 1115.5,
+     "tp": 9,
+     "sl": 0,
+     "cap": 12,
+     "open": 0
+    }
+   },
+   "fit_pooled": {
+    "wins": 98,
+    "n": 109,
+    "net": 4877.0,
+    "three_day": 4
+   },
+   "unseen": {
+    "entered": 27,
+    "settled": 26,
+    "wins": 24,
+    "losses": 2,
+    "net": 595.2,
+    "tp": 2,
+    "sl": 2,
+    "cap": 22,
+    "open": 1,
+    "win_pct": 92.31
+   },
+   "combined": {
+    "wins": 122,
+    "losses": 13,
+    "settled": 135,
+    "win_pct": 90.37,
+    "net": 5472.2
+   },
+   "disc": {
+    "wins": 77,
+    "n": 88,
+    "net": 3761.5,
+    "win_pct": 87.5
+   },
+   "fit_h1_2020_2022": {
+    "wins": 59,
+    "n": 68
+   },
+   "fit_h2_2023_2025": {
+    "wins": 39,
+    "n": 41
+   },
+   "triggers": {
+    "three_day": 5,
+    "two_day": 0,
+    "overlay": 18,
+    "hard_step": 0
+   },
+   "dup3_violations": 0,
+   "removed_picks_delivered": 0,
+   "symbols_used": [
+    "AUDCAD",
+    "AUDCHF",
+    "AUDJPY",
+    "AUDNZD",
+    "AUDUSD",
+    "CHFJPY",
+    "EURCHF",
+    "EURGBP",
+    "EURJPY",
+    "GBPJPY",
+    "NZDCAD",
+    "NZDUSD",
+    "USDCAD",
+    "USDCHF",
+    "USDJPY"
+   ],
+   "dec2025_leg": {
+    "entered": 22,
+    "settled": 22,
+    "wins": 21,
+    "losses": 1,
+    "win_pct": 95.45454545454545,
+    "net": 484.7,
+    "tp": 1,
+    "sl": 1,
+    "cap": 20,
+    "open": 0
+   },
+   "removed_picks_dec2025": 0,
+   "base_sl_pips": 33.0,
+   "base_tp_pips": 99.0,
+   "base_pick": {
+    "round": "NR1-23",
+    "family": "jd99_revattack2526_next",
+    "variant": "jd99_sym_trq_clus88_dir:flip1",
+    "verified": "mining-walk only, compile re-walk NOT done (stop order)",
+    "sl_pips": 33.0,
+    "tp_pips": 99.0,
+    "tp_rung": 99,
+    "overfit": "no",
+    "description": "jd99_revattack2526_next jd99_sym_trq_clus88_dir:flip1"
+   },
+   "expected_base": {
+    "fit_wins": 98,
+    "fit_n": 109,
+    "fit_net": 4877.0,
+    "unseen_wins": 24,
+    "unseen_n": 26,
+    "unseen_net": 595.2,
+    "disc_wins": 77,
+    "disc_n": 88
+   },
+   "reproduce_match": true
+  },
+  "94x": {
+   "fit_by_year": {
+    "2020": {
+     "entered": 23,
+     "settled": 23,
+     "wins": 21,
+     "losses": 2,
+     "win_pct": 91.30434782608695,
+     "net": 848.0,
+     "tp": 3,
+     "sl": 1,
+     "cap": 19,
+     "open": 0
+    },
+    "2021": {
+     "entered": 23,
+     "settled": 23,
+     "wins": 21,
+     "losses": 2,
+     "win_pct": 91.30434782608695,
+     "net": 697.5,
+     "tp": 2,
+     "sl": 2,
+     "cap": 19,
+     "open": 0
+    },
+    "2022": {
+     "entered": 22,
+     "settled": 22,
+     "wins": 20,
+     "losses": 2,
+     "win_pct": 90.9090909090909,
+     "net": 1177.5,
+     "tp": 8,
+     "sl": 2,
+     "cap": 12,
+     "open": 0
+    },
+    "2023": {
+     "entered": 20,
+     "settled": 20,
+     "wins": 16,
+     "losses": 4,
+     "win_pct": 80.0,
+     "net": 862.4,
+     "tp": 7,
+     "sl": 3,
+     "cap": 10,
+     "open": 0
+    },
+    "2024": {
+     "entered": 21,
+     "settled": 21,
+     "wins": 17,
+     "losses": 4,
+     "win_pct": 80.95238095238095,
+     "net": 642.6,
+     "tp": 4,
+     "sl": 4,
+     "cap": 13,
+     "open": 0
+    }
+   },
+   "fit_pooled": {
+    "wins": 95,
+    "n": 109,
+    "net": 4228.0,
+    "three_day": 12
+   },
+   "unseen": {
+    "entered": 27,
+    "settled": 27,
+    "wins": 20,
+    "losses": 7,
+    "net": 405.9,
+    "tp": 1,
+    "sl": 4,
+    "cap": 22,
+    "open": 0,
+    "win_pct": 74.07
+   },
+   "combined": {
+    "wins": 115,
+    "losses": 21,
+    "settled": 136,
+    "win_pct": 84.56,
+    "net": 4633.9
+   },
+   "disc": {
+    "wins": 78,
+    "n": 88,
+    "net": 3585.4,
+    "win_pct": 88.64
+   },
+   "fit_h1_2020_2022": {
+    "wins": 62,
+    "n": 68
+   },
+   "fit_h2_2023_2025": {
+    "wins": 33,
+    "n": 41
+   },
+   "triggers": {
+    "three_day": 15,
+    "two_day": 0,
+    "overlay": 13,
+    "hard_step": 1
+   },
+   "dup3_violations": 0,
+   "removed_picks_delivered": 0,
+   "symbols_used": [
+    "AUDCAD",
+    "AUDCHF",
+    "AUDJPY",
+    "AUDNZD",
+    "AUDUSD",
+    "EURCHF",
+    "EURGBP",
+    "EURUSD",
+    "GBPJPY",
+    "GBPUSD",
+    "NZDCAD",
+    "USDCAD",
+    "USDCHF",
+    "USDJPY"
+   ],
+   "dec2025_leg": {
+    "entered": 22,
+    "settled": 22,
+    "wins": 17,
+    "losses": 5,
+    "win_pct": 77.27272727272727,
+    "net": 422.1,
+    "tp": 1,
+    "sl": 2,
+    "cap": 19,
+    "open": 0
+   },
+   "removed_picks_dec2025": 0,
+   "base_sl_pips": 33.0,
+   "base_tp_pips": 99.0,
+   "base_pick": null,
+   "expected_base": {
+    "fit_wins": 95,
+    "fit_n": 109,
+    "fit_net": 4228.0,
+    "unseen_wins": 20,
+    "unseen_n": 27,
+    "unseen_net": 405.9,
+    "disc_wins": 78,
+    "disc_n": 88
+   },
+   "reproduce_match": true
+  }
+ }
+}

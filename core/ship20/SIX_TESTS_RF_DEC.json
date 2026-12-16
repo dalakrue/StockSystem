@@ -1,0 +1,38 @@
+{
+ "month": "Dec",
+ "disc": "239/264 90.53%",
+ "unseen": "66/80 82.50%",
+ "tests": [
+  {
+   "n": 1,
+   "name": "Fail TestB year 4-loss <15%",
+   "result": "FAIL 30.86% unchanged (pooled 667/788 84.64%)"
+  },
+  {
+   "n": 2,
+   "name": "Ship DISC>=80",
+   "result": "PASS Dec 90.53% (12/12 carried)"
+  },
+  {
+   "n": 3,
+   "name": "Ship UNSEEN>=85",
+   "result": "FAIL Dec 82.50% +2 wins (8/12)"
+  },
+  {
+   "n": 4,
+   "name": "Ship TestA middle MC",
+   "result": "PASS Dec paths>=70 99.39% net>0 100.0%"
+  },
+  {
+   "n": 5,
+   "name": "Ship TestB month 4-loss <5%",
+   "result": "FAIL Dec 5.03%"
+  },
+  {
+   "n": 6,
+   "name": "Loss-cluster 3-loss",
+   "result": "Dec 26.0% unchanged; year 91.15% unchanged"
+  }
+ ],
+ "mc": "aggregate filed w/n, TP99/SL33 cost2.5, seed20261214, 200k paths, Dec n=69"
+}

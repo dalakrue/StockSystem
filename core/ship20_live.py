@@ -28,6 +28,13 @@ SHIP85_LOSS7 = {
 # core/ship20/PICKS_*.json; pick-for-pick engine re-walk exact 0/21
 # slots (replay-set data + raw feature formulas + Best-U base form
 # not yet ported/frozen). Replace flips per slot only on exact.
+# Dec best20 (Liam Dec 16, 2026 5:10 PM): RoundJ jd33 91.29/82.50,
+# month 2-loss 88.22. Full bundle core/ship20/dec/ (jd76/jd77/jd99
+# formulas, per-date RECORD_RJ picks, CHAINS/FREEZE_DEC). GATED:
+# pick-for-pick exact 0/3 Dec slots, NOT in MONTH_SYSTEMS, live Dec
+# stays cycle94v, precheck cycle separate 90.91/81.25.
+DEC_BEST20 = {12: (91.29, 82.50, 88.22, "RJ-jd33",
+                   "core/ship20/dec/DEC_BEST20_README.md")}
 LIVE_EXACT_SLOTS: dict[str, bool] = {}
 LIVE_REPLACE_MONTHS: list[int] = []  # months fully exact, live in MONTH_SYSTEMS
 

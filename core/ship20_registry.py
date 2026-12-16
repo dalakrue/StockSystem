@@ -21,13 +21,13 @@ SHIP20 = {  # month: (DISC%, UNSEEN%, source cycle, data files)
     6: (82.80, 89.39, "RO", ["BEST_BASE_RO_JUN.json", "PICKS_RO_JUN.json", "CHECK_TABLE_RO_JUN.json", "SIX_TESTS_RO_JUN.json"]),
     7: (81.77, 85.51, "R9", ["STEP1_JUL.json", "BEST_BASE_R9_JUL.json", "PICKS_R9_JUL.json", "CHECK_TABLE_R9_JUL.json"]),
     8: (93.16, 85.71, "RI", ["STEP1_AUG.json", "BEST_BASE_R8_AUGNOV.json", "PICKS_R8_AUGNOV.json", "CHECK_TABLE_R8_AUGNOV.json"]),
-    9: (82.32, 87.88, "RB", ["BEST_BASE_RB_SEP.json", "PICKS_RB_SEP.json", "CHECK_TABLE_RB_SEP.json", "SIX_TESTS_RB_SEP.json"]),
+    9: (82.87, 87.88, "R3", ["STEP1_SEP.json", "BEST_BASE_RB_SEP.json", "PICKS_RB_SEP.json", "CHECK_TABLE_RB_SEP.json", "SIX_TESTS_RB_SEP.json"]),
     10: (92.19, 78.79, "RO", ["STEP1_OCT.json"]),
     11: (91.51, 86.67, "RP", ["STEP1_NOV.json", "BEST_BASE_R8_AUGNOV.json", "PICKS_R8_AUGNOV.json", "CHECK_TABLE_R8_AUGNOV.json"]),
     12: (91.29, 82.50, "94u/94w/94x-R30", ["STEP1_DEC.json", "BEST_BASE_R7_DEC.json", "PICKS_R7_DEC.json", "CHECK_TABLE_R7_DEC.json"]),
 }
-LOSS3_PCT = {1: 0.63, 2: 5.12, 3: 2.55, 4: 4.29, 5: 4.68, 6: 6.69, 7: 16.17, 8: 14.29, 9: 9.43, 10: 39.12, 11: 11.34, 12: 29.61}  # month-only 3-loss % (updated months)
-LOSS2_PCT = {1: 12.6, 2: 41.97, 3: 29.52, 4: 39.25, 5: 40.56, 7: 72.26, 8: 67.93, 10: 92.17, 11: 61.25, 12: 88.22}  # month-only 2-loss %, priority test
+LOSS3_PCT = {1: 0.63, 2: 5.12, 3: 2.55, 4: 4.29, 5: 4.68, 6: 6.69, 7: 16.17, 8: 14.29, 9: 9.6, 10: 39.12, 11: 11.34, 12: 29.61}  # month-only 3-loss % (updated months)
+LOSS2_PCT = {1: 12.6, 2: 41.97, 3: 29.52, 4: 39.25, 5: 40.56, 7: 72.26, 8: 67.93, 9: 58.06, 10: 92.17, 11: 61.25, 12: 88.22}  # month-only 2-loss %, priority test
 _DIR = Path(__file__).parent / "ship20"
 
 

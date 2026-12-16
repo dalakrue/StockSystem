@@ -1,0 +1,536 @@
+{
+ "base_r18": {
+  "Jan": [
+   161,
+   192,
+   60,
+   63
+  ],
+  "Feb": [
+   149,
+   180,
+   56,
+   60
+  ],
+  "Mar": [
+   170,
+   207,
+   61,
+   66
+  ],
+  "Apr": [
+   162,
+   189,
+   62,
+   66
+  ],
+  "May": [
+   150,
+   183,
+   57,
+   63
+  ],
+  "Jun": [
+   154,
+   186,
+   60,
+   66
+  ],
+  "Jul": [
+   157,
+   192,
+   59,
+   69
+  ],
+  "Aug": [
+   177,
+   190,
+   54,
+   63
+  ],
+  "Sep": [
+   150,
+   181,
+   58,
+   66
+  ],
+  "Oct": [
+   177,
+   192,
+   52,
+   66
+  ],
+  "Nov": [
+   237,
+   259,
+   52,
+   60
+  ],
+  "Dec": [
+   241,
+   264,
+   66,
+   80
+  ]
+ },
+ "final_r19": {
+  "Jan": [
+   161,
+   192,
+   60,
+   63
+  ],
+  "Feb": [
+   149,
+   180,
+   56,
+   60
+  ],
+  "Mar": [
+   170,
+   207,
+   61,
+   66
+  ],
+  "Apr": [
+   162,
+   189,
+   62,
+   66
+  ],
+  "May": [
+   150,
+   183,
+   58,
+   63
+  ],
+  "Jun": [
+   154,
+   186,
+   60,
+   66
+  ],
+  "Jul": [
+   157,
+   192,
+   59,
+   69
+  ],
+  "Aug": [
+   177,
+   190,
+   54,
+   63
+  ],
+  "Sep": [
+   150,
+   181,
+   58,
+   66
+  ],
+  "Oct": [
+   177,
+   192,
+   52,
+   66
+  ],
+  "Nov": [
+   237,
+   259,
+   52,
+   60
+  ],
+  "Dec": [
+   241,
+   264,
+   66,
+   80
+  ]
+ },
+ "notes": {
+  "May": "measured R19 gain DISC+0 UN+1; may16 fielded fixedalt1_sl33 match=True dup3=0 dup2=0 dDISC+0 dUN+1; base may16 FIT82/111 UN16/21 DISC53/66; may18 z19q fielded 0, gain DISC+0 UN+0; base may18 FIT89/111 UN20/21 DISC53/66 (other slots carried in-leg); all_may00: [VERIFY may00 fixedalt1_sl33 z19q_dom6=4&rgq_wick521=3 sl=33 diff={'mode': 'fixed_alt', 'alt': 'EURGBP', 'dir_mode': 'same'}] dDISC +1 dFIT +2 d26 +0 comb +2 UN 20/22 FAIL overfit=high 85s | all_may16: [VERIFY may16 fixedalt1_sl33 z19q_ret2621=4&bbb_rng228=1 sl=33 diff={'mode': 'fixed_alt', 'alt': 'AUDCAD', 'dir_mode': 'opp'}] dDISC +0 dFIT +2 d26 +1 comb +3 UN 17/22 PASS overfit=no 49s; [VERIFY may16 fixedalt2_sl33 z19q_ret2621=4&ccc_rng192=1 sl=33 diff={'m | all_may18: [VERIFY may18 fixedalt1_sl33 z19q_wom3=0&bbb_ret24=3 sl=33 diff={'mode': 'fixed_alt', 'alt': 'EURJPY', 'dir_mode': 'opp'}] dDISC +2 dFIT +2 d26 +0 comb +2 UN 20/22 FAIL overfit=high 36s; [VERIFY may18 fixedalt2_sl33 z19q_wom3=0&jj_ret24=3 sl=33 diff={'mode': ' | refield_may16: no variant line (timeout/qual0)",
+  "Jun": "measured R19 no refield file (0 fielded) - carried R19 base labelled, gain DISC+0 UN+0; all_jun01: [VERIFY jun01 fixedalt1_sl33 z19q_rng1151=4&ccc_ret672=3 sl=33 diff={'mode': 'fixed_alt', 'alt': 'AUDNZD', 'dir_mode': 'opp'}] dDISC +0 dFIT +0 d26 -1 comb -1 UN 19/22 FAIL overfit=high 37s; [VERIFY jun01 fixedalt2_sl33 z19q_rng1151=4&eee_ret816=3 sl=33 diff={ | all_jun15: no variant line (timeout/qual0) | all_jun18: [VERIFY jun18 fixedalt1_sl33 z19q_rng4093=0&jjj_trend1440=1 sl=33 diff={'mode': 'fixed_alt', 'alt': 'USDCHF', 'dir_mode': 'same'}] dDISC +0 dFIT -1 d26 +0 comb -1 UN 18/22 FAIL overfit=high 88s; [VERIFY jun18 fixedalt2_sl33 z19q_rng4093=0&roq_vol3181=0 sl=33 d",
+  "Jan": "carried labelled, SKIP mining R19 target met UNSEEN90+2-loss<30, not re-mined",
+  "Mar": "carried labelled, SKIP mining R19 target met UNSEEN90+2-loss<30, not re-mined",
+  "Feb": "carried labelled, SKIP mining R19 target met UNSEEN90+2-loss<30, not re-mined",
+  "Apr": "carried labelled, SKIP mining R19 target met UNSEEN90+2-loss<30, not re-mined",
+  "Dec": "measured R19 mining sequential walked ['Z19-21:94w', 'Z19-21:94u', 'Z19-21:94x', 'Z19-2:94x'], 0 fielded PASS where walked/timeout - carried R18 base labelled, flat DISC+0 UN+0; round_21_94u: fixedalt 94u modal=USDCHF tried=3744 qual=0 walked=0 fielded=False; === Z19-21 slots 2 fielded 0 walked 0 screened 14964 | round_21_94w: fixedalt 94w modal=AUDJPY tried=3744 qual=0 walked=0 fielded=False; === Z19-21 slots 1 fielded 0 walked 0 screened 7482 | round_21_94x: fixedalt 94x modal=AUDNZD tried=3744 qual=0 walked=0 fielded=False; === Z19-21 slots 3 fielded 0 walked 0 screened 22446 | round_2_94u: Z19-2 94u z19d_sym_dir_z19dh1sign3727_wday:redeal1 comb +0 pass=False no | round_2_94w: Z19-2 94w z19d_sym_dir_z19dh1sign3709_z19d_dw:redeal1 comb -1 pass=False no | round_2_94x: Z19-2 94x z19d_sym_dir_z19d_epx359_z19d_pent:flip1 comb -1 pass=False no; Z19-2 94x z19d_sym_dir_z19d_epx359_z19d_pent:redeal1 comb -2 pass=False no; === Z19-2 slots 1 fielded 0 walked 3 screened 93; === Z19-2 slots 1 fielded 0 walked 6 screened 186",
+  "Jul": "measured R19 mining sequential walked ['Z19-21:jul18', 'Z19-21:jul17'], 0 fielded PASS where walked/timeout - carried R18 base labelled, flat DISC+0 UN+0; round_21_jul17: fixedalt jul17 modal=EURCHF tried=1872 qual=0 walked=0 fielded=False; === Z19-21 slots 2 fielded 0 walked 0 screened 7476 | round_21_jul18: fixedalt jul18 modal=EURAUD tried=1872 qual=0 walked=0 fielded=False; === Z19-21 slots 1 fielded 0 walked 0 screened 3738 | round_2_jul15: Z19-2 jul15 z19q_sym_dir_z19q_epx310_z19q_pent:flip1 comb +4 pass=False middle; Z19-2 jul15 z19q_sym_dir_z19q_epx310_z19q_pent:redeal1 comb -1 pass=False no | round_2_jul18: no variant line (timeout/qual0)",
+  "Oct": "measured R19 mining sequential walked ['Z19-21:oct15'], 0 fielded PASS where walked/timeout - carried R18 base labelled, flat DISC+0 UN+0; round_21_oct15: fixedalt oct15 modal=AUDJPY tried=3744 qual=0 walked=0 fielded=False; === Z19-21 slots 1 fielded 0 walked 0 screened 3742 | round_2_oct15: Z19-2 oct15 z19q_z19q_qcur_dir_z19q_epx284:redeal1 comb -1 pass=False no | round_2_oct17: no variant line (timeout/qual0) | round_2_oct18: no variant line (timeout/qual0)",
+  "Nov": "measured R19 mining sequential walked ['Z19-21:nov15'], 0 fielded PASS where walked/timeout - carried R18 base labelled, flat DISC+0 UN+0; round_21_nov13: no variant line (timeout/qual0) | round_21_nov15: fixedalt nov15 modal=AUDNZD tried=3744 qual=0 walked=0 fielded=False; === Z19-21 slots 1 fielded 0 walked 0 screened 7482 | round_2_nov13: no variant line (timeout/qual0) | round_2_nov15: no variant line (timeout/qual0)",
+  "Aug": "carried labelled, not re-mined R19 (Aug/Sep rotate out)",
+  "Sep": "carried labelled, not re-mined R19 (Aug/Sep rotate out)"
+ },
+ "detail": {
+  "May": {
+   "slots": [
+    "may16",
+    "may00",
+    "may18"
+   ],
+   "dDISC": 0,
+   "dUN": 1
+  },
+  "Jun": {
+   "slots": [
+    "jun18",
+    "jun01",
+    "jun15"
+   ]
+  },
+  "Dec": {
+   "fielded_slots": 0,
+   "variants": [],
+   "walked": [
+    "Z19-21:94w",
+    "Z19-21:94u",
+    "Z19-21:94x",
+    "Z19-2:94x"
+   ]
+  },
+  "Jul": {
+   "fielded_slots": 0,
+   "variants": [],
+   "walked": [
+    "Z19-21:jul18",
+    "Z19-21:jul17"
+   ]
+  },
+  "Oct": {
+   "fielded_slots": 0,
+   "variants": [],
+   "walked": [
+    "Z19-21:oct15"
+   ]
+  },
+  "Nov": {
+   "fielded_slots": 0,
+   "variants": [],
+   "walked": [
+    "Z19-21:nov15"
+   ]
+  }
+ },
+ "tests11": {
+  "pooled_unseen": [
+   698,
+   788,
+   88.58
+  ],
+  "year_run_prob_pct": {
+   "2": 99.99,
+   "3": 64.73,
+   "4": 11.17
+  },
+  "months": {
+   "Jan": {
+    "disc": [
+     161,
+     192,
+     83.85
+    ],
+    "unseen": [
+     60,
+     63,
+     95.24
+    ],
+    "ship90": true,
+    "loss2_pct": 12.6,
+    "loss3_pct": 0.63,
+    "loss4_pct": 0.03,
+    "testA_paths_ge70_pct": 100.0
+   },
+   "Feb": {
+    "disc": [
+     149,
+     180,
+     82.78
+    ],
+    "unseen": [
+     56,
+     60,
+     93.33
+    ],
+    "ship90": true,
+    "loss2_pct": 21.93,
+    "loss3_pct": 1.59,
+    "loss4_pct": 0.11,
+    "testA_paths_ge70_pct": 100.0
+   },
+   "Mar": {
+    "disc": [
+     170,
+     207,
+     82.13
+    ],
+    "unseen": [
+     61,
+     66,
+     92.42
+    ],
+    "ship90": true,
+    "loss2_pct": 29.52,
+    "loss3_pct": 2.55,
+    "loss4_pct": 0.19,
+    "testA_paths_ge70_pct": 100.0
+   },
+   "Apr": {
+    "disc": [
+     162,
+     189,
+     85.71
+    ],
+    "unseen": [
+     62,
+     66,
+     93.94
+    ],
+    "ship90": true,
+    "loss2_pct": 20.26,
+    "loss3_pct": 1.33,
+    "loss4_pct": 0.08,
+    "testA_paths_ge70_pct": 100.0
+   },
+   "May": {
+    "disc": [
+     150,
+     183,
+     81.97
+    ],
+    "unseen": [
+     58,
+     63,
+     92.06
+    ],
+    "ship90": true,
+    "loss2_pct": 30.6,
+    "loss3_pct": 2.78,
+    "loss4_pct": 0.22,
+    "testA_paths_ge70_pct": 100.0
+   },
+   "Jun": {
+    "disc": [
+     154,
+     186,
+     82.8
+    ],
+    "unseen": [
+     60,
+     66,
+     90.91
+    ],
+    "ship90": true,
+    "loss2_pct": 39.25,
+    "loss3_pct": 4.29,
+    "loss4_pct": 0.39,
+    "testA_paths_ge70_pct": 100.0
+   },
+   "Jul": {
+    "disc": [
+     157,
+     192,
+     81.77
+    ],
+    "unseen": [
+     59,
+     69,
+     85.51
+    ],
+    "ship90": false,
+    "loss2_pct": 72.26,
+    "loss3_pct": 16.17,
+    "loss4_pct": 2.47,
+    "testA_paths_ge70_pct": 99.94
+   },
+   "Aug": {
+    "disc": [
+     177,
+     190,
+     93.16
+    ],
+    "unseen": [
+     54,
+     63,
+     85.71
+    ],
+    "ship90": false,
+    "loss2_pct": 67.93,
+    "loss3_pct": 14.29,
+    "loss4_pct": 2.13,
+    "testA_paths_ge70_pct": 99.91
+   },
+   "Sep": {
+    "disc": [
+     150,
+     181,
+     82.87
+    ],
+    "unseen": [
+     58,
+     66,
+     87.88
+    ],
+    "ship90": false,
+    "loss2_pct": 58.06,
+    "loss3_pct": 9.6,
+    "loss4_pct": 1.19,
+    "testA_paths_ge70_pct": 99.99
+   },
+   "Oct": {
+    "disc": [
+     177,
+     192,
+     92.19
+    ],
+    "unseen": [
+     52,
+     66,
+     78.79
+    ],
+    "ship90": false,
+    "loss2_pct": 92.17,
+    "loss3_pct": 39.12,
+    "loss4_pct": 9.66,
+    "testA_paths_ge70_pct": 94.69
+   },
+   "Nov": {
+    "disc": [
+     237,
+     259,
+     91.51
+    ],
+    "unseen": [
+     52,
+     60,
+     86.67
+    ],
+    "ship90": false,
+    "loss2_pct": 61.25,
+    "loss3_pct": 11.34,
+    "loss4_pct": 1.56,
+    "testA_paths_ge70_pct": 99.98
+   },
+   "Dec": {
+    "disc": [
+     241,
+     264,
+     91.29
+    ],
+    "unseen": [
+     66,
+     80,
+     82.5
+    ],
+    "ship90": false,
+    "loss2_pct": 88.22,
+    "loss3_pct": 29.61,
+    "loss4_pct": 5.82,
+    "testA_paths_ge70_pct": 99.81
+   }
+  },
+  "tests11": [
+   {
+    "id": "T19-year",
+    "name": "Test B overall-year 4-loss <15%",
+    "result": "PASS",
+    "value_pct": 11.17
+   },
+   {
+    "id": "Ship90",
+    "name": "UNSEEN>=90 month",
+    "pass_months": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun"
+    ]
+   },
+   {
+    "id": "3loss",
+    "name": "month 3-loss <10%",
+    "pass_months": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Sep"
+    ]
+   },
+   {
+    "id": "2loss",
+    "name": "month 2-loss <80% lower / <50% strict",
+    "pass_lower": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul",
+     "Aug",
+     "Sep",
+     "Nov"
+    ],
+    "pass_strict": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun"
+    ]
+   },
+   {
+    "id": "T19-month",
+    "name": "Test B month 4-loss <5%",
+    "pass_months": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul",
+     "Aug",
+     "Sep",
+     "Nov"
+    ]
+   },
+   {
+    "id": "T4",
+    "name": "PBO",
+    "result": "SKIP - no current-best slate assembled (Validation21)"
+   },
+   {
+    "id": "T13",
+    "name": "Runs",
+    "result": "see check-table sequence in final; aggregate-only here"
+   },
+   {
+    "id": "T15",
+    "name": "Cross-symbol transfer",
+    "result": "SKIP - no refit machinery (structural)"
+   },
+   {
+    "id": "T16",
+    "name": "Winner's curse",
+    "result": "SKIP - prior battery FAIL all months (structural)"
+   },
+   {
+    "id": "T20",
+    "name": "Live forward",
+    "result": "PENDING - <20 settled live signals"
+   },
+   {
+    "id": "Verdict",
+    "name": "Validation21 overall",
+    "result": "0/12 validate (T4/T15/T16 SKIP + T20 PENDING blockers; T19-year now PASS)"
+   }
+  ]
+ },
+ "checktables": {}
+}

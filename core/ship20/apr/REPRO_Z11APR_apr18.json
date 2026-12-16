@@ -1,0 +1,170 @@
+{
+ "slot": "apr18",
+ "spec": {
+  "sl": 33,
+  "dyn": null,
+  "r9_cell": "r9q_ret3371=8&ww_vol408=0",
+  "r9_variant": "flip1_sl33",
+  "r9_diff": null
+ },
+ "per_year": {
+  "2021": {
+   "wins": 19,
+   "n": 22,
+   "net": 876.0,
+   "triggers": 2
+  },
+  "2022": {
+   "wins": 14,
+   "n": 21,
+   "net": 487.0,
+   "triggers": 2
+  },
+  "2023": {
+   "wins": 14,
+   "n": 20,
+   "net": 714.0,
+   "triggers": 0
+  },
+  "2024": {
+   "wins": 15,
+   "n": 22,
+   "net": 321.8,
+   "triggers": 2
+  },
+  "2025": {
+   "wins": 12,
+   "n": 22,
+   "net": 647.4,
+   "triggers": 4
+  },
+  "2026": {
+   "wins": 20,
+   "n": 22,
+   "net": 743.4,
+   "triggers": 1
+  }
+ },
+ "FIT": {
+  "wins": 74,
+  "n": 107,
+  "net": 3046.2,
+  "win_pct": 69.16
+ },
+ "UNSEEN": {
+  "wins": 20,
+  "n": 22,
+  "net": 743.4,
+  "win_pct": 90.91
+ },
+ "DISC": {
+  "wins": 47,
+  "n": 63,
+  "net": 2077.0,
+  "win_pct": 74.6
+ },
+ "combined": {
+  "wins": 94,
+  "n": 129,
+  "net": 3789.6,
+  "win_pct": 72.87
+ },
+ "symbols_used": [
+  "AUDCAD",
+  "AUDCHF",
+  "AUDNZD",
+  "AUDUSD",
+  "EURCAD",
+  "EURCHF",
+  "EURGBP",
+  "EURJPY",
+  "EURUSD",
+  "NZDCAD",
+  "NZDUSD",
+  "USDCAD",
+  "USDCHF",
+  "USDJPY"
+ ],
+ "val20_reuse": {
+  "r9_fielded_exact": true,
+  "agg_exact_r9": true,
+  "r9_val20_reuse": {
+   "r4_fielded_exact": true,
+   "agg_exact_r4": true,
+   "r4_val20_reuse": {
+    "r3_fielded_exact": false,
+    "agg_exact_r3": false,
+    "r3_val20_reuse": {
+     "r2_fielded_exact": false,
+     "agg_exact_r2": false,
+     "r2_val20_reuse": {
+      "r1_fielded_exact": true,
+      "agg_exact_r1": true,
+      "r1_val20_reuse": null
+     }
+    }
+   }
+  }
+ },
+ "r9_final": {
+  "FIT": {
+   "wins": 74,
+   "n": 107,
+   "net": 3046.2,
+   "win_pct": 69.16
+  },
+  "UNSEEN": {
+   "wins": 20,
+   "n": 22,
+   "net": 743.4,
+   "win_pct": 90.91
+  },
+  "DISC": {
+   "wins": 47,
+   "n": 63,
+   "net": 2077.0,
+   "win_pct": 74.6
+  },
+  "combined": {
+   "wins": 94,
+   "n": 129,
+   "net": 3789.6,
+   "win_pct": 72.87
+  }
+ },
+ "r9_variant": {
+  "variant": "flip1_sl33",
+  "cell": "R4FINAL[diffsymbol_fixedalt_sl33|r4q_wick197=5&symidx=10]+R4DIFF[{'mode': 'fixed_alt', 'alt': 'AUDCHF', 'dir_mode': 'opp'}]+R9APR[r9q_ret3371=8&ww_vol408=0]+TP99/SL33",
+  "new_cell": "r9q_ret3371=8&ww_vol408=0",
+  "sl": 33,
+  "tp": 99,
+  "dyn": null,
+  "diff": null,
+  "dFIT": 4,
+  "d26": 1,
+  "dDISC": 4,
+  "comb": 5,
+  "dNetFIT": 393.2,
+  "dNet26": -6.6,
+  "overfit": {
+   "fit_pp": 3.74,
+   "unseen_pp": 4.54,
+   "gap_pp": -0.8,
+   "robust_pass": true,
+   "class": "no"
+  },
+  "robustness": {
+   "pass": true,
+   "dW_H1": 4,
+   "dW_H2": 0,
+   "dW_2026": 1,
+   "n_H1": 43,
+   "n_H2": 64,
+   "adapted": "H1>=0,H2>=0,UN>=17/22",
+   "un_wins": 19
+  },
+  "gate_vs_r4": true,
+  "gate_path": "disc",
+  "verdict": "PASS"
+ }
+}

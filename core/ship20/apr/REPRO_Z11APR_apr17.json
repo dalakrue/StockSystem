@@ -1,0 +1,181 @@
+{
+ "slot": "apr17",
+ "spec": {
+  "sl": 33,
+  "dyn": null,
+  "r9_cell": "r9q_atr349=2&ccc_rng192=2",
+  "r9_variant": "fixedalt_deep4_sl33",
+  "r9_diff": {
+   "mode": "fixed_alt",
+   "alt": "EURCAD",
+   "dir_mode": "same"
+  }
+ },
+ "per_year": {
+  "2021": {
+   "wins": 21,
+   "n": 22,
+   "net": 1010.5,
+   "triggers": 1
+  },
+  "2022": {
+   "wins": 17,
+   "n": 21,
+   "net": 802.5,
+   "triggers": 1
+  },
+  "2023": {
+   "wins": 17,
+   "n": 20,
+   "net": 1005.5,
+   "triggers": 2
+  },
+  "2024": {
+   "wins": 19,
+   "n": 22,
+   "net": 686.8,
+   "triggers": 0
+  },
+  "2025": {
+   "wins": 15,
+   "n": 22,
+   "net": 723.7,
+   "triggers": 2
+  },
+  "2026": {
+   "wins": 20,
+   "n": 22,
+   "net": 722.6,
+   "triggers": 0
+  }
+ },
+ "FIT": {
+  "wins": 89,
+  "n": 107,
+  "net": 4229.0,
+  "win_pct": 83.18
+ },
+ "UNSEEN": {
+  "wins": 20,
+  "n": 22,
+  "net": 722.6,
+  "win_pct": 90.91
+ },
+ "DISC": {
+  "wins": 55,
+  "n": 63,
+  "net": 2818.5,
+  "win_pct": 87.3
+ },
+ "combined": {
+  "wins": 109,
+  "n": 129,
+  "net": 4951.6,
+  "win_pct": 84.5
+ },
+ "symbols_used": [
+  "AUDCAD",
+  "AUDCHF",
+  "AUDNZD",
+  "AUDUSD",
+  "CHFJPY",
+  "EURCAD",
+  "EURCHF",
+  "EURGBP",
+  "EURNZD",
+  "EURUSD",
+  "GBPUSD",
+  "NZDCAD",
+  "USDCHF",
+  "USDJPY"
+ ],
+ "val20_reuse": {
+  "r9_fielded_exact": true,
+  "agg_exact_r9": true,
+  "r9_val20_reuse": {
+   "r4_fielded_exact": true,
+   "agg_exact_r4": true,
+   "r4_val20_reuse": {
+    "r3_fielded_exact": false,
+    "agg_exact_r3": false,
+    "r3_val20_reuse": {
+     "r2_fielded_exact": true,
+     "agg_exact_r2": true,
+     "r2_val20_reuse": {
+      "r1_fielded_exact": false,
+      "agg_exact_r1": false,
+      "r1_val20_reuse": {
+       "design_identical_rg": true,
+       "exact_vs_val20": true
+      }
+     }
+    }
+   }
+  }
+ },
+ "r9_final": {
+  "FIT": {
+   "wins": 89,
+   "n": 107,
+   "net": 4229.0,
+   "win_pct": 83.18
+  },
+  "UNSEEN": {
+   "wins": 20,
+   "n": 22,
+   "net": 722.6,
+   "win_pct": 90.91
+  },
+  "DISC": {
+   "wins": 55,
+   "n": 63,
+   "net": 2818.5,
+   "win_pct": 87.3
+  },
+  "combined": {
+   "wins": 109,
+   "n": 129,
+   "net": 4951.6,
+   "win_pct": 84.5
+  }
+ },
+ "r9_variant": {
+  "variant": "fixedalt_deep4_sl33",
+  "cell": "R4FINAL[flip18_sl33|zzz_ret2347=2&mmm_h1mom324=1]+DIFF[{'mode': 'fixed_alt', 'alt': 'EURCAD', 'dir_mode': 'same'}]+R9APR[r9q_atr349=2&ccc_rng192=2]+TP99/SL33",
+  "new_cell": "r9q_atr349=2&ccc_rng192=2",
+  "sl": 33,
+  "tp": 99,
+  "dyn": null,
+  "diff": {
+   "mode": "fixed_alt",
+   "alt": "EURCAD",
+   "dir_mode": "same"
+  },
+  "dFIT": 3,
+  "d26": 0,
+  "dDISC": 3,
+  "comb": 3,
+  "dNetFIT": 465.0,
+  "dNet26": 0.0,
+  "overfit": {
+   "fit_pp": 2.8,
+   "unseen_pp": 0.0,
+   "gap_pp": 2.8,
+   "robust_pass": true,
+   "class": "middle"
+  },
+  "robustness": {
+   "pass": true,
+   "dW_H1": 1,
+   "dW_H2": 2,
+   "dW_2026": 0,
+   "n_H1": 43,
+   "n_H2": 64,
+   "adapted": "H1>=0,H2>=0,UN>=17/22",
+   "un_wins": 20
+  },
+  "gate_vs_r4": true,
+  "gate_path": "disc",
+  "verdict": "PASS"
+ }
+}

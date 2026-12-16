@@ -1,0 +1,539 @@
+{
+ "base_r10": {
+  "Jan": [
+   161,
+   192,
+   60,
+   63
+  ],
+  "Feb": [
+   148,
+   180,
+   55,
+   60
+  ],
+  "Mar": [
+   170,
+   207,
+   61,
+   66
+  ],
+  "Apr": [
+   161,
+   189,
+   61,
+   66
+  ],
+  "May": [
+   150,
+   183,
+   57,
+   63
+  ],
+  "Jun": [
+   154,
+   186,
+   60,
+   66
+  ],
+  "Jul": [
+   157,
+   192,
+   59,
+   69
+  ],
+  "Aug": [
+   177,
+   190,
+   54,
+   63
+  ],
+  "Sep": [
+   150,
+   181,
+   58,
+   66
+  ],
+  "Oct": [
+   177,
+   192,
+   52,
+   66
+  ],
+  "Nov": [
+   237,
+   259,
+   52,
+   60
+  ],
+  "Dec": [
+   241,
+   264,
+   66,
+   80
+  ]
+ },
+ "final_r11": {
+  "Jan": [
+   161,
+   192,
+   60,
+   63
+  ],
+  "Feb": [
+   149,
+   180,
+   56,
+   60
+  ],
+  "Mar": [
+   170,
+   207,
+   61,
+   66
+  ],
+  "Apr": [
+   162,
+   189,
+   62,
+   66
+  ],
+  "May": [
+   150,
+   183,
+   57,
+   63
+  ],
+  "Jun": [
+   154,
+   186,
+   60,
+   66
+  ],
+  "Jul": [
+   157,
+   192,
+   59,
+   69
+  ],
+  "Aug": [
+   177,
+   190,
+   54,
+   63
+  ],
+  "Sep": [
+   150,
+   181,
+   58,
+   66
+  ],
+  "Oct": [
+   177,
+   192,
+   52,
+   66
+  ],
+  "Nov": [
+   237,
+   259,
+   52,
+   60
+  ],
+  "Dec": [
+   241,
+   264,
+   66,
+   80
+  ]
+ },
+ "notes": {
+  "Feb": "measured R11 gain DISC+1 UN+1; feb11 fielded flip1_sl33 match=True dup3=0 dup2=0 dDISC+1 dUN+1; base feb11 FIT88/101 UN17/20 DISC53/60; feb11 flip1_sl33 PASS no-overfit dDISC+1 d26+1 comb+3 verify-resume+refield match=True dup3=0 dup2=0; improvement toward target",
+  "Apr": "measured R11 gain DISC+1 UN+1; apr17 fielded fixedalt14_sl33 match=True dup3=0 dup2=0 dDISC+1 dUN+1; base apr17 FIT89/107 UN20/22 DISC55/63; apr17 fixedalt14_sl33 PASS no-overfit dDISC+1 d26+1 comb+2 (also middle PASS variants dDISC+1 d26+0) refield match=True dup3=0 dup2=0; Apr already target met, further gain",
+  "May": "measured R11 flat DISC+0 UN+0; may00 z11q fielded 0, gain DISC+0 UN+0; base may00 FIT68/88 UN20/21 DISC43/51 (other slots carried in-leg); may00 2 variants verified HIGH FAIL (dDISC+1/+0 d26+0), verify timeout remaining candidates unreached, refield 0; flat",
+  "Jun": "measured R11 flat DISC+0 UN+0; jun01 z11q fielded 0, gain DISC+0 UN+0; base jun01 FIT69/86 UN20/22 DISC44/54 (other slots carried in-leg); jun01 2 variants HIGH FAIL d26-1/-2, refield 0; flat",
+  "Jan": "carried labelled, SKIP mining R11 target met UNSEEN90+2-loss<30, not re-mined",
+  "Mar": "carried labelled, SKIP mining R11 target met UNSEEN90+2-loss<30, not re-mined",
+  "Dec": "measured R11 mining sequential walked ['Z11-21:94u', 'Z11-21:94x'], 0 fielded PASS where walked/timeout - carried R10 base labelled, flat DISC+0 UN+0; 94u/94x fixedalt qual0 modal USDCHF/AUDNZD, 94w fixedalt timeout; losscell 94u redeal1/flip1 comb+0 pass=False no-overfit, 94w losscell timeout no variant; flat, Dec huge NOT achieved R11 score-engine only laws held, remaining 94w fixedalt completion + 94w/94x losscell walks",
+  "Jul": "measured R11 mining sequential walked ['Z11-21:jul18'], 0 fielded PASS where walked/timeout - carried R10 base labelled, flat DISC+0 UN+0; jul18 fixedalt qual0 modal EURAUD; round2 losscell crash fixed (singleton-token patch in z11jul) then timeout 180s no variant walked; flat, remaining jul18 losscell walk",
+  "Aug": "carried labelled, not re-mined R11",
+  "Sep": "carried labelled, not re-mined R11",
+  "Oct": "carried labelled, not re-mined R11",
+  "Nov": "carried labelled, not re-mined R11"
+ },
+ "detail": {
+  "Feb": {
+   "slots": [
+    "feb11",
+    "feb16",
+    "feb13"
+   ],
+   "dDISC": 1,
+   "dUN": 1
+  },
+  "Apr": {
+   "slots": [
+    "apr17",
+    "apr18",
+    "apr16"
+   ],
+   "dDISC": 1,
+   "dUN": 1
+  },
+  "May": {
+   "slots": [
+    "may00",
+    "may16",
+    "may18"
+   ],
+   "dDISC": 0,
+   "dUN": 0
+  },
+  "Jun": {
+   "slots": [
+    "jun01",
+    "jun18",
+    "jun15"
+   ],
+   "dDISC": 0,
+   "dUN": 0
+  },
+  "Dec": {
+   "fielded_slots": 0,
+   "variants": [],
+   "walked": [
+    "Z11-21:94u",
+    "Z11-21:94x"
+   ]
+  },
+  "Jul": {
+   "fielded_slots": 0,
+   "variants": [],
+   "walked": [
+    "Z11-21:jul18"
+   ]
+  }
+ },
+ "tests11": {
+  "pooled_unseen": [
+   697,
+   788,
+   88.45
+  ],
+  "year_run_prob_pct": {
+   "2": 99.99,
+   "3": 65.91,
+   "4": 11.63
+  },
+  "months": {
+   "Jan": {
+    "disc": [
+     161,
+     192,
+     83.85
+    ],
+    "unseen": [
+     60,
+     63,
+     95.24
+    ],
+    "ship90": true,
+    "loss2_pct": 12.6,
+    "loss3_pct": 0.63,
+    "loss4_pct": 0.03,
+    "testA_paths_ge70_pct": 100.0
+   },
+   "Feb": {
+    "disc": [
+     149,
+     180,
+     82.78
+    ],
+    "unseen": [
+     56,
+     60,
+     93.33
+    ],
+    "ship90": true,
+    "loss2_pct": 21.93,
+    "loss3_pct": 1.59,
+    "loss4_pct": 0.11,
+    "testA_paths_ge70_pct": 100.0
+   },
+   "Mar": {
+    "disc": [
+     170,
+     207,
+     82.13
+    ],
+    "unseen": [
+     61,
+     66,
+     92.42
+    ],
+    "ship90": true,
+    "loss2_pct": 29.52,
+    "loss3_pct": 2.55,
+    "loss4_pct": 0.19,
+    "testA_paths_ge70_pct": 100.0
+   },
+   "Apr": {
+    "disc": [
+     162,
+     189,
+     85.71
+    ],
+    "unseen": [
+     62,
+     66,
+     93.94
+    ],
+    "ship90": true,
+    "loss2_pct": 20.26,
+    "loss3_pct": 1.33,
+    "loss4_pct": 0.08,
+    "testA_paths_ge70_pct": 100.0
+   },
+   "May": {
+    "disc": [
+     150,
+     183,
+     81.97
+    ],
+    "unseen": [
+     57,
+     63,
+     90.48
+    ],
+    "ship90": true,
+    "loss2_pct": 40.56,
+    "loss3_pct": 4.68,
+    "loss4_pct": 0.45,
+    "testA_paths_ge70_pct": 100.0
+   },
+   "Jun": {
+    "disc": [
+     154,
+     186,
+     82.8
+    ],
+    "unseen": [
+     60,
+     66,
+     90.91
+    ],
+    "ship90": true,
+    "loss2_pct": 39.25,
+    "loss3_pct": 4.29,
+    "loss4_pct": 0.39,
+    "testA_paths_ge70_pct": 100.0
+   },
+   "Jul": {
+    "disc": [
+     157,
+     192,
+     81.77
+    ],
+    "unseen": [
+     59,
+     69,
+     85.51
+    ],
+    "ship90": false,
+    "loss2_pct": 72.26,
+    "loss3_pct": 16.17,
+    "loss4_pct": 2.47,
+    "testA_paths_ge70_pct": 99.94
+   },
+   "Aug": {
+    "disc": [
+     177,
+     190,
+     93.16
+    ],
+    "unseen": [
+     54,
+     63,
+     85.71
+    ],
+    "ship90": false,
+    "loss2_pct": 67.93,
+    "loss3_pct": 14.29,
+    "loss4_pct": 2.13,
+    "testA_paths_ge70_pct": 99.91
+   },
+   "Sep": {
+    "disc": [
+     150,
+     181,
+     82.87
+    ],
+    "unseen": [
+     58,
+     66,
+     87.88
+    ],
+    "ship90": false,
+    "loss2_pct": 58.06,
+    "loss3_pct": 9.6,
+    "loss4_pct": 1.19,
+    "testA_paths_ge70_pct": 99.99
+   },
+   "Oct": {
+    "disc": [
+     177,
+     192,
+     92.19
+    ],
+    "unseen": [
+     52,
+     66,
+     78.79
+    ],
+    "ship90": false,
+    "loss2_pct": 92.17,
+    "loss3_pct": 39.12,
+    "loss4_pct": 9.66,
+    "testA_paths_ge70_pct": 94.69
+   },
+   "Nov": {
+    "disc": [
+     237,
+     259,
+     91.51
+    ],
+    "unseen": [
+     52,
+     60,
+     86.67
+    ],
+    "ship90": false,
+    "loss2_pct": 61.25,
+    "loss3_pct": 11.34,
+    "loss4_pct": 1.56,
+    "testA_paths_ge70_pct": 99.98
+   },
+   "Dec": {
+    "disc": [
+     241,
+     264,
+     91.29
+    ],
+    "unseen": [
+     66,
+     80,
+     82.5
+    ],
+    "ship90": false,
+    "loss2_pct": 88.22,
+    "loss3_pct": 29.61,
+    "loss4_pct": 5.82,
+    "testA_paths_ge70_pct": 99.81
+   }
+  },
+  "tests11": [
+   {
+    "id": "T19-year",
+    "name": "Test B overall-year 4-loss <15%",
+    "result": "PASS",
+    "value_pct": 11.63
+   },
+   {
+    "id": "Ship90",
+    "name": "UNSEEN>=90 month",
+    "pass_months": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun"
+    ]
+   },
+   {
+    "id": "3loss",
+    "name": "month 3-loss <10%",
+    "pass_months": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Sep"
+    ]
+   },
+   {
+    "id": "2loss",
+    "name": "month 2-loss <80% lower / <50% strict",
+    "pass_lower": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul",
+     "Aug",
+     "Sep",
+     "Nov"
+    ],
+    "pass_strict": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun"
+    ]
+   },
+   {
+    "id": "T19-month",
+    "name": "Test B month 4-loss <5%",
+    "pass_months": [
+     "Jan",
+     "Feb",
+     "Mar",
+     "Apr",
+     "May",
+     "Jun",
+     "Jul",
+     "Aug",
+     "Sep",
+     "Nov"
+    ]
+   },
+   {
+    "id": "T4",
+    "name": "PBO",
+    "result": "SKIP - no current-best slate assembled (Validation21)"
+   },
+   {
+    "id": "T13",
+    "name": "Runs",
+    "result": "see check-table sequence in final; aggregate-only here"
+   },
+   {
+    "id": "T15",
+    "name": "Cross-symbol transfer",
+    "result": "SKIP - no refit machinery (structural)"
+   },
+   {
+    "id": "T16",
+    "name": "Winner's curse",
+    "result": "SKIP - prior battery FAIL all months (structural)"
+   },
+   {
+    "id": "T20",
+    "name": "Live forward",
+    "result": "PENDING - <20 settled live signals"
+   },
+   {
+    "id": "Verdict",
+    "name": "Validation21 overall",
+    "result": "0/12 validate (T4/T15/T16 SKIP + T20 PENDING blockers; T19-year now PASS)"
+   }
+  ]
+ },
+ "checktables": {}
+}

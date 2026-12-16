@@ -1,0 +1,630 @@
+{
+ "rule": "ROUND M Feb final pick per slot; NR1 Feb final + rmfeb entries. Other months carried.",
+ "slots": {
+  "feb11": {
+   "best_round": "RM",
+   "variant": {
+    "slot": "feb11",
+    "variant": "flip1_sl33",
+    "cell": "R12FINAL[fixedalt2_sl33|r12q_wick271=1&sss_trend1865=1]+R12DIFF[{'mode': 'fixed_alt', 'alt': 'EURCHF', 'dir_mode': 'opp'}]+RMFEB[rmq_rng2819=5&lll_vol708=2]+TP99/SL33",
+    "new_cell": "rmq_rng2819=5&lll_vol708=2",
+    "sl": 33,
+    "tp": 99,
+    "dyn": null,
+    "diff": null,
+    "tp_lt_100": true,
+    "dFIT": 2,
+    "d26": 1,
+    "dDISC": 1,
+    "comb": 3,
+    "gate_path": "unseen-first",
+    "dNetFIT": 190.0,
+    "dNet26": 20.8,
+    "dW_by_year": {
+     "2021": 0,
+     "2022": 0,
+     "2023": 1,
+     "2024": 1,
+     "2025": 0,
+     "2026": 1
+    },
+    "per_year": {
+     "2021": {
+      "wins": 18,
+      "n": 20,
+      "net": 649.5,
+      "triggers": 3,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2022": {
+      "wins": 18,
+      "n": 20,
+      "net": 938.9,
+      "triggers": 1,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2023": {
+      "wins": 18,
+      "n": 20,
+      "net": 941.0,
+      "triggers": 0,
+      "dW": 1,
+      "dNet": 100.0
+     },
+     "2024": {
+      "wins": 17,
+      "n": 21,
+      "net": 401.0,
+      "triggers": 2,
+      "dW": 1,
+      "dNet": 90.0
+     },
+     "2025": {
+      "wins": 19,
+      "n": 20,
+      "net": 646.0,
+      "triggers": 2,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2026": {
+      "wins": 18,
+      "n": 20,
+      "net": 389.3,
+      "triggers": 2,
+      "dW": 1,
+      "dNet": 20.8
+     }
+    },
+    "agg": {
+     "FIT": {
+      "wins": 90,
+      "n": 101,
+      "net": 3576.4,
+      "win_pct": 89.11
+     },
+     "UNSEEN": {
+      "wins": 18,
+      "n": 20,
+      "net": 389.3,
+      "win_pct": 90.0
+     },
+     "DISC": {
+      "wins": 54,
+      "n": 60,
+      "net": 2529.4,
+      "win_pct": 90.0
+     },
+     "combined": {
+      "wins": 108,
+      "n": 121,
+      "net": 3965.7,
+      "win_pct": 89.26
+     }
+    },
+    "robustness": {
+     "pass": true,
+     "dW_H1": 0,
+     "dW_H2": 2,
+     "dW_2026": 1,
+     "n_H1": 40,
+     "n_H2": 61,
+     "adapted": "H1>=0,H2>=0,dUN>=0",
+     "un_wins": 18
+    },
+    "overfit": {
+     "fit_pp": 1.98,
+     "unseen_pp": 5.0,
+     "gap_pp": -3.02,
+     "robust_pass": true,
+     "class": "no"
+    },
+    "gate_vs_nr1": true,
+    "verdict": "PASS",
+    "walk_tag": "cand14",
+    "mining": {
+     "slot": "feb11",
+     "round": "RMFEB-R1",
+     "family": "nr1q-ctx-x-all-pair",
+     "cell": "rmq_rng2819=5&lll_vol708=2",
+     "sl": 33,
+     "tp": 99,
+     "dFIT": 2,
+     "d26": 1,
+     "dDISC": 1,
+     "comb": 3,
+     "dNetFIT": 190.0,
+     "dNet26": 20.8,
+     "dH1": 0,
+     "dH2": 2,
+     "dWin2425": 1,
+     "n_fire": 3
+    }
+   },
+   "tp_pips": 99,
+   "sl_pips": 33,
+   "base": {
+    "FIT": {
+     "wins": 88,
+     "n": 101,
+     "net": 3386.4,
+     "win_pct": 87.13
+    },
+    "UNSEEN": {
+     "wins": 17,
+     "n": 20,
+     "net": 368.5,
+     "win_pct": 85.0
+    },
+    "DISC": {
+     "wins": 53,
+     "n": 60,
+     "net": 2429.4,
+     "win_pct": 88.33
+    },
+    "combined": {
+     "wins": 105,
+     "n": 121,
+     "net": 3754.9,
+     "win_pct": 86.78
+    }
+   },
+   "final": {
+    "FIT": {
+     "wins": 90,
+     "n": 101,
+     "net": 3576.4,
+     "win_pct": 89.11
+    },
+    "UNSEEN": {
+     "wins": 18,
+     "n": 20,
+     "net": 389.3,
+     "win_pct": 90.0
+    },
+    "DISC": {
+     "wins": 54,
+     "n": 60,
+     "net": 2529.4,
+     "win_pct": 90.0
+    },
+    "combined": {
+     "wins": 108,
+     "n": 121,
+     "net": 3965.7,
+     "win_pct": 89.26
+    }
+   }
+  },
+  "feb13": {
+   "best_round": "RM",
+   "variant": {
+    "slot": "feb13",
+    "variant": "flip1_sl33",
+    "cell": "R12FINAL[fixedalt4_sl33|r12q_h1mom281=0&r3q_rng701=3]+R12DIFF[{'mode': 'fixed_alt', 'alt': 'AUDNZD', 'dir_mode': 'same'}]+RMFEB[rmq_ret4421=3&ppp_rng1183=0]+TP99/SL33",
+    "new_cell": "rmq_ret4421=3&ppp_rng1183=0",
+    "sl": 33,
+    "tp": 99,
+    "dyn": null,
+    "diff": null,
+    "tp_lt_100": true,
+    "dFIT": 1,
+    "d26": 1,
+    "dDISC": 0,
+    "comb": 2,
+    "gate_path": "unseen-first",
+    "dNetFIT": 26.6,
+    "dNet26": 109.0,
+    "dW_by_year": {
+     "2021": 0,
+     "2022": 0,
+     "2023": 0,
+     "2024": 1,
+     "2025": 0,
+     "2026": 1
+    },
+    "per_year": {
+     "2021": {
+      "wins": 17,
+      "n": 20,
+      "net": 872.0,
+      "triggers": 3,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2022": {
+      "wins": 16,
+      "n": 20,
+      "net": 516.4,
+      "triggers": 4,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2023": {
+      "wins": 12,
+      "n": 20,
+      "net": 550.5,
+      "triggers": 3,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2024": {
+      "wins": 14,
+      "n": 21,
+      "net": 292.5,
+      "triggers": 3,
+      "dW": 1,
+      "dNet": 26.6
+     },
+     "2025": {
+      "wins": 17,
+      "n": 20,
+      "net": 707.0,
+      "triggers": 1,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2026": {
+      "wins": 18,
+      "n": 20,
+      "net": 575.0,
+      "triggers": 2,
+      "dW": 1,
+      "dNet": 109.0
+     }
+    },
+    "agg": {
+     "FIT": {
+      "wins": 76,
+      "n": 101,
+      "net": 2938.4,
+      "win_pct": 75.25
+     },
+     "UNSEEN": {
+      "wins": 18,
+      "n": 20,
+      "net": 575.0,
+      "win_pct": 90.0
+     },
+     "DISC": {
+      "wins": 45,
+      "n": 60,
+      "net": 1938.9,
+      "win_pct": 75.0
+     },
+     "combined": {
+      "wins": 94,
+      "n": 121,
+      "net": 3513.4,
+      "win_pct": 77.69
+     }
+    },
+    "robustness": {
+     "pass": true,
+     "dW_H1": 0,
+     "dW_H2": 1,
+     "dW_2026": 1,
+     "n_H1": 40,
+     "n_H2": 61,
+     "adapted": "H1>=0,H2>=0,dUN>=0",
+     "un_wins": 18
+    },
+    "overfit": {
+     "fit_pp": 0.99,
+     "unseen_pp": 5.0,
+     "gap_pp": -4.01,
+     "robust_pass": true,
+     "class": "no"
+    },
+    "gate_vs_nr1": true,
+    "verdict": "PASS",
+    "walk_tag": "cand14",
+    "mining": {
+     "slot": "feb13",
+     "round": "RMFEB-R1",
+     "family": "nr1q-ctx-x-all-pair",
+     "cell": "rmq_ret4421=3&ppp_rng1183=0",
+     "sl": 33,
+     "tp": 99,
+     "dFIT": 2,
+     "d26": 2,
+     "dDISC": 0,
+     "comb": 4,
+     "dNetFIT": 95.6,
+     "dNet26": 188.5,
+     "dH1": 0,
+     "dH2": 2,
+     "dWin2425": 2,
+     "n_fire": 4
+    }
+   },
+   "tp_pips": 99,
+   "sl_pips": 33,
+   "base": {
+    "FIT": {
+     "wins": 75,
+     "n": 101,
+     "net": 2911.8,
+     "win_pct": 74.26
+    },
+    "UNSEEN": {
+     "wins": 17,
+     "n": 20,
+     "net": 466.0,
+     "win_pct": 85.0
+    },
+    "DISC": {
+     "wins": 45,
+     "n": 60,
+     "net": 1938.9,
+     "win_pct": 75.0
+    },
+    "combined": {
+     "wins": 92,
+     "n": 121,
+     "net": 3377.8,
+     "win_pct": 76.03
+    }
+   },
+   "final": {
+    "FIT": {
+     "wins": 76,
+     "n": 101,
+     "net": 2938.4,
+     "win_pct": 75.25
+    },
+    "UNSEEN": {
+     "wins": 18,
+     "n": 20,
+     "net": 575.0,
+     "win_pct": 90.0
+    },
+    "DISC": {
+     "wins": 45,
+     "n": 60,
+     "net": 1938.9,
+     "win_pct": 75.0
+    },
+    "combined": {
+     "wins": 94,
+     "n": 121,
+     "net": 3513.4,
+     "win_pct": 77.69
+    }
+   }
+  },
+  "feb16": {
+   "best_round": "RM",
+   "variant": {
+    "slot": "feb16",
+    "variant": "fixedalt2_sl33",
+    "cell": "R12FINAL[fixedalt12_sl33|r12q_h1mom281=1&r10q_h1ret263=9]+R12DIFF[{'mode': 'fixed_alt', 'alt': 'AUDCHF', 'dir_mode': 'opp'}]+DIFF[{'mode': 'fixed_alt', 'alt': 'NZDUSD', 'dir_mode': 'same'}]+RMFEB[rmq_dompar=1&jj_seq=3]+TP99/SL33",
+    "new_cell": "rmq_dompar=1&jj_seq=3",
+    "sl": 33,
+    "tp": 99,
+    "dyn": null,
+    "diff": {
+     "mode": "fixed_alt",
+     "alt": "NZDUSD",
+     "dir_mode": "same"
+    },
+    "tp_lt_100": true,
+    "dFIT": 1,
+    "d26": 1,
+    "dDISC": 0,
+    "comb": 2,
+    "gate_path": "unseen-first",
+    "dNetFIT": 41.5,
+    "dNet26": 93.1,
+    "dW_by_year": {
+     "2021": 0,
+     "2022": 0,
+     "2023": 0,
+     "2024": 1,
+     "2025": 0,
+     "2026": 1
+    },
+    "per_year": {
+     "2021": {
+      "wins": 20,
+      "n": 20,
+      "net": 1053.5,
+      "triggers": 3,
+      "dW": 0,
+      "dNet": 23.5
+     },
+     "2022": {
+      "wins": 16,
+      "n": 20,
+      "net": 436.9,
+      "triggers": 2,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2023": {
+      "wins": 12,
+      "n": 20,
+      "net": 277.5,
+      "triggers": 4,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2024": {
+      "wins": 17,
+      "n": 21,
+      "net": 250.1,
+      "triggers": 2,
+      "dW": 1,
+      "dNet": 18.0
+     },
+     "2025": {
+      "wins": 11,
+      "n": 20,
+      "net": 103.0,
+      "triggers": 4,
+      "dW": 0,
+      "dNet": 0.0
+     },
+     "2026": {
+      "wins": 18,
+      "n": 20,
+      "net": 623.4,
+      "triggers": 3,
+      "dW": 1,
+      "dNet": 93.1
+     }
+    },
+    "agg": {
+     "FIT": {
+      "wins": 76,
+      "n": 101,
+      "net": 2121.0,
+      "win_pct": 75.25
+     },
+     "UNSEEN": {
+      "wins": 18,
+      "n": 20,
+      "net": 623.4,
+      "win_pct": 90.0
+     },
+     "DISC": {
+      "wins": 48,
+      "n": 60,
+      "net": 1767.9,
+      "win_pct": 80.0
+     },
+     "combined": {
+      "wins": 94,
+      "n": 121,
+      "net": 2744.4,
+      "win_pct": 77.69
+     }
+    },
+    "robustness": {
+     "pass": true,
+     "dW_H1": 0,
+     "dW_H2": 1,
+     "dW_2026": 1,
+     "n_H1": 40,
+     "n_H2": 61,
+     "adapted": "H1>=0,H2>=0,dUN>=0",
+     "un_wins": 18
+    },
+    "overfit": {
+     "fit_pp": 0.99,
+     "unseen_pp": 5.0,
+     "gap_pp": -4.01,
+     "robust_pass": true,
+     "class": "no"
+    },
+    "gate_vs_nr1": true,
+    "verdict": "PASS",
+    "walk_tag": "cand1",
+    "mining": {
+     "slot": "feb16",
+     "round": "RMFEB-R3",
+     "family": "diffsymbol-fixed-alt-20",
+     "cell": "rmq_dompar=1&jj_seq=3",
+     "sl": 33,
+     "tp": 99,
+     "dFIT": 1,
+     "d26": 2,
+     "dDISC": 0,
+     "comb": 3,
+     "dNetFIT": -1.0,
+     "dNet26": 96.9,
+     "dH1": 0,
+     "dH2": 1,
+     "dWin2425": 1,
+     "n_fire": 8,
+     "alt": "NZDUSD",
+     "dir_mode": "same"
+    }
+   },
+   "tp_pips": 99,
+   "sl_pips": 33,
+   "base": {
+    "FIT": {
+     "wins": 75,
+     "n": 101,
+     "net": 2079.5,
+     "win_pct": 74.26
+    },
+    "UNSEEN": {
+     "wins": 17,
+     "n": 20,
+     "net": 530.3,
+     "win_pct": 85.0
+    },
+    "DISC": {
+     "wins": 48,
+     "n": 60,
+     "net": 1744.4,
+     "win_pct": 80.0
+    },
+    "combined": {
+     "wins": 92,
+     "n": 121,
+     "net": 2609.8,
+     "win_pct": 76.03
+    }
+   },
+   "final": {
+    "FIT": {
+     "wins": 76,
+     "n": 101,
+     "net": 2121.0,
+     "win_pct": 75.25
+    },
+    "UNSEEN": {
+     "wins": 18,
+     "n": 20,
+     "net": 623.4,
+     "win_pct": 90.0
+    },
+    "DISC": {
+     "wins": 48,
+     "n": 60,
+     "net": 1767.9,
+     "win_pct": 80.0
+    },
+    "combined": {
+     "wins": 94,
+     "n": 121,
+     "net": 2744.4,
+     "win_pct": 77.69
+    }
+   }
+  }
+ },
+ "pooled_feb_final": {
+  "FIT": {
+   "wins": 242,
+   "n": 303,
+   "net": 8635.8,
+   "win_pct": 79.87
+  },
+  "UNSEEN": {
+   "wins": 54,
+   "n": 60,
+   "net": 1587.7,
+   "win_pct": 90.0
+  },
+  "DISC": {
+   "wins": 147,
+   "n": 180,
+   "net": 6236.2,
+   "win_pct": 81.67
+  },
+  "combined": {
+   "wins": 296,
+   "n": 363,
+   "net": 10223.5,
+   "win_pct": 81.54
+  }
+ },
+ "ship_80_80": true,
+ "ship_disc80_unseen85": true
+}

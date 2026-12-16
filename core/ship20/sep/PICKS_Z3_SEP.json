@@ -1,0 +1,968 @@
+{
+ "fit": "FIT Jan-Nov month 2020-2025 (Jul-Nov slots 2021-2025, Nov 2020-2025); Dec FIT Dec2020-2024",
+ "unseen": "2026 Jan-Nov (+ Dec 2025 + Dec 3-9 2026 week-1 for Dec slots, not fitted)",
+ "base": "ROUND B Sep: R4 Sep final (R3 carried) restricted to 20 symbols (40 candidates, removed 8 never), DISC 149/181 82.32 UNSEEN 56/66 84.85 needs UNSEEN85 +1 (57/66), pooled DISC floor >=80% (>=145/181)",
+ "gate": "UNSEEN-first dUN>=1, dFIT>=0, dDISC>=-4/slot, pooled DISC>=145/181 vs fresh-reproduced Sep base; robustness H1/H2/UNSEEN>=0; HIGH never, middle robustness only; dynamic TP 50-<100 ladder 84/90/99 RR1:3; fresh-process re-walk must still pass, dup3=0, removed picks=0",
+ "law": "TP/SL + 48h cap job exception, RR 1:3, TP<100 dynamic, cost 2.5, SL-first, 20 symbols only",
+ "ship_limit": "DISC+UNSEEN both >=80% on 20 symbols (primary, Liam Dec 13 12:50 AM); 85/85 secondary",
+ "slots": {
+  "sep01": {
+   "month": 9,
+   "month_name": "Sep",
+   "base_round": "R4SEP",
+   "best_round": "RB",
+   "base": {
+    "fit": {
+     "wins": 74,
+     "n": 85,
+     "net": 3447.9,
+     "three_day": 9
+    },
+    "unseen": {
+     "entered": 22,
+     "settled": 22,
+     "wins": 19,
+     "losses": 3,
+     "win_pct": 86.36363636363636,
+     "net": 1059.9,
+     "tp": 7,
+     "sl": 1,
+     "cap": 14,
+     "open": 0
+    },
+    "combined": {
+     "wins": 93,
+     "losses": 14,
+     "settled": 107,
+     "win_pct": 86.92,
+     "net": 4507.8
+    },
+    "sl_pips": 33.0,
+    "tp_pips": 99.0,
+    "fit_by_year": {
+     "2021": {
+      "entered": 17,
+      "settled": 17,
+      "wins": 16,
+      "losses": 1,
+      "win_pct": 94.11764705882354,
+      "net": 796.0,
+      "tp": 0,
+      "sl": 0,
+      "cap": 17,
+      "open": 0
+     },
+     "2022": {
+      "entered": 18,
+      "settled": 18,
+      "wins": 16,
+      "losses": 2,
+      "win_pct": 88.88888888888889,
+      "net": 1133.0,
+      "tp": 11,
+      "sl": 2,
+      "cap": 5,
+      "open": 0
+     },
+     "2023": {
+      "entered": 17,
+      "settled": 17,
+      "wins": 14,
+      "losses": 3,
+      "win_pct": 82.3529411764706,
+      "net": 561.7,
+      "tp": 3,
+      "sl": 3,
+      "cap": 11,
+      "open": 0
+     },
+     "2024": {
+      "entered": 16,
+      "settled": 16,
+      "wins": 12,
+      "losses": 4,
+      "win_pct": 75.0,
+      "net": 470.7,
+      "tp": 4,
+      "sl": 3,
+      "cap": 9,
+      "open": 0
+     },
+     "2025": {
+      "entered": 17,
+      "settled": 17,
+      "wins": 16,
+      "losses": 1,
+      "win_pct": 94.11764705882354,
+      "net": 486.5,
+      "tp": 3,
+      "sl": 0,
+      "cap": 14,
+      "open": 0
+     }
+    },
+    "disc": {
+     "wins": 46,
+     "n": 52,
+     "net": 2490.7,
+     "win_pct": 88.46
+    },
+    "fit_h1_2020_2022": {
+     "wins": 32,
+     "n": 35
+    },
+    "fit_h2_2023_2025": {
+     "wins": 42,
+     "n": 50
+    },
+    "r3_pick": null,
+    "removed_picks": 0
+   },
+   "new_pick": {
+    "round": "Z2-21",
+    "family": "z2q_fixedalt_fill",
+    "variant": "fixedalt:AUDCHF:opp:z2q_dir_dom76_wday1",
+    "verified": true,
+    "sl_pips": 33.0,
+    "tp_pips": 99.0,
+    "tp_rung": 99,
+    "overfit": "no",
+    "description": "z2q_fixedalt_fill fixedalt:AUDCHF:opp:z2q_dir_dom76_wday1"
+   },
+   "fielded_tp_rung": 99,
+   "new_fit": {
+    "wins": 75,
+    "n": 85,
+    "net": 3538.9,
+    "three_day": 10
+   },
+   "new_fit_by_year": {
+    "2021": {
+     "entered": 17,
+     "settled": 17,
+     "wins": 16,
+     "losses": 1,
+     "win_pct": 94.11764705882354,
+     "net": 796.0,
+     "tp": 0,
+     "sl": 0,
+     "cap": 17,
+     "open": 0
+    },
+    "2022": {
+     "entered": 18,
+     "settled": 18,
+     "wins": 16,
+     "losses": 2,
+     "win_pct": 88.88888888888889,
+     "net": 1133.0,
+     "tp": 11,
+     "sl": 2,
+     "cap": 5,
+     "open": 0
+    },
+    "2023": {
+     "entered": 17,
+     "settled": 17,
+     "wins": 14,
+     "losses": 3,
+     "win_pct": 82.3529411764706,
+     "net": 561.7,
+     "tp": 3,
+     "sl": 3,
+     "cap": 11,
+     "open": 0
+    },
+    "2024": {
+     "entered": 16,
+     "settled": 16,
+     "wins": 13,
+     "losses": 3,
+     "win_pct": 81.25,
+     "net": 561.7,
+     "tp": 4,
+     "sl": 2,
+     "cap": 10,
+     "open": 0
+    },
+    "2025": {
+     "entered": 17,
+     "settled": 17,
+     "wins": 16,
+     "losses": 1,
+     "win_pct": 94.11764705882354,
+     "net": 486.5,
+     "tp": 3,
+     "sl": 0,
+     "cap": 14,
+     "open": 0
+    }
+   },
+   "new_unseen": {
+    "entered": 22,
+    "settled": 22,
+    "wins": 20,
+    "losses": 2,
+    "win_pct": 90.9090909090909,
+    "net": 934.3,
+    "tp": 5,
+    "sl": 0,
+    "cap": 17,
+    "open": 0
+   },
+   "new_combined": {
+    "wins": 95,
+    "losses": 12,
+    "settled": 107,
+    "win_pct": 88.79,
+    "net": 4473.2
+   },
+   "disc": {
+    "wins": 46,
+    "n": 52,
+    "net": 2490.7,
+    "win_pct": 88.46
+   },
+   "grade_vs_base": {
+    "g_fit": 1,
+    "g_unseen": 1,
+    "d_disc": 0,
+    "combined_gain": 2,
+    "combined_win_pct": 88.79,
+    "base_combined_win_pct": 86.92,
+    "combined_wp_gain": 1.87,
+    "net_fit": 91.0,
+    "net_unseen": -125.6,
+    "net_combined": -34.6,
+    "h1_gain": 0,
+    "h2_gain": 1,
+    "fit_h1_wins": 32,
+    "fit_h2_wins": 43,
+    "robustness_pass": true,
+    "fit_wp_gain": 1.18,
+    "unseen_wp_gain": 4.55,
+    "overfit_gap_pp": -3.37,
+    "overfit": "no",
+    "passed": true
+   },
+   "gain_vs_base": {
+    "g_fit": 1,
+    "g_unseen": 1,
+    "combined": 2,
+    "net_combined": -34.6
+   },
+   "triggers": {
+    "three_day": 13,
+    "two_day": 0,
+    "overlay": 12,
+    "hard_step": 0
+   },
+   "threeday_triggers": 13,
+   "candidates_fielded": 1,
+   "all_fielded": [
+    {
+     "round": "Z2-21",
+     "family": "z2q_fixedalt_fill",
+     "variant": "fixedalt:AUDCHF:opp:z2q_dir_dom76_wday1",
+     "grade": {
+      "g_fit": 1,
+      "g_unseen": 1,
+      "d_disc": 0,
+      "combined_gain": 2,
+      "combined_win_pct": 88.79,
+      "base_combined_win_pct": 86.92,
+      "combined_wp_gain": 1.87,
+      "net_fit": 91.0,
+      "net_unseen": -125.6,
+      "net_combined": -34.6,
+      "h1_gain": 0,
+      "h2_gain": 1,
+      "fit_h1_wins": 32,
+      "fit_h2_wins": 43,
+      "robustness_pass": true,
+      "fit_wp_gain": 1.18,
+      "unseen_wp_gain": 4.55,
+      "overfit_gap_pp": -3.37,
+      "overfit": "no",
+      "passed": true
+     },
+     "fit_pooled": {
+      "wins": 75,
+      "n": 85,
+      "net": 3538.9,
+      "three_day": 10
+     },
+     "unseen": {
+      "entered": 22,
+      "settled": 22,
+      "wins": 20,
+      "losses": 2,
+      "win_pct": 90.9090909090909,
+      "net": 934.3,
+      "tp": 5,
+      "sl": 0,
+      "cap": 17,
+      "open": 0
+     },
+     "sl_pips": 33.0,
+     "tp_pips": 99.0,
+     "fresh_rewalk": {
+      "exact": true,
+      "grade": {
+       "g_fit": 1,
+       "g_unseen": 1,
+       "d_disc": 0,
+       "combined_gain": 2,
+       "combined_win_pct": 88.79,
+       "base_combined_win_pct": 86.92,
+       "combined_wp_gain": 1.87,
+       "net_fit": 91.0,
+       "net_unseen": -125.6,
+       "net_combined": -34.6,
+       "h1_gain": 0,
+       "h2_gain": 1,
+       "fit_h1_wins": 32,
+       "fit_h2_wins": 43,
+       "robustness_pass": true,
+       "fit_wp_gain": 1.18,
+       "unseen_wp_gain": 4.55,
+       "overfit_gap_pp": -3.37,
+       "overfit": "no",
+       "passed": true
+      },
+      "fit_pooled": {
+       "wins": 75,
+       "n": 85,
+       "net": 3538.9,
+       "three_day": 10
+      },
+      "unseen": {
+       "entered": 22,
+       "settled": 22,
+       "wins": 20,
+       "losses": 2,
+       "win_pct": 90.9090909090909,
+       "net": 934.3,
+       "tp": 5,
+       "sl": 0,
+       "cap": 17,
+       "open": 0
+      },
+      "dup3": 0,
+      "removed_picks": 0
+     }
+    }
+   ],
+   "t1": true,
+   "t2": true,
+   "t3": true,
+   "changed": true,
+   "skipped": null,
+   "no_dup3": true
+  },
+  "sep11": {
+   "month": 9,
+   "month_name": "Sep",
+   "base_round": "R4SEP",
+   "best_round": "RB",
+   "base": {
+    "fit": {
+     "wins": 86,
+     "n": 108,
+     "net": 3702.8,
+     "three_day": 15
+    },
+    "unseen": {
+     "entered": 22,
+     "settled": 22,
+     "wins": 17,
+     "losses": 5,
+     "win_pct": 77.27272727272727,
+     "net": 589.5,
+     "tp": 4,
+     "sl": 4,
+     "cap": 14,
+     "open": 0
+    },
+    "combined": {
+     "wins": 103,
+     "losses": 27,
+     "settled": 130,
+     "win_pct": 79.23,
+     "net": 4292.3
+    },
+    "sl_pips": 30.0,
+    "tp_pips": 90.0,
+    "fit_by_year": {
+     "2021": {
+      "entered": 22,
+      "settled": 22,
+      "wins": 17,
+      "losses": 5,
+      "win_pct": 77.27272727272727,
+      "net": 614.5,
+      "tp": 4,
+      "sl": 4,
+      "cap": 14,
+      "open": 0
+     },
+     "2022": {
+      "entered": 22,
+      "settled": 22,
+      "wins": 16,
+      "losses": 6,
+      "win_pct": 72.72727272727273,
+      "net": 956.5,
+      "tp": 10,
+      "sl": 6,
+      "cap": 6,
+      "open": 0
+     },
+     "2023": {
+      "entered": 21,
+      "settled": 21,
+      "wins": 19,
+      "losses": 2,
+      "win_pct": 90.47619047619048,
+      "net": 804.1,
+      "tp": 6,
+      "sl": 2,
+      "cap": 13,
+      "open": 0
+     },
+     "2024": {
+      "entered": 21,
+      "settled": 21,
+      "wins": 16,
+      "losses": 5,
+      "win_pct": 76.19047619047619,
+      "net": 720.0,
+      "tp": 6,
+      "sl": 5,
+      "cap": 10,
+      "open": 0
+     },
+     "2025": {
+      "entered": 22,
+      "settled": 22,
+      "wins": 18,
+      "losses": 4,
+      "win_pct": 81.81818181818181,
+      "net": 607.7,
+      "tp": 5,
+      "sl": 4,
+      "cap": 13,
+      "open": 0
+     }
+    },
+    "disc": {
+     "wins": 52,
+     "n": 65,
+     "net": 2375.1,
+     "win_pct": 80.0
+    },
+    "fit_h1_2020_2022": {
+     "wins": 33,
+     "n": 44
+    },
+    "fit_h2_2023_2025": {
+     "wins": 53,
+     "n": 64
+    },
+    "r3_pick": null,
+    "removed_picks": 0
+   },
+   "new_pick": {
+    "round": "Z2-21",
+    "family": "z2q_fixedalt_fill",
+    "variant": "fixedalt:EURGBP:same:z2q_cur76_dir_pos76_wday1",
+    "verified": true,
+    "sl_pips": 33.0,
+    "tp_pips": 99.0,
+    "tp_rung": 99,
+    "overfit": "no",
+    "description": "z2q_fixedalt_fill fixedalt:EURGBP:same:z2q_cur76_dir_pos76_wday1"
+   },
+   "fielded_tp_rung": 99,
+   "new_fit": {
+    "wins": 90,
+    "n": 108,
+    "net": 3805.1,
+    "three_day": 14
+   },
+   "new_fit_by_year": {
+    "2021": {
+     "entered": 22,
+     "settled": 22,
+     "wins": 17,
+     "losses": 5,
+     "win_pct": 77.27272727272727,
+     "net": 590.0,
+     "tp": 2,
+     "sl": 4,
+     "cap": 16,
+     "open": 0
+    },
+    "2022": {
+     "entered": 22,
+     "settled": 22,
+     "wins": 16,
+     "losses": 6,
+     "win_pct": 72.72727272727273,
+     "net": 918.0,
+     "tp": 9,
+     "sl": 6,
+     "cap": 7,
+     "open": 0
+    },
+    "2023": {
+     "entered": 21,
+     "settled": 21,
+     "wins": 20,
+     "losses": 1,
+     "win_pct": 95.23809523809524,
+     "net": 892.1,
+     "tp": 6,
+     "sl": 1,
+     "cap": 14,
+     "open": 0
+    },
+    "2024": {
+     "entered": 21,
+     "settled": 21,
+     "wins": 17,
+     "losses": 4,
+     "win_pct": 80.95238095238095,
+     "net": 775.0,
+     "tp": 5,
+     "sl": 4,
+     "cap": 12,
+     "open": 0
+    },
+    "2025": {
+     "entered": 22,
+     "settled": 22,
+     "wins": 20,
+     "losses": 2,
+     "win_pct": 90.9090909090909,
+     "net": 630.0,
+     "tp": 3,
+     "sl": 2,
+     "cap": 17,
+     "open": 0
+    }
+   },
+   "new_unseen": {
+    "entered": 22,
+    "settled": 22,
+    "wins": 18,
+    "losses": 4,
+    "win_pct": 81.81818181818181,
+    "net": 600.9,
+    "tp": 3,
+    "sl": 3,
+    "cap": 16,
+    "open": 0
+   },
+   "new_combined": {
+    "wins": 108,
+    "losses": 22,
+    "settled": 130,
+    "win_pct": 83.08,
+    "net": 4406.0
+   },
+   "disc": {
+    "wins": 53,
+    "n": 65,
+    "net": 2400.1,
+    "win_pct": 81.54
+   },
+   "grade_vs_base": {
+    "g_fit": 4,
+    "g_unseen": 1,
+    "d_disc": 1,
+    "combined_gain": 5,
+    "combined_win_pct": 83.08,
+    "base_combined_win_pct": 79.23,
+    "combined_wp_gain": 3.85,
+    "net_fit": 102.3,
+    "net_unseen": 11.4,
+    "net_combined": 113.7,
+    "h1_gain": 0,
+    "h2_gain": 4,
+    "fit_h1_wins": 33,
+    "fit_h2_wins": 57,
+    "robustness_pass": true,
+    "fit_wp_gain": 3.7,
+    "unseen_wp_gain": 4.55,
+    "overfit_gap_pp": -0.85,
+    "overfit": "no",
+    "passed": true
+   },
+   "gain_vs_base": {
+    "g_fit": 4,
+    "g_unseen": 1,
+    "combined": 5,
+    "net_combined": 113.7
+   },
+   "triggers": {
+    "three_day": 15,
+    "two_day": 0,
+    "overlay": 11,
+    "hard_step": 0
+   },
+   "threeday_triggers": 15,
+   "candidates_fielded": 1,
+   "all_fielded": [
+    {
+     "round": "Z2-21",
+     "family": "z2q_fixedalt_fill",
+     "variant": "fixedalt:EURGBP:same:z2q_cur76_dir_pos76_wday1",
+     "grade": {
+      "g_fit": 4,
+      "g_unseen": 1,
+      "d_disc": 1,
+      "combined_gain": 5,
+      "combined_win_pct": 83.08,
+      "base_combined_win_pct": 79.23,
+      "combined_wp_gain": 3.85,
+      "net_fit": 102.3,
+      "net_unseen": 11.4,
+      "net_combined": 113.7,
+      "h1_gain": 0,
+      "h2_gain": 4,
+      "fit_h1_wins": 33,
+      "fit_h2_wins": 57,
+      "robustness_pass": true,
+      "fit_wp_gain": 3.7,
+      "unseen_wp_gain": 4.55,
+      "overfit_gap_pp": -0.85,
+      "overfit": "no",
+      "passed": true
+     },
+     "fit_pooled": {
+      "wins": 90,
+      "n": 108,
+      "net": 3805.1,
+      "three_day": 14
+     },
+     "unseen": {
+      "entered": 22,
+      "settled": 22,
+      "wins": 18,
+      "losses": 4,
+      "win_pct": 81.81818181818181,
+      "net": 600.9,
+      "tp": 3,
+      "sl": 3,
+      "cap": 16,
+      "open": 0
+     },
+     "sl_pips": 33.0,
+     "tp_pips": 99.0,
+     "fresh_rewalk": {
+      "exact": true,
+      "grade": {
+       "g_fit": 4,
+       "g_unseen": 1,
+       "d_disc": 1,
+       "combined_gain": 5,
+       "combined_win_pct": 83.08,
+       "base_combined_win_pct": 79.23,
+       "combined_wp_gain": 3.85,
+       "net_fit": 102.3,
+       "net_unseen": 11.4,
+       "net_combined": 113.7,
+       "h1_gain": 0,
+       "h2_gain": 4,
+       "fit_h1_wins": 33,
+       "fit_h2_wins": 57,
+       "robustness_pass": true,
+       "fit_wp_gain": 3.7,
+       "unseen_wp_gain": 4.55,
+       "overfit_gap_pp": -0.85,
+       "overfit": "no",
+       "passed": true
+      },
+      "fit_pooled": {
+       "wins": 90,
+       "n": 108,
+       "net": 3805.1,
+       "three_day": 14
+      },
+      "unseen": {
+       "entered": 22,
+       "settled": 22,
+       "wins": 18,
+       "losses": 4,
+       "win_pct": 81.81818181818181,
+       "net": 600.9,
+       "tp": 3,
+       "sl": 3,
+       "cap": 16,
+       "open": 0
+      },
+      "dup3": 0,
+      "removed_picks": 0
+     }
+    }
+   ],
+   "t1": true,
+   "t2": true,
+   "t3": true,
+   "changed": true,
+   "skipped": null,
+   "no_dup3": true
+  },
+  "sep18": {
+   "month": 9,
+   "month_name": "Sep",
+   "base_round": "R4SEP",
+   "best_round": "R4SEP",
+   "base": {
+    "fit": {
+     "wins": 80,
+     "n": 107,
+     "net": 3055.4,
+     "three_day": 8
+    },
+    "unseen": {
+     "entered": 22,
+     "settled": 22,
+     "wins": 20,
+     "losses": 2,
+     "win_pct": 90.9090909090909,
+     "net": 609.7,
+     "tp": 3,
+     "sl": 1,
+     "cap": 18,
+     "open": 0
+    },
+    "combined": {
+     "wins": 100,
+     "losses": 29,
+     "settled": 129,
+     "win_pct": 77.52,
+     "net": 3665.1
+    },
+    "sl_pips": 33.0,
+    "tp_pips": 99.0,
+    "fit_by_year": {
+     "2021": {
+      "entered": 21,
+      "settled": 21,
+      "wins": 19,
+      "losses": 2,
+      "win_pct": 90.47619047619048,
+      "net": 791.0,
+      "tp": 4,
+      "sl": 2,
+      "cap": 15,
+      "open": 0
+     },
+     "2022": {
+      "entered": 22,
+      "settled": 22,
+      "wins": 18,
+      "losses": 4,
+      "win_pct": 81.81818181818181,
+      "net": 1164.5,
+      "tp": 10,
+      "sl": 4,
+      "cap": 8,
+      "open": 0
+     },
+     "2023": {
+      "entered": 21,
+      "settled": 21,
+      "wins": 14,
+      "losses": 7,
+      "win_pct": 66.66666666666667,
+      "net": 264.6,
+      "tp": 2,
+      "sl": 7,
+      "cap": 12,
+      "open": 0
+     },
+     "2024": {
+      "entered": 21,
+      "settled": 21,
+      "wins": 13,
+      "losses": 8,
+      "win_pct": 61.904761904761905,
+      "net": 244.8,
+      "tp": 2,
+      "sl": 8,
+      "cap": 11,
+      "open": 0
+     },
+     "2025": {
+      "entered": 22,
+      "settled": 22,
+      "wins": 16,
+      "losses": 6,
+      "win_pct": 72.72727272727273,
+      "net": 590.5,
+      "tp": 3,
+      "sl": 5,
+      "cap": 14,
+      "open": 0
+     }
+    },
+    "disc": {
+     "wins": 51,
+     "n": 64,
+     "net": 2220.1,
+     "win_pct": 79.69
+    },
+    "fit_h1_2020_2022": {
+     "wins": 37,
+     "n": 43
+    },
+    "fit_h2_2023_2025": {
+     "wins": 43,
+     "n": 64
+    },
+    "r3_pick": null,
+    "removed_picks": 0
+   },
+   "new_pick": null,
+   "fielded_tp_rung": null,
+   "new_fit": {
+    "wins": 80,
+    "n": 107,
+    "net": 3055.4,
+    "three_day": 8
+   },
+   "new_fit_by_year": {
+    "2021": {
+     "entered": 21,
+     "settled": 21,
+     "wins": 19,
+     "losses": 2,
+     "win_pct": 90.47619047619048,
+     "net": 791.0,
+     "tp": 4,
+     "sl": 2,
+     "cap": 15,
+     "open": 0
+    },
+    "2022": {
+     "entered": 22,
+     "settled": 22,
+     "wins": 18,
+     "losses": 4,
+     "win_pct": 81.81818181818181,
+     "net": 1164.5,
+     "tp": 10,
+     "sl": 4,
+     "cap": 8,
+     "open": 0
+    },
+    "2023": {
+     "entered": 21,
+     "settled": 21,
+     "wins": 14,
+     "losses": 7,
+     "win_pct": 66.66666666666667,
+     "net": 264.6,
+     "tp": 2,
+     "sl": 7,
+     "cap": 12,
+     "open": 0
+    },
+    "2024": {
+     "entered": 21,
+     "settled": 21,
+     "wins": 13,
+     "losses": 8,
+     "win_pct": 61.904761904761905,
+     "net": 244.8,
+     "tp": 2,
+     "sl": 8,
+     "cap": 11,
+     "open": 0
+    },
+    "2025": {
+     "entered": 22,
+     "settled": 22,
+     "wins": 16,
+     "losses": 6,
+     "win_pct": 72.72727272727273,
+     "net": 590.5,
+     "tp": 3,
+     "sl": 5,
+     "cap": 14,
+     "open": 0
+    }
+   },
+   "new_unseen": {
+    "entered": 22,
+    "settled": 22,
+    "wins": 20,
+    "losses": 2,
+    "win_pct": 90.9090909090909,
+    "net": 609.7,
+    "tp": 3,
+    "sl": 1,
+    "cap": 18,
+    "open": 0
+   },
+   "new_combined": {
+    "wins": 100,
+    "losses": 29,
+    "settled": 129,
+    "win_pct": 77.52,
+    "net": 3665.1
+   },
+   "disc": {
+    "wins": 51,
+    "n": 64,
+    "net": 2220.1,
+    "win_pct": 79.69
+   },
+   "grade_vs_base": {
+    "g_fit": 0,
+    "g_unseen": 0,
+    "combined_gain": 0,
+    "combined_win_pct": 77.52,
+    "base_combined_win_pct": 77.52,
+    "combined_wp_gain": 0.0,
+    "net_fit": 0.0,
+    "net_unseen": 0.0,
+    "net_combined": 0.0,
+    "h1_gain": 0,
+    "h2_gain": 0,
+    "fit_h1_wins": 37,
+    "fit_h2_wins": 43,
+    "robustness_pass": true,
+    "passed": false,
+    "fit_wp_gain": 0.0,
+    "unseen_wp_gain": 0.0,
+    "overfit_gap_pp": 0.0,
+    "overfit": "no"
+   },
+   "gain_vs_base": {
+    "g_fit": 0,
+    "g_unseen": 0,
+    "combined": 0,
+    "net_combined": 0.0
+   },
+   "triggers": {
+    "three_day": 12,
+    "two_day": 0,
+    "overlay": 16,
+    "hard_step": 0
+   },
+   "threeday_triggers": 12,
+   "candidates_fielded": 0,
+   "all_fielded": [],
+   "t1": true,
+   "t2": false,
+   "t3": false,
+   "changed": false,
+   "skipped": null,
+   "no_dup3": true
+  }
+ }
+}

@@ -1,0 +1,479 @@
+{
+ "_note": "Slice extracted 2026-12-16 from step1-integrate/engine/ship20_chains_janjunsep.json (R4-era Sep chain, pre-RB/z2q); cells not frozen, see FREEZE_C_SEP.md",
+ "audit": "ENGINE EXTENSION AUDIT A Jan/Jun/Sep ship chains",
+ "scenario": "20-symbol, TP99/SL33 (sep11 TP90/SL30) RR1:3, cost2.5, SL-first, 48h-cap settlement in filed walks, dup3 blocker",
+ "semantics_sep": "Base cycle91v2 module -> ChainOverlay pieces in order (R27 best + R28..RH jd pieces + 20R1 jd71 + 20R2 jd72 where fielded): each piece loss/win cell family mined from its record pass; action flip/redeal/fixedalt as variant string; fixedalt target searched in 40 cands, absent=unchanged. Then DupWalker dup_days=3. Settlement TP/SL/48h-cap, cost2.5, float32 bars in 20R1/R2 JulDec walks.",
+ "slots": {
+  "sep01": {
+   "month": 9,
+   "utc_hour": 1,
+   "base_cycle": {
+    "module_file": "~/workspace/repos/StockSystem/core/cycle91v2_01_best.py",
+    "kind": "installed",
+    "label": "r14c10_child (installed; Best-U engine-excluded: streak_loss_base)",
+    "exists": true,
+    "md5": "a1f07118ccf8b483f990f49b91848916"
+   },
+   "pre_R28": "R27M.best_overlay_instance(key) chained before R28 piece (rh_newfit.best_overlay_instance); NOT flattened in this spec - jd cells re-mined from record passes at build time",
+   "layers_in_order": [
+    {
+     "round": "R28",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-19-38/round28-best-base/BEST_BASE_R28_JULDEC.json",
+     "pick": {
+      "round": "R28-10",
+      "family": "jd53_slsweep28",
+      "variant": "R28-2|jd53_sym_dir_h1sign159_wday:flip1|SL60",
+      "verified": true,
+      "sl_pips": 60.0,
+      "description": "jd53_slsweep28 R28-2|jd53_sym_dir_h1sign159_wday:flip1|SL60"
+     }
+    },
+    {
+     "round": "R29",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-19-38/round29-best-base/BEST_BASE_R29_JULDEC.json",
+     "pick": {
+      "round": "R29-7",
+      "family": "jd54_combo",
+      "variant": "combo:R29-2=jd54_sym_dir_m5sign492_phase:flip1;R29-12=jd54_sym_dir_h1sign167_wday:flip1;R29-13=union:jd54_sym_dir_m5sign492_phase:flip+jd54_dir_posq_h1sign171:flip",
+      "verified": true,
+      "sl_pips": 60.0,
+      "description": "jd54_combo combo:R29-2=jd54_sym_dir_m5sign492_phase:flip1;R29-12=jd54_sym_dir_h1sign167_wday:flip1;R29-13=union:jd54_sym_dir_m5sign492_phase:flip+jd54_dir_posq_h1sign171:flip"
+     }
+    },
+    {
+     "round": "R30",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-19-38/round30-best-base/BEST_BASE_R30_JULDEC.json",
+     "pick": {
+      "round": "R30-2",
+      "family": "jd55_losscell29",
+      "variant": "jd55_dir_posq_h1sign179:flip1",
+      "verified": true,
+      "sl_pips": 60.0,
+      "description": "jd55_losscell29 jd55_dir_posq_h1sign179:flip1"
+     }
+    },
+    {
+     "round": "R31",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-19-38/round31-best-base/BEST_BASE_R31_JULDEC.json",
+     "pick": {
+      "round": "R31-14",
+      "family": "jd56_unseenfirst",
+      "variant": "jd56_sym_dir_m5sign798_phase:flip1",
+      "verified": true,
+      "sl_pips": 60.0,
+      "description": "jd56_unseenfirst jd56_sym_dir_m5sign798_phase:flip1"
+     }
+    },
+    {
+     "round": "R38",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-19-38/round38-best-base/BEST_BASE_R38_JULDEC.json",
+     "pick": {
+      "round": "R38-2",
+      "family": "jd63_losscell38",
+      "variant": "jd63_sym_dir_h1sign239_wday:redeal",
+      "verified": true,
+      "sl_pips": 33.0,
+      "tp_pips": 99.0,
+      "overfit": "middle",
+      "description": "jd63_losscell38 jd63_sym_dir_h1sign239_wday:redeal"
+     }
+    },
+    {
+     "round": "RD",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-B-J/roundD-best-base/BEST_BASE_RD_JULDEC.json",
+     "pick": {
+      "round": "RD-21",
+      "family": "jd66_fixedalt_fill",
+      "variant": "fixedalt:CHFJPY:same:jd66_sym_dir_m5sign1554_phase1",
+      "verified": true,
+      "sl_pips": 33.0,
+      "tp_pips": 99.0,
+      "tp_rung": 99,
+      "overfit": "no",
+      "description": "jd66_fixedalt_fill fixedalt:CHFJPY:same:jd66_sym_dir_m5sign1554_phase1"
+     }
+    },
+    {
+     "round": "RH",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-B-J/roundH-best-base/BEST_BASE_RH_JULDEC.json",
+     "pick": {
+      "round": "RH-21",
+      "family": "jd70_fixedalt_fill",
+      "variant": "fixedalt:CADJPY:opp:jd70_sym_dir_epx5_70_wday1",
+      "verified": true,
+      "sl_pips": 33.0,
+      "tp_pips": 99.0,
+      "tp_rung": 99,
+      "overfit": "middle",
+      "description": "jd70_fixedalt_fill fixedalt:CADJPY:opp:jd70_sym_dir_epx5_70_wday1"
+     }
+    },
+    {
+     "round": "20R1",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round1-best-base/PICKS_R1_JULDEC.json",
+     "pick": {
+      "round": "R1-7",
+      "family": "jd71_combo",
+      "variant": "combo:R1-13=jd71_sym_dir_ret16s71_phase:flip1;R1-2=jd71_sym_dir_ret16s71:flip1;R1-21=fixedalt:NZDUSD:opp:jd71_sym_dir_epx7_71_wday1;R1-20=jd71_sym_dir_epx7_71:flip1",
+      "verified": true,
+      "sl_pips": 33.0,
+      "tp_pips": 99.0,
+      "tp_rung": 99,
+      "overfit": "no",
+      "description": "jd71_combo combo:R1-13=jd71_sym_dir_ret16s71_phase:flip1;R1-2=jd71_sym_dir_ret16s71:flip1;R1-21=fixedalt:NZDUSD:opp:jd71_sym_dir_epx7_71_wday1;R1-20=jd71_sym_dir_epx7_71:flip1"
+     }
+    },
+    {
+     "round": "20R2",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round2-best-base/PICKS_R2_JULDEC.json",
+     "pick": {
+      "round": "R2-7",
+      "family": "jd72_combo",
+      "variant": "combo:R2-21=fixedalt:EURCHF:opp:jd72_sym_dir_epx11_72_wday1;R2-2=jd72_dir_epx11_72_wday:redeal1;R2-13=jd72_sym_dir_ret16s72_phase:redeal1",
+      "verified": true,
+      "sl_pips": 33.0,
+      "tp_pips": 99.0,
+      "tp_rung": 99,
+      "overfit": "middle",
+      "description": "jd72_combo combo:R2-21=fixedalt:EURCHF:opp:jd72_sym_dir_epx11_72_wday1;R2-2=jd72_dir_epx11_72_wday:redeal1;R2-13=jd72_sym_dir_ret16s72_phase:redeal1"
+     }
+    }
+   ],
+   "final_tp_sl": {
+    "tp_pips": 99,
+    "sl_pips": 33,
+    "rr": "1:3"
+   }
+  },
+  "sep11": {
+   "month": 9,
+   "utc_hour": 11,
+   "base_cycle": {
+    "module_file": "~/workspace/repos/StockSystem/core/cycle91v2_11_best.py",
+    "kind": "installed",
+    "label": "r1_ssp_only (installed, known-losing; Best-U engine-excluded: streak_loss_dir)",
+    "exists": true,
+    "md5": "05069acc2f5412cab416f33887a326e2"
+   },
+   "pre_R28": "R27M.best_overlay_instance(key) chained before R28 piece (rh_newfit.best_overlay_instance); NOT flattened in this spec - jd cells re-mined from record passes at build time",
+   "layers_in_order": [
+    {
+     "round": "R28",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-19-38/round28-best-base/BEST_BASE_R28_JULDEC.json",
+     "pick": {
+      "round": "R28-7",
+      "family": "jd53_combo",
+      "variant": "combo:R28-2=jd53_dir_posq_h1sign163:redeal1;R28-12=jd53_sym_dir_m5sign468_phase:flip",
+      "verified": true,
+      "sl_pips": 60.0,
+      "description": "jd53_combo combo:R28-2=jd53_dir_posq_h1sign163:redeal1;R28-12=jd53_sym_dir_m5sign468_phase:flip"
+     }
+    },
+    {
+     "round": "R29",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-19-38/round29-best-base/BEST_BASE_R29_JULDEC.json",
+     "pick": {
+      "round": "R29-2",
+      "family": "jd54_losscell28",
+      "variant": "jd54_sym_dir_h1sign167_wday:flip",
+      "verified": true,
+      "sl_pips": 60.0,
+      "description": "jd54_losscell28 jd54_sym_dir_h1sign167_wday:flip"
+     }
+    },
+    {
+     "round": "R30",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-19-38/round30-best-base/BEST_BASE_R30_JULDEC.json",
+     "pick": {
+      "round": "R30-2",
+      "family": "jd55_losscell29",
+      "variant": "jd55_sym_dir_m5sign666:flip1",
+      "verified": true,
+      "sl_pips": 60.0,
+      "description": "jd55_losscell29 jd55_sym_dir_m5sign666:flip1"
+     }
+    },
+    {
+     "round": "R31",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-19-38/round31-best-base/BEST_BASE_R31_JULDEC.json",
+     "pick": {
+      "round": "R31-14",
+      "family": "jd56_unseenfirst",
+      "variant": "jd56_sym_dir_m5sign822:redeal1",
+      "verified": true,
+      "sl_pips": 60.0,
+      "description": "jd56_unseenfirst jd56_sym_dir_m5sign822:redeal1"
+     }
+    },
+    {
+     "round": "R32",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-19-38/round32-best-base/BEST_BASE_R32_JULDEC.json",
+     "pick": {
+      "round": "R32-15",
+      "family": "jd57_unseenfirst2",
+      "variant": "jd57_sym_trq_m5sign1056:redeal1",
+      "verified": true,
+      "sl_pips": 60.0,
+      "description": "jd57_unseenfirst2 jd57_sym_trq_m5sign1056:redeal1"
+     }
+    },
+    {
+     "round": "R34",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-19-38/round34-best-base/BEST_BASE_R34_JULDEC.json",
+     "pick": {
+      "round": "R34-19",
+      "family": "jd59_revattack2yr",
+      "variant": "jd59_dir_week_m5sign1122:redeal1",
+      "verified": true,
+      "sl_pips": 60.0,
+      "description": "jd59_revattack2yr jd59_dir_week_m5sign1122:redeal1"
+     }
+    },
+    {
+     "round": "RB",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-B-J/roundB-best-base/BEST_BASE_RB_JULDEC.json",
+     "pick": {
+      "round": "RB-13",
+      "family": "jd64_winpatternB",
+      "variant": "jd64_sym_dir_m5sign1410_phase:flip",
+      "verified": true,
+      "sl_pips": 33.0,
+      "tp_pips": 99.0,
+      "tp_rung": 99,
+      "overfit": "middle",
+      "description": "jd64_winpatternB jd64_sym_dir_m5sign1410_phase:flip"
+     }
+    },
+    {
+     "round": "RD",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-B-J/roundD-best-base/BEST_BASE_RD_JULDEC.json",
+     "pick": {
+      "round": "RD-21",
+      "family": "jd66_fixedalt_fill",
+      "variant": "fixedalt:AUDCAD:opp:jd66_sym_dir_h1sign267_phase1",
+      "verified": true,
+      "sl_pips": 33.0,
+      "tp_pips": 99.0,
+      "tp_rung": 99,
+      "overfit": "no",
+      "description": "jd66_fixedalt_fill fixedalt:AUDCAD:opp:jd66_sym_dir_h1sign267_phase1"
+     }
+    },
+    {
+     "round": "RE",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-B-J/roundE-best-base/BEST_BASE_RE_JULDEC.json",
+     "pick": {
+      "round": "RE-21",
+      "family": "jd67_fixedalt_fill",
+      "variant": "fixedalt:NZDJPY:opp:jd67_sym_dir_m5sign1626_phase1",
+      "verified": true,
+      "sl_pips": 33.0,
+      "tp_pips": 99.0,
+      "tp_rung": 99,
+      "overfit": "middle",
+      "description": "jd67_fixedalt_fill fixedalt:NZDJPY:opp:jd67_sym_dir_m5sign1626_phase1"
+     }
+    },
+    {
+     "round": "RH",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-B-J/roundH-best-base/BEST_BASE_RH_JULDEC.json",
+     "pick": {
+      "round": "RH-21",
+      "family": "jd70_fixedalt_fill",
+      "variant": "fixedalt:NZDUSD:opp:jd70_sym_dir_epx5_70_wday1",
+      "verified": true,
+      "sl_pips": 33.0,
+      "tp_pips": 99.0,
+      "tp_rung": 99,
+      "overfit": "middle",
+      "description": "jd70_fixedalt_fill fixedalt:NZDUSD:opp:jd70_sym_dir_epx5_70_wday1"
+     }
+    },
+    {
+     "round": "20R1",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round1-best-base/PICKS_R1_JULDEC.json",
+     "pick": {
+      "round": "R1-8",
+      "family": "jd71_pairs",
+      "variant": "pairs:R1-21=fixedalt:USDJPY:same:jd71_sym_dir_epx7_71_wday1;R1-13=jd71_sym_dir_ret16s71_phase:flip1",
+      "verified": true,
+      "sl_pips": 33.0,
+      "tp_pips": 99.0,
+      "tp_rung": 99,
+      "overfit": "middle",
+      "description": "jd71_pairs pairs:R1-21=fixedalt:USDJPY:same:jd71_sym_dir_epx7_71_wday1;R1-13=jd71_sym_dir_ret16s71_phase:flip1"
+     }
+    },
+    {
+     "round": "20R2",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round2-best-base/PICKS_R2_JULDEC.json",
+     "pick": {
+      "round": "R2-10",
+      "family": "jd72_tp_ladder",
+      "variant": "R2-21|fixedalt:EURCHF:opp:jd72_sym_dir_epx11_72_wday1|SL30",
+      "verified": true,
+      "sl_pips": 30.0,
+      "tp_pips": 90.0,
+      "tp_rung": 90,
+      "overfit": "middle",
+      "description": "jd72_tp_ladder R2-21|fixedalt:EURCHF:opp:jd72_sym_dir_epx11_72_wday1|SL30"
+     }
+    }
+   ],
+   "final_tp_sl": {
+    "tp_pips": 90,
+    "sl_pips": 30,
+    "rr": "1:3"
+   }
+  },
+  "sep18": {
+   "month": 9,
+   "utc_hour": 18,
+   "base_cycle": {
+    "module_file": "~/workspace/dec_twelve/precheck70/dec-push/install-48h-bestu/rebuild/sep18/cycle91v2_18_best.py",
+    "kind": "bestu-rebuilt",
+    "label": "12e_r7c11_D12_K-B2.5",
+    "exists": true,
+    "md5": "2da1bf94b0d69577e1f4aab79c9539c8"
+   },
+   "pre_R28": "R27M.best_overlay_instance(key) chained before R28 piece (rh_newfit.best_overlay_instance); NOT flattened in this spec - jd cells re-mined from record passes at build time",
+   "layers_in_order": [
+    {
+     "round": "R28",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-19-38/round28-best-base/BEST_BASE_R28_JULDEC.json",
+     "pick": {
+      "round": "R28-7",
+      "family": "jd53_combo",
+      "variant": "combo:R28-2=jd53_sym_trq_m5sign708:flip1;R28-10=R28-5|jd53_dir_h1sign163_phase:flip|SL45",
+      "verified": true,
+      "sl_pips": 45.0,
+      "description": "jd53_combo combo:R28-2=jd53_sym_trq_m5sign708:flip1;R28-10=R28-5|jd53_dir_h1sign163_phase:flip|SL45"
+     }
+    },
+    {
+     "round": "R29",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-19-38/round29-best-base/BEST_BASE_R29_JULDEC.json",
+     "pick": {
+      "round": "R29-2",
+      "family": "jd54_losscell28",
+      "variant": "jd54_sym_dir_m5sign642:redeal1",
+      "verified": true,
+      "sl_pips": 45.0,
+      "description": "jd54_losscell28 jd54_sym_dir_m5sign642:redeal1"
+     }
+    },
+    {
+     "round": "R34",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-19-38/round34-best-base/BEST_BASE_R34_JULDEC.json",
+     "pick": {
+      "round": "R34-19",
+      "family": "jd59_revattack2yr",
+      "variant": "jd59_sym_dir_m5sign1092_phase:flip",
+      "verified": true,
+      "sl_pips": 45.0,
+      "description": "jd59_revattack2yr jd59_sym_dir_m5sign1092_phase:flip"
+     }
+    },
+    {
+     "round": "R36",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-19-38/round36-best-base/BEST_BASE_R36_JULDEC.json",
+     "pick": {
+      "round": "R36-20",
+      "family": "jd61_revattack2526",
+      "variant": "jd61_sym_dir_h1sign223_wday:flip1",
+      "verified": true,
+      "sl_pips": 45.0,
+      "description": "jd61_revattack2526 jd61_sym_dir_h1sign223_wday:flip1"
+     }
+    },
+    {
+     "round": "R38",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-19-38/round38-best-base/BEST_BASE_R38_JULDEC.json",
+     "pick": {
+      "round": "R38-2",
+      "family": "jd63_losscell38",
+      "variant": "jd63_sym_dir_m5sign1338:redeal1",
+      "verified": true,
+      "sl_pips": 33.0,
+      "tp_pips": 99.0,
+      "overfit": "middle",
+      "description": "jd63_losscell38 jd63_sym_dir_m5sign1338:redeal1"
+     }
+    },
+    {
+     "round": "RD",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-B-J/roundD-best-base/BEST_BASE_RD_JULDEC.json",
+     "pick": {
+      "round": "RD-21",
+      "family": "jd66_fixedalt_fill",
+      "variant": "fixedalt:NZDCHF:same:jd66_sym_dir_h1sign263_wday1",
+      "verified": true,
+      "sl_pips": 33.0,
+      "tp_pips": 99.0,
+      "tp_rung": 99,
+      "overfit": "middle",
+      "description": "jd66_fixedalt_fill fixedalt:NZDCHF:same:jd66_sym_dir_h1sign263_wday1"
+     }
+    },
+    {
+     "round": "RE",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-B-J/roundE-best-base/BEST_BASE_RE_JULDEC.json",
+     "pick": {
+      "round": "RE-21",
+      "family": "jd67_fixedalt_fill",
+      "variant": "fixedalt:USDCAD:same:jd67_sym_dir_h1sign271_wday1",
+      "verified": true,
+      "sl_pips": 33.0,
+      "tp_pips": 99.0,
+      "tp_rung": 99,
+      "overfit": "middle",
+      "description": "jd67_fixedalt_fill fixedalt:USDCAD:same:jd67_sym_dir_h1sign271_wday1"
+     }
+    },
+    {
+     "round": "RH",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-B-J/roundH-best-base/BEST_BASE_RH_JULDEC.json",
+     "pick": {
+      "round": "RH-21",
+      "family": "jd70_fixedalt_fill",
+      "variant": "fixedalt:AUDJPY:opp:jd70_sym_dir_pos70_wday1",
+      "verified": true,
+      "sl_pips": 33.0,
+      "tp_pips": 99.0,
+      "tp_rung": 99,
+      "overfit": "middle",
+      "description": "jd70_fixedalt_fill fixedalt:AUDJPY:opp:jd70_sym_dir_pos70_wday1"
+     }
+    },
+    {
+     "round": "20R1",
+     "source_file": "~/workspace/dec_twelve/precheck70/dec-push/job-2025-2026-48h-unseen/rounds-20symbol/round1-best-base/PICKS_R1_JULDEC.json",
+     "pick": {
+      "round": "R1-8",
+      "family": "jd71_pairs",
+      "variant": "pairs:R1-13=jd71_sym_dir_ret16s71_phase:flip1;R1-20=jd71_sym_dir_epx7_71:redeal1",
+      "verified": true,
+      "sl_pips": 33.0,
+      "tp_pips": 99.0,
+      "tp_rung": 99,
+      "overfit": "no",
+      "description": "jd71_pairs pairs:R1-13=jd71_sym_dir_ret16s71_phase:flip1;R1-20=jd71_sym_dir_epx7_71:redeal1"
+     }
+    }
+   ],
+   "final_tp_sl": {
+    "tp_pips": 99,
+    "sl_pips": 33,
+    "rr": "1:3"
+   }
+  }
+ },
+ "missing_for_app_engine": [
+  "Jan/Jun replay feature sets (*_repwin/replose/verfail/threeday/winlose) not frozen as sets: built by setsRF_for/_sets_from_table33 from REPLAY_TABLE_MEMORY + base-walk threeday_triggers; FEATURES files store only counts. Must freeze sets or ship memory+walks+builder code.",
+  "Jan/Jun raw feature definitions spread across *_common.py/*_base.py per family (jj..ttt,uuu..rhq,r1q..r4q,r7q/r8q) + ctx_feats; edges for used terms frozen in this spec, raw formulas not transcribed - port code, do not re-derive.",
+  "Sep jd cell lists (jd53..jd72 families) not stored in PICKS/BEST_BASE: re-mined at build from RECORD_*.json passes via mine_loss_cells*/cellsH; must extract+freeze cell tuples per piece or ship records+mining code. Pre-R28 R27 best overlay not flattened.",
+  "Sep ship20 package has no PICKS/CHECK_TABLE for Sep (only BEST_BASE_R4 summary); source PICKS_R4_JULDEC/CHECK_TABLE_R4_JULDEC in round4 dir.",
+  "Base modules: Jan/Jun Best-U orig/rebuilt in janjun/code_* (not in ship20/app MONTH_SYSTEMS form); Sep sep01/sep11 installed repo core, sep18 rebuild dir. Tables json alongside Jan/Jun modules.",
+  "Filed walks are 48h-cap settlement (cap exits many), FIT2021-2025/DISC2021-2023/UNSEEN2026 Jan-Jun, Sep FIT2021-2025 UNSEEN2026 - not TP/SL-only, not Dec-style basis. Live engine must replicate cap+cost+SL-first to match counts, or re-grade."
+ ]
+}

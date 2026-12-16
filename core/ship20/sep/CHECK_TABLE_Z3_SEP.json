@@ -1,0 +1,2592 @@
+{
+ "table": "CHECK_TABLE_Z3_SEP",
+ "purpose": "3-day trigger events from ROUND B Sep 20sym final walks (40 candidates asserted per step)",
+ "slots": {
+  "sep01": {
+   "dup3_violations": 0,
+   "dup2_violations": 0,
+   "delivered": [
+    {
+     "T": 1630458000,
+     "symbol": "EURJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1630544400,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1630630800,
+     "symbol": "AUDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1630976400,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631062800,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631149200,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631235600,
+     "symbol": "EURJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1631581200,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631667600,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631754000,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631840400,
+     "symbol": "CHFJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1632186000,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1632272400,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1632445200,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1632790800,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1632877200,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1632963600,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1661994000,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1662080400,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1662426000,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1662512400,
+     "symbol": "GBPUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1662598800,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1662685200,
+     "symbol": "AUDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1663030800,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1663117200,
+     "symbol": "EURJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1663203600,
+     "symbol": "EURJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1663290000,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1663635600,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1663722000,
+     "symbol": "AUDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1663808400,
+     "symbol": "EURGBP",
+     "direction": "BUY"
+    },
+    {
+     "T": 1663894800,
+     "symbol": "EURCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1664240400,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1664326800,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1664413200,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1664499600,
+     "symbol": "CHFJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1693530000,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1693875600,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1693962000,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1694048400,
+     "symbol": "NZDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1694134800,
+     "symbol": "AUDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1694480400,
+     "symbol": "CHFJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1694566800,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1694653200,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1694739600,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1695085200,
+     "symbol": "AUDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1695171600,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1695258000,
+     "symbol": "EURCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1695344400,
+     "symbol": "AUDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1695690000,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1695776400,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1695862800,
+     "symbol": "EURCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1695949200,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1725325200,
+     "symbol": "AUDNZD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1725411600,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1725498000,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1725584400,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1725930000,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1726016400,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1726102800,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1726189200,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1726534800,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1726621200,
+     "symbol": "NZDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1726707600,
+     "symbol": "AUDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1726794000,
+     "symbol": "GBPUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1727139600,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1727226000,
+     "symbol": "EURJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1727312400,
+     "symbol": "CHFJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1727398800,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1756774800,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1756861200,
+     "symbol": "AUDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1756947600,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1757034000,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1757379600,
+     "symbol": "AUDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1757466000,
+     "symbol": "CHFJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1757552400,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1757638800,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1757984400,
+     "symbol": "NZDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1758070800,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1758157200,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1758243600,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1758589200,
+     "symbol": "AUDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1758675600,
+     "symbol": "NZDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1758762000,
+     "symbol": "AUDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1758848400,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1759194000,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1788224400,
+     "symbol": "EURCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1788310800,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1788397200,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1788483600,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1788742800,
+     "symbol": "EURUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1788829200,
+     "symbol": "AUDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1788915600,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1789002000,
+     "symbol": "EURCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1789088400,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1789347600,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1789434000,
+     "symbol": "AUDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1789520400,
+     "symbol": "AUDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1789606800,
+     "symbol": "GBPUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1789693200,
+     "symbol": "CHFJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1789952400,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1790038800,
+     "symbol": "EURJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1790125200,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1790211600,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1790298000,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1790557200,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1790643600,
+     "symbol": "EURCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1790730000,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    }
+   ],
+   "final_pick": {
+    "round": "Z2-21",
+    "family": "z2q_fixedalt_fill",
+    "variant": "fixedalt:AUDCHF:opp:z2q_dir_dom76_wday1",
+    "verified": true,
+    "sl_pips": 33.0,
+    "tp_pips": 99.0,
+    "tp_rung": 99,
+    "overfit": "no",
+    "description": "z2q_fixedalt_fill fixedalt:AUDCHF:opp:z2q_dir_dom76_wday1"
+   },
+   "sl_pips": 33.0,
+   "three_day_triggers_final_walk": 13,
+   "three_day_triggers_picks_audit": 13,
+   "trigger_count_delta_vs_picks": 0,
+   "three_day_triggers_rewalk": 13,
+   "events_recorded": 13,
+   "counts_match": true,
+   "removed_picks": 0,
+   "events": [
+    {
+     "slot": "sep01",
+     "era": "FIT-2022",
+     "date_utc": "2022-09-07",
+     "blocked_symbol": "AUDUSD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.9821,
+     "substituted_symbol": "GBPUSD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9641,
+     "last3_delivered": [
+      "AUDUSD SELL",
+      "EURCHF SELL",
+      "USDJPY BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "sep01",
+     "era": "FIT-2022",
+     "date_utc": "2022-09-13",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.9872,
+     "substituted_symbol": "AUDCAD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9462,
+     "last3_delivered": [
+      "GBPUSD SELL",
+      "AUDCHF SELL",
+      "AUDUSD BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "sep01",
+     "era": "FIT-2022",
+     "date_utc": "2022-09-14",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.9865,
+     "substituted_symbol": "EURJPY",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9459,
+     "last3_delivered": [
+      "AUDCHF SELL",
+      "AUDUSD BUY",
+      "AUDCAD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "sep01",
+     "era": "FIT-2022",
+     "date_utc": "2022-09-20",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.9859,
+     "substituted_symbol": "EURCHF",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9385,
+     "last3_delivered": [
+      "EURJPY SELL",
+      "EURJPY BUY",
+      "NZDUSD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "sep01",
+     "era": "FIT-2022",
+     "date_utc": "2022-09-23",
+     "blocked_symbol": "EURCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.4797,
+     "substituted_symbol": "EURCHF",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9824,
+     "last3_delivered": [
+      "EURCHF SELL",
+      "AUDJPY SELL",
+      "EURGBP BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep01",
+     "era": "FIT-2022",
+     "date_utc": "2022-09-29",
+     "blocked_symbol": "EURCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.8936,
+     "substituted_symbol": "AUDCHF",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9718,
+     "last3_delivered": [
+      "EURCHF BUY",
+      "EURUSD SELL",
+      "AUDUSD SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep01",
+     "era": "FIT-2023",
+     "date_utc": "2023-09-13",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.0973,
+     "substituted_symbol": "EURUSD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.977,
+     "last3_delivered": [
+      "NZDUSD BUY",
+      "AUDCAD BUY",
+      "CHFJPY BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep01",
+     "era": "FIT-2023",
+     "date_utc": "2023-09-20",
+     "blocked_symbol": "EURCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.7986,
+     "substituted_symbol": "EURUSD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9797,
+     "last3_delivered": [
+      "EURCHF SELL",
+      "AUDCAD SELL",
+      "AUDUSD BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep01",
+     "era": "FIT-2023",
+     "date_utc": "2023-09-29",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.1689,
+     "substituted_symbol": "AUDCHF",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9595,
+     "last3_delivered": [
+      "AUDCHF BUY",
+      "EURUSD SELL",
+      "EURCHF BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep01",
+     "era": "FIT-2025",
+     "date_utc": "2025-09-25",
+     "blocked_symbol": "AUDUSD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.9905,
+     "substituted_symbol": "AUDJPY",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9703,
+     "last3_delivered": [
+      "AUDUSD SELL",
+      "AUDUSD BUY",
+      "NZDCAD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "sep01",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-09-04",
+     "blocked_symbol": "EURCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.6769,
+     "substituted_symbol": "EURCHF",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9564,
+     "last3_delivered": [
+      "EURCHF BUY",
+      "AUDCHF BUY",
+      "USDJPY SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep01",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-09-22",
+     "blocked_symbol": "GBPUSD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.9932,
+     "substituted_symbol": "EURJPY",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9432,
+     "last3_delivered": [
+      "GBPUSD SELL",
+      "CHFJPY BUY",
+      "AUDUSD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "sep01",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-09-23",
+     "blocked_symbol": "AUDUSD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.9905,
+     "substituted_symbol": "AUDCAD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9486,
+     "last3_delivered": [
+      "CHFJPY BUY",
+      "AUDUSD SELL",
+      "EURJPY SELL"
+     ],
+     "overlay_changed_pick": false
+    }
+   ]
+  },
+  "sep11": {
+   "dup3_violations": 0,
+   "dup2_violations": 0,
+   "delivered": [
+    {
+     "T": 1630494000,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1630580400,
+     "symbol": "EURGBP",
+     "direction": "SELL"
+    },
+    {
+     "T": 1630666800,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1630926000,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631012400,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631098800,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631185200,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631271600,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631530800,
+     "symbol": "NZDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631617200,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631703600,
+     "symbol": "NZDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1631790000,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631876400,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1632135600,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1632222000,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1632308400,
+     "symbol": "NZDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1632394800,
+     "symbol": "NZDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1632481200,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1632740400,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1632826800,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1632913200,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1632999600,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1662030000,
+     "symbol": "EURGBP",
+     "direction": "BUY"
+    },
+    {
+     "T": 1662116400,
+     "symbol": "NZDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1662375600,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1662462000,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1662548400,
+     "symbol": "EURGBP",
+     "direction": "SELL"
+    },
+    {
+     "T": 1662634800,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1662721200,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1662980400,
+     "symbol": "AUDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1663066800,
+     "symbol": "EURGBP",
+     "direction": "SELL"
+    },
+    {
+     "T": 1663153200,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1663239600,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1663326000,
+     "symbol": "AUDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1663585200,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1663671600,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1663758000,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1663844400,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1663930800,
+     "symbol": "NZDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1664190000,
+     "symbol": "EURCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1664276400,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1664362800,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1664449200,
+     "symbol": "EURGBP",
+     "direction": "SELL"
+    },
+    {
+     "T": 1664535600,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1693566000,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1693825200,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1693911600,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1693998000,
+     "symbol": "AUDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1694084400,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1694170800,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1694430000,
+     "symbol": "AUDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1694516400,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1694602800,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1694689200,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1694775600,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1695034800,
+     "symbol": "AUDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1695121200,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1695207600,
+     "symbol": "EURGBP",
+     "direction": "SELL"
+    },
+    {
+     "T": 1695294000,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1695380400,
+     "symbol": "EURCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1695639600,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1695726000,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1695812400,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1695898800,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1695985200,
+     "symbol": "EURGBP",
+     "direction": "BUY"
+    },
+    {
+     "T": 1725274800,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1725361200,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1725447600,
+     "symbol": "AUDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1725534000,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1725620400,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1725879600,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1725966000,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1726052400,
+     "symbol": "EURGBP",
+     "direction": "BUY"
+    },
+    {
+     "T": 1726138800,
+     "symbol": "AUDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1726225200,
+     "symbol": "EURUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1726484400,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1726570800,
+     "symbol": "AUDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1726657200,
+     "symbol": "EURGBP",
+     "direction": "BUY"
+    },
+    {
+     "T": 1726743600,
+     "symbol": "AUDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1726830000,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1727089200,
+     "symbol": "AUDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1727175600,
+     "symbol": "EURCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1727262000,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1727348400,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1727434800,
+     "symbol": "AUDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1727694000,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1756724400,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1756810800,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1756897200,
+     "symbol": "EURCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1756983600,
+     "symbol": "EURGBP",
+     "direction": "BUY"
+    },
+    {
+     "T": 1757070000,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1757329200,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1757415600,
+     "symbol": "AUDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1757502000,
+     "symbol": "EURCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1757588400,
+     "symbol": "EURGBP",
+     "direction": "BUY"
+    },
+    {
+     "T": 1757674800,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1757934000,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1758020400,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1758106800,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1758193200,
+     "symbol": "AUDNZD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1758279600,
+     "symbol": "NZDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1758538800,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1758625200,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1758711600,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1758798000,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1758884400,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1759143600,
+     "symbol": "EURUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1759230000,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1788260400,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1788346800,
+     "symbol": "NZDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1788433200,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1788519600,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1788778800,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1788865200,
+     "symbol": "NZDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1788951600,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1789038000,
+     "symbol": "AUDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1789124400,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1789383600,
+     "symbol": "EURCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1789470000,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1789556400,
+     "symbol": "EURGBP",
+     "direction": "BUY"
+    },
+    {
+     "T": 1789642800,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1789729200,
+     "symbol": "AUDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1789988400,
+     "symbol": "AUDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1790074800,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1790161200,
+     "symbol": "EURGBP",
+     "direction": "BUY"
+    },
+    {
+     "T": 1790247600,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1790334000,
+     "symbol": "AUDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1790593200,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1790679600,
+     "symbol": "EURGBP",
+     "direction": "SELL"
+    },
+    {
+     "T": 1790766000,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    }
+   ],
+   "final_pick": {
+    "round": "Z2-21",
+    "family": "z2q_fixedalt_fill",
+    "variant": "fixedalt:EURGBP:same:z2q_cur76_dir_pos76_wday1",
+    "verified": true,
+    "sl_pips": 33.0,
+    "tp_pips": 99.0,
+    "tp_rung": 99,
+    "overfit": "no",
+    "description": "z2q_fixedalt_fill fixedalt:EURGBP:same:z2q_cur76_dir_pos76_wday1"
+   },
+   "sl_pips": 33.0,
+   "three_day_triggers_final_walk": 15,
+   "three_day_triggers_picks_audit": 15,
+   "trigger_count_delta_vs_picks": 0,
+   "three_day_triggers_rewalk": 15,
+   "events_recorded": 15,
+   "counts_match": true,
+   "removed_picks": 0,
+   "events": [
+    {
+     "slot": "sep11",
+     "era": "FIT-2021",
+     "date_utc": "2021-09-14",
+     "blocked_symbol": "AUDCAD",
+     "blocked_direction": "SELL",
+     "blocked_score": 1.0,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.973,
+     "last3_delivered": [
+      "USDJPY SELL",
+      "AUDCAD SELL",
+      "NZDCAD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "sep11",
+     "era": "FIT-2021",
+     "date_utc": "2021-09-21",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 1.0,
+     "substituted_symbol": "AUDCAD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9714,
+     "last3_delivered": [
+      "EURUSD SELL",
+      "AUDCHF SELL",
+      "USDJPY SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "sep11",
+     "era": "FIT-2021",
+     "date_utc": "2021-09-30",
+     "blocked_symbol": "USDJPY",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.7143,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "SELL",
+     "substituted_score": 1.0,
+     "last3_delivered": [
+      "USDJPY SELL",
+      "USDJPY BUY",
+      "AUDUSD SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep11",
+     "era": "FIT-2022",
+     "date_utc": "2022-09-07",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.6154,
+     "substituted_symbol": "EURGBP",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9744,
+     "last3_delivered": [
+      "NZDUSD BUY",
+      "AUDCAD SELL",
+      "USDJPY BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep11",
+     "era": "FIT-2022",
+     "date_utc": "2022-09-09",
+     "blocked_symbol": "EURGBP",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.8718,
+     "substituted_symbol": "AUDCHF",
+     "substituted_direction": "SELL",
+     "substituted_score": 1.0,
+     "last3_delivered": [
+      "USDJPY BUY",
+      "EURGBP SELL",
+      "USDJPY SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep11",
+     "era": "FIT-2022",
+     "date_utc": "2022-09-19",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "SELL",
+     "blocked_score": 1.0,
+     "substituted_symbol": "USDJPY",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9487,
+     "last3_delivered": [
+      "NZDUSD SELL",
+      "AUDCHF SELL",
+      "AUDCAD BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "sep11",
+     "era": "FIT-2022",
+     "date_utc": "2022-09-22",
+     "blocked_symbol": "USDJPY",
+     "blocked_direction": "BUY",
+     "blocked_score": 1.0,
+     "substituted_symbol": "AUDCHF",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9744,
+     "last3_delivered": [
+      "USDJPY BUY",
+      "AUDCAD SELL",
+      "AUDUSD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "sep11",
+     "era": "FIT-2023",
+     "date_utc": "2023-09-14",
+     "blocked_symbol": "USDJPY",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.8649,
+     "substituted_symbol": "AUDUSD",
+     "substituted_direction": "SELL",
+     "substituted_score": 1.0,
+     "last3_delivered": [
+      "AUDUSD BUY",
+      "USDJPY BUY",
+      "EURCHF SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep11",
+     "era": "FIT-2024",
+     "date_utc": "2024-09-09",
+     "blocked_symbol": "AUDCAD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.2308,
+     "substituted_symbol": "USDJPY",
+     "substituted_direction": "BUY",
+     "substituted_score": 1.0,
+     "last3_delivered": [
+      "AUDCAD BUY",
+      "EURCHF SELL",
+      "AUDCAD SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep11",
+     "era": "FIT-2024",
+     "date_utc": "2024-09-16",
+     "blocked_symbol": "AUDUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.1282,
+     "substituted_symbol": "AUDUSD",
+     "substituted_direction": "SELL",
+     "substituted_score": 1.0,
+     "last3_delivered": [
+      "EURGBP BUY",
+      "AUDUSD BUY",
+      "EURUSD BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep11",
+     "era": "FIT-2024",
+     "date_utc": "2024-09-20",
+     "blocked_symbol": "AUDCAD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.5128,
+     "substituted_symbol": "AUDCHF",
+     "substituted_direction": "SELL",
+     "substituted_score": 1.0,
+     "last3_delivered": [
+      "AUDCAD BUY",
+      "EURGBP BUY",
+      "AUDJPY BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep11",
+     "era": "FIT-2025",
+     "date_utc": "2025-09-17",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 1.0,
+     "substituted_symbol": "USDJPY",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.973,
+     "last3_delivered": [
+      "NZDUSD SELL",
+      "AUDCHF SELL",
+      "AUDCAD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "sep11",
+     "era": "FIT-2025",
+     "date_utc": "2025-09-18",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 1.0,
+     "substituted_symbol": "AUDNZD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9744,
+     "last3_delivered": [
+      "AUDCHF SELL",
+      "AUDCAD SELL",
+      "USDJPY BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "sep11",
+     "era": "FIT-2025",
+     "date_utc": "2025-09-19",
+     "blocked_symbol": "AUDCAD",
+     "blocked_direction": "SELL",
+     "blocked_score": 1.0,
+     "substituted_symbol": "NZDCAD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9459,
+     "last3_delivered": [
+      "AUDCAD SELL",
+      "USDJPY BUY",
+      "AUDNZD BUY"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "sep11",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-09-08",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "SELL",
+     "blocked_score": 1.0,
+     "substituted_symbol": "NZDCAD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.973,
+     "last3_delivered": [
+      "NZDUSD SELL",
+      "AUDUSD SELL",
+      "AUDCAD SELL"
+     ],
+     "overlay_changed_pick": false
+    }
+   ]
+  },
+  "sep18": {
+   "dup3_violations": 0,
+   "dup2_violations": 0,
+   "delivered": [
+    {
+     "T": 1630519200,
+     "symbol": "AUDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1630605600,
+     "symbol": "NZDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1630692000,
+     "symbol": "EURJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1630951200,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631037600,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631124000,
+     "symbol": "AUDNZD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631210400,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1631296800,
+     "symbol": "EURCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1631556000,
+     "symbol": "AUDNZD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1631642400,
+     "symbol": "NZDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631728800,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631815200,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1631901600,
+     "symbol": "GBPUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1632160800,
+     "symbol": "AUDNZD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1632247200,
+     "symbol": "NZDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1632333600,
+     "symbol": "EURCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1632420000,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1632506400,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1632852000,
+     "symbol": "NZDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1632938400,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1633024800,
+     "symbol": "AUDNZD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1662055200,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1662141600,
+     "symbol": "NZDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1662400800,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1662487200,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1662573600,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1662660000,
+     "symbol": "AUDNZD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1662746400,
+     "symbol": "GBPJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1663005600,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1663092000,
+     "symbol": "NZDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1663178400,
+     "symbol": "EURUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1663264800,
+     "symbol": "AUDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1663351200,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1663610400,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1663696800,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1663783200,
+     "symbol": "AUDNZD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1663869600,
+     "symbol": "EURJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1663956000,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1664215200,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1664301600,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1664388000,
+     "symbol": "NZDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1664474400,
+     "symbol": "EURCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1664560800,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1693591200,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1693850400,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1693936800,
+     "symbol": "NZDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1694023200,
+     "symbol": "AUDNZD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1694109600,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1694196000,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1694455200,
+     "symbol": "GBPJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1694541600,
+     "symbol": "USDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1694628000,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1694714400,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1694800800,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1695060000,
+     "symbol": "GBPJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1695146400,
+     "symbol": "USDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1695232800,
+     "symbol": "AUDNZD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1695319200,
+     "symbol": "EURCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1695405600,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1695664800,
+     "symbol": "AUDNZD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1695751200,
+     "symbol": "NZDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1695837600,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1695924000,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1696010400,
+     "symbol": "AUDNZD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1725300000,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1725386400,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1725472800,
+     "symbol": "AUDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1725559200,
+     "symbol": "GBPJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1725645600,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1725904800,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1725991200,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1726077600,
+     "symbol": "AUDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1726164000,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1726250400,
+     "symbol": "EURGBP",
+     "direction": "SELL"
+    },
+    {
+     "T": 1726509600,
+     "symbol": "NZDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1726596000,
+     "symbol": "USDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1726682400,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1726768800,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1726855200,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1727114400,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1727200800,
+     "symbol": "USDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1727287200,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1727373600,
+     "symbol": "AUDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1727460000,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1727719200,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1756749600,
+     "symbol": "AUDNZD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1756836000,
+     "symbol": "NZDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1756922400,
+     "symbol": "NZDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1757008800,
+     "symbol": "AUDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1757095200,
+     "symbol": "NZDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1757354400,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1757440800,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1757527200,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1757613600,
+     "symbol": "AUDUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1757700000,
+     "symbol": "NZDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1757959200,
+     "symbol": "USDJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1758045600,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1758132000,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1758218400,
+     "symbol": "EURJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1758304800,
+     "symbol": "NZDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1758564000,
+     "symbol": "EURCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1758650400,
+     "symbol": "AUDNZD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1758736800,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1758823200,
+     "symbol": "USDJPY",
+     "direction": "BUY"
+    },
+    {
+     "T": 1758909600,
+     "symbol": "EURCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1759168800,
+     "symbol": "EURCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1759255200,
+     "symbol": "GBPUSD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1788285600,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1788372000,
+     "symbol": "AUDCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1788458400,
+     "symbol": "AUDNZD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1788544800,
+     "symbol": "AUDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1788804000,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1788890400,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1788976800,
+     "symbol": "NZDCAD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1789063200,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1789149600,
+     "symbol": "NZDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1789408800,
+     "symbol": "AUDNZD",
+     "direction": "BUY"
+    },
+    {
+     "T": 1789495200,
+     "symbol": "EURCHF",
+     "direction": "BUY"
+    },
+    {
+     "T": 1789581600,
+     "symbol": "GBPUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1789668000,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1789754400,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1790013600,
+     "symbol": "AUDCAD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1790100000,
+     "symbol": "AUDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1790186400,
+     "symbol": "AUDNZD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1790272800,
+     "symbol": "EURUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1790359200,
+     "symbol": "EURJPY",
+     "direction": "SELL"
+    },
+    {
+     "T": 1790618400,
+     "symbol": "AUDCHF",
+     "direction": "SELL"
+    },
+    {
+     "T": 1790704800,
+     "symbol": "NZDUSD",
+     "direction": "SELL"
+    },
+    {
+     "T": 1790791200,
+     "symbol": "NZDCAD",
+     "direction": "SELL"
+    }
+   ],
+   "final_pick": null,
+   "sl_pips": 33.0,
+   "three_day_triggers_final_walk": 12,
+   "three_day_triggers_picks_audit": 12,
+   "trigger_count_delta_vs_picks": 0,
+   "three_day_triggers_rewalk": 12,
+   "events_recorded": 12,
+   "counts_match": true,
+   "removed_picks": 0,
+   "events": [
+    {
+     "slot": "sep18",
+     "era": "FIT-2021",
+     "date_utc": "2021-09-13",
+     "blocked_symbol": "AUDNZD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.5186,
+     "substituted_symbol": "AUDNZD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9442,
+     "last3_delivered": [
+      "AUDNZD SELL",
+      "USDJPY BUY",
+      "EURCHF BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep18",
+     "era": "FIT-2021",
+     "date_utc": "2021-09-16",
+     "blocked_symbol": "AUDNZD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.9329,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9214,
+     "last3_delivered": [
+      "AUDNZD BUY",
+      "NZDCAD SELL",
+      "EURUSD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "sep18",
+     "era": "FIT-2022",
+     "date_utc": "2022-09-07",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.8872,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.825,
+     "last3_delivered": [
+      "NZDCAD SELL",
+      "AUDCHF SELL",
+      "AUDUSD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "sep18",
+     "era": "FIT-2022",
+     "date_utc": "2022-09-19",
+     "blocked_symbol": "EURUSD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.1513,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.941,
+     "last3_delivered": [
+      "EURUSD BUY",
+      "AUDCAD BUY",
+      "AUDCHF BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep18",
+     "era": "FIT-2023",
+     "date_utc": "2023-09-11",
+     "blocked_symbol": "AUDNZD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.5513,
+     "substituted_symbol": "GBPJPY",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.8795,
+     "last3_delivered": [
+      "AUDNZD SELL",
+      "USDJPY SELL",
+      "AUDCAD SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep18",
+     "era": "FIT-2024",
+     "date_utc": "2024-09-10",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.9345,
+     "substituted_symbol": "EURUSD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.852,
+     "last3_delivered": [
+      "GBPJPY SELL",
+      "AUDCHF SELL",
+      "NZDUSD SELL"
+     ],
+     "overlay_changed_pick": false
+    },
+    {
+     "slot": "sep18",
+     "era": "FIT-2024",
+     "date_utc": "2024-09-20",
+     "blocked_symbol": "AUDCHF",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.1897,
+     "substituted_symbol": "AUDCHF",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9564,
+     "last3_delivered": [
+      "USDCAD SELL",
+      "AUDCHF BUY",
+      "EURUSD SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep18",
+     "era": "FIT-2025",
+     "date_utc": "2025-09-16",
+     "blocked_symbol": "NZDCAD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.925,
+     "substituted_symbol": "AUDCAD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.8568,
+     "last3_delivered": [
+      "AUDUSD BUY",
+      "NZDCAD SELL",
+      "USDJPY SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep18",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-09-07",
+     "blocked_symbol": "AUDNZD",
+     "blocked_direction": "BUY",
+     "blocked_score": 0.8974,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.9,
+     "last3_delivered": [
+      "AUDCHF BUY",
+      "AUDNZD BUY",
+      "AUDCAD BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep18",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-09-09",
+     "blocked_symbol": "NZDUSD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.9176,
+     "substituted_symbol": "NZDCAD",
+     "substituted_direction": "BUY",
+     "substituted_score": 0.9182,
+     "last3_delivered": [
+      "AUDCAD BUY",
+      "NZDUSD SELL",
+      "AUDCHF SELL"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep18",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-09-16",
+     "blocked_symbol": "NZDCAD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.8926,
+     "substituted_symbol": "GBPUSD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.8358,
+     "last3_delivered": [
+      "NZDCAD SELL",
+      "AUDNZD BUY",
+      "EURCHF BUY"
+     ],
+     "overlay_changed_pick": true
+    },
+    {
+     "slot": "sep18",
+     "era": "UNSEEN-2026",
+     "date_utc": "2026-09-29",
+     "blocked_symbol": "EURUSD",
+     "blocked_direction": "SELL",
+     "blocked_score": 0.9209,
+     "substituted_symbol": "NZDUSD",
+     "substituted_direction": "SELL",
+     "substituted_score": 0.948,
+     "last3_delivered": [
+      "EURUSD SELL",
+      "EURJPY SELL",
+      "AUDCHF SELL"
+     ],
+     "overlay_changed_pick": true
+    }
+   ]
+  }
+ },
+ "dup3_violations": 0,
+ "dup2_violations": 0,
+ "removed8_picks": 0,
+ "total_events": 40,
+ "count_mismatches": []
+}

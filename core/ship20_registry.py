@@ -15,7 +15,7 @@ from pathlib import Path
 SHIP20 = {  # month: (DISC%, UNSEEN%, source cycle, data files)
     1: (83.85, 95.24, "Z1", ["BEST_BASE_Z1_JAN.json", "PICKS_Z1_JAN.json", "CHECK_TABLE_Z1_JAN.json"]),
     2: (81.67, 90.00, "RM", ["BEST_BASE_RM_FEB.json", "PICKS_RM_FEB.json", "CHECK_TABLE_RM_FEB.json", "SIX_TESTS_RM_FEB.json"]),
-    3: (82.13, 92.42, "Z1", ["BEST_BASE_Z1_MAR.json", "PICKS_Z1_MAR.json", "CHECK_TABLE_Z1_MAR.json"]),
+    3: (82.13, 92.42, "Z1-R1", ["STEP1_MAR.json", "BEST_BASE_Z1_MAR.json", "PICKS_Z1_MAR.json", "CHECK_TABLE_Z1_MAR.json"]),
     4: (84.13, 90.91, "Z1", ["BEST_BASE_Z1_APR.json", "PICKS_Z1_APR.json", "CHECK_TABLE_Z1_APR.json"]),
     5: (81.97, 92.06, "R19", ["STEP1_MAY.json", "BEST_BASE_Z1_MAY.json", "PICKS_Z1_MAY.json", "CHECK_TABLE_Z1_MAY.json"]),
     6: (82.80, 90.91, "R9", ["STEP1_JUN.json", "BEST_BASE_RO_JUN.json", "PICKS_RO_JUN.json", "CHECK_TABLE_RO_JUN.json", "SIX_TESTS_RO_JUN.json"]),

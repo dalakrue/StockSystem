@@ -1,0 +1,49 @@
+{
+ "oct_base": {
+  "p_pct": 78.79,
+  "n": 66,
+  "loss3": 39.12,
+  "loss4": 9.68,
+  "testA": [
+   94.65,
+   100.0
+  ]
+ },
+ "oct_final": {
+  "p_pct": 78.79,
+  "n": 66,
+  "loss3": 39.12,
+  "loss4": 9.68,
+  "testA": [
+   94.65,
+   100.0
+  ]
+ },
+ "overall_before": {
+  "p_pct": 86.93,
+  "n": 788,
+  "loss3": 78.42,
+  "loss4": 18.1,
+  "testA": [
+   100.0,
+   100.0
+  ]
+ },
+ "overall_after": {
+  "p_pct": 86.93,
+  "n": 788,
+  "loss3": 78.42,
+  "loss4": 18.1,
+  "testA": [
+   100.0,
+   100.0
+  ]
+ },
+ "pooled_unseen_before": "685/788",
+ "pooled_unseen_after": "685/788",
+ "disc_base": "177/192",
+ "disc_final": "177/192",
+ "unseen_base": "52/66",
+ "unseen_final": "52/66",
+ "note": "aggregate MC filed w/n, TP99/SL33 cost2.5, seed20261214, 200k paths"
+}

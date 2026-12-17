@@ -37,6 +37,9 @@ SHIP85_LOSS7 = {
 # gated, NOT in MONTH_SYSTEMS).
 DEC_BEST20 = {12: (91.29, 82.50, 88.22, "RJ-jd33",
                    "core/ship20/dec/DEC_BEST20_README.md")}
+# Oct best20 bundle remains gated, NOT in MONTH_SYSTEMS; live Oct
+# is cycle92y Oct50B Round 38 since the 2026-12-17 user install
+# order (DISC 84.31 / UNSEEN 91.30 TARGET MET, app re-walk exact).
 # All-month best20 bundles (Liam Dec 16, 2026 5:13 PM): same full
 # bundle as Dec for Jan-Nov in core/ship20/<mon>/ (README chain,
 # driver/formula code, chains/freeze where extracted, per-date picks).

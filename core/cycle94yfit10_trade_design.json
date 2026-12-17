@@ -1,0 +1,58 @@
+{
+ "system": "cycle94yfit10",
+ "base_system": "cycle94y",
+ "base_module": "core/cycle94y_best.py",
+ "base_memory_file": "core/cycle94y_memory.json",
+ "base_trade_design_file": "core/cycle94y_trade_design.json",
+ "source": "DEC94Y_FIT10 programme R2/R4/R5 fields, Liam install order Dec 17 3:13 PM MMT",
+ "law": "20 broker symbols, slots 11/13/14 UTC, score 40 candidates best enters, cycle94y scorer + 363 base layers + 3 FIT10 stack layers (verify.py apply_stack exact), TP99/SL33 RR 1:3, exits TP/SL/48h-CAP, cost 2.5, SL-first, dup3 no duplicate symbol+direction within 3 days else next clean, no open-trade lock",
+ "measured": {
+  "DISC_cap": "93.98% (250/266)",
+  "UNSEEN_Dec2025_cap": "95.45% (63/66)",
+  "month_only_2loss_pct": 12.09,
+  "same_day_pct": 66.67,
+  "base_same_day_pct": 33.33,
+  "robustness_layers": "PASS",
+  "overfit_layers": "NOT HIGH",
+  "overfit_base_cycle94y": "HIGH",
+  "no_cap_DISC": "63.16% (168/266)",
+  "no_cap_UNSEEN": "53.03% (35/66)",
+  "target": "UNSEEN>=85 + (month-only<30 OR same-day<30) PASS",
+  "ALL3": "FAIL (same-day worsened)",
+  "validation": "proxy/unvalidated, selection-multiplicity warning"
+ },
+ "stack_layers": [
+  {
+   "cell": {
+    "pat8": 0,
+    "bodyq": 2,
+    "ret1q": 2,
+    "m5q": 2
+   },
+   "action": "fixedalt",
+   "alt_sym": "EURNZD",
+   "alt_side": 1
+  },
+  {
+   "cell": {
+    "jpy": 0,
+    "m5q": 1,
+    "h1q": 2,
+    "vol16q": 3
+   },
+   "action": "fixedalt",
+   "alt_sym": "EURGBP",
+   "alt_side": 0
+  },
+  {
+   "cell": {
+    "rsiq": 1,
+    "ret64q": 3,
+    "volq": 3,
+    "ret8q": 0
+   },
+   "action": "redeal2"
+  }
+ ],
+ "apply": "exactly dec94y-fit10/verify.py apply_stack: scoreq=min(4,rank//8), cell match on chosen, fixedalt/redeal2 to dup3-clean candidate"
+}

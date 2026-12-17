@@ -121,6 +121,19 @@ serves the runner-up from the same read, and the stateless
 form seeds dup3 history read-only from the real ledger.
 Replaces the cycle93v combined main.
 
+AUGUST AUG50B R50 (2026-12-17, user order): August's
+registry cycle is now cycle67y — ONE cycle for all three
+check times 1/16/17 UTC (Aug50B Round 50 elite design,
+20 symbols, TP99/SL33, same-symbol-day + dup3 check
+rule, 156 overlay layers; DISC 78.38 / UNSEEN 85.71
+measured -- new target UNSEEN>=85 + MC pass met,
+original >=90 not met, overfit HIGH). Resolution stays
+structural through MONTH_SYSTEMS; the module carries all
+three check hours, slot_scores serves the runner-up from
+the same read, and the stateless form seeds dup3 /
+same-day history read-only from the real ledger.
+Replaces the cycle67v combined main.
+
 DECEMBER DEC50B R4 (2026-12-17, user order): December's
 registry cycle is now cycle94y — ONE cycle for all three
 check times (Dec50B Round 4 design, 20 symbols, TP99/SL33,
@@ -2004,6 +2017,13 @@ def replay_precheck(month: int, slot, state=None,
     cutoff is never required."""
     system, mod = _month_module(month)
     symbols = list(mod.SYMBOLS)
+    if int(month) == 8:
+        # Aug precheck = cycle67y Aug50B Round 50 elite
+        # (user install order 2026-12-17; DISC 78.38 /
+        # UNSEEN 85.71 measured, app re-walk 451/451 exact),
+        # 20-symbol gate (module SYMBOLS is the broker20
+        # already).
+        pass
     if int(month) == 10:
         # Oct precheck = cycle92y Oct50B Round 38 (user
         # install order 2026-12-17; DISC 84.31 / UNSEEN

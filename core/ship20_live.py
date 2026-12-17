@@ -46,6 +46,9 @@ DEC_BEST20 = {12: (91.29, 82.50, 88.22, "RJ-jd33",
 # Aug best20 bundle remains gated, NOT in MONTH_SYSTEMS; live Aug
 # is cycle67y Aug50B Round 50 elite since the 2026-12-17 user
 # install order (DISC 78.38 / UNSEEN 85.71, app re-walk exact).
+# Jun best20 bundle remains gated, NOT in MONTH_SYSTEMS; live Jun
+# is cycle89y Jun100B Round 16 since the 2026-12-17 user
+# install order (DISC 85.98 / UNSEEN 85.71, app re-walk exact).
 # All-month best20 bundles (Liam Dec 16, 2026 5:13 PM): same full
 # bundle as Dec for Jan-Nov in core/ship20/<mon>/ (README chain,
 # driver/formula code, chains/freeze where extracted, per-date picks).

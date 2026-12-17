@@ -32,7 +32,9 @@ SHIP85_LOSS7 = {
 # month 2-loss 88.22. Full bundle core/ship20/dec/ (jd76/jd77/jd99
 # formulas, per-date RECORD_RJ picks, CHAINS/FREEZE_DEC). GATED:
 # pick-for-pick exact 0/3 Dec slots, NOT in MONTH_SYSTEMS, live Dec
-# stays cycle94v, precheck cycle separate 90.91/81.25.
+# stayed cycle94v then; live Dec is cycle94y Dec50B Round 4
+# since the 2026-12-17 user install order (this bundle remains
+# gated, NOT in MONTH_SYSTEMS).
 DEC_BEST20 = {12: (91.29, 82.50, 88.22, "RJ-jd33",
                    "core/ship20/dec/DEC_BEST20_README.md")}
 # All-month best20 bundles (Liam Dec 16, 2026 5:13 PM): same full

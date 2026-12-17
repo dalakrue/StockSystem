@@ -95,6 +95,16 @@ combined form's merged ledgers. The picker still offers
 all three check times plus the "ALL 3 check times" option
 (which now runs the three PRECHECKs).
 
+DECEMBER DEC50B R4 (2026-12-17, user order): December's
+registry cycle is now cycle94y — ONE cycle for all three
+check times (Dec50B Round 4 design, 20 symbols, TP99/SL33,
+dup3 check rule, 363 overlay layers; DISC 93.61 / UNSEEN
+90.91 measured, overfit HIGH). Resolution stays structural
+through MONTH_SYSTEMS; the module carries all three check
+hours, slot_scores serves the runner-up from the same read,
+and the stateless form seeds dup3 history read-only from
+the real ledger. Replaces the cycle94v combined main.
+
 STAMP-MODE PROBE (2026-12-04, user order): the alignment
 guard below could not separate the two stamp readings for
 a PAST window: Twelve caps a true-stamped response at the
@@ -158,11 +168,12 @@ def slots_for_date(d: _dt.date):
     late). The slot stamp itself stays at H:30 — sig / entry
     derivations and the evaluation floor depend on it.
 
-    December (cycle94v combined, install 2026-12-04): the
-    main cycle itself carries all three check times — each
-    slot is served by its own sub-cycle (17:30 -> 94u,
-    19:30 -> 94w, 20:30 -> 94x), so the three slots offered
-    here are the module's own hours, no extension needed.
+    December (cycle94y Dec50B Round 4, install 2026-12-17):
+    ONE main cycle carries all three check times (17:30 /
+    19:30 / 20:30 MMT), so the three slots offered here are
+    the module's own hours, no extension needed. (Before
+    2026-12-17 December was the cycle94v combined main with
+    one sub-cycle per check time.)
     (Under the earlier 94u-only main the triple came from
     the extension below: a score-design module with a single
     live check hour got the December check triple applied
@@ -1968,11 +1979,11 @@ def replay_precheck(month: int, slot, state=None,
     system, mod = _month_module(month)
     symbols = list(mod.SYMBOLS)
     if int(month) == 12:
-        # Liam Dec 14, 5:26 PM: Dec precheck = Dec20 ship best
-        # (DISC 90.91 / UNSEEN 81.25, R7 registry), 20 gate.
-        # Old 28-symbol process stopped, removed 8 never
-        # candidates. Chain exact in chat walker; app labelled
-        # proxy/unvalidated until engine exact.
+        # Dec precheck = cycle94y Dec50B Round 4 (user install
+        # order 2026-12-17; DISC 93.61 / UNSEEN 90.91 measured,
+        # app re-walk 427/427 exact), 20-symbol gate. Old
+        # 28-symbol process stopped, removed 8 never
+        # candidates.
         _broker20 = ["AUDCAD","AUDCHF","AUDJPY","AUDNZD",
             "AUDUSD","CHFJPY","EURAUD","EURCAD","EURCHF",
             "EURGBP","EURJPY","EURNZD","EURUSD","GBPJPY",

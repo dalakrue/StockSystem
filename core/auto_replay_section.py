@@ -312,14 +312,26 @@ def _collect_rows(state):
     # loop's 9 x 28 fetches then become truncations.
     # Symbols come from the window's month modules (the
     # 28-symbol universe); a failure here is not fatal —
-    # the loop below fetches as before.
+    # the loop below fetches as before. December scores
+    # the broker20 only (replay_precheck, Liam Dec 14),
+    # so warming the other 8 symbols would burn Twelve
+    # calls the slot loop never reads (fix Dec 16).
+    _DEC_BROKER20 = {
+        "AUDCAD", "AUDCHF", "AUDJPY", "AUDNZD", "AUDUSD",
+        "CHFJPY", "EURAUD", "EURCAD", "EURCHF", "EURGBP",
+        "EURJPY", "EURNZD", "EURUSD", "GBPJPY", "GBPUSD",
+        "NZDCAD", "NZDUSD", "USDCAD", "USDCHF", "USDJPY"}
     try:
         from core.replay_section import _month_module as _mm
         _syms: set = set()
         for _d, _slots in days:
             try:
                 _system, _mod = _mm(int(_d.month))
-                _syms.update(getattr(_mod, "SYMBOLS", []) or [])
+                _month_syms = set(
+                    getattr(_mod, "SYMBOLS", []) or [])
+                if int(_d.month) == 12:
+                    _month_syms &= _DEC_BROKER20
+                _syms.update(_month_syms)
             except Exception:
                 continue
         if _syms:

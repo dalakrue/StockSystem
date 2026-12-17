@@ -2853,6 +2853,7 @@ def _render_cycle12_check_banner(st, candle_age_txt=None):
             "cycle94t": "December \u00b7 Cycle 94T (DSTACK-BMR0-NFC-DENS0-MNF35.00-3TF-F30)",
             "cycle94u": "December \u00b7 Cycle 94U (bj3 precheck score system, TP90/SL30)",
             "cycle94v": "December \u00b7 Cycle 94V (combined: 94U 17:30 + 94W 19:30 + 94X 20:30, RR 1:3)",
+            "cycle94y": "December \u00b7 Cycle 94Y (Dec50B Round 4, 17:30/19:30/20:30, TP99/SL33 RR 1:3)",
         }.get(active_system(), active_system())
 
         def _mmt(ts):
@@ -11942,10 +11943,10 @@ _COMBINED_CFG = {
     12: {
         "sysid": "cycle94combined",
         "month_name": "December",
-        "best_id": "cycle94v",
-        "best_label": "Cycle 94V (combined: 94U bj3 17:30 + 94W cj1 19:30 + 94X R7 20:30, RR 1:3, Twelve-Only programmes)",
-        "hours_mod": "core.cycle94v_best",
-        "hours_attr": "CYCLE94V_CHECK_HOURS",
+        "best_id": "cycle94y",
+        "best_label": "Cycle 94Y (Dec50B Round 4, 17:30/19:30/20:30, TP99/SL33 RR 1:3, DISC 93.61 / UNSEEN 90.91)",
+        "hours_mod": "core.cycle94y_best",
+        "hours_attr": "CYCLE94Y_CHECK_HOURS",
         "state_key": "combined_dec_signals_latest_v1",
         "age_key": "combined_dec_candle_age_txt",
         "diag_key": "combined_dec_signals_diag_v1",

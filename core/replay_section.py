@@ -147,6 +147,7 @@ the same read, and the stateless form seeds dup3 /
 same-day history read-only from the real ledger.
 Replaces the cycle89v2 combined main.
 
+DECEMBER B500 (2026-12-21 explicit user order): registry cycle now cycle94b500 TP110/SL36.67 DISC83.83 UNSEEN80.30 forward93.55 HIGH selection-fitted LL/MC FAIL, replaces cycle94r100 kept archived.
 DECEMBER DEC50B R4 (2026-12-17, user order): December's
 registry cycle is now cycle94y — ONE cycle for all three
 check times (Dec50B Round 4 design, 20 symbols, TP99/SL33,

@@ -1,0 +1,1251 @@
+{
+ "system": "cycle94b500",
+ "source": "Dec500B Round B500 final (archive-touched-test/dec500b-round-500/DEC500B_ROUND_500_FINAL.md + dec500b-shared/state.json)",
+ "law": "TP110 SL36.6667 RR1:3, 48h trading cap 576 M5 bars (Fri->Tue), cost 2.5, SL-first ties; slots 11/13/14 UTC (94u/94w/94x), 20 symbols, best BUY vs best SELL by elite-weighted compress score, dup3 sequential on base pick (hist last12, |days|<=3), then 149 layers in order (flip/sym/symf/redeal k=order[k] 0-indexed), layers override dup3 with no recheck",
+ "elite_w": [
+  4.85563850402832,
+  4.207505226135254,
+  -1.2056187391281128,
+  3.8428008556365967,
+  0.4748820662498474,
+  1.2760425806045532,
+  -0.24151603877544403,
+  1.0909500122070312
+ ],
+ "rung": 110,
+ "layers": [
+  {
+   "cell": {
+    "week": "0",
+    "slot": "94x",
+    "side": "0"
+   },
+   "action": "redeal2"
+  },
+  {
+   "cell": {
+    "sym": "EURAUD",
+    "side": "1"
+   },
+   "action": "redeal5"
+  },
+  {
+   "cell": {
+    "sym": "EURAUD",
+    "wday": "1",
+    "side": "0"
+   },
+   "action": "redeal4"
+  },
+  {
+   "cell": {
+    "wday": "0",
+    "slot": "94u",
+    "side": "0"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "week": "1",
+    "slot": "94x",
+    "side": "1"
+   },
+   "action": "redeal3"
+  },
+  {
+   "cell": {
+    "atrb": "4",
+    "slot": "94w",
+    "side": "1"
+   },
+   "action": "redeal5"
+  },
+  {
+   "cell": {
+    "week": "2",
+    "slot": "94w",
+    "side": "0"
+   },
+   "action": "redeal2"
+  },
+  {
+   "cell": {
+    "atrb": "4",
+    "slot": "94u",
+    "side": "0"
+   },
+   "action": "redeal2"
+  },
+  {
+   "cell": {
+    "week": "3",
+    "slot": "94u",
+    "side": "0"
+   },
+   "action": "redeal1"
+  },
+  {
+   "cell": {
+    "sym": "EURGBP",
+    "wday": "1",
+    "side": "1"
+   },
+   "action": "redeal2"
+  },
+  {
+   "cell": {
+    "rsib": "3",
+    "tfag": "2",
+    "side": "1"
+   },
+   "action": "redeal2"
+  },
+  {
+   "cell": {
+    "sym": "USDCHF",
+    "rsib": "1",
+    "side": "0"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "rsib": "3",
+    "tfag": "3",
+    "side": "0"
+   },
+   "action": "redeal3"
+  },
+  {
+   "cell": {
+    "sym": "EURGBP",
+    "rsib": "0",
+    "side": "1"
+   },
+   "action": "redeal2"
+  },
+  {
+   "cell": {
+    "posb": "1",
+    "rsib": "1",
+    "slot": "94x",
+    "side": "0"
+   },
+   "action": "redeal5"
+  },
+  {
+   "cell": {
+    "sym": "GBPUSD",
+    "wday": "3",
+    "side": "0"
+   },
+   "action": "redeal3"
+  },
+  {
+   "cell": {
+    "sym": "EURCHF",
+    "rsib": "2",
+    "side": "0"
+   },
+   "action": "redeal2"
+  },
+  {
+   "cell": {
+    "sym": "EURCHF",
+    "wday": "2",
+    "side": "1"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "posb": "2",
+    "rsib": "4",
+    "slot": "94x",
+    "side": "1"
+   },
+   "action": "redeal5"
+  },
+  {
+   "cell": {
+    "rngb": "0",
+    "posb": "0",
+    "side": "1"
+   },
+   "action": "redeal2"
+  },
+  {
+   "cell": {
+    "sym": "EURJPY",
+    "side": "1"
+   },
+   "action": "redeal5"
+  },
+  {
+   "cell": {
+    "bodyb": "4",
+    "pat8": "2",
+    "side": "0"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "bodyb": "2",
+    "pat8": "0",
+    "side": "1"
+   },
+   "action": "redeal1"
+  },
+  {
+   "cell": {
+    "posb": "0",
+    "rsib": "1",
+    "slot": "94w",
+    "side": "0"
+   },
+   "action": "redeal5"
+  },
+  {
+   "cell": {
+    "sym": "EURGBP",
+    "wday": "1",
+    "side": "0"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "sym": "EURGBP",
+    "rsib": "2",
+    "side": "1"
+   },
+   "action": "redeal5"
+  },
+  {
+   "cell": {
+    "posq": "4",
+    "tfag": "1",
+    "side": "0"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "sym": "GBPUSD",
+    "wday": "1",
+    "side": "1"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "sym": "EURNZD",
+    "wday": "4",
+    "side": "1"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "sym": "GBPJPY",
+    "wday": "3",
+    "side": "0"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "sym": "USDCHF",
+    "wday": "4",
+    "side": "0"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "rsib": "0",
+    "tfag": "1",
+    "side": "0"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "posb": "0",
+    "rsib": "1",
+    "slot": "94w",
+    "side": "0"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "sym": "USDCHF",
+    "posb": "2",
+    "side": "1"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "sym": "AUDNZD",
+    "posb": "0",
+    "side": "1"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "sym": "CHFJPY",
+    "posb": "0",
+    "side": "1"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "atrb": "3",
+    "slot": "94u",
+    "side": "0"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "posq": "1",
+    "tfag": "0",
+    "side": "0"
+   },
+   "action": "redeal1"
+  },
+  {
+   "cell": {
+    "sym": "EURAUD",
+    "wday": "2",
+    "side": "1"
+   },
+   "action": "redeal1"
+  },
+  {
+   "cell": {
+    "rngb": "0",
+    "posb": "0",
+    "side": "1"
+   },
+   "action": "redeal1"
+  },
+  {
+   "cell": {
+    "sym": "AUDUSD",
+    "side": "1"
+   },
+   "action": "redeal2"
+  },
+  {
+   "cell": {
+    "sym": "EURNZD",
+    "wday": "1",
+    "side": "1"
+   },
+   "action": "redeal2"
+  },
+  {
+   "cell": {
+    "bodyb": "0",
+    "pat8": "6",
+    "side": "1"
+   },
+   "action": "redeal2"
+  },
+  {
+   "cell": {
+    "bodyb": "0",
+    "pat8": "3",
+    "side": "1"
+   },
+   "action": "redeal2"
+  },
+  {
+   "cell": {
+    "sym": "EURGBP",
+    "slot": "94u",
+    "side": "0"
+   },
+   "action": "redeal3"
+  },
+  {
+   "cell": {
+    "sym": "EURGBP",
+    "posb": "3",
+    "side": "1"
+   },
+   "action": "redeal3"
+  },
+  {
+   "cell": {
+    "pat8": "1",
+    "slot": "94x",
+    "side": "1"
+   },
+   "action": "redeal4"
+  },
+  {
+   "cell": {
+    "retb": "4",
+    "posb": "1",
+    "side": "0"
+   },
+   "action": "redeal4"
+  },
+  {
+   "cell": {
+    "sym": "AUDJPY",
+    "rsib": "0",
+    "side": "1"
+   },
+   "action": "redeal4"
+  },
+  {
+   "cell": {
+    "retb": "1",
+    "posb": "3",
+    "side": "1"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "sym": "EURGBP",
+    "wday": "0",
+    "side": "0"
+   },
+   "action": "redeal5"
+  },
+  {
+   "cell": {
+    "sym": "EURGBP",
+    "wday": "2",
+    "side": "1"
+   },
+   "action": "redeal5"
+  },
+  {
+   "cell": {
+    "rngb": "1",
+    "posb": "4",
+    "side": "0"
+   },
+   "action": "redeal5"
+  },
+  {
+   "cell": {
+    "bodyb": "3",
+    "pat8": "3",
+    "side": "1"
+   },
+   "action": "redeal5"
+  },
+  {
+   "cell": {
+    "sym": "EURUSD",
+    "wday": "4",
+    "side": "1"
+   },
+   "action": "redeal4"
+  },
+  {
+   "cell": {
+    "sym": "USDCHF",
+    "wday": "2",
+    "side": "0"
+   },
+   "action": "sym2"
+  },
+  {
+   "cell": {
+    "pat8": "3",
+    "slot": "94u",
+    "side": "0"
+   },
+   "action": "sym16"
+  },
+  {
+   "cell": {
+    "bodyb": "0",
+    "pat8": "2",
+    "side": "1"
+   },
+   "action": "symf14"
+  },
+  {
+   "cell": {
+    "rsib": "4",
+    "tfag": "2",
+    "side": "0"
+   },
+   "action": "redeal4"
+  },
+  {
+   "cell": {
+    "posb": "3",
+    "rsib": "1",
+    "slot": "94u",
+    "side": "1"
+   },
+   "action": "sym1"
+  },
+  {
+   "cell": {
+    "sym": "EURUSD",
+    "slot": "94w",
+    "side": "1"
+   },
+   "action": "sym3"
+  },
+  {
+   "cell": {
+    "posb": "2",
+    "rsib": "2",
+    "slot": "94u",
+    "side": "1"
+   },
+   "action": "sym6"
+  },
+  {
+   "cell": {
+    "sym": "EURNZD",
+    "wday": "2",
+    "side": "0"
+   },
+   "action": "sym7"
+  },
+  {
+   "cell": {
+    "bodyb": "1",
+    "pat8": "3",
+    "side": "1"
+   },
+   "action": "sym9"
+  },
+  {
+   "cell": {
+    "posb": "2",
+    "rsib": "1",
+    "slot": "94u",
+    "side": "1"
+   },
+   "action": "redeal5"
+  },
+  {
+   "cell": {
+    "sym": "AUDCHF",
+    "slot": "94w",
+    "side": "0"
+   },
+   "action": "redeal1"
+  },
+  {
+   "cell": {
+    "sym": "USDJPY",
+    "slot": "94u",
+    "side": "1"
+   },
+   "action": "redeal3"
+  },
+  {
+   "cell": {
+    "posb": "4",
+    "slot": "94x",
+    "side": "0"
+   },
+   "action": "sym1"
+  },
+  {
+   "cell": {
+    "sym": "EURCHF",
+    "rsib": "2",
+    "side": "1"
+   },
+   "action": "sym1"
+  },
+  {
+   "cell": {
+    "posq": "1",
+    "tfag": "0",
+    "side": "1"
+   },
+   "action": "sym3"
+  },
+  {
+   "cell": {
+    "pat8": "4",
+    "slot": "94u",
+    "side": "1"
+   },
+   "action": "sym18"
+  },
+  {
+   "cell": {
+    "sym": "AUDJPY",
+    "wday": "1",
+    "side": "0"
+   },
+   "action": "redeal3"
+  },
+  {
+   "cell": {
+    "retb": "3",
+    "posb": "3",
+    "side": "0"
+   },
+   "action": "redeal3"
+  },
+  {
+   "cell": {
+    "pat8": "4",
+    "slot": "94w",
+    "side": "0"
+   },
+   "action": "redeal4"
+  },
+  {
+   "cell": {
+    "posb": "3",
+    "rsib": "2",
+    "slot": "94w",
+    "side": "1"
+   },
+   "action": "sym5"
+  },
+  {
+   "cell": {
+    "posb": "3",
+    "rsib": "1",
+    "slot": "94x",
+    "side": "1"
+   },
+   "action": "sym6"
+  },
+  {
+   "cell": {
+    "wday": "1",
+    "slot": "94w",
+    "side": "0"
+   },
+   "action": "sym8"
+  },
+  {
+   "cell": {
+    "sym": "AUDJPY",
+    "posb": "1",
+    "side": "1"
+   },
+   "action": "sym12"
+  },
+  {
+   "cell": {
+    "posb": "4",
+    "slot": "94x",
+    "side": "0"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "retb": "4",
+    "posb": "2",
+    "side": "0"
+   },
+   "action": "redeal1"
+  },
+  {
+   "cell": {
+    "posb": "1",
+    "rsib": "1",
+    "slot": "94w",
+    "side": "0"
+   },
+   "action": "redeal2"
+  },
+  {
+   "cell": {
+    "sym": "EURNZD",
+    "posb": "0",
+    "side": "1"
+   },
+   "action": "redeal2"
+  },
+  {
+   "cell": {
+    "rsib": "0",
+    "tfag": "2",
+    "side": "1"
+   },
+   "action": "redeal4"
+  },
+  {
+   "cell": {
+    "sym": "NZDUSD",
+    "rsib": "0",
+    "side": "0"
+   },
+   "action": "redeal5"
+  },
+  {
+   "cell": {
+    "bodyb": "2",
+    "pat8": "6",
+    "side": "0"
+   },
+   "action": "sym7"
+  },
+  {
+   "cell": {
+    "sym": "EURCAD",
+    "posb": "1",
+    "side": "0"
+   },
+   "action": "redeal2"
+  },
+  {
+   "cell": {
+    "week": "0",
+    "slot": "94w",
+    "side": "0"
+   },
+   "action": "redeal1"
+  },
+  {
+   "cell": {
+    "rngb": "0",
+    "posb": "3",
+    "side": "1"
+   },
+   "action": "symf8"
+  },
+  {
+   "cell": {
+    "sym": "EURGBP",
+    "posb": "4",
+    "side": "1"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "phase": "1",
+    "tfag": "3",
+    "side": "1"
+   },
+   "action": "symf8"
+  },
+  {
+   "cell": {
+    "sym": "AUDCHF",
+    "wday": "4",
+    "side": "1"
+   },
+   "action": "sym18"
+  },
+  {
+   "cell": {
+    "posb": "2",
+    "rsib": "2",
+    "slot": "94w",
+    "side": "1"
+   },
+   "action": "symf0"
+  },
+  {
+   "cell": {
+    "sym": "EURAUD",
+    "wday": "4",
+    "side": "0"
+   },
+   "action": "sym15"
+  },
+  {
+   "cell": {
+    "rngb": "3",
+    "posb": "0",
+    "side": "0"
+   },
+   "action": "sym15"
+  },
+  {
+   "cell": {
+    "sym": "AUDCHF",
+    "wday": "0",
+    "side": "1"
+   },
+   "action": "redeal5"
+  },
+  {
+   "cell": {
+    "posb": "4",
+    "rsib": "4",
+    "slot": "94u",
+    "side": "1"
+   },
+   "action": "redeal5"
+  },
+  {
+   "cell": {
+    "bodyb": "1",
+    "pat8": "0",
+    "side": "0"
+   },
+   "action": "redeal5"
+  },
+  {
+   "cell": {
+    "sym": "EURCHF",
+    "posb": "1",
+    "side": "0"
+   },
+   "action": "redeal4"
+  },
+  {
+   "cell": {
+    "sym": "AUDNZD",
+    "posb": "2",
+    "side": "1"
+   },
+   "action": "redeal5"
+  },
+  {
+   "cell": {
+    "posb": "2",
+    "rsib": "3",
+    "slot": "94x",
+    "side": "0"
+   },
+   "action": "sym3"
+  },
+  {
+   "cell": {
+    "retb": "2",
+    "posb": "0",
+    "side": "0"
+   },
+   "action": "redeal1"
+  },
+  {
+   "cell": {
+    "sym": "EURCHF",
+    "rsib": "3",
+    "side": "1"
+   },
+   "action": "symf16"
+  },
+  {
+   "cell": {
+    "sym": "AUDJPY",
+    "slot": "94x",
+    "side": "1"
+   },
+   "action": "sym0"
+  },
+  {
+   "cell": {
+    "week": "2",
+    "slot": "94u",
+    "side": "0"
+   },
+   "action": "sym8"
+  },
+  {
+   "cell": {
+    "sym": "AUDNZD",
+    "wday": "3",
+    "side": "1"
+   },
+   "action": "sym12"
+  },
+  {
+   "cell": {
+    "sym": "NZDCAD",
+    "wday": "2",
+    "side": "0"
+   },
+   "action": "sym1"
+  },
+  {
+   "cell": {
+    "sym": "AUDCAD",
+    "wday": "1",
+    "side": "0"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "sym": "USDCHF",
+    "wday": "0",
+    "side": "1"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "sym": "GBPJPY",
+    "rsib": "3",
+    "side": "1"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "sym": "GBPUSD",
+    "wday": "0",
+    "side": "1"
+   },
+   "action": "redeal2"
+  },
+  {
+   "cell": {
+    "posq": "2",
+    "tfag": "3",
+    "side": "1"
+   },
+   "action": "redeal3"
+  },
+  {
+   "cell": {
+    "sym": "AUDNZD",
+    "wday": "0",
+    "side": "1"
+   },
+   "action": "redeal4"
+  },
+  {
+   "cell": {
+    "sym": "USDCHF",
+    "posb": "1",
+    "side": "1"
+   },
+   "action": "sym4"
+  },
+  {
+   "cell": {
+    "bodyb": "3",
+    "pat8": "7",
+    "side": "0"
+   },
+   "action": "sym8"
+  },
+  {
+   "cell": {
+    "atrb": "3",
+    "slot": "94w",
+    "side": "0"
+   },
+   "action": "sym14"
+  },
+  {
+   "cell": {
+    "retb": "4",
+    "posb": "1",
+    "side": "0"
+   },
+   "action": "symf19"
+  },
+  {
+   "cell": {
+    "sym": "AUDJPY",
+    "wday": "3",
+    "side": "1"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "rsib": "3",
+    "tfag": "0",
+    "side": "1"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "retb": "4",
+    "posb": "2",
+    "side": "0"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "posb": "2",
+    "rsib": "4",
+    "slot": "94w",
+    "side": "0"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "sym": "USDCHF",
+    "rsib": "4",
+    "side": "1"
+   },
+   "action": "flip"
+  },
+  {
+   "cell": {
+    "posq": "4",
+    "tfag": "1",
+    "side": "1"
+   },
+   "action": "redeal1"
+  },
+  {
+   "cell": {
+    "pat8": "2",
+    "slot": "94w",
+    "side": "0"
+   },
+   "action": "redeal1"
+  },
+  {
+   "cell": {
+    "sym": "USDCHF",
+    "wday": "3",
+    "side": "0"
+   },
+   "action": "redeal1"
+  },
+  {
+   "cell": {
+    "sym": "EURAUD",
+    "wday": "0",
+    "side": "1"
+   },
+   "action": "redeal1"
+  },
+  {
+   "cell": {
+    "sym": "EURCHF",
+    "wday": "1",
+    "side": "1"
+   },
+   "action": "redeal1"
+  },
+  {
+   "cell": {
+    "bodyb": "2",
+    "pat8": "0",
+    "side": "1"
+   },
+   "action": "redeal1"
+  },
+  {
+   "cell": {
+    "posb": "4",
+    "rsib": "2",
+    "slot": "94x",
+    "side": "1"
+   },
+   "action": "redeal1"
+  },
+  {
+   "cell": {
+    "sym": "AUDJPY",
+    "posb": "1",
+    "side": "0"
+   },
+   "action": "redeal1"
+  },
+  {
+   "cell": {
+    "sym": "EURCHF",
+    "posb": "1",
+    "side": "1"
+   },
+   "action": "redeal1"
+  },
+  {
+   "cell": {
+    "sym": "AUDJPY",
+    "wday": "2",
+    "side": "1"
+   },
+   "action": "redeal2"
+  },
+  {
+   "cell": {
+    "posb": "2",
+    "rsib": "4",
+    "slot": "94w",
+    "side": "1"
+   },
+   "action": "redeal3"
+  },
+  {
+   "cell": {
+    "sym": "EURJPY",
+    "side": "0"
+   },
+   "action": "redeal4"
+  },
+  {
+   "cell": {
+    "posq": "0",
+    "tfag": "2",
+    "side": "0"
+   },
+   "action": "redeal4"
+  },
+  {
+   "cell": {
+    "sym": "GBPJPY",
+    "slot": "94u",
+    "side": "1"
+   },
+   "action": "sym1"
+  },
+  {
+   "cell": {
+    "sym": "AUDCAD",
+    "posb": "2",
+    "side": "1"
+   },
+   "action": "sym1"
+  },
+  {
+   "cell": {
+    "rngb": "2",
+    "posb": "3",
+    "side": "1"
+   },
+   "action": "sym2"
+  },
+  {
+   "cell": {
+    "sym": "USDJPY",
+    "wday": "2",
+    "side": "1"
+   },
+   "action": "sym10"
+  },
+  {
+   "cell": {
+    "rngb": "2",
+    "posb": "4",
+    "side": "0"
+   },
+   "action": "sym10"
+  },
+  {
+   "cell": {
+    "sym": "EURGBP",
+    "rsib": "4",
+    "side": "0"
+   },
+   "action": "symf8"
+  },
+  {
+   "cell": {
+    "sym": "EURJPY",
+    "posb": "0",
+    "side": "0"
+   },
+   "action": "sym1"
+  },
+  {
+   "cell": {
+    "bodyb": "3",
+    "pat8": "1",
+    "side": "0"
+   },
+   "action": "sym16"
+  },
+  {
+   "cell": {
+    "sym": "GBPUSD",
+    "posb": "0",
+    "side": "0"
+   },
+   "action": "sym16"
+  },
+  {
+   "cell": {
+    "bodyb": "0",
+    "pat8": "6",
+    "side": "1"
+   },
+   "action": "symf0"
+  },
+  {
+   "cell": {
+    "sym": "EURGBP",
+    "rsib": "0",
+    "side": "0"
+   },
+   "action": "symf2"
+  },
+  {
+   "cell": {
+    "atrb": "2",
+    "slot": "94x",
+    "side": "0"
+   },
+   "action": "symf12"
+  },
+  {
+   "cell": {
+    "sym": "EURUSD",
+    "wday": "0",
+    "side": "1"
+   },
+   "action": "redeal2"
+  },
+  {
+   "cell": {
+    "sym": "EURGBP",
+    "rsib": "1",
+    "side": "1"
+   },
+   "action": "symf15"
+  },
+  {
+   "cell": {
+    "sym": "AUDCHF",
+    "wday": "1",
+    "side": "0"
+   },
+   "action": "symf17"
+  }
+ ],
+ "measured": {
+  "DISC_2020_2023": "223/266=83.83 net 10404.68",
+  "FIT_2020_2024": "274/328=83.54 net 12665.99",
+  "UNSEEN_Dec2025": "53/66=80.30 net 1119.25",
+  "forward_Dec2026_to_Dec15": "29/31=93.55 net 1091.62 (2 unsettled Dec15)",
+  "LL_month_only_pct": 94.58,
+  "pooled_pct": 27.69,
+  "MC_p": 0.3757,
+  "TP_SL_cap_FIT_UNSEEN": [
+   77,
+   44,
+   273
+  ],
+  "TP_SL_ratio": 1.75,
+  "WFA": {
+   "2022": "18/66",
+   "2023": "14/62",
+   "2024": "14/62",
+   "2025": "26/66"
+  }
+ },
+ "warnings": [
+  "overfit HIGH: ML quant from scratch + 500 rounds gate selection + 149 mined layers; selection-fitted",
+  "LL FAIL 94.58% (target <30), MC FAIL p=0.3757; both-tests target NOT met",
+  "forward Dec2026 93.55% is selection-shaped (elite chosen with forward in objective); WFA folds weak 18/66,14/62,14/62,26/66",
+  "dup: layers override dup3 -- 122/427 final picks repeat same sym+side within 3 days; EURCHF SELL 61/427 picks; 49 consecutive-slot repeats",
+  "quintile bins fitted over all rows incl UNSEEN/CUR (runner verbatim) -- leakage in bin edges",
+  "installed on explicit user order after warnings; replaces cycle94yfit10 December routing (94yfit10/94y kept, no deletes)"
+ ]
+}

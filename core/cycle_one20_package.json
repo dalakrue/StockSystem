@@ -1,7 +1,7 @@
 {
  "name": "cycle_one20",
- "version": "v1_2026-12-28",
- "description": "ONE single whole-year cycle design scoring ALL 20 symbols, ONE check time 17:30 Yangon, usable all 12 months. Not 12 month cycles, not 20 separate cycles.",
+ "version": "v2_2026-12-29_marlowe_r2_best_installable",
+ "description": "cycle_one20 updated 2026-12-29 before 17:30 Yangon check by explicit user order: Marlowe R2 design (coef/symf/cal/pat_a perturbation of C427 base, 60 trials DISC+SEL selection), best installable verified candidate across 3 AI; Dept R183 claim (+4436.6) NOT installed - summary only, no design arrays, full package requested. ONE check 17:30 Yangon all 12 months, 20 symbols, 1 BUY+1 SELL reject 0%, TP141/SL47 RR1:3 cap48h.",
  "check_time_yangon": "17:30",
  "check_hour_utc": 11,
  "months": [
@@ -341,10 +341,10 @@
    0.1987358353891884
   ],
   "coef": [
-   2.695721048027793,
-   1.360488132665289,
-   0.14307314059589094,
-   0.7391465857339147
+   2.9482589794584966,
+   1.2808416569819316,
+   0.29980406246405505,
+   0.749344579641578
   ],
   "filt": [
    0.533002731116273,
@@ -417,84 +417,84 @@
   ],
   "symf": [
    [
-    0.04214282527141089,
-    0.20491039280866868
+    0.03699588996492044,
+    0.15812889574950043
    ],
    [
-    0.07117056450297292,
-    -0.08755323897068462
+    0.10018954157825609,
+    -0.04204945925650718
    ],
    [
-    -0.20307781301874991,
-    0.11768871556023237
+    -0.22698514269765063,
+    0.1267478378358105
    ],
    [
-    -0.1352086971649247,
-    0.14859129957080686
+    -0.15697044282516395,
+    0.12973675766670317
    ],
    [
-    -0.37359657698261367,
-    -0.11679752592667594
+    -0.35036173586665253,
+    -0.11795367378197832
    ],
    [
-    -0.03559540987368883,
-    -0.034885705940365136
+    0.016594031384241516,
+    -0.04935268030145277
    ],
    [
-    -0.033245372821171966,
-    -0.0129394174561133
+    -0.0032652828469372924,
+    -0.01001701506737984
    ],
    [
-    0.0480352463845542,
-    -0.060467580192359795
+    0.07190858667688119,
+    -0.07388230991225819
    ],
    [
-    0.09551274651883973,
-    0.04467209673624636
+    0.09402598139229225,
+    0.04120713035727831
    ],
    [
-    0.3798077536041191,
-    0.3677573167983371
+    0.3547260401587455,
+    0.3876197628357897
    ],
    [
-    0.0,
-    0.11635095034660412
+    0.019507470167350924,
+    0.1341575911937711
    ],
    [
-    -0.013513956524106002,
-    0.34484836757793647
+    0.03259501309342334,
+    0.3883287116150256
    ],
    [
-    0.018676207918513175,
-    0.26365627681662246
+    0.007427867223039114,
+    0.2748478463696478
    ],
    [
-    -0.12072654829867067,
-    0.0
+    -0.13943456897641704,
+    0.0007006594834366637
    ],
    [
-    0.004890223192069821,
-    -0.09143407206885726
+    -0.013102260281496119,
+    -0.042831962794775726
    ],
    [
-    0.11499927904637929,
-    0.4559845349880689
+    0.12591022355666817,
+    0.4494436611449362
    ],
    [
-    -0.005225963514629415,
-    0.01617546652294232
+    0.03058259364106189,
+    -0.04894299577092002
    ],
    [
-    0.014345760850713981,
-    0.2083723422949606
+    -0.04607731699524471,
+    0.2322475019515538
    ],
    [
-    -0.145657255153995,
-    -0.16524718531627933
+    -0.14384320171047396,
+    -0.15773379630845652
    ],
    [
-    -0.048843655889281155,
-    0.13042836059788324
+    -0.08863553898883761,
+    0.12973134927237226
    ]
   ],
   "fsel": [
@@ -564,8 +564,8 @@
   "cap": 0,
   "rr": 0,
   "lam": 300.0,
-  "cal": 8.335926585283389,
-  "pat_a": 0.6591983671437714
+  "cal": 8.065556634625112,
+  "pat_a": 0.5501851266979041
  },
  "design_tp_idx": 10,
  "design_cap_idx": 0,
@@ -6016,1460 +6016,646 @@
   }
  },
  "selection": {
-  "key": "engine year_key = net1000_key DISC+SEL pooled all 12 months only (gap<=30, both-split net>0, TP:SL ratio, then composite: SEL net/pick heaviest, worst-split/combined net/pick, win, gap, TP:SL, SYM50 secondary, breadth, complexity)",
-  "trials": "3 check times (base design) + 24 TP/cap variants at chosen check = 27 DISC+SEL evaluations; forward/tests never fitted/mined/selected on; best variant = base TP141/cap48h, design unchanged",
-  "check_time_comparison_disc_sel_only": [
-   {
-    "hour": 11,
-    "label": "17:30",
-    "key": [
-     1,
-     1,
-     0,
-     424.2394,
-     2323.7613,
-     9206.723,
-     -2.8085,
-     -51.0
-    ],
-    "DISC": {
-     "n": 1476,
-     "wins": 671,
-     "net": 6882.9618,
-     "tp": 101,
-     "sl": 561,
-     "cap": 814,
-     "slots": 1476,
-     "reject": 0,
-     "win": 45.4607,
-     "reject_rate": 0.0
-    },
-    "SEL": {
-     "n": 520,
-     "wins": 251,
-     "net": 2323.7613,
-     "tp": 26,
-     "sl": 160,
-     "cap": 334,
-     "slots": 520,
-     "reject": 0,
-     "win": 48.2692,
-     "reject_rate": 0.0
-    },
-    "sym50_hit": 4,
-    "sym50_both": 1,
-    "sym50_shortfall": 94.778
-   },
-   {
-    "hour": 13,
-    "label": "19:30",
-    "key": [
-     1,
-     1,
-     0,
-     287.3625,
-     1293.1876,
-     7231.2278,
-     -0.5767,
-     -51.0
-    ],
-    "DISC": {
-     "n": 1478,
-     "wins": 685,
-     "net": 5938.0403,
-     "tp": 88,
-     "sl": 561,
-     "cap": 829,
-     "slots": 1478,
-     "reject": 0,
-     "win": 46.3464,
-     "reject_rate": 0.0
-    },
-    "SEL": {
-     "n": 520,
-     "wins": 244,
-     "net": 1293.1876,
-     "tp": 27,
-     "sl": 167,
-     "cap": 326,
-     "slots": 520,
-     "reject": 0,
-     "win": 46.9231,
-     "reject_rate": 0.0
-    },
-    "sym50_hit": 4,
-    "sym50_both": 3,
-    "sym50_shortfall": 90.0187
-   },
-   {
-    "hour": 14,
-    "label": "20:30",
-    "key": [
-     1,
-     0,
-     0,
-     -274.214,
-     -2692.0673,
-     5056.4991,
-     -5.6497,
-     -51.0
-    ],
-    "DISC": {
-     "n": 1480,
-     "wins": 687,
-     "net": 7748.5664,
-     "tp": 126,
-     "sl": 562,
-     "cap": 792,
-     "slots": 1480,
-     "reject": 0,
-     "win": 46.4189,
-     "reject_rate": 0.0
-    },
-    "SEL": {
-     "n": 520,
-     "wins": 212,
-     "net": -2692.0673,
-     "tp": 14,
-     "sl": 199,
-     "cap": 307,
-     "slots": 520,
-     "reject": 0,
-     "win": 40.7692,
-     "reject_rate": 0.0
-    },
-    "sym50_hit": 2,
-    "sym50_both": 1,
-    "sym50_shortfall": 118.882
-   }
-  ],
-  "variant_top6_disc_sel_only": [
-   {
-    "tp_idx": 10,
-    "tp": 141.0,
-    "sl": 47.0,
-    "cap_idx": 0,
-    "cap_bars": 576,
-    "key": [
-     1,
-     1,
-     0,
-     424.2394,
-     2323.7613,
-     9206.723,
-     -2.8085,
-     -51.0
-    ],
-    "DISC": {
-     "n": 1476,
-     "wins": 671,
-     "net": 6882.9618,
-     "tp": 101,
-     "sl": 561,
-     "cap": 814,
-     "slots": 1476,
-     "reject": 0,
-     "win": 45.4607,
-     "reject_rate": 0.0
-    },
-    "SEL": {
-     "n": 520,
-     "wins": 251,
-     "net": 2323.7613,
-     "tp": 26,
-     "sl": 160,
-     "cap": 334,
-     "slots": 520,
-     "reject": 0,
-     "win": 48.2692,
-     "reject_rate": 0.0
-    },
-    "sym50_hit": 4,
-    "sym50_both": 1,
-    "sym50_shortfall": 94.778
-   },
-   {
-    "tp_idx": 9,
-    "tp": 132.0,
-    "sl": 44.0,
-    "cap_idx": 0,
-    "cap_bars": 576,
-    "key": [
-     1,
-     1,
-     0,
-     344.9466,
-     1870.7353,
-     7627.3431,
-     -4.0171,
-     -51.0
-    ],
-    "DISC": {
-     "n": 1476,
-     "wins": 656,
-     "net": 5756.6078,
-     "tp": 126,
-     "sl": 601,
-     "cap": 749,
-     "slots": 1476,
-     "reject": 0,
-     "win": 44.4444,
-     "reject_rate": 0.0
-    },
-    "SEL": {
-     "n": 520,
-     "wins": 252,
-     "net": 1870.7353,
-     "tp": 26,
-     "sl": 172,
-     "cap": 322,
-     "slots": 520,
-     "reject": 0,
-     "win": 48.4615,
-     "reject_rate": 0.0
-    },
-    "sym50_hit": 4,
-    "sym50_both": 2,
-    "sym50_shortfall": 116.1001
-   },
-   {
-    "tp_idx": 8,
-    "tp": 123.0,
-    "sl": 41.0,
-    "cap_idx": 0,
-    "cap_bars": 576,
-    "key": [
-     1,
-     1,
-     0,
-     247.6994,
-     1588.0013,
-     5359.1794,
-     -4.3298,
-     -51.0
-    ],
-    "DISC": {
-     "n": 1476,
-     "wins": 623,
-     "net": 3771.1781,
-     "tp": 142,
-     "sl": 669,
-     "cap": 665,
-     "slots": 1476,
-     "reject": 0,
-     "win": 42.2087,
-     "reject_rate": 0.0
-    },
-    "SEL": {
-     "n": 520,
-     "wins": 242,
-     "net": 1588.0013,
-     "tp": 35,
-     "sl": 195,
-     "cap": 290,
-     "slots": 520,
-     "reject": 0,
-     "win": 46.5385,
-     "reject_rate": 0.0
-    },
-    "sym50_hit": 2,
-    "sym50_both": 1,
-    "sym50_shortfall": 156.5498
-   },
-   {
-    "tp_idx": 6,
-    "tp": 105.0,
-    "sl": 35.0,
-    "cap_idx": 0,
-    "cap_bars": 576,
-    "key": [
-     1,
-     1,
-     0,
-     238.2801,
-     1913.4353,
-     5198.8403,
-     -4.2448,
-     -51.0
-    ],
-    "DISC": {
-     "n": 1476,
-     "wins": 576,
-     "net": 3285.4049,
-     "tp": 203,
-     "sl": 773,
-     "cap": 500,
-     "slots": 1476,
-     "reject": 0,
-     "win": 39.0244,
-     "reject_rate": 0.0
-    },
-    "SEL": {
-     "n": 520,
-     "wins": 225,
-     "net": 1913.4353,
-     "tp": 63,
-     "sl": 236,
-     "cap": 221,
-     "slots": 520,
-     "reject": 0,
-     "win": 43.2692,
-     "reject_rate": 0.0
-    },
-    "sym50_hit": 1,
-    "sym50_both": 0,
-    "sym50_shortfall": 191.8538
-   },
-   {
-    "tp_idx": 7,
-    "tp": 114.0,
-    "sl": 38.0,
-    "cap_idx": 0,
-    "cap_bars": 576,
-    "key": [
-     1,
-     1,
-     0,
-     233.8847,
-     1789.6424,
-     4824.9722,
-     -3.6372,
-     -51.0
-    ],
-    "DISC": {
-     "n": 1476,
-     "wins": 602,
-     "net": 3035.3299,
-     "tp": 166,
-     "sl": 728,
-     "cap": 582,
-     "slots": 1476,
-     "reject": 0,
-     "win": 40.7859,
-     "reject_rate": 0.0
-    },
-    "SEL": {
-     "n": 520,
-     "wins": 231,
-     "net": 1789.6424,
-     "tp": 47,
-     "sl": 218,
-     "cap": 255,
-     "slots": 520,
-     "reject": 0,
-     "win": 44.4231,
-     "reject_rate": 0.0
-    },
-    "sym50_hit": 2,
-    "sym50_both": 1,
-    "sym50_shortfall": 173.0831
-   },
-   {
-    "tp_idx": 11,
-    "tp": 150.0,
-    "sl": 50.0,
-    "cap_idx": 0,
-    "cap_bars": 576,
-    "key": [
-     1,
-     1,
-     0,
-     228.7701,
-     893.6821,
-     7494.8846,
-     -0.7062,
-     -51.0
-    ],
-    "DISC": {
-     "n": 1476,
-     "wins": 685,
-     "net": 6601.2025,
-     "tp": 81,
-     "sl": 519,
-     "cap": 876,
-     "slots": 1476,
-     "reject": 0,
-     "win": 46.4092,
-     "reject_rate": 0.0
-    },
-    "SEL": {
-     "n": 520,
-     "wins": 245,
-     "net": 893.6821,
-     "tp": 17,
-     "sl": 144,
-     "cap": 359,
-     "slots": 520,
-     "reject": 0,
-     "win": 47.1154,
-     "reject_rate": 0.0
-    },
-    "sym50_hit": 6,
-    "sym50_both": 4,
-    "sym50_shortfall": 103.5047
-   }
-  ]
+  "key": "Marlowe R2: 60 coef/symf/cal/pat_a perturbations, DISC+SEL only; chosen 2026-12-29 as best installable verified 4-test balance (net priority) vs R24 +2545.2 MR12 Cluster3 and R12 local +2769.4",
+  "trials": 60
  },
  "measured": {
   "DISC": {
    "agg": {
     "n": 1476,
-    "wins": 671,
-    "net": 6882.9618,
-    "tp": 101,
-    "sl": 561,
-    "cap": 814,
-    "slots": 1476,
-    "reject": 0,
-    "win": 45.4607,
-    "reject_rate": 0.0
+    "wins": 678,
+    "net": 8385.8,
+    "tp": 110,
+    "sl": 559,
+    "cap": 807,
+    "win": 45.93
    },
    "per_sym": [
     {
-     "n": 77,
+     "sym": "AUDCAD",
+     "n": 73,
      "wins": 42,
-     "net": 431.6505,
+     "net": 597.7,
      "tp": 1,
-     "sl": 28,
+     "sl": 24,
      "cap": 48,
-     "win": 54.5455
+     "win": 57.53
     },
     {
-     "n": 102,
-     "wins": 44,
-     "net": -456.0273,
+     "sym": "AUDCHF",
+     "n": 99,
+     "wins": 43,
+     "net": -307.0,
      "tp": 1,
-     "sl": 37,
+     "sl": 34,
      "cap": 64,
-     "win": 43.1373
+     "win": 43.43
     },
     {
-     "n": 69,
-     "wins": 39,
-     "net": 1265.2998,
-     "tp": 9,
-     "sl": 22,
-     "cap": 38,
-     "win": 56.5217
+     "sym": "AUDJPY",
+     "n": 73,
+     "wins": 43,
+     "net": 1591.3,
+     "tp": 11,
+     "sl": 23,
+     "cap": 39,
+     "win": 58.9
     },
     {
-     "n": 82,
-     "wins": 38,
-     "net": 94.95,
+     "sym": "AUDNZD",
+     "n": 78,
+     "wins": 35,
+     "net": 58.9,
      "tp": 2,
-     "sl": 28,
-     "cap": 52,
-     "win": 46.3415
+     "sl": 26,
+     "cap": 50,
+     "win": 44.87
     },
     {
-     "n": 32,
+     "sym": "AUDUSD",
+     "n": 31,
      "wins": 5,
-     "net": -721.4331,
+     "net": -748.4,
      "tp": 1,
-     "sl": 17,
-     "cap": 14,
-     "win": 15.625
-    },
-    {
-     "n": 26,
-     "wins": 12,
-     "net": 203.0006,
-     "tp": 3,
-     "sl": 9,
-     "cap": 14,
-     "win": 46.1538
-    },
-    {
-     "n": 32,
-     "wins": 13,
-     "net": 486.0,
-     "tp": 7,
      "sl": 18,
-     "cap": 7,
-     "win": 40.625
+     "cap": 12,
+     "win": 16.13
     },
     {
-     "n": 26,
-     "wins": 11,
-     "net": 158.0,
+     "sym": "CHFJPY",
+     "n": 30,
+     "wins": 14,
+     "net": 179.0,
+     "tp": 3,
+     "sl": 11,
+     "cap": 16,
+     "win": 46.67
+    },
+    {
+     "sym": "EURAUD",
+     "n": 37,
+     "wins": 14,
+     "net": 369.5,
+     "tp": 7,
+     "sl": 21,
+     "cap": 9,
+     "win": 37.84
+    },
+    {
+     "sym": "EURCAD",
+     "n": 28,
+     "wins": 13,
+     "net": 250.4,
      "tp": 1,
      "sl": 13,
-     "cap": 12,
-     "win": 42.3077
+     "cap": 14,
+     "win": 46.43
     },
     {
-     "n": 69,
-     "wins": 33,
-     "net": 139.1972,
+     "sym": "EURCHF",
+     "n": 64,
+     "wins": 29,
+     "net": 126.7,
      "tp": 1,
      "sl": 19,
-     "cap": 49,
-     "win": 47.8261
+     "cap": 44,
+     "win": 45.31
     },
     {
-     "n": 215,
+     "sym": "EURGBP",
+     "n": 211,
      "wins": 93,
-     "net": 228.5487,
-     "tp": 7,
-     "sl": 50,
-     "cap": 158,
-     "win": 43.2558
-    },
-    {
-     "n": 39,
-     "wins": 15,
-     "net": -73.0002,
-     "tp": 5,
-     "sl": 23,
-     "cap": 11,
-     "win": 38.4615
-    },
-    {
-     "n": 27,
-     "wins": 9,
-     "net": -128.0,
-     "tp": 3,
-     "sl": 18,
-     "cap": 6,
-     "win": 33.3333
-    },
-    {
-     "n": 94,
-     "wins": 41,
-     "net": 416.1,
+     "net": 405.5,
      "tp": 8,
+     "sl": 49,
+     "cap": 154,
+     "win": 44.08
+    },
+    {
+     "sym": "EURJPY",
+     "n": 39,
+     "wins": 16,
+     "net": 79.5,
+     "tp": 5,
+     "sl": 21,
+     "cap": 13,
+     "win": 41.03
+    },
+    {
+     "sym": "EURNZD",
+     "n": 37,
+     "wins": 14,
+     "net": 274.5,
+     "tp": 7,
+     "sl": 22,
+     "cap": 8,
+     "win": 37.84
+    },
+    {
+     "sym": "EURUSD",
+     "n": 95,
+     "wins": 42,
+     "net": 515.1,
+     "tp": 9,
      "sl": 40,
      "cap": 46,
-     "win": 43.617
+     "win": 44.21
     },
     {
-     "n": 12,
-     "wins": 5,
-     "net": 278.9993,
-     "tp": 4,
-     "sl": 6,
-     "cap": 2,
-     "win": 41.6667
-    },
-    {
-     "n": 64,
-     "wins": 28,
-     "net": 399.8,
-     "tp": 5,
-     "sl": 34,
-     "cap": 25,
-     "win": 43.75
-    },
-    {
-     "n": 113,
-     "wins": 53,
-     "net": 91.9776,
-     "tp": 6,
-     "sl": 43,
-     "cap": 64,
-     "win": 46.9027
-    },
-    {
-     "n": 88,
-     "wins": 39,
-     "net": 58.5,
-     "tp": 1,
-     "sl": 34,
-     "cap": 53,
-     "win": 44.3182
-    },
-    {
-     "n": 119,
-     "wins": 58,
-     "net": 1956.5,
-     "tp": 18,
-     "sl": 50,
-     "cap": 51,
-     "win": 48.7395
-    },
-    {
-     "n": 73,
-     "wins": 34,
-     "net": 488.4994,
+     "sym": "GBPJPY",
+     "n": 14,
+     "wins": 4,
+     "net": -116.0,
      "tp": 2,
-     "sl": 24,
-     "cap": 47,
-     "win": 46.5753
+     "sl": 9,
+     "cap": 3,
+     "win": 28.57
     },
     {
-     "n": 117,
-     "wins": 59,
-     "net": 1564.399,
-     "tp": 16,
-     "sl": 48,
-     "cap": 53,
-     "win": 50.4274
-    }
-   ],
-   "per_month": [
-    {
-     "month": "January",
-     "n": 148,
-     "slots": 148,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 70,
-     "win": 47.2973,
-     "net": 403.8334,
-     "tp": 6,
-     "sl": 54,
-     "cap": 88
+     "sym": "GBPUSD",
+     "n": 68,
+     "wins": 29,
+     "net": 275.3,
+     "tp": 4,
+     "sl": 35,
+     "cap": 29,
+     "win": 42.65
     },
     {
-     "month": "February",
-     "n": 118,
-     "slots": 118,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 52,
-     "win": 44.0678,
-     "net": 620.0665,
-     "tp": 11,
-     "sl": 44,
-     "cap": 63
-    },
-    {
-     "month": "March",
-     "n": 138,
-     "slots": 138,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 59,
-     "win": 42.7536,
-     "net": 918.9999,
-     "tp": 13,
-     "sl": 61,
-     "cap": 64
-    },
-    {
-     "month": "April",
-     "n": 100,
-     "slots": 100,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 42,
-     "win": 42.0,
-     "net": 53.9991,
+     "sym": "NZDCAD",
+     "n": 114,
+     "wins": 55,
+     "net": 186.0,
      "tp": 6,
      "sl": 42,
-     "cap": 52
+     "cap": 66,
+     "win": 48.25
     },
     {
-     "month": "May",
-     "n": 130,
-     "slots": 130,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 58,
-     "win": 44.6154,
-     "net": 486.7012,
-     "tp": 8,
-     "sl": 59,
-     "cap": 63
+     "sym": "NZDUSD",
+     "n": 81,
+     "wins": 37,
+     "net": 64.0,
+     "tp": 2,
+     "sl": 32,
+     "cap": 47,
+     "win": 45.68
     },
     {
-     "month": "June",
+     "sym": "USDCAD",
      "n": 110,
-     "slots": 110,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 47,
-     "win": 42.7273,
-     "net": 521.2494,
-     "tp": 8,
-     "sl": 41,
-     "cap": 61
-    },
-    {
-     "month": "July",
-     "n": 126,
-     "slots": 126,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 59,
-     "win": 46.8254,
-     "net": 1150.2034,
-     "tp": 13,
+     "wins": 53,
+     "net": 1809.5,
+     "tp": 16,
      "sl": 46,
-     "cap": 67
+     "cap": 48,
+     "win": 48.18
     },
     {
-     "month": "August",
-     "n": 116,
-     "slots": 116,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 63,
-     "win": 54.3103,
-     "net": 1077.7258,
-     "tp": 7,
-     "sl": 32,
-     "cap": 77
+     "sym": "USDCHF",
+     "n": 74,
+     "wins": 37,
+     "net": 812.5,
+     "tp": 3,
+     "sl": 23,
+     "cap": 48,
+     "win": 50.0
     },
     {
-     "month": "September",
-     "n": 108,
-     "slots": 108,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 42,
-     "win": 38.8889,
-     "net": -270.201,
-     "tp": 4,
-     "sl": 40,
-     "cap": 64
-    },
-    {
-     "month": "October",
-     "n": 128,
-     "slots": 128,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 57,
-     "win": 44.5312,
-     "net": -310.6998,
-     "tp": 5,
-     "sl": 57,
-     "cap": 66
-    },
-    {
-     "month": "November",
-     "n": 106,
-     "slots": 106,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 54,
-     "win": 50.9434,
-     "net": 1785.4264,
-     "tp": 13,
-     "sl": 32,
-     "cap": 61
-    },
-    {
-     "month": "December",
-     "n": 148,
-     "slots": 148,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 68,
-     "win": 45.9459,
-     "net": 445.6575,
-     "tp": 7,
-     "sl": 53,
-     "cap": 88
+     "sym": "USDJPY",
+     "n": 120,
+     "wins": 60,
+     "net": 1961.9,
+     "tp": 20,
+     "sl": 51,
+     "cap": 49,
+     "win": 50.0
     }
    ]
   },
   "SEL": {
    "agg": {
     "n": 520,
-    "wins": 251,
-    "net": 2323.7613,
-    "tp": 26,
-    "sl": 160,
-    "cap": 334,
-    "slots": 520,
-    "reject": 0,
-    "win": 48.2692,
-    "reject_rate": 0.0
+    "wins": 247,
+    "net": 2130.4,
+    "tp": 29,
+    "sl": 170,
+    "cap": 321,
+    "win": 47.5
    },
    "per_sym": [
     {
-     "n": 26,
-     "wins": 13,
-     "net": -111.0741,
+     "sym": "AUDCAD",
+     "n": 27,
+     "wins": 14,
+     "net": -132.4,
+     "tp": 0,
+     "sl": 9,
+     "cap": 18,
+     "win": 51.85
+    },
+    {
+     "sym": "AUDCHF",
+     "n": 31,
+     "wins": 16,
+     "net": -135.8,
+     "tp": 0,
+     "sl": 9,
+     "cap": 22,
+     "win": 51.61
+    },
+    {
+     "sym": "AUDJPY",
+     "n": 14,
+     "wins": 6,
+     "net": 170.7,
+     "tp": 2,
+     "sl": 7,
+     "cap": 5,
+     "win": 42.86
+    },
+    {
+     "sym": "AUDNZD",
+     "n": 34,
+     "wins": 17,
+     "net": -104.7,
      "tp": 0,
      "sl": 8,
-     "cap": 18,
+     "cap": 26,
      "win": 50.0
     },
     {
-     "n": 31,
-     "wins": 14,
-     "net": -235.2365,
-     "tp": 0,
-     "sl": 10,
-     "cap": 21,
-     "win": 45.1613
-    },
-    {
-     "n": 13,
-     "wins": 6,
-     "net": 220.15,
-     "tp": 2,
-     "sl": 6,
-     "cap": 5,
-     "win": 46.1538
-    },
-    {
-     "n": 41,
-     "wins": 22,
-     "net": 112.93,
-     "tp": 0,
-     "sl": 7,
-     "cap": 34,
-     "win": 53.6585
-    },
-    {
-     "n": 13,
-     "wins": 7,
-     "net": 92.5,
+     "sym": "AUDUSD",
+     "n": 11,
+     "wins": 5,
+     "net": 16.5,
      "tp": 0,
      "sl": 2,
-     "cap": 11,
-     "win": 53.8462
-    },
-    {
-     "n": 11,
-     "wins": 7,
-     "net": 552.496,
-     "tp": 3,
-     "sl": 4,
-     "cap": 4,
-     "win": 63.6364
-    },
-    {
-     "n": 17,
-     "wins": 10,
-     "net": 302.3,
-     "tp": 3,
-     "sl": 5,
      "cap": 9,
-     "win": 58.8235
+     "win": 45.45
     },
     {
-     "n": 12,
-     "wins": 6,
-     "net": 51.0,
-     "tp": 1,
-     "sl": 5,
-     "cap": 6,
-     "win": 50.0
-    },
-    {
-     "n": 22,
-     "wins": 14,
-     "net": -22.6009,
-     "tp": 0,
-     "sl": 3,
-     "cap": 19,
-     "win": 63.6364
-    },
-    {
-     "n": 80,
-     "wins": 36,
-     "net": -279.7483,
-     "tp": 0,
-     "sl": 13,
-     "cap": 67,
-     "win": 45.0
-    },
-    {
-     "n": 7,
-     "wins": 3,
-     "net": 128.5,
-     "tp": 2,
-     "sl": 4,
-     "cap": 1,
-     "win": 42.8571
-    },
-    {
-     "n": 18,
-     "wins": 6,
-     "net": -135.4,
-     "tp": 2,
-     "sl": 10,
-     "cap": 6,
-     "win": 33.3333
-    },
-    {
-     "n": 21,
-     "wins": 11,
-     "net": 249.46,
-     "tp": 0,
-     "sl": 7,
-     "cap": 14,
-     "win": 52.381
-    },
-    {
-     "n": 5,
-     "wins": 0,
-     "net": -247.5,
-     "tp": 0,
-     "sl": 5,
-     "cap": 0,
-     "win": 0.0
-    },
-    {
-     "n": 26,
-     "wins": 13,
-     "net": 209.5,
-     "tp": 2,
-     "sl": 10,
-     "cap": 14,
-     "win": 50.0
-    },
-    {
-     "n": 53,
-     "wins": 23,
-     "net": -159.0134,
-     "tp": 2,
-     "sl": 21,
-     "cap": 30,
-     "win": 43.3962
-    },
-    {
-     "n": 33,
-     "wins": 16,
-     "net": 403.5011,
-     "tp": 1,
-     "sl": 9,
-     "cap": 23,
-     "win": 48.4848
-    },
-    {
-     "n": 43,
-     "wins": 22,
-     "net": 625.5,
-     "tp": 2,
-     "sl": 14,
-     "cap": 27,
-     "win": 51.1628
-    },
-    {
-     "n": 29,
-     "wins": 15,
-     "net": 195.9993,
-     "tp": 1,
-     "sl": 9,
-     "cap": 19,
-     "win": 51.7241
-    },
-    {
-     "n": 19,
-     "wins": 7,
-     "net": 370.498,
-     "tp": 5,
-     "sl": 8,
-     "cap": 6,
-     "win": 36.8421
-    }
-   ],
-   "per_month": [
-    {
-     "month": "January",
-     "n": 44,
-     "slots": 44,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 23,
-     "win": 52.2727,
-     "net": 254.0004,
-     "tp": 3,
-     "sl": 12,
-     "cap": 29
-    },
-    {
-     "month": "February",
-     "n": 42,
-     "slots": 42,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 22,
-     "win": 52.381,
-     "net": 150.9974,
-     "tp": 0,
-     "sl": 10,
-     "cap": 32
-    },
-    {
-     "month": "March",
-     "n": 42,
-     "slots": 42,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 22,
-     "win": 52.381,
-     "net": 114.2999,
-     "tp": 1,
-     "sl": 11,
-     "cap": 30
-    },
-    {
-     "month": "April",
-     "n": 44,
-     "slots": 44,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 16,
-     "win": 36.3636,
-     "net": -307.3767,
-     "tp": 1,
-     "sl": 17,
-     "cap": 26
-    },
-    {
-     "month": "May",
-     "n": 46,
-     "slots": 46,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 25,
-     "win": 54.3478,
-     "net": 807.251,
-     "tp": 2,
-     "sl": 8,
-     "cap": 36
-    },
-    {
-     "month": "June",
-     "n": 40,
-     "slots": 40,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 17,
-     "win": 42.5,
-     "net": 149.1724,
-     "tp": 0,
-     "sl": 12,
-     "cap": 28
-    },
-    {
-     "month": "July",
-     "n": 46,
-     "slots": 46,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 17,
-     "win": 36.9565,
-     "net": -326.1497,
-     "tp": 2,
-     "sl": 20,
-     "cap": 24
-    },
-    {
-     "month": "August",
-     "n": 44,
-     "slots": 44,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 20,
-     "win": 45.4545,
-     "net": -42.4967,
-     "tp": 3,
-     "sl": 21,
-     "cap": 20
-    },
-    {
-     "month": "September",
-     "n": 42,
-     "slots": 42,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 19,
-     "win": 45.2381,
-     "net": 346.9805,
-     "tp": 3,
-     "sl": 12,
-     "cap": 27
-    },
-    {
-     "month": "October",
-     "n": 46,
-     "slots": 46,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 18,
-     "win": 39.1304,
-     "net": -642.2011,
-     "tp": 1,
-     "sl": 19,
-     "cap": 26
-    },
-    {
-     "month": "November",
-     "n": 42,
-     "slots": 42,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 29,
-     "win": 69.0476,
-     "net": 1030.6019,
-     "tp": 4,
-     "sl": 10,
-     "cap": 28
-    },
-    {
-     "month": "December",
-     "n": 42,
-     "slots": 42,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 23,
-     "win": 54.7619,
-     "net": 788.682,
-     "tp": 6,
-     "sl": 8,
-     "cap": 28
-    }
-   ]
-  },
-  "FWD": {
-   "agg": {
-    "n": 510,
-    "wins": 247,
-    "net": 2069.7161,
-    "tp": 29,
-    "sl": 163,
-    "cap": 318,
-    "slots": 510,
-    "reject": 0,
-    "win": 48.4314,
-    "reject_rate": 0.0
-   },
-   "per_sym": [
-    {
+     "sym": "CHFJPY",
      "n": 15,
-     "wins": 5,
-     "net": -123.0999,
-     "tp": 1,
-     "sl": 6,
-     "cap": 8,
-     "win": 33.3333
-    },
-    {
-     "n": 22,
-     "wins": 7,
-     "net": -256.0001,
-     "tp": 0,
-     "sl": 6,
-     "cap": 16,
-     "win": 31.8182
-    },
-    {
-     "n": 16,
-     "wins": 5,
-     "net": -60.41,
-     "tp": 2,
-     "sl": 9,
-     "cap": 5,
-     "win": 31.25
-    },
-    {
-     "n": 23,
-     "wins": 12,
-     "net": 176.5,
-     "tp": 1,
-     "sl": 5,
-     "cap": 17,
-     "win": 52.1739
-    },
-    {
-     "n": 33,
-     "wins": 14,
-     "net": -365.8208,
-     "tp": 0,
-     "sl": 11,
-     "cap": 22,
-     "win": 42.4242
-    },
-    {
-     "n": 21,
-     "wins": 11,
-     "net": 659.94,
-     "tp": 6,
-     "sl": 10,
-     "cap": 5,
-     "win": 52.381
-    },
-    {
-     "n": 8,
-     "wins": 2,
-     "net": -176.9,
-     "tp": 0,
-     "sl": 6,
-     "cap": 2,
-     "win": 25.0
-    },
-    {
-     "n": 14,
-     "wins": 4,
-     "net": -119.6,
-     "tp": 0,
-     "sl": 6,
-     "cap": 8,
-     "win": 28.5714
-    },
-    {
-     "n": 27,
-     "wins": 7,
-     "net": -375.6998,
-     "tp": 0,
-     "sl": 6,
-     "cap": 21,
-     "win": 25.9259
-    },
-    {
-     "n": 86,
-     "wins": 44,
-     "net": -155.7008,
-     "tp": 1,
-     "sl": 18,
-     "cap": 67,
-     "win": 51.1628
-    },
-    {
-     "n": 12,
      "wins": 8,
-     "net": 586.0,
+     "net": 542.5,
      "tp": 4,
-     "sl": 4,
+     "sl": 7,
      "cap": 4,
-     "win": 66.6667
+     "win": 53.33
     },
     {
+     "sym": "EURAUD",
+     "n": 20,
+     "wins": 11,
+     "net": 341.8,
+     "tp": 4,
+     "sl": 7,
+     "cap": 9,
+     "win": 55.0
+    },
+    {
+     "sym": "EURCAD",
+     "n": 12,
+     "wins": 7,
+     "net": 298.0,
+     "tp": 2,
+     "sl": 4,
+     "cap": 6,
+     "win": 58.33
+    },
+    {
+     "sym": "EURCHF",
+     "n": 25,
+     "wins": 14,
+     "net": -123.5,
+     "tp": 0,
+     "sl": 4,
+     "cap": 21,
+     "win": 56.0
+    },
+    {
+     "sym": "EURGBP",
+     "n": 71,
+     "wins": 32,
+     "net": -315.3,
+     "tp": 0,
+     "sl": 12,
+     "cap": 59,
+     "win": 45.07
+    },
+    {
+     "sym": "EURJPY",
      "n": 8,
      "wins": 3,
-     "net": 47.0,
+     "net": 79.0,
      "tp": 2,
      "sl": 5,
      "cap": 1,
      "win": 37.5
     },
     {
-     "n": 17,
+     "sym": "EURNZD",
+     "n": 19,
+     "wins": 8,
+     "net": -15.9,
+     "tp": 2,
+     "sl": 9,
+     "cap": 8,
+     "win": 42.11
+    },
+    {
+     "sym": "EURUSD",
+     "n": 22,
      "wins": 10,
-     "net": 226.25,
-     "tp": 1,
-     "sl": 4,
-     "cap": 12,
-     "win": 58.8235
+     "net": 129.8,
+     "tp": 0,
+     "sl": 9,
+     "cap": 13,
+     "win": 45.45
     },
     {
-     "n": 3,
+     "sym": "GBPJPY",
+     "n": 7,
      "wins": 1,
-     "net": -60.901,
-     "tp": 0,
-     "sl": 2,
-     "cap": 1,
-     "win": 33.3333
-    },
-    {
-     "n": 32,
-     "wins": 13,
-     "net": -212.4,
+     "net": -158.5,
      "tp": 1,
-     "sl": 17,
-     "cap": 14,
-     "win": 40.625
+     "sl": 6,
+     "cap": 0,
+     "win": 14.29
     },
     {
-     "n": 42,
-     "wins": 21,
-     "net": -27.099,
-     "tp": 0,
-     "sl": 13,
-     "cap": 29,
+     "sym": "GBPUSD",
+     "n": 28,
+     "wins": 14,
+     "net": 346.5,
+     "tp": 2,
+     "sl": 11,
+     "cap": 15,
      "win": 50.0
     },
     {
-     "n": 63,
-     "wins": 41,
-     "net": 635.0052,
-     "tp": 0,
-     "sl": 12,
-     "cap": 51,
-     "win": 65.0794
+     "sym": "NZDCAD",
+     "n": 53,
+     "wins": 22,
+     "net": -255.7,
+     "tp": 1,
+     "sl": 21,
+     "cap": 31,
+     "win": 41.51
     },
     {
+     "sym": "NZDUSD",
+     "n": 30,
+     "wins": 15,
+     "net": 415.0,
+     "tp": 1,
+     "sl": 8,
+     "cap": 21,
+     "win": 50.0
+    },
+    {
+     "sym": "USDCAD",
+     "n": 45,
+     "wins": 23,
+     "net": 534.0,
+     "tp": 2,
+     "sl": 14,
+     "cap": 29,
+     "win": 51.11
+    },
+    {
+     "sym": "USDCHF",
+     "n": 29,
+     "wins": 15,
+     "net": 226.0,
+     "tp": 1,
+     "sl": 9,
+     "cap": 19,
+     "win": 51.72
+    },
+    {
+     "sym": "USDJPY",
+     "n": 19,
+     "wins": 6,
+     "net": 272.5,
+     "tp": 5,
+     "sl": 9,
+     "cap": 5,
+     "win": 31.58
+    }
+   ]
+  },
+  "FWD": {
+   "agg": {
+    "n": 510,
+    "wins": 253,
+    "net": 2834.0,
+    "tp": 29,
+    "sl": 158,
+    "cap": 323,
+    "win": 49.61
+   },
+   "per_sym": [
+    {
+     "sym": "AUDCAD",
+     "n": 16,
+     "wins": 5,
+     "net": -161.1,
+     "tp": 1,
+     "sl": 6,
+     "cap": 9,
+     "win": 31.25
+    },
+    {
+     "sym": "AUDCHF",
+     "n": 23,
+     "wins": 8,
+     "net": -253.6,
+     "tp": 0,
+     "sl": 7,
+     "cap": 16,
+     "win": 34.78
+    },
+    {
+     "sym": "AUDJPY",
+     "n": 15,
+     "wins": 4,
+     "net": -198.9,
+     "tp": 1,
+     "sl": 9,
+     "cap": 5,
+     "win": 26.67
+    },
+    {
+     "sym": "AUDNZD",
      "n": 21,
      "wins": 10,
-     "net": 288.5,
+     "net": 147.3,
+     "tp": 1,
+     "sl": 4,
+     "cap": 16,
+     "win": 47.62
+    },
+    {
+     "sym": "AUDUSD",
+     "n": 33,
+     "wins": 14,
+     "net": -414.3,
+     "tp": 0,
+     "sl": 11,
+     "cap": 22,
+     "win": 42.42
+    },
+    {
+     "sym": "CHFJPY",
+     "n": 24,
+     "wins": 13,
+     "net": 808.3,
+     "tp": 6,
+     "sl": 11,
+     "cap": 7,
+     "win": 54.17
+    },
+    {
+     "sym": "EURAUD",
+     "n": 10,
+     "wins": 3,
+     "net": -181.9,
+     "tp": 0,
+     "sl": 7,
+     "cap": 3,
+     "win": 30.0
+    },
+    {
+     "sym": "EURCAD",
+     "n": 14,
+     "wins": 7,
+     "net": 120.6,
+     "tp": 0,
+     "sl": 4,
+     "cap": 10,
+     "win": 50.0
+    },
+    {
+     "sym": "EURCHF",
+     "n": 25,
+     "wins": 5,
+     "net": -430.5,
+     "tp": 0,
+     "sl": 6,
+     "cap": 19,
+     "win": 20.0
+    },
+    {
+     "sym": "EURGBP",
+     "n": 83,
+     "wins": 45,
+     "net": -2.6,
+     "tp": 1,
+     "sl": 15,
+     "cap": 67,
+     "win": 54.22
+    },
+    {
+     "sym": "EURJPY",
+     "n": 12,
+     "wins": 9,
+     "net": 638.6,
+     "tp": 4,
+     "sl": 3,
+     "cap": 5,
+     "win": 75.0
+    },
+    {
+     "sym": "EURNZD",
+     "n": 10,
+     "wins": 5,
+     "net": 229.1,
+     "tp": 3,
+     "sl": 5,
+     "cap": 2,
+     "win": 50.0
+    },
+    {
+     "sym": "EURUSD",
+     "n": 18,
+     "wins": 11,
+     "net": 329.2,
+     "tp": 2,
+     "sl": 5,
+     "cap": 11,
+     "win": 61.11
+    },
+    {
+     "sym": "GBPJPY",
+     "n": 3,
+     "wins": 1,
+     "net": -60.9,
+     "tp": 0,
+     "sl": 2,
+     "cap": 1,
+     "win": 33.33
+    },
+    {
+     "sym": "GBPUSD",
+     "n": 31,
+     "wins": 14,
+     "net": 41.6,
+     "tp": 1,
+     "sl": 15,
+     "cap": 15,
+     "win": 45.16
+    },
+    {
+     "sym": "NZDCAD",
+     "n": 42,
+     "wins": 22,
+     "net": 175.5,
+     "tp": 0,
+     "sl": 12,
+     "cap": 30,
+     "win": 52.38
+    },
+    {
+     "sym": "NZDUSD",
+     "n": 61,
+     "wins": 39,
+     "net": 608.2,
+     "tp": 0,
+     "sl": 12,
+     "cap": 49,
+     "win": 63.93
+    },
+    {
+     "sym": "USDCAD",
+     "n": 23,
+     "wins": 11,
+     "net": 265.7,
      "tp": 2,
      "sl": 9,
-     "cap": 10,
-     "win": 47.619
+     "cap": 12,
+     "win": 47.83
     },
     {
-     "n": 29,
-     "wins": 19,
-     "net": 566.4983,
+     "sym": "USDCHF",
+     "n": 28,
+     "wins": 18,
+     "net": 543.9,
      "tp": 1,
      "sl": 7,
-     "cap": 21,
-     "win": 65.5172
+     "cap": 20,
+     "win": 64.29
     },
     {
+     "sym": "USDJPY",
      "n": 18,
-     "wins": 10,
-     "net": 817.654,
-     "tp": 7,
-     "sl": 7,
-     "cap": 4,
-     "win": 55.5556
-    }
-   ],
-   "per_month": [
-    {
-     "month": "January",
-     "n": 38,
-     "slots": 38,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 22,
-     "win": 57.8947,
-     "net": 341.095,
-     "tp": 3,
-     "sl": 12,
-     "cap": 23
-    },
-    {
-     "month": "February",
-     "n": 40,
-     "slots": 40,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 22,
-     "win": 55.0,
-     "net": 380.153,
-     "tp": 2,
-     "sl": 10,
-     "cap": 28
-    },
-    {
-     "month": "March",
-     "n": 42,
-     "slots": 42,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 23,
-     "win": 54.7619,
-     "net": 458.5979,
-     "tp": 3,
-     "sl": 13,
-     "cap": 26
-    },
-    {
-     "month": "April",
-     "n": 42,
-     "slots": 42,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 17,
-     "win": 40.4762,
-     "net": 348.4371,
-     "tp": 8,
-     "sl": 23,
-     "cap": 11
-    },
-    {
-     "month": "May",
-     "n": 44,
-     "slots": 44,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 27,
-     "win": 61.3636,
-     "net": 905.0845,
-     "tp": 3,
-     "sl": 12,
-     "cap": 29
-    },
-    {
-     "month": "June",
-     "n": 42,
-     "slots": 42,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 17,
-     "win": 40.4762,
-     "net": -280.0399,
-     "tp": 1,
-     "sl": 17,
-     "cap": 24
-    },
-    {
-     "month": "July",
-     "n": 46,
-     "slots": 46,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 21,
-     "win": 45.6522,
-     "net": 102.8415,
-     "tp": 2,
-     "sl": 21,
-     "cap": 23
-    },
-    {
-     "month": "August",
-     "n": 42,
-     "slots": 42,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 23,
-     "win": 54.7619,
-     "net": 511.2841,
-     "tp": 2,
+     "wins": 9,
+     "net": 629.7,
+     "tp": 6,
      "sl": 8,
-     "cap": 32
-    },
-    {
-     "month": "September",
-     "n": 44,
-     "slots": 44,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 22,
-     "win": 50.0,
-     "net": 121.001,
-     "tp": 1,
-     "sl": 13,
-     "cap": 30
-    },
-    {
-     "month": "October",
-     "n": 46,
-     "slots": 46,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 24,
-     "win": 52.1739,
-     "net": 139.0335,
-     "tp": 3,
-     "sl": 14,
-     "cap": 29
-    },
-    {
-     "month": "November",
-     "n": 40,
-     "slots": 40,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 15,
-     "win": 37.5,
-     "net": -461.7717,
-     "tp": 0,
-     "sl": 10,
-     "cap": 30
-    },
-    {
-     "month": "December",
-     "n": 44,
-     "slots": 44,
-     "reject": 0,
-     "reject_rate": 0.0,
-     "wins": 14,
-     "win": 31.8182,
-     "net": -496.0,
-     "tp": 1,
-     "sl": 10,
-     "cap": 33
+     "cap": 4,
+     "win": 50.0
     }
    ]
   }
@@ -7518,15 +6704,11 @@
   }
  },
  "labels": [
-  "Forward FAIL plainly: pooled forward win 48.43% (<65%) net +2069.7 (>=1000); PASS needs BOTH.",
-  "Forward was SEEN in Loop1 reporting: NOT untouched proof. In this build forward measured only after DISC+SEL selection.",
-  "Tests untouched: no test fitted/mined/selected on in this build.",
-  "Snapshot: paired_c/state.json round 427 year_inc, sha256 7f61a5031bd169113f1d46d840a63ae85bcddcbc6addabddcfcaf1f66a868341",
-  "Grading hist (dup3/correlation) resets per month-split exactly as engine pooled_eval; live app history is continuous trailing 3 days, small boundary difference possible.",
-  "Engine logit centering over evaluated batch; module centers over supplied rows (batch supply = exact, single day = that day 40).",
-  "No install/push/delete/signals in this build; MONTH_SYSTEMS defaults unchanged; do not open live Streamlit app (Twelve credits).",
-  "App default all 12 months per user order 2026-12-28 (replace process); previous month defaults kept, not deleted.",
-  "Forward FAIL / forward seen / tests untouched labels above stand unchanged after install."
+  "Forward FAIL plainly: FWD 49.61% win (<65) +2834.0 net (>=1000); PASS needs BOTH.",
+  "IMPROVE vs previous cycle_one20 FWD 48.43% +2069.7 MR6/20 Cluster2/20 -> MR9/20 Cluster5/20, all 4 tests improve.",
+  "Forward seen in reporting: NOT untouched proof. Selection DISC+SEL only, forward measured only, tests never fitted.",
+  "Dept R183/R161/R188 ensemble claims higher but design files summary-only (no w/coef/pat/symf/mem arrays, TP150): not installable, not faked. Update again when full package arrives and exact grade confirms.",
+  "Reject 0% always enter. Live app not opened."
  ],
  "snapshot_round": 427,
  "snapshot_state_sha256": "7f61a5031bd169113f1d46d840a63ae85bcddcbc6addabddcfcaf1f66a868341",
@@ -7541,5 +6723,6 @@
   "check": "17:30 Yangon = 11:00 UTC, one check, every month",
   "previous_defaults_kept_not_deleted": "archive/CYCLE_ONE20_REPLACE_20261228.md; restore by routing MONTH_SYSTEMS back",
   "labels_kept": "Forward FAIL plainly (48.43% win <65%, +2069.7 net, 510 picks); forward SEEN, not untouched proof; tests untouched."
- }
+ },
+ "design_sha256": "20d3475818b9c65df27e8bf15a1eea2813053c7a31c88b9147c49a7dd786d963"
 }

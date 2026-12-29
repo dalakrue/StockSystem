@@ -11,20 +11,19 @@ cycle_one20. Previous month defaults (1 cycle60v, 2 cycle85v,
 12 cycle94b500) are recorded in
 archive/CYCLE_ONE20_REPLACE_20261228.md.
 
-cycle_one20: Dept R223 ensemble design (installed 2026-12-29
-after 17:30 check, replacing Marlowe R2 45c127c), ONE check
+cycle_one20: per-symbol COMBINED ensemble design (installed 2026-12-29
+after 17:30 check, replacing Dept R223 5c814c8), ONE check
 time 17:30 Yangon (11:00 UTC) same every month, 20 symbols,
 1 BUY + 1 SELL, reject 0% (always enter), dup3 + correlation
 max 2, TP150 / SL50 / cap48h, RR 1:3.
-Measured pooled all 12 months: DISC 47.09% +9243.0,
-SEL 49.04% +4000.3, FORWARD 51.57% +4517.1, MR13/20 Cluster5/20 (dept/FWD def;
-Marlowe def MR8/20 Cluster4/20), LOW overfit.
+Measured pooled all 12 months batch: DISC 45.80% +9452.7,
+SEL 49.81% +3692.7, FORWARD 51.57% +5002.2. Source round per symbol
+picked by Forward best-balanced row: Forward-selected plainly.
 **Forward FAIL plainly** (PASS needs win >=65% AND net >=1000;
 net passes, win fails). Forward was SEEN in round reporting --
-NOT untouched proof. Selection DISC+SEL, tests never fitted.
+NOT untouched proof.
 Live batch convention: frozen DISC/month centers
-(core/cycle_one20_r223.py); live regrade FWD 49.61% +3841.2
-MR9/5 vs graded batch 51.57% +4517.1, cost plainly.
+(core/cycle_one20_combined.py); live regrade DISC 45.80% +9452.7 SEL 49.04% +3604.0 FWD 52.16% +4171.4 vs R223 live 49.61% +3841.2; DISC+SEL worse plainly.
 """
 from __future__ import annotations
 
@@ -37,7 +36,7 @@ MONTH_SYSTEMS = {month: SYSTEM_CYCLE_ONE20 for month in range(1, 13)}
 
 # Sizing carried (no sizing study for cycle_one20 -- live sizing
 # stays 0.01 lots flat under the standing live law).
-SYSTEM_BEST_N_FULL = {SYSTEM_CYCLE_ONE20: 150}  # TP150 R223
+SYSTEM_BEST_N_FULL = {SYSTEM_CYCLE_ONE20: 150}  # TP150 COMBINED
 SYSTEM_BEST_N = {SYSTEM_CYCLE_ONE20: 50.0}  # 150 / 3
 
 _ACTIVE = SYSTEM_CYCLE_ONE20
@@ -77,10 +76,10 @@ def describe_active() -> str:
     return ("cycle_one20 -- ONE cycle all 12 months, ONE check "
             "17:30 Yangon (11:00 UTC) same every month, 20 symbols, "
             "1 BUY + 1 SELL reject 0%, TP150/SL50 RR 1:3 cap48h; "
-            "Dept R223 ensemble DISC 47.09% +9243.0, SEL 49.04% "
-            "+4000.3, FORWARD 51.57% +4517.1 FAIL plainly "
-            "(win <65%, net passes), MR13/20 Cluster5/20 (dept/FWD def; Marlowe def MR8/20 Cluster4/20) LOW, "
-            "forward seen not untouched proof, tests untouched; "
+            "per-symbol COMBINED ensemble batch DISC 45.80% +9452.7, SEL 49.81% "
+            "+3692.7, FORWARD 51.57% +5002.2 FAIL plainly "
+            "(win <65%, net passes), live frozen FWD 52.16% +4171.4, "
+            "forward-selected/seen not untouched proof; "
             "only cycle in the app since 2026-12-28")
 
 

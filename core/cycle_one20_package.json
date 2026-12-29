@@ -1,7 +1,7 @@
 {
  "name": "cycle_one20",
- "version": "v3_2026-12-29_dept_r223_ensemble",
- "description": "cycle_one20 updated 2026-12-29 after 17:30 Yangon check by explicit user order: Dept R223 ensemble (core/cycle_one20_r223.py + cycle_one20_r223_arrays.b64), best verified 4-test across 3 AI, replacing Marlowe R2 (45c127c). ONE check 17:30 Yangon all 12 months, 20 symbols, 1 BUY + 1 SELL reject 0%, TP150/SL50 RR1:3 cap48h. DISC 47.09% +9243.0 SEL 49.04% +4000.3 FORWARD 51.57% +4517.1 MR13/20 Cluster5/20 LOW overfit, Forward FAIL plainly win<65, forward seen not proof, selection DISC+SEL only, tests never fitted. Live batch convention FROZEN DISC/month centers; live regrade DISC 47.09 +9243 SEL 49.42 +3988.7 FWD 49.61 +3841.2 MR9/5 picks451/510 vs graded batch 51.57 +4517.1, cost plainly, live != graded.",
+ "version": "v4_2026-12-29_per_symbol_combined",
+ "description": "cycle_one20 updated 2026-12-29 by explicit user order create/update with per-symbol best: per-symbol COMBINED ensemble (core/cycle_one20_combined.py + cycle_one20_combined_arrays.b64), replacing Dept R223 (5c814c8). Source round per symbol picked by Forward best-balanced row: Forward-selected/seen plainly, not untouched proof. ONE check 17:30 Yangon all 12 months, 20 symbols, 1 BUY + 1 SELL reject 0%, TP150/SL50 RR1:3 cap48h. Batch exact DISC 45.80% +9452.7 SEL 49.81% +3692.7 FORWARD 51.57% +5002.2 Forward FAIL plainly win<65. Live FROZEN DISC/month centers DISC 45.80% +9452.7 SEL 49.04% +3604.0 FWD 52.16% +4171.4 vs R223 live 49.61% +3841.2; DISC+SEL worse plainly.",
  "check_time_yangon": "17:30",
  "check_hour_utc": 11,
  "months": [
@@ -6099,7 +6099,7 @@
   "tests never fitted",
   "frozen DISC/month live centering, live FWD 49.61 +3841.2 not graded +4517.1"
  ],
- "snapshot_round": "Dept R223",
+ "snapshot_round": "per-symbol COMBINED",
  "snapshot_state_sha256": "7f61a5031bd169113f1d46d840a63ae85bcddcbc6addabddcfcaf1f66a868341",
  "context_b64": "cycle_one20_context.b64",
  "context_npz_sha256": "d6d71f8d04c4da80506c0e94583d5f0b901b4946ac16f359537764c95fd4d96f",
@@ -6114,5 +6114,5 @@
   "labels_kept": "Forward FAIL plainly (48.43% win <65%, +2069.7 net, 510 picks); forward SEEN, not untouched proof; tests untouched."
  },
  "design_sha256": "8991fceed7deaab7cdf2fd1e35714ddb5f05cc505f9f097bcb1057935d3a052e",
- "r223_arrays_sha256": "ff31369144cc2d7c11f68058ee6cf053b4bc88344ba0d5d4438f5abe81d1a4e2"
+ "combined_arrays_sha256": "3b5b39a6a6a4f5311c2817635bfc65d083dea5f74b09ca93a9d8fba328b2fb9a"
 }

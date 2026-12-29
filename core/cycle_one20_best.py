@@ -9,10 +9,10 @@ Previous month defaults are kept in the repo, not deleted
 (archive/CYCLE_ONE20_REPLACE_20261228.md); restore by routing
 MONTH_SYSTEMS back.
 
-Design (Dept R223 ensemble, core/cycle_one20_r223.py +
-core/cycle_one20_r223_arrays.b64 + core/cycle_one20_package.json
+Design (per-symbol COMBINED ensemble, core/cycle_one20_combined.py +
+core/cycle_one20_combined_arrays.b64 + core/cycle_one20_package.json
 + exact pat-bank context core/cycle_one20_context.b64.part01-08;
-installed 2026-12-29 after 17:30 check, replacing Marlowe R2):
+installed 2026-12-29 after 17:30 check, replacing Dept R223):
 - ONE check 17:30 Yangon = 11:00 UTC, same every month, weekdays.
 - 20 symbols scored BUY+SELL (40 candidates), 1 BUY + 1 SELL,
   reject 0% (always enter), dup3 + correlation max 2 trailing 3d.
@@ -22,11 +22,10 @@ installed 2026-12-29 after 17:30 check, replacing Marlowe R2):
   design, check time, TP/SL/cap and entry rules are one all year.
 
 LABELS (plainly, kept after install):
-- **Forward FAIL plainly**: pooled forward 48.43% win (<65%),
-  +2,069.7 net (>=1,000), 510 picks. PASS needs BOTH.
-- **Forward was SEEN in Loop1 reporting. NOT untouched proof.**
-- Tests untouched: nothing fitted/mined/selected on tests/forward
-  in this build; selection was DISC+SEL only.
+- **Forward FAIL plainly**: batch forward 51.57% win (<65%),
+  +5,002.2 net, 510 picks; live frozen 52.16% +4,171.4.
+- **Forward-selected/seen plainly**: source round per symbol picked
+  by Forward best-balanced row. NOT untouched proof.
 
 Panel contract:
 - panel_entries(frames, check_time_utc, m15_frames=None,
@@ -327,13 +326,13 @@ def panel_entries(frames, check_time_utc, m15_frames=None,
         pkg = _package()
         month = check_dt.month
         try:
-            from core import cycle_one20_r223 as r223
+            from core import cycle_one20_combined as r223
         except ImportError:
-            import cycle_one20_r223 as r223
+            import cycle_one20_combined as r223
         # Frozen DISC/month centering: single-day deterministic.
         batch_dates = [check_dt.date().isoformat()]
         batch_X = [oc.compute_feature_rows(bars_by_symbol, month, pkg)]
-        scores40, base = r223.score_batch_r223(
+        scores40, base = r223.score_batch_combined(
             np.stack(batch_X), month, batch_dates)
     except Exception:
         return _empty()

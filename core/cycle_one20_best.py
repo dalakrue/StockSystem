@@ -9,13 +9,14 @@ Previous month defaults are kept in the repo, not deleted
 (archive/CYCLE_ONE20_REPLACE_20261228.md); restore by routing
 MONTH_SYSTEMS back.
 
-Design (Loop1 C427 whole-year snapshot, core/onecycle_20sym.py +
-core/cycle_one20_package.json + exact pat-bank context
-core/cycle_one20_context.b64.part01-08):
+Design (Dept R223 ensemble, core/cycle_one20_r223.py +
+core/cycle_one20_r223_arrays.b64 + core/cycle_one20_package.json
++ exact pat-bank context core/cycle_one20_context.b64.part01-08;
+installed 2026-12-29 after 17:30 check, replacing Marlowe R2):
 - ONE check 17:30 Yangon = 11:00 UTC, same every month, weekdays.
 - 20 symbols scored BUY+SELL (40 candidates), 1 BUY + 1 SELL,
   reject 0% (always enter), dup3 + correlation max 2 trailing 3d.
-- TP141 / SL47 (RR 1:3), 48h cap (576th market M5 bar).
+- TP150 / SL50 (RR 1:3), 48h cap (576th market M5 bar).
 - Month context (standardization / ML heads / lose-pattern bank)
   is the check month's FIT context, exactly as measured; the
   design, check time, TP/SL/cap and entry rules are one all year.
@@ -61,8 +62,8 @@ import os
 SYSTEM_NAME = "cycle_one20"
 CHECK_HOURS_UTC = (11,)          # 17:30 Yangon, same every month
 CHECK_LABEL_MMT = "17:30"
-TP_PIPS = 141.0
-SL_PIPS = 47.0
+TP_PIPS = 150.0
+SL_PIPS = 50.0
 MAX_HOLD_HOURS = 48
 CAP_BARS = 576                   # 48h in market M5 bars
 MIN_BARS = 600
@@ -296,6 +297,7 @@ def panel_entries(frames, check_time_utc, m15_frames=None,
     import numpy as np
     check_ts = int(check_dt.timestamp())
     bars_by_symbol = {}
+    full_by_symbol = {}
     entry_info = {}
     for sym in SYMBOLS:
         frame = None
@@ -313,6 +315,7 @@ def panel_entries(frames, check_time_utc, m15_frames=None,
         idx = np.flatnonzero(before)[-MIN_BARS:]
         bars_by_symbol[sym] = {"o": o[idx], "h": h[idx],
                                "l": l[idx], "c": c[idx]}
+        full_by_symbol[sym] = (ts, o, h, l, c)
         at = np.flatnonzero(ts == check_ts)
         if len(at):
             entry_info[sym] = (float(o[at[0]]), True)
@@ -323,12 +326,17 @@ def panel_entries(frames, check_time_utc, m15_frames=None,
         oc = _onecycle()
         pkg = _package()
         month = check_dt.month
-        X = oc.compute_feature_rows(bars_by_symbol, month, pkg)
-        scored = oc.score_candidates(X, month, pkg)
+        try:
+            from core import cycle_one20_r223 as r223
+        except ImportError:
+            import cycle_one20_r223 as r223
+        # Frozen DISC/month centering: single-day deterministic.
+        batch_dates = [check_dt.date().isoformat()]
+        batch_X = [oc.compute_feature_rows(bars_by_symbol, month, pkg)]
+        scores40, base = r223.score_batch_r223(
+            np.stack(batch_X), month, batch_dates)
     except Exception:
         return _empty()
-    if scored.get("pat_agree_source") != "bank":
-        return _empty()          # exact bank only, never approximate
 
     history = []
     for key, rows in state["delivered"].items():
@@ -342,8 +350,17 @@ def panel_entries(frames, check_time_utc, m15_frames=None,
                 history.append({"date": d.isoformat(),
                                 "symbol": r["symbol"],
                                 "direction": r["direction"]})
-    picks = oc.select_entries(scored["candidates"], history,
-                              date=check_dt.date())
+    hist = []
+    for hrow in history:
+        hist.append((_dt.date.fromisoformat(hrow["date"]).toordinal(),
+                     hrow["symbol"],
+                     0 if hrow["direction"] == "BUY" else 1))
+    chosen, _hist = r223.select_day(
+        scores40, hist, check_dt.date().toordinal())
+    picks = [{"symbol": SYMBOLS[c % 20],
+              "direction": "SELL" if c >= 20 else "BUY",
+              "score": float(scores40[c]), "cand": int(c)}
+             for c in chosen]
     month_name = list(pkg["month_context"].keys())[month - 1]
     rows = []
     for pk in picks:
@@ -374,9 +391,9 @@ def panel_entries(frames, check_time_utc, m15_frames=None,
             "check_time_utc": check_key,
             "pat_agree_source": "bank",
             "month_context": month_name,
-            "p_tp": float(pk["p_tp"]),
-            "p_sl": float(pk["p_sl"]),
-            "expnet": float(pk["expnet"]),
+            "p_tp": float(base["p_tp"][pk["cand"]]),
+            "p_sl": float(base["p_sl"][pk["cand"]]),
+            "expnet": float(base["expnet"][pk["cand"]]),
         })
     state["delivered"][check_key] = rows
     if check_key not in state["processed"]:

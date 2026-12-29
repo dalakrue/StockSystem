@@ -11,17 +11,20 @@ cycle_one20. Previous month defaults (1 cycle60v, 2 cycle85v,
 12 cycle94b500) are recorded in
 archive/CYCLE_ONE20_REPLACE_20261228.md.
 
-cycle_one20: ONE whole-year cycle (Loop1 C427 design), ONE check
+cycle_one20: Dept R223 ensemble design (installed 2026-12-29
+after 17:30 check, replacing Marlowe R2 45c127c), ONE check
 time 17:30 Yangon (11:00 UTC) same every month, 20 symbols,
 1 BUY + 1 SELL, reject 0% (always enter), dup3 + correlation
-max 2, TP141 / SL47 / cap48h, RR 1:3.
-Measured pooled all 12 months: DISC 45.46% +6883.0,
-UNSEEN 48.27% +2323.8, FORWARD 48.43% +2069.7.
+max 2, TP150 / SL50 / cap48h, RR 1:3.
+Measured pooled all 12 months: DISC 47.09% +9243.0,
+SEL 49.04% +4000.3, FORWARD 51.57% +4517.1, MR13/20 Cluster5/20 (dept/FWD def;
+Marlowe def MR8/20 Cluster4/20), LOW overfit.
 **Forward FAIL plainly** (PASS needs win >=65% AND net >=1000;
-net passes, win fails). Forward was SEEN in Loop1 reporting --
-NOT untouched proof. Tests/forward never fitted/mined.
-Dec 2026 live replay (stored data to 18 Dec): 28 picks,
-holding net +31.0 pips, diagnostic only.
+net passes, win fails). Forward was SEEN in round reporting --
+NOT untouched proof. Selection DISC+SEL, tests never fitted.
+Live batch convention: frozen DISC/month centers
+(core/cycle_one20_r223.py); live regrade FWD 49.61% +3841.2
+MR9/5 vs graded batch 51.57% +4517.1, cost plainly.
 """
 from __future__ import annotations
 
@@ -34,7 +37,7 @@ MONTH_SYSTEMS = {month: SYSTEM_CYCLE_ONE20 for month in range(1, 13)}
 
 # Sizing carried (no sizing study for cycle_one20 -- live sizing
 # stays 0.01 lots flat under the standing live law).
-SYSTEM_BEST_N_FULL = {SYSTEM_CYCLE_ONE20: 150}
+SYSTEM_BEST_N_FULL = {SYSTEM_CYCLE_ONE20: 150}  # TP150 R223
 SYSTEM_BEST_N = {SYSTEM_CYCLE_ONE20: 50.0}  # 150 / 3
 
 _ACTIVE = SYSTEM_CYCLE_ONE20
@@ -73,9 +76,10 @@ def active_system() -> str:
 def describe_active() -> str:
     return ("cycle_one20 -- ONE cycle all 12 months, ONE check "
             "17:30 Yangon (11:00 UTC) same every month, 20 symbols, "
-            "1 BUY + 1 SELL reject 0%, TP141/SL47 RR 1:3 cap48h; "
-            "DISC 45.46% +6883.0, UNSEEN 48.27% +2323.8, FORWARD "
-            "48.43% +2069.7 FAIL plainly (win <65%, net passes), "
+            "1 BUY + 1 SELL reject 0%, TP150/SL50 RR 1:3 cap48h; "
+            "Dept R223 ensemble DISC 47.09% +9243.0, SEL 49.04% "
+            "+4000.3, FORWARD 51.57% +4517.1 FAIL plainly "
+            "(win <65%, net passes), MR13/20 Cluster5/20 (dept/FWD def; Marlowe def MR8/20 Cluster4/20) LOW, "
             "forward seen not untouched proof, tests untouched; "
             "only cycle in the app since 2026-12-28")
 

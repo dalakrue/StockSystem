@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""cycle_one20 per-symbol COMBINED ensemble scorer (installed 2026-12-29, user order create/update with per-symbol best).
-Per-symbol source round picked by Forward best-balanced row: Forward-selected/seen plainly, NOT untouched proof.
-TP150/SL50 RR1:3 cap576, 17:30 Yangon all 12 months, 20 symbols, 1 BUY+1 SELL reject 0%.
-Batch exact local regrade: DISC 45.80% +9452.7 | SEL 49.81% +3692.7 | FWD 51.57% +5002.2, Forward FAIL win<65.
-Live FROZEN DISC/month centers: DISC 45.80% +9452.7 | SEL 49.04% +3604.0 | FWD 52.16% +4171.4.
-vs installed R223 live FWD 49.61% +3841.2: net +330.2, win +2.55pp. DISC+SEL combined worse plainly.
-Arrays cycle_one20_combined_arrays.b64 sha256 3b5b39a6a6a4f5311c2817635bfc65d083dea5f74b09ca93a9d8fba328b2fb9a; patbank context reused sha d6d71f8d.
+"""cycle_one20 MAIN scorer = Dept R71 (installed 2026-12-31, user order make R71 main).
+OVERRIDE recorded plainly: R71 chosen after December 2026 diagnostic replay
+holding +440.8 (December-selected, NOT proof). Forward 45.29% +2,521.1 FAIL,
+MR5/20 Cluster5/20 recomputed, worse Forward than previous installed combined
+(cycle_one20v4) frozen 52.16% +4,171.4 MR11/20 Cluster5/20.
+Exact grade (picks ledger): DISC 43.16% +5,079.8 | SEL 48.08% +3,461.6 |
+FWD 45.29% +2,521.1, Forward FAIL win<65. Training DISC/FIT only, selection
+DISC+SEL, tests never fitted; Forward seen in round report, not untouched.
+Design S71 = Z28 + 0.5*zday(ENT) inside the Dept scorer chain below;
+TP150/SL50 RR1:3 cap576, 17:30 Yangon all 12 months, 20 symbols,
+1 BUY+1 SELL reject 0%. Arrays/context unchanged from combined install
+(arrays sha256 3b5b39a6a6a4f5311c2817635bfc65d083dea5f74b09ca93a9d8fba328b2fb9a).
 """
 import os, json, datetime
 import numpy as np
@@ -252,6 +257,12 @@ def picks_for(records,scores):
                 out.append(dict(month=rec['month'],era=rec.get('era'),date=str(date)[:10],sym=SYMS[c%20],
                                 side='SELL' if c>=20 else 'BUY',cand=int(c),score=float(scores[i][di,c])))
     return out
+
+def score_batch_r71(X, month, dates):
+    rec=[dict(month=int(month),dates=list(dates),X=np.asarray(X,float))]
+    scores=chain(rec)['R71'][0][-1]
+    base=perturb_scores(rec,BASE)[0]
+    return scores, {k:(v[-1] if hasattr(v,'__len__') else v) for k,v in base.items()}
 
 def score_batch_combined(X, month, dates):
     rec=[dict(month=int(month),dates=list(dates),X=np.asarray(X,float))]

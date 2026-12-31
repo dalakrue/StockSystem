@@ -11,19 +11,21 @@ cycle_one20. Previous month defaults (1 cycle60v, 2 cycle85v,
 12 cycle94b500) are recorded in
 archive/CYCLE_ONE20_REPLACE_20261228.md.
 
-cycle_one20: per-symbol COMBINED ensemble design (installed 2026-12-29
-after 17:30 check, replacing Dept R223 5c814c8), ONE check
+cycle_one20: Dept R71 design (installed 2026-12-31 user order make R71
+main, replacing per-symbol combined cycle_one20v4 bc94093), ONE check
 time 17:30 Yangon (11:00 UTC) same every month, 20 symbols,
 1 BUY + 1 SELL, reject 0% (always enter), dup3 + correlation
 max 2, TP150 / SL50 / cap48h, RR 1:3.
-Measured pooled all 12 months batch: DISC 45.80% +9452.7,
-SEL 49.81% +3692.7, FORWARD 51.57% +5002.2. Source round per symbol
-picked by Forward best-balanced row: Forward-selected plainly.
+Measured pooled all 12 months: DISC 43.16% +5,079.8,
+SEL 48.08% +3,461.6, FORWARD 45.29% +2,521.1.
 **Forward FAIL plainly** (PASS needs win >=65% AND net >=1000;
 net passes, win fails). Forward was SEEN in round reporting --
-NOT untouched proof.
-Live batch convention: frozen DISC/month centers
-(core/cycle_one20_combined.py); live regrade DISC 45.80% +9452.7 SEL 49.04% +3604.0 FWD 52.16% +4171.4 vs R223 live 49.61% +3841.2; DISC+SEL worse plainly.
+NOT untouched proof. MR5/20 Cluster5/20 recomputed.
+**December-selected override plainly**: chosen after Dec2026 diagnostic
+replay holding +440.8; December seen, NOT proof; worse Forward than
+previous combined frozen 52.16% +4,171.4 MR11/20 Cluster5/20.
+Live convention: frozen DISC/month centers
+(core/cycle_one20_combined.py score_batch_r71).
 """
 from __future__ import annotations
 
